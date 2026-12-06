@@ -62,7 +62,7 @@ class InsightController extends Controller
         $category = $request->query('category');
         $author = $request->query('author');
         $tag = $request->query('tag');
-        $search = trim((string) $request->query('q', ''));
+        $search = mb_substr(trim((string) $request->query('q', '')), 0, 150);
         $featuredOnly = $request->boolean('featured');
         $sort = in_array($request->query('sort'), ['latest', 'oldest', 'title'], true)
             ? (string) $request->query('sort')
@@ -79,14 +79,7 @@ class InsightController extends Controller
             ->when($author, fn ($query) => $query->whereHas('authors', fn ($authorQuery) => $authorQuery->where('slug', $author)))
             ->when(filled($tag), fn ($query) => $query->whereHas('tags', fn ($tagQuery) => $tagQuery->where('slug', $tag)))
             ->when($featuredOnly, fn ($query) => $query->featured())
-            ->when($search !== '', function ($query) use ($search) {
-                $query->where(function ($inner) use ($search) {
-                    $inner
-                        ->where('title', 'like', "%{$search}%")
-                        ->orWhere('excerpt', 'like', "%{$search}%")
-                        ->orWhere('content', 'like', "%{$search}%");
-                });
-            });
+            ->when($search !== '', fn ($query) => $query->search($search));
 
         $insightCategories = InsightCategory::query()
             ->visibleOnEditorialIndex()
@@ -136,6 +129,8 @@ class InsightController extends Controller
             ? $request->query('popular_period')
             : 'all';
         $popularInsights = $this->popularInsights($popularPeriod);
+
+        $query = $query->when($search !== '', fn ($query) => $query->orderBySearchRelevance($search));
 
         $query = match ($sort) {
             'oldest' => $query->orderBy('published_at')->orderBy('id'),

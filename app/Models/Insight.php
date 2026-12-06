@@ -25,6 +25,8 @@ class Insight extends Model
 
     private const PUBLIC_CONTENT_FIELDS = ['title', 'excerpt', 'content'];
 
+    private const FULLTEXT_COLUMNS = ['title', 'excerpt', 'content'];
+
     private const DEFAULT_COVER_IMAGE = 'images/hero/hero-edulaw.jpg';
 
     protected $attributes = [
@@ -156,6 +158,56 @@ class Insight extends Model
             ->where('status', InsightStatus::Published->value)
             ->whereNotNull('published_at')
             ->where('published_at', '<=', now());
+    }
+
+    /**
+     * Search published editorial content using the MySQL full-text index.
+     *
+     * A LIKE fallback is kept alongside MATCH so short tokens (below the
+     * InnoDB minimum token size) and partial words still return results.
+     */
+    public function scopeSearch(Builder $query, ?string $term): Builder
+    {
+        $term = trim((string) $term);
+
+        if ($term === '') {
+            return $query;
+        }
+
+        return $query->where(function (Builder $inner) use ($term): void {
+            if (self::supportsFullTextSearch($inner)) {
+                $inner->whereFullText(self::FULLTEXT_COLUMNS, $term);
+            }
+
+            $inner->orWhere(function (Builder $like) use ($term): void {
+                $like
+                    ->where('title', 'like', "%{$term}%")
+                    ->orWhere('excerpt', 'like', "%{$term}%")
+                    ->orWhere('content', 'like', "%{$term}%");
+            });
+        });
+    }
+
+    /**
+     * Order search results by the relevance score produced by the full-text index.
+     */
+    public function scopeOrderBySearchRelevance(Builder $query, ?string $term): Builder
+    {
+        $term = trim((string) $term);
+
+        if ($term === '' || ! self::supportsFullTextSearch($query)) {
+            return $query;
+        }
+
+        return $query->orderByRaw(
+            'match (title, excerpt, content) against (? in natural language mode) desc',
+            [$term],
+        );
+    }
+
+    private static function supportsFullTextSearch(Builder $query): bool
+    {
+        return in_array($query->getConnection()->getDriverName(), ['mysql', 'mariadb'], true);
     }
 
     public function scopeFeatured(Builder $query): Builder

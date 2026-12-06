@@ -163,6 +163,9 @@
                         <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-brand-navy">Arsip Editorial</p>
                         <h2 class="mt-1 font-display text-2xl font-bold text-brand-navy sm:text-3xl">{{ $featuredOnly ? 'Semua Pilihan Editor' : ($hasEditorialFilters ? 'Hasil Jelajah Editorial' : 'Semua Editorial') }}</h2>
                         <p class="mt-1.5 text-base leading-7 text-slate-600">Cari dan telusuri artikel berdasarkan kategori, kata kunci, dan urutan publikasi.</p>
+                        @if (filled($search))
+                            <p class="mt-2 text-sm font-bold text-brand-teal">{{ $insights->total() }} hasil untuk “{{ $search }}”</p>
+                        @endif
                         @if (filled($selectedTag))
                             <p class="mt-2 text-sm font-bold text-brand-teal">Topik: {{ $selectedTagName ?? $selectedTag }}</p>
                         @endif
@@ -223,7 +226,9 @@
                             </article>
                         @endif
                     @empty
-                        <div class="col-span-full rounded-[13px] border border-dashed border-slate-300 bg-white py-10 text-center text-sm font-bold text-slate-500">Editorial belum ditemukan.</div>
+                        <div class="col-span-full rounded-[13px] border border-dashed border-slate-300 bg-white py-10 text-center text-sm font-bold text-slate-500">
+                            {{ filled($search) ? 'Tidak ada editorial yang cocok dengan pencarian “'.$search.'”.' : 'Editorial belum ditemukan.' }}
+                        </div>
                     @endforelse
                 </div>
 
