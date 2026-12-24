@@ -105,6 +105,11 @@ class Insight extends Model
             ->withTimestamps();
     }
 
+    public function legalFields(): BelongsToMany
+    {
+        return $this->belongsToMany(LegalField::class, 'insight_legal_field')->withTimestamps();
+    }
+
     public function creator(): BelongsTo
     {
         return $this->belongsTo(User::class, 'created_by');

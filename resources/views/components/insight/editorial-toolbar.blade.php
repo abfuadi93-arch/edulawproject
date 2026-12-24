@@ -6,6 +6,7 @@
     'selectedSort' => 'latest',
     'selectedView' => 'grid',
     'selectedTag' => null,
+    'selectedField' => null,
 ])
 
 @php
@@ -15,6 +16,7 @@
         'q' => $search ?: null,
         'category' => $selectedCategory ?: null,
         'tag' => $selectedTag,
+        'bidang' => $selectedField,
         'featured' => $featuredOnly ? 1 : null,
         'sort' => $selectedSort !== 'latest' ? $selectedSort : null,
         'view' => 'grid',
@@ -28,6 +30,9 @@
         <input type="hidden" name="view" value="{{ $selectedView }}">
         @if (filled($selectedTag))
             <input type="hidden" name="tag" value="{{ $selectedTag }}">
+        @endif
+        @if (filled($selectedField))
+            <input type="hidden" name="bidang" value="{{ $selectedField }}">
         @endif
         @if ($featuredOnly)
             <input type="hidden" name="featured" value="1">
@@ -71,11 +76,11 @@
 
     @if ($channels->isNotEmpty())
         <nav aria-label="Kategori editorial" class="mt-2 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            <a href="{{ route('insights.index', ['archive' => 'latest', 'tag' => $selectedTag]) }}#insight-archive" class="inline-flex min-h-8 shrink-0 items-center rounded-full px-3 text-xs font-bold {{ blank($selectedCategory) ? 'bg-brand-navy text-white' : 'bg-slate-100 text-brand-navy' }}">Semua</a>
+            <a href="{{ route('insights.index', ['archive' => 'latest', 'tag' => $selectedTag, 'bidang' => $selectedField]) }}#insight-archive" class="inline-flex min-h-8 shrink-0 items-center rounded-full px-3 text-xs font-bold {{ blank($selectedCategory) ? 'bg-brand-navy text-white' : 'bg-slate-100 text-brand-navy' }}">Semua</a>
             @foreach ($channels as $channel)
                 @php($category = $channel['category'] ?? null)
                 @if ($category)
-                    <a href="{{ filled($selectedTag) ? route('insights.index', ['archive' => 'latest', 'category' => $category->slug, 'tag' => $selectedTag]) : $channel['url'] }}#insight-archive" class="inline-flex min-h-8 shrink-0 items-center rounded-full px-3 text-xs font-bold {{ $selectedCategory === $category->slug ? 'bg-brand-navy text-white' : 'bg-slate-100 text-brand-navy' }}">{{ $channel['label'] }}</a>
+                    <a href="{{ filled($selectedTag) || filled($selectedField) ? route('insights.index', ['archive' => 'latest', 'category' => $category->slug, 'tag' => $selectedTag, 'bidang' => $selectedField]) : $channel['url'] }}#insight-archive" class="inline-flex min-h-8 shrink-0 items-center rounded-full px-3 text-xs font-bold {{ $selectedCategory === $category->slug ? 'bg-brand-navy text-white' : 'bg-slate-100 text-brand-navy' }}">{{ $channel['label'] }}</a>
                 @endif
             @endforeach
         </nav>

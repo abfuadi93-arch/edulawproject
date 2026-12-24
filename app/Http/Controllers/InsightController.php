@@ -5,9 +5,11 @@ namespace App\Http\Controllers;
 use App\Models\Author;
 use App\Models\Insight;
 use App\Models\InsightCategory;
+use App\Models\LegalField;
 use App\Models\PageVisit;
 use App\Models\Tag;
 use App\Support\PublicContentQuality;
+use Carbon\CarbonInterface;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
@@ -62,6 +64,9 @@ class InsightController extends Controller
         $category = $request->query('category');
         $author = $request->query('author');
         $tag = $request->query('tag');
+        $selectedField = $request->filled('bidang')
+            ? LegalField::query()->where('is_active', true)->where('slug', $request->string('bidang')->toString())->firstOrFail()
+            : null;
         $search = mb_substr(trim((string) $request->query('q', '')), 0, 150);
         $featuredOnly = $request->boolean('featured');
         $sort = in_array($request->query('sort'), ['latest', 'oldest', 'title'], true)
@@ -78,6 +83,7 @@ class InsightController extends Controller
             ->when($category, fn ($query) => $query->whereHas('categoryRelation', fn ($categoryQuery) => $categoryQuery->where('slug', $category)))
             ->when($author, fn ($query) => $query->whereHas('authors', fn ($authorQuery) => $authorQuery->where('slug', $author)))
             ->when(filled($tag), fn ($query) => $query->whereHas('tags', fn ($tagQuery) => $tagQuery->where('slug', $tag)))
+            ->when($selectedField, fn ($query) => $query->whereHas('legalFields', fn ($fieldQuery) => $fieldQuery->whereKey($selectedField->getKey())))
             ->when($featuredOnly, fn ($query) => $query->featured())
             ->when($search !== '', fn ($query) => $query->search($search));
 
@@ -164,11 +170,12 @@ class InsightController extends Controller
             'selectedCategory' => $category,
             'selectedAuthor' => $author,
             'selectedTag' => $tag,
+            'selectedField' => $selectedField,
             'selectedTagName' => filled($tag) ? Tag::query()->where('slug', $tag)->value('name') : null,
             'search' => $search,
             'featuredOnly' => $featuredOnly,
             'selectedSort' => $sort,
-            'showFilteredArchive' => $search !== '' || filled($category) || filled($author) || filled($tag) || $featuredOnly || $request->filled('archive') || (int) $request->query('page', 1) > 1,
+            'showFilteredArchive' => $search !== '' || filled($category) || filled($author) || filled($tag) || $selectedField || $featuredOnly || $request->filled('archive') || (int) $request->query('page', 1) > 1,
         ]);
     }
 
@@ -312,7 +319,7 @@ class InsightController extends Controller
         $now = now();
         $start = match ($period) {
             'today' => $now->copy()->startOfDay(),
-            'week' => $now->copy()->startOfWeek(\Carbon\CarbonInterface::MONDAY),
+            'week' => $now->copy()->startOfWeek(CarbonInterface::MONDAY),
             'month' => $now->copy()->startOfMonth(),
             default => null,
         };
@@ -542,7 +549,7 @@ class InsightController extends Controller
         $category = $request->query('category');
         if (! is_string($category) || $category === ''
             || filled($request->query('author')) || filled($request->query('tag'))
-            || filled($request->query('q')) || $request->boolean('featured')) {
+            || filled($request->query('bidang')) || filled($request->query('q')) || $request->boolean('featured')) {
             return null;
         }
 

@@ -117,6 +117,13 @@ class InsightResource extends Resource
                                         ->multiple()
                                         ->searchable()
                                         ->preload(),
+                                    Select::make('legalFields')
+                                        ->label('Bidang Hukum')
+                                        ->relationship('legalFields', 'name', fn (Builder $query): Builder => $query->orderBy('sort_order'))
+                                        ->helperText('Boleh lebih dari satu.')
+                                        ->multiple()
+                                        ->preload()
+                                        ->columnSpanFull(),
                                 ])->columnSpanFull(),
                                 TinyMceEditor::make('content')
                                     ->label('Isi Artikel')
@@ -494,11 +501,12 @@ class InsightResource extends Resource
                             'updated_by' => Auth::id(),
                         ])
                         ->after(function (Insight $record, Insight $replica): void {
-                            $record->loadMissing(['authors', 'tags']);
+                            $record->loadMissing(['authors', 'tags', 'legalFields']);
                             $replica->authors()->sync($record->authors->mapWithKeys(fn ($author): array => [
                                 $author->getKey() => ['author_order' => $author->pivot->author_order, 'role' => $author->pivot->role],
                             ])->all());
                             $replica->tags()->sync($record->tags->modelKeys());
+                            $replica->legalFields()->sync($record->legalFields->modelKeys());
                         }),
                     Action::make('archive')
                         ->label('Arsipkan')

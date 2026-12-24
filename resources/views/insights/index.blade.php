@@ -39,7 +39,7 @@
     $selectedSort = $selectedSort ?? request('sort', 'latest');
     $selectedView = request('view') === 'list' ? 'list' : 'grid';
     $showFilteredArchive = true;
-    $hasEditorialFilters = filled($selectedCategory) || filled($selectedTag) || filled($search) || $featuredOnly || request()->filled('author') || $selectedSort !== 'latest';
+    $hasEditorialFilters = filled($selectedCategory) || filled($selectedTag) || filled($selectedField ?? null) || filled($search) || $featuredOnly || request()->filled('author') || $selectedSort !== 'latest';
 
     $categoryName = fn ($article): string => $article?->display_category
         ?? $article?->categoryRelation?->name
@@ -166,6 +166,9 @@
                         @if (filled($search))
                             <p class="mt-2 text-sm font-bold text-brand-teal">{{ $insights->total() }} hasil untuk “{{ $search }}”</p>
                         @endif
+                        @if ($selectedField ?? null)
+                            <p class="mt-2 text-sm font-bold text-brand-teal">Bidang: {{ $selectedField->name }}</p>
+                        @endif
                         @if (filled($selectedTag))
                             <p class="mt-2 text-sm font-bold text-brand-teal">Topik: {{ $selectedTagName ?? $selectedTag }}</p>
                         @endif
@@ -179,6 +182,7 @@
                     :channels="$orderedChannels"
                     :selected-category="$selectedCategory"
                     :selected-tag="$selectedTag"
+                    :selected-field="$selectedField?->slug"
                     :search="$search"
                     :featured-only="$featuredOnly"
                     :selected-sort="$selectedSort"
