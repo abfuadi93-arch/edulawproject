@@ -30,7 +30,7 @@
             </div>
         </article>
 
-        <article class="flex overflow-hidden rounded-xl bg-[linear-gradient(145deg,#102f56_0%,#173b68_100%)] text-white">
+        <article class="hidden overflow-hidden rounded-xl sm:flex bg-[linear-gradient(145deg,#102f56_0%,#173b68_100%)] text-white">
             <div class="flex w-full flex-col px-6 py-7 sm:px-8 sm:py-8">
                 <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#f5c451]">Dampak Edulaw</p>
                 <h3 class="mt-2 max-w-sm text-white">Pengetahuan yang terus bertumbuh.</h3>

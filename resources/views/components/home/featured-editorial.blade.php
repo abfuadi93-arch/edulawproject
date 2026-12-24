@@ -3,12 +3,12 @@
 <section id="editorial-pilihan" class="scroll-mt-20" aria-labelledby="home-featured-editorial-title">
     <div class="section-shell">
         <div class="flex min-w-0 flex-col" aria-labelledby="home-featured-editorial-title">
-            <div class="flex flex-col items-start gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
+            <div class="relative flex flex-col items-start gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
                 <div>
                     <p class="home-section-eyebrow">Kurasi Editorial</p>
                     <h2 id="home-featured-editorial-title" class="home-section-title">Pilihan Editor</h2>
                 </div>
-                <a href="{{ route('insights.index') }}" class="home-section-link shrink-0">Lihat Semua →</a>
+                <a href="{{ route('insights.index') }}" class="home-section-link home-section-link-top shrink-0">Lihat Semua →</a>
             </div>
 
             @if ($insight)

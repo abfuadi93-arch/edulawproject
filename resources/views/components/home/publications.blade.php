@@ -29,7 +29,7 @@
                             ->join(', ');
                     @endphp
 
-                    <article data-home-publication class="group min-w-0 border-y border-slate-200 transition duration-200 hover:border-slate-300 hover:bg-slate-50/70">
+                    <article data-home-publication class="{{ $loop->index >= 1 ? 'max-sm:hidden ' : '' }}group min-w-0 border-y border-slate-200 transition duration-200 hover:border-slate-300 hover:bg-slate-50/70">
                         <a href="{{ route('publications.show', $publication->slug) }}" aria-label="Lihat publikasi: {{ $publication->title }}" class="flex h-full items-center gap-4 py-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-amber">
                             <div class="relative w-[68px] shrink-0 self-stretch overflow-hidden rounded-md sm:w-[72px]">
                                 <x-home.media-fallback kind="publication" />

@@ -8,19 +8,19 @@
 
 <section id="opportunities" class="scroll-mt-20 bg-white py-6 sm:py-10" aria-labelledby="home-opportunities-title">
     <div class="section-shell">
-        <div class="home-section-header">
+        <div class="home-section-header relative">
             <div class="home-section-copy">
                 <p class="home-section-eyebrow">Peluang</p>
                 <h2 id="home-opportunities-title" class="home-section-title">Peluang untuk Tumbuh dan Berkontribusi</h2>
                 <p class="home-section-description">Ragam kesempatan untuk belajar, berkembang, dan memberi dampak nyata.</p>
             </div>
-            <a href="{{ route('opportunities.index') }}" class="home-section-link hidden sm:inline-flex">Semua Peluang →</a>
+            <a href="{{ route('opportunities.index') }}" class="home-section-link home-section-link-top">Semua Peluang →</a>
         </div>
 
         @if ($featuredOpportunity)
             <div class="mt-5 grid gap-5 lg:grid-cols-[minmax(0,3fr)_minmax(320px,2fr)]">
                 <article data-home-opportunity data-home-opportunity-featured class="group border-y border-slate-200 bg-white">
-                    <a href="{{ route('opportunities.show', $featuredOpportunity->slug) }}" aria-label="Lihat detail {{ $featuredOpportunity->title }}" class="grid h-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-amber md:grid-cols-[minmax(0,3fr)_minmax(200px,2fr)]">
+                    <a href="{{ route('opportunities.show', $featuredOpportunity->slug) }}" aria-label="Lihat detail {{ $featuredOpportunity->title }}" class="grid h-full grid-cols-[minmax(0,1fr)_96px] items-start gap-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-amber md:grid-cols-[minmax(0,3fr)_minmax(200px,2fr)] md:items-stretch md:gap-0">
                         <div class="flex min-w-0 flex-col justify-center p-5 sm:p-7 lg:p-8">
                             <p class="home-card-kicker">{{ $featuredOpportunity->display_type }}</p>
                             <h3 class="mt-3  text-2xl font-bold leading-[1.18] tracking-[-0.025em] text-[#102f56] sm:text-3xl">{{ $featuredOpportunity->title }}</h3>
@@ -42,10 +42,10 @@
                             <span class="mt-5 inline-flex w-fit text-sm font-bold text-[#102f56] transition group-hover:text-brand-teal">Lihat Detail →</span>
                         </div>
 
-                        <div class="relative order-last aspect-[4/5] w-full self-center overflow-hidden border border-slate-200 p-0 md:aspect-auto md:min-h-0 md:self-stretch">
-                            <x-home.media-fallback kind="opportunity" :label="$featuredOpportunity->display_type" data-home-opportunity-fallback />
+                        <div class="relative order-last aspect-[4/5] w-full self-start overflow-hidden border border-slate-200 p-0 max-md:mt-3.5 md:aspect-auto md:min-h-0 md:self-stretch">
+                            <x-home.media-fallback kind="opportunity" data-home-opportunity-fallback />
                             @if ($featuredOpportunity->poster_url)
-                                <x-responsive-image :src="$featuredOpportunity->poster_url" alt="Poster {{ $featuredOpportunity->title }}" :widths="[320, 480, 640]" sizes="(min-width: 1024px) 40vw, (min-width: 768px) 40vw, 100vw" width="640" height="800" class="absolute inset-0 h-full max-h-full w-full object-contain" onerror="this.remove()" />
+                                <x-responsive-image :src="$featuredOpportunity->poster_url" alt="Poster {{ $featuredOpportunity->title }}" :widths="[160, 320, 480, 640]" sizes="(min-width: 768px) 40vw, 96px" width="640" height="800" class="absolute inset-0 h-full max-h-full w-full object-contain" onerror="this.remove()" />
                             @endif
                         </div>
                     </a>
@@ -54,7 +54,7 @@
                 @if ($secondaryOpportunities->isNotEmpty())
                     <div class="grid content-start divide-y divide-slate-200 border-y border-slate-200">
                         @foreach ($secondaryOpportunities as $opportunity)
-                            <article data-home-opportunity data-home-opportunity-secondary class="group min-w-0 transition duration-200 hover:bg-slate-50/70">
+                            <article data-home-opportunity data-home-opportunity-secondary class="{{ $loop->index >= 2 ? 'max-sm:hidden ' : '' }}group min-w-0 transition duration-200 hover:bg-slate-50/70">
                                 <a href="{{ route('opportunities.show', $opportunity->slug) }}" class="grid h-full grid-cols-[80px_minmax(0,1fr)] gap-4 py-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-amber">
                                     <div class="relative aspect-[4/5] w-full self-center overflow-hidden border border-slate-200 p-0">
                                         <x-home.media-fallback kind="opportunity" data-home-opportunity-fallback />
@@ -69,7 +69,7 @@
                                             <p class="mt-2  type-role-meta font-normal text-slate-500">{{ $opportunity->organizer }}</p>
                                         @endif
                                         <div class="mt-auto pt-3">
-                                            <p class="text-xs font-bold text-[#a45e08]">Deadline {{ $opportunity->deadline_display }}</p>
+                                            <p class="text-xs font-bold text-[#a45e08]">Batas akhir {{ $opportunity->deadline_display }}</p>
                                         </div>
                                     </div>
                                 </a>
@@ -81,7 +81,5 @@
         @else
             <div class="home-empty-state mt-5"><p class="text-sm leading-6 text-slate-600">Belum ada peluang yang sedang dibuka.</p></div>
         @endif
-
-        <a href="{{ route('opportunities.index') }}" class="home-section-link mt-6 sm:hidden">Semua Peluang →</a>
     </div>
 </section>

@@ -33,7 +33,7 @@
                     />
                 @endif
 
-                <div class="absolute inset-0 bg-slate-950/10"></div>
+                <div class="absolute inset-0 bg-slate-950/10 max-sm:bg-slate-950/55"></div>
                 <div class="absolute inset-0 bg-linear-to-t from-slate-950/95 via-slate-900/65 via-55% to-transparent"></div>
                 <x-multimedia.platform-badge platform="youtube" :dark="true" class="absolute left-4 top-4" />
 

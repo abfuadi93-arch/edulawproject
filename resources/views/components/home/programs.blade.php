@@ -7,12 +7,12 @@
 
 <section id="program-edulaw" class="scroll-mt-20 bg-[#fbf9f3] py-6 sm:py-10" aria-labelledby="home-programs-title">
     <div class="section-shell">
-        <div class="flex items-end justify-between gap-4">
+        <div class="relative flex items-end justify-between gap-4">
             <div>
                 <p class="home-section-eyebrow">Program Edulaw</p>
                 <h2 id="home-programs-title" class="home-section-title">Belajar Hukum secara Kontekstual</h2>
             </div>
-            <a href="{{ route('programs.index') }}" class="home-section-link hidden sm:inline-flex">Semua Program →</a>
+            <a href="{{ route('programs.index') }}" class="home-section-link home-section-link-top">Semua Program →</a>
         </div>
 
         @if (! $hasActive && \App\Models\ProgramSubscriber::formEnabled())
@@ -23,7 +23,7 @@
             <h3 class="mt-5 text-base font-bold text-brand-navy">Program Terdahulu</h3>
         @endif
 
-        <div @class(['mt-8 grid gap-5 md:grid-cols-2', 'xl:grid-cols-3' => $usesThreeColumns])>
+        <div @class(['mt-5 grid gap-4 sm:mt-8 sm:gap-5 md:grid-cols-2', 'xl:grid-cols-3' => $usesThreeColumns])>
             @forelse ($programCollection as $program)
                 @php
                     $image = $program->hero_image_url ?: $program->image_url;
@@ -35,7 +35,7 @@
                         default => 'Akan Datang',
                     };
                 @endphp
-                <article data-home-program class="group overflow-hidden rounded-xl border border-slate-200 bg-white transition duration-200 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-sm">
+                <article data-home-program class="{{ $loop->index >= 2 ? 'max-sm:hidden ' : '' }}group overflow-hidden rounded-xl border border-slate-200 bg-white transition duration-200 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-sm">
                     <a href="{{ route('programs.show', $program->slug) }}" class="grid h-full grid-cols-[112px_minmax(0,1fr)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-amber sm:block">
                         <div class="relative min-h-32 overflow-hidden sm:aspect-video sm:min-h-0">
                             <x-home.media-fallback kind="program" :label="$program->categoryRelation?->name ?? 'Program Edulaw'" />
@@ -62,7 +62,5 @@
                 <div class="home-empty-state col-span-full"><p class="text-sm leading-6 text-slate-600">Program terbaru sedang disiapkan.</p></div>
             @endforelse
         </div>
-
-        <a href="{{ route('programs.index') }}" class="home-section-link mt-6 sm:hidden">Semua Program →</a>
     </div>
 </section>

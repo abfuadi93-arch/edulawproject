@@ -359,14 +359,13 @@ it('renders the about section followed by the active collaboration call to actio
     $this->get(route('home'))
         ->assertOk()
         ->assertSeeInOrder([
-            'Artikel Terbaru',
-            'Pilihan Editor',
-            'Jelajahi Topik',
-            'Riset &amp; Publikasi Pilihan',
-            'Program Edulaw',
-            'Belajar Hukum secara Kontekstual',
-            'Peluang untuk Tumbuh dan Berkontribusi',
-            'Tentang Edulaw',
+            'id="artikel-terbaru"',
+            'id="opportunities"',
+            'id="topik-editorial"',
+            'id="editorial-pilihan"',
+            'id="program-edulaw"',
+            'id="riset-publikasi"',
+            'id="tentang-edulaw"',
             'Bangun ruang literasi hukum bersama Edulaw Project.',
         ], false)
         ->assertSee('Tentang Edulaw')
@@ -705,7 +704,7 @@ it('shows at most four active opportunities ordered by nearest deadline in a one
         ->and($xpath->query('//*[@data-home-opportunity]//*[@data-home-opportunity-fallback]')->length)->toBe(4)
         ->and($xpath->query('//*[@data-home-opportunity]//a[contains(@href, "example.test/apply/")]')->length)->toBe(0)
         ->and($xpath->query('//*[@data-home-opportunity]//a[@target="_blank" and @rel="noopener noreferrer"]')->length)->toBe(0)
-        ->and($xpath->query('//*[@data-home-opportunity-secondary]//*[contains(text(), "Deadline")]')->length)->toBe(3);
+        ->and($xpath->query('//*[@data-home-opportunity-secondary]//*[contains(text(), "Batas akhir")]')->length)->toBe(3);
 });
 
 it('excludes expired open opportunities and renders the opportunities empty state', function () {
@@ -869,3 +868,22 @@ it('names the opportunities channel Peluang and the editorial channel Editorial 
     expect($text)->not->toMatch('/\bOpportunit(y|ies)\b/i')
         ->and($text)->not->toMatch('/(?<!Edulaw )\bInsight\b/');
 })->with(['/', '/insight', '/riset-publikasi', '/program', '/opportunities', '/multimedia', '/search', '/syarat-ketentuan', '/kebijakan-privasi']);
+
+it('places opportunities directly after the latest articles', function () {
+    $html = $this->get(route('home'))->assertOk()->getContent();
+
+    expect($html)->toContain('Belum ada peluang yang sedang dibuka.')
+        ->toMatch('/id="artikel-terbaru".*?<\/section>\s*<section id="opportunities"/s');
+});
+
+it('orders homepage opportunities by nearest deadline and leaves out expired ones', function () {
+    foreach (['Tanpa Tenggat' => null, 'Tenggat Jauh' => 20, 'Sudah Lewat' => -2, 'Tenggat Dekat' => 3] as $title => $days) {
+        Opportunity::query()->create([
+            'title' => $title, 'slug' => str($title)->slug(), 'status' => 'open',
+            'application_link' => 'https://example.test/daftar', 'deadline' => $days === null ? null : now()->addDays($days),
+        ]);
+    }
+
+    $this->get(route('home'))->assertViewHas('latestOpportunities',
+        fn ($items): bool => $items->pluck('title')->all() === ['Tenggat Dekat', 'Tenggat Jauh', 'Tanpa Tenggat']);
+});

@@ -14,19 +14,19 @@
 <section id="artikel-terbaru" aria-labelledby="home-insights-title" class="scroll-mt-20">
     <div class="section-shell">
         <div class="home-latest-insights flex min-w-0 flex-col" aria-labelledby="home-insights-title">
-            <div class="flex flex-col items-start gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
+            <div class="relative flex flex-col items-start gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
                 <div>
                     <p class="home-section-eyebrow">Artikel Terbaru</p>
                     <h2 id="home-insights-title" class="home-section-title">Analisis Hukum yang Relevan</h2>
                 </div>
-                <a href="{{ route('insights.index') }}" class="home-section-link shrink-0">Lihat Semua Editorial →</a>
+                <a href="{{ route('insights.index') }}" class="home-section-link home-section-link-top shrink-0">Lihat Semua Editorial →</a>
             </div>
 
             @if ($primaryItem)
                 <div class="home-latest-grid mt-5 flex min-w-0 flex-1 flex-col">
                     <article data-home-insight data-home-insight-latest class="group overflow-hidden rounded-xl border border-slate-200 bg-white transition duration-200 hover:border-slate-300 hover:shadow-sm">
                         <a href="{{ route('insights.show', $primaryItem->slug) }}" class="block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-amber">
-                            <div class="relative h-52 overflow-hidden sm:h-60 lg:h-[260px] xl:h-[270px]">
+                            <div class="relative h-44 overflow-hidden sm:h-60 lg:h-[260px] xl:h-[270px]">
                                 <x-home.media-fallback kind="editorial" :label="$primaryItem->display_category" />
                                 @if ($primaryItem->cover_image_url)
                                     <x-responsive-image :src="$primaryItem->cover_image_url" alt="Sampul {{ $primaryItem->title }}" :widths="[480, 640, 960]" sizes="(min-width: 1280px) 596px, (min-width: 1024px) 48vw, 100vw" width="760" height="428" class="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-[1.02]" onerror="this.remove()" />
@@ -53,7 +53,7 @@
                     @if ($secondaryItems->isNotEmpty())
                         <div class="home-latest-secondary mt-4 grid gap-x-4 gap-y-0 sm:grid-cols-2">
                             @foreach ($secondaryItems as $item)
-                                <article data-home-insight class="group min-w-0 border-b border-slate-200">
+                                <article data-home-insight class="{{ $loop->index >= 2 ? 'max-sm:hidden ' : '' }}group min-w-0 border-b border-slate-200">
                                     <a href="{{ route('insights.show', $item->slug) }}" class="grid h-full grid-cols-[112px_minmax(0,1fr)] gap-3 py-3.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-amber">
                                         <div class="relative aspect-video w-[112px] overflow-hidden rounded-lg">
                                             <x-home.media-fallback kind="editorial" />

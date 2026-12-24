@@ -494,3 +494,20 @@ section[aria-labelledby="home-collaboration-title"] a {
     margin-top: 6px;
     line-height: 1.5;
 }
+
+/* Beranda ringkas di ponsel: tata letak dipadatkan, ukuran teks tetap. */
+@media (max-width: 639px) {
+    .home-hero-impact [data-home-impact] dl { grid-auto-rows: 72px; }
+    .home-hero-impact [data-home-impact-stat] { min-height: 72px; padding-block: 10px; }
+    .home-hero-impact:has([data-home-impact]) [data-home-hero] .section-shell {
+        padding-top: 40px;
+        padding-bottom: calc(var(--impact-mobile-rows, 3) * 72px + 44px);
+    }
+    #topik-editorial .group { padding: 12px; gap: 10px; }
+    [data-home-opportunity-featured] > a > div:first-child { padding-inline: 0; }
+    [data-home-multimedia-featured] > a > div { width: 100%; height: 260px; min-height: 0; aspect-ratio: auto; }
+    [data-home-multimedia-featured] [aria-label^="Putar video"] { left: auto; right: 16px; top: 16px; width: 44px; height: 44px; translate: none; }
+    .home-section-link-top { position: absolute; top: -12px; right: 0; }
+    #editorial-pilihan [data-home-insight-featured],
+    #editorial-pilihan [data-home-insight-featured] > a { min-height: 280px; }
+}

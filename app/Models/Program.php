@@ -293,7 +293,9 @@ class Program extends Model
 
     public function getDisplayCategoryAttribute(): string
     {
-        return $this->category?->name ?: 'Program';
+        $category = $this->relationLoaded('categoryRelation') ? $this->categoryRelation : $this->category;
+
+        return $category?->name ?: 'Program';
     }
 
     public function getDisplayStatusAttribute(): string
