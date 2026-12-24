@@ -204,11 +204,11 @@
                 <div>
                     <p class="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-brand-amber shadow-sm ring-1 ring-brand-amber/25">
                         <span class="h-2 w-2 rounded-full bg-brand-amber"></span>
-                        Opportunities
+                        Peluang
                     </p>
 
                     <h2 class="mt-1.5 text-2xl font-bold tracking-normal text-brand-ink">
-                        Opportunities Terbaru
+                        Peluang Terbaru
                     </h2>
 
                     <p class="mt-2 text-[15px] leading-7 text-slate-600">
@@ -273,7 +273,7 @@
                         </div>
 
                         <h3 class="mt-3 text-sm font-bold text-brand-ink">
-                            Opportunities segera hadir
+                            Peluang segera hadir
                         </h3>
 
                         <p class="mt-1 text-xs leading-5 text-slate-600">
@@ -287,7 +287,7 @@
                         href="{{ route('opportunities.index') }}"
                         class="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-brand-black px-4 py-2 text-sm font-bold text-white shadow-sm transition hover:bg-brand-navy"
                     >
-                        Lihat Semua Opportunities
+                        Lihat Semua Peluang
                         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                             <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>

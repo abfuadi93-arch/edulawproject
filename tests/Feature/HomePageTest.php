@@ -81,7 +81,7 @@ it('places Tentang after Multimedia in the primary navigation', function () {
         'Program',
         'Editorial',
         'Riset & Publikasi',
-        'Opportunities',
+        'Peluang',
         'Multimedia',
         'Tentang',
     ]);
@@ -90,8 +90,8 @@ it('places Tentang after Multimedia in the primary navigation', function () {
 it('shows compact empty states and omits unavailable publication statistics', function () {
     $this->get(route('home'))
         ->assertOk()
-        ->assertSee('Insight terbaru sedang disiapkan.')
-        ->assertSee('Lihat Semua Insight')
+        ->assertSee('Editorial terbaru sedang disiapkan.')
+        ->assertSee('Lihat Semua Editorial')
         ->assertSee('Publikasi sedang disiapkan.')
         ->assertSee('Program terbaru sedang disiapkan.')
         ->assertSee('Belum ada peluang yang sedang dibuka.')
@@ -503,12 +503,12 @@ it('shows all dynamic credibility statistics using only public record statuses',
     expect(substr_count($html, 'data-home-stat='))->toBe(3)
         ->and(substr_count($html, 'data-home-impact-stat='))->toBe(6);
 
-    foreach (['Insight Terbit', 'Program Edulaw', 'Riset & Publikasi', 'Konten Multimedia', 'Kontributor Aktif', 'Peluang Aktif'] as $label) {
+    foreach (['Tulisan Terbit', 'Program Edulaw', 'Riset & Publikasi', 'Konten Multimedia', 'Kontributor Aktif', 'Peluang Aktif'] as $label) {
         $response->assertSee('data-home-impact-stat="'.e($label).'"', false);
         expect(trim($xpath->query('//*[@data-home-impact-stat="'.$label.'"]//dd')->item(0)?->textContent ?? ''))->toBe('1');
     }
 
-    foreach (['Insight Terbit', 'Program Edulaw', 'Riset & Publikasi'] as $label) {
+    foreach (['Tulisan Terbit', 'Program Edulaw', 'Riset & Publikasi'] as $label) {
         $response->assertSee('data-home-stat="'.e($label).'"', false);
         expect(trim($xpath->query('//*[@data-home-stat="'.$label.'"]/dd')->item(0)?->textContent ?? ''))->toBe('1');
     }
@@ -527,7 +527,7 @@ it('keeps every dynamic credibility statistic visible when its value is zero', f
     expect(substr_count($response->getContent(), 'data-home-stat='))->toBe(3)
         ->and(substr_count($response->getContent(), 'data-home-impact-stat='))->toBe(6);
     $response
-        ->assertSee('data-home-stat="Insight Terbit"', false)
+        ->assertSee('data-home-stat="Tulisan Terbit"', false)
         ->assertSee('data-home-stat="Program Edulaw"', false)
         ->assertSee('data-home-stat="Riset &amp; Publikasi"', false);
 });
@@ -871,3 +871,10 @@ it('provides semantic landmarks, a single page heading, and accessible mobile na
         ->and($xpath->query('//img[not(@alt) or normalize-space(@alt) = ""]')->length)->toBe(0)
         ->and($xpath->query('//a//a')->length)->toBe(0);
 });
+
+it('names the opportunities channel Peluang and the editorial channel Editorial on public pages', function (string $path) {
+    $text = strip_tags(preg_replace('/<(script|style)\b.*?<\/\1>/is', '', $this->get($path)->assertOk()->getContent()));
+
+    expect($text)->not->toMatch('/\bOpportunit(y|ies)\b/i')
+        ->and($text)->not->toMatch('/(?<!Edulaw )\bInsight\b/');
+})->with(['/', '/insight', '/riset-publikasi', '/program', '/opportunities', '/multimedia', '/search', '/syarat-ketentuan', '/kebijakan-privasi']);

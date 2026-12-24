@@ -11,7 +11,7 @@ it('renders the program catalogue as a compact editorial flow', function () {
         ->assertSee('data-program-filter-bar', false)
         ->assertSee('Belum ada program aktif saat ini.')
         ->assertSee('Lihat Program Arsip')
-        ->assertSee('Lihat Opportunities')
+        ->assertSee('Lihat Peluang')
         ->assertSee(route('programs.archive'), false)
         ->assertSee(route('opportunities.index'), false)
         ->assertSeeInOrder([

@@ -19,7 +19,7 @@
                     <p class="home-section-eyebrow">Artikel Terbaru</p>
                     <h2 id="home-insights-title" class="home-section-title">Analisis Hukum yang Relevan</h2>
                 </div>
-                <a href="{{ route('insights.index') }}" class="home-section-link shrink-0">Lihat Semua Insight →</a>
+                <a href="{{ route('insights.index') }}" class="home-section-link shrink-0">Lihat Semua Editorial →</a>
             </div>
 
             @if ($primaryItem)
@@ -76,8 +76,8 @@
                 </div>
             @else
                 <div class="home-empty-state mt-7 py-4">
-                    <p class="text-sm leading-6 text-slate-600">Insight terbaru sedang disiapkan.</p>
-                    <a href="{{ route('insights.index') }}" class="home-section-link mt-3">Lihat Semua Insight →</a>
+                    <p class="text-sm leading-6 text-slate-600">Editorial terbaru sedang disiapkan.</p>
+                    <a href="{{ route('insights.index') }}" class="home-section-link mt-3">Lihat Semua Editorial →</a>
                 </div>
             @endif
         </div>

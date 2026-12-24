@@ -159,7 +159,7 @@ class HomeController extends Controller
 
         $credibilityStats = collect([
             [
-                'label' => 'Insight Terbit',
+                'label' => 'Tulisan Terbit',
                 'value' => Insight::query()->published()->count(),
             ],
             [

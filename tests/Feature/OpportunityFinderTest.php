@@ -43,7 +43,7 @@ test('finder separates featured opportunity from the paginated results', functio
         ->assertSee('sm:min-h-[365px] lg:min-h-0', false)
         ->assertSee('absolute inset-0 z-10 size-full object-contain', false)
         ->assertSee('onerror="this.remove()"', false)
-        ->assertSee('Edulaw Opportunity')
+        ->assertSee('Peluang Edulaw')
         ->assertSee($featured->application_link, false)
         ->assertSee($regular->application_link, false)
         ->assertSee(route('opportunities.show', $featured->slug), false)
@@ -176,7 +176,7 @@ test('finder paginates twelve results and preserves query parameters', function 
     $response
         ->assertOk()
         ->assertViewHas('opportunities', fn ($items): bool => $items->perPage() === 12 && $items->count() === 12 && $items->total() === 13)
-        ->assertSee('aria-label="Navigasi halaman opportunities"', false)
+        ->assertSee('aria-label="Navigasi halaman peluang"', false)
         ->assertSee('class="mt-7 flex flex-wrap items-center justify-center gap-2"', false)
         ->assertSee('#opportunity-finder', false)
         ->assertSee('q=Kompetisi', false)

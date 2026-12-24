@@ -10,7 +10,7 @@
     $summaryItems = [
         [
             'title' => 'Penggunaan Website',
-            'description' => 'Website Edulaw Project digunakan untuk mengakses informasi, edukasi hukum, publikasi, program, multimedia, opportunities, dan kanal kolaborasi.',
+            'description' => 'Website Edulaw Project digunakan untuk mengakses informasi, edukasi hukum, publikasi, program, multimedia, peluang, dan kanal kolaborasi.',
         ],
         [
             'title' => 'Konten & Informasi',
@@ -26,14 +26,14 @@
         [
             'title' => '1. Pendahuluan',
             'content' => [
-                'Syarat dan Ketentuan ini mengatur penggunaan website Edulaw Project, termasuk akses terhadap konten edukasi, editorial, riset dan publikasi, program, multimedia, opportunities, formulir kontak, serta formulir kolaborasi.',
+                'Syarat dan Ketentuan ini mengatur penggunaan website Edulaw Project, termasuk akses terhadap konten edukasi, editorial, riset dan publikasi, program, multimedia, peluang, formulir kontak, serta formulir kolaborasi.',
                 'Dengan mengakses dan menggunakan website Edulaw Project, pengguna dianggap telah membaca, memahami, dan menyetujui Syarat dan Ketentuan ini.',
             ],
         ],
         [
             'title' => '2. Tujuan Website',
             'content' => [
-                'Website Edulaw Project dikembangkan sebagai platform literasi hukum di ruang digital yang menghadirkan edukasi hukum, kajian kebijakan, publikasi, program pengembangan kapasitas, multimedia, opportunities, dan ruang kolaborasi.',
+                'Website Edulaw Project dikembangkan sebagai platform literasi hukum di ruang digital yang menghadirkan edukasi hukum, kajian kebijakan, publikasi, program pengembangan kapasitas, multimedia, peluang, dan ruang kolaborasi.',
                 'Informasi yang tersedia pada website ini ditujukan untuk tujuan edukasi, pembelajaran, diseminasi pengetahuan, dan pengembangan literasi hukum publik.',
             ],
         ],
@@ -54,15 +54,15 @@
         [
             'title' => '5. Akurasi dan Pembaruan Informasi',
             'content' => [
-                'Edulaw Project berupaya menyajikan informasi secara akurat, relevan, dan mudah dipahami. Namun, perkembangan hukum, regulasi, kebijakan, jadwal program, dan informasi opportunities dapat berubah sewaktu-waktu.',
+                'Edulaw Project berupaya menyajikan informasi secara akurat, relevan, dan mudah dipahami. Namun, perkembangan hukum, regulasi, kebijakan, jadwal program, dan informasi peluang dapat berubah sewaktu-waktu.',
                 'Pengguna disarankan memeriksa sumber resmi, dokumen hukum, atau laman penyelenggara terkait sebelum mengambil keputusan berdasarkan informasi yang tersedia di website ini.',
             ],
         ],
         [
-            'title' => '6. Opportunities dan Informasi Pihak Ketiga',
+            'title' => '6. Peluang dan Informasi Pihak Ketiga',
             'content' => [
-                'Kanal opportunities dapat memuat informasi mengenai beasiswa, magang, lowongan hukum, kompetisi, call for papers, konferensi, atau kesempatan pengembangan lain yang berasal dari berbagai penyelenggara.',
-                'Edulaw Project tidak bertanggung jawab atas perubahan jadwal, persyaratan, seleksi, keputusan penyelenggara, atau konsekuensi lain yang timbul dari penggunaan informasi opportunities. Pengguna wajib memeriksa informasi resmi pada laman penyelenggara.',
+                'Kanal peluang dapat memuat informasi mengenai beasiswa, magang, lowongan hukum, kompetisi, call for papers, konferensi, atau kesempatan pengembangan lain yang berasal dari berbagai penyelenggara.',
+                'Edulaw Project tidak bertanggung jawab atas perubahan jadwal, persyaratan, seleksi, keputusan penyelenggara, atau konsekuensi lain yang timbul dari penggunaan informasi peluang. Pengguna wajib memeriksa informasi resmi pada laman penyelenggara.',
             ],
         ],
         [
@@ -75,7 +75,7 @@
         [
             'title' => '8. Tautan ke Situs Eksternal',
             'content' => [
-                'Website Edulaw Project dapat memuat tautan ke situs eksternal seperti YouTube, Instagram, Google Photos, laman penyelenggara opportunities, atau platform pihak ketiga lainnya.',
+                'Website Edulaw Project dapat memuat tautan ke situs eksternal seperti YouTube, Instagram, Google Photos, laman penyelenggara peluang, atau platform pihak ketiga lainnya.',
                 'Edulaw Project tidak mengendalikan dan tidak bertanggung jawab atas isi, kebijakan, keamanan, atau praktik pengelolaan data pada situs eksternal tersebut.',
             ],
         ],

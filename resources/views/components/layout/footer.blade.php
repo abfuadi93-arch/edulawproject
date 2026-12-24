@@ -19,7 +19,7 @@
         ['label' => 'Program', 'route' => 'programs.index'],
         ['label' => 'Editorial', 'route' => 'insights.index'],
         ['label' => 'Riset & Publikasi', 'route' => 'publications.index'],
-        ['label' => 'Opportunities', 'route' => 'opportunities.index'],
+        ['label' => 'Peluang', 'route' => 'opportunities.index'],
         ['label' => 'Multimedia', 'route' => 'multimedia.index'],
     ])->filter(fn (array $link): bool => Route::has($link['route']));
 

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Insight dan Analisis Hukum | Edulaw Project')
+@section('title', 'Editorial dan Analisis Hukum | Edulaw Project')
 @section('meta_description', 'Baca insight dan analisis hukum mengenai regulasi, kebijakan publik, tata kelola, teknologi hukum, serta isu aktual yang relevan bagi masyarakat.')
 
 @push('head')
@@ -15,7 +15,7 @@
             ->all();
     @endphp
     @if ($insightListSchemaItems !== [])
-        <x-structured-data :data="\App\Support\StructuredData::itemList($insightListSchemaItems, 'Insight dan Analisis Hukum')" />
+        <x-structured-data :data="\App\Support\StructuredData::itemList($insightListSchemaItems, 'Editorial dan Analisis Hukum')" />
     @endif
 @endpush
 

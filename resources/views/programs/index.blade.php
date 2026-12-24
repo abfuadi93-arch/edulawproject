@@ -87,7 +87,7 @@
         :primary-url="$collaborationUrl"
         primary-label="Ajukan Kerja Sama"
         :secondary-url="$opportunitiesUrl"
-        secondary-label="Lihat Opportunities"
+        secondary-label="Lihat Peluang"
     />
 </div>
 @endsection

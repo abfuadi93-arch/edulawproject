@@ -13,7 +13,7 @@
                     <div data-home-impact-stat="{{ $stat['label'] }}" class="flex min-h-24 items-center gap-3 border-b border-r border-slate-200 px-4 py-4 last:border-r-0 sm:px-5 lg:min-h-[104px] lg:border-b-0">
                         <span class="grid size-9 shrink-0 place-items-center text-brand-navy/80" aria-hidden="true">
                             @switch($stat['label'])
-                                @case('Insight Terbit')
+                                @case('Tulisan Terbit')
                                     <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 3h9l3 3v15H6z"/><path d="M14 3v4h4M9 11h6M9 15h6"/></svg>
                                     @break
                                 @case('Program Edulaw')

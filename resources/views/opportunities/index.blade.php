@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Opportunities Hukum dan Pengembangan | Edulaw Project')
+@section('title', 'Peluang Hukum dan Pengembangan | Edulaw Project')
 @section('meta_description', 'Temukan beasiswa, magang, fellowship, kompetisi, call for papers, dan peluang pengembangan hukum yang masih terbuka melalui Edulaw Project.')
 @section('canonical_url', route('opportunities.index'))
 
@@ -19,7 +19,7 @@
             ->all();
     @endphp
     @if ($schemaItems !== [])
-        <x-structured-data :data="\App\Support\StructuredData::itemList($schemaItems, 'Opportunities Hukum dan Pengembangan')" />
+        <x-structured-data :data="\App\Support\StructuredData::itemList($schemaItems, 'Peluang Hukum dan Pengembangan')" />
     @endif
 @endpush
 
@@ -72,21 +72,21 @@
 
 <div class="overflow-x-clip bg-[#f7f8fa] text-brand-ink">
     <x-shared.primary-hero
-        title="Opportunities"
-        eyebrow="Kanal Opportunities"
+        title="Peluang"
+        eyebrow="Kanal Peluang"
         description="Temukan beasiswa, magang, fellowship, kompetisi, call for papers, dan peluang pengembangan di bidang hukum."
         :background-image="asset('images/hero/channels/opportunities-1600.webp')"
-        background-alt="Kolaborasi dan pengembangan kapasitas melalui Opportunities Edulaw"
+        background-alt="Kolaborasi dan pengembangan kapasitas melalui Peluang Edulaw"
         :breadcrumbs="[
             ['label' => 'Beranda', 'url' => route('home')],
-            ['label' => 'Opportunities'],
+            ['label' => 'Peluang'],
         ]"
         :stats="collect([
             ['value' => number_format($statistics['total']), 'label' => 'Total Peluang'],
             ['value' => number_format($statistics['open']), 'label' => 'Masih Dibuka'],
             $statistics['nearest_deadline'] ? ['value' => $statistics['nearest_deadline'], 'label' => 'Deadline Terdekat'] : null,
         ])->filter()->values()->all()"
-        panel-label="Statistik Opportunities"
+        panel-label="Statistik Peluang"
         uniform-height
     />
 
@@ -103,7 +103,7 @@
         <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
             <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-                    <p class="text-[11px] font-bold uppercase tracking-[0.15em] text-brand-navy">Opportunity Finder</p>
+                    <p class="text-[11px] font-bold uppercase tracking-[0.15em] text-brand-navy">Pencari Peluang</p>
                     <h2 id="opportunity-results-title" class="mt-1 font-display text-2xl font-bold text-brand-navy sm:text-3xl">{{ $resultsTitle }}</h2>
                     <p class="mt-1.5 max-w-3xl text-base leading-7 text-slate-600">Cari peluang berdasarkan kata kunci, kategori, format, lokasi, dan deadline.</p>
                 </div>
@@ -123,13 +123,13 @@
 
                 <div class="grid gap-2 sm:grid-cols-2 lg:grid-cols-[minmax(240px,1fr)_170px_180px_auto_auto_auto]">
                     <label class="relative block min-w-0 sm:col-span-2 lg:col-span-1">
-                        <span class="sr-only">Cari opportunities</span>
+                        <span class="sr-only">Cari peluang</span>
                         <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m21 21-4.3-4.3M10.8 18a7.2 7.2 0 1 1 0-14.4 7.2 7.2 0 0 1 0 14.4Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
                         <input type="search" name="q" value="{{ $filters['q'] }}" placeholder="Cari beasiswa, magang, kompetisi..." class="h-11 w-full rounded-lg border border-slate-200 bg-[#f8fafc] pl-10 pr-3 text-sm font-medium text-brand-ink outline-none placeholder:text-slate-400 focus:border-brand-navy focus:bg-white focus:ring-2 focus:ring-brand-navy/10">
                     </label>
 
                     <label>
-                        <span class="sr-only">Format opportunities</span>
+                        <span class="sr-only">Format peluang</span>
                         <select name="format" class="h-11 w-full rounded-lg border border-slate-200 bg-[#f8fafc] px-3 text-sm font-bold text-brand-navy outline-none focus:border-brand-navy focus:ring-2 focus:ring-brand-navy/10">
                             <option value="">Semua Format</option>
                             @foreach ($availableFormats as $format)
@@ -139,7 +139,7 @@
                     </label>
 
                     <label>
-                        <span class="sr-only">Urutkan opportunities</span>
+                        <span class="sr-only">Urutkan peluang</span>
                         <select name="sort" class="h-11 w-full rounded-lg border border-slate-200 bg-[#f8fafc] px-3 text-sm font-bold text-brand-navy outline-none focus:border-brand-navy focus:ring-2 focus:ring-brand-navy/10">
                             @foreach ($sortLabels as $value => $label)
                                 <option value="{{ $value }}" @selected($filters['sort'] === $value)>{{ $label }}</option>
@@ -156,7 +156,7 @@
 
                     <button type="submit" class="inline-flex h-11 items-center justify-center rounded-lg bg-brand-navy px-5 text-sm font-bold text-white transition hover:bg-brand-ink">Terapkan</button>
 
-                    <div class="flex h-11 items-center rounded-lg border border-slate-200 bg-[#f8fafc] p-1" aria-label="Pilihan tampilan opportunities">
+                    <div class="flex h-11 items-center rounded-lg border border-slate-200 bg-[#f8fafc] p-1" aria-label="Pilihan tampilan peluang">
                         <a href="{{ $queryFor(['view' => 'grid']) }}#opportunity-finder" aria-label="Tampilan grid" aria-current="{{ $selectedView === 'grid' ? 'true' : 'false' }}" class="grid h-9 w-9 place-items-center rounded-md {{ $selectedView === 'grid' ? 'bg-brand-navy text-white' : 'text-slate-500 hover:text-brand-navy' }}">
                             <svg viewBox="0 0 20 20" class="h-4 w-4" fill="currentColor" aria-hidden="true"><path d="M2.5 2.5h6v6h-6v-6Zm9 0h6v6h-6v-6Zm-9 9h6v6h-6v-6Zm9 0h6v6h-6v-6Z"/></svg>
                         </a>
@@ -200,7 +200,7 @@
                 </div>
             </form>
 
-            <nav class="mt-2 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label="Jenis opportunities">
+            <nav class="mt-2 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label="Jenis peluang">
                 <a href="{{ $queryFor([], ['type']) }}#opportunity-finder" class="inline-flex min-h-8 shrink-0 items-center rounded-full px-3 text-xs font-bold {{ blank($filters['type']) ? 'bg-brand-navy text-white' : 'bg-white text-brand-navy' }}">Semua</a>
                 @foreach ($availableTypes as $type)
                     <a href="{{ $queryFor(['type' => $type]) }}#opportunity-finder" class="inline-flex min-h-8 shrink-0 items-center rounded-full px-3 text-xs font-bold {{ $filters['type'] === $type ? 'bg-brand-navy text-white' : 'bg-white text-brand-navy' }}">{{ $typeLabels[$type] ?? Illuminate\Support\Str::headline($type) }}</a>
@@ -224,11 +224,11 @@
                 <div class="mt-8 flex flex-col gap-5 border-t border-slate-200 pt-6 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between">
                     <p class="font-bold">Menampilkan {{ $opportunities->firstItem() }}–{{ $opportunities->lastItem() }} dari {{ $opportunities->total() }} peluang</p>
                 </div>
-                <x-shared.pagination :paginator="$opportunities" fragment="opportunity-finder" label="Navigasi halaman opportunities" />
+                <x-shared.pagination :paginator="$opportunities" fragment="opportunity-finder" label="Navigasi halaman peluang" />
             @else
                 <div class="mt-6 rounded-[14px] border border-dashed border-slate-300 bg-white px-6 py-10 text-center">
                     <h3 class="font-display text-xl font-bold text-brand-navy">Belum ada peluang yang sesuai</h3>
-                    <p class="mx-auto mt-2 max-w-lg text-base leading-7 text-slate-600">{{ $hasActiveFilters ? 'Coba ubah kata kunci atau filter untuk memperluas hasil pencarian.' : 'Belum ada opportunity yang tersedia untuk daftar ini saat ini.' }}</p>
+                    <p class="mx-auto mt-2 max-w-lg text-base leading-7 text-slate-600">{{ $hasActiveFilters ? 'Coba ubah kata kunci atau filter untuk memperluas hasil pencarian.' : 'Belum ada peluang yang tersedia untuk daftar ini saat ini.' }}</p>
                     @if ($hasActiveFilters)
                         <a href="{{ $indexUrl }}#opportunity-finder" class="mt-4 inline-flex min-h-11 items-center rounded-lg bg-brand-navy px-5 text-sm font-bold text-white">Hapus Filter</a>
                     @endif

@@ -35,7 +35,7 @@
     @endif
     <x-structured-data :data="\App\Support\StructuredData::breadcrumbs([
         ['name' => 'Beranda', 'url' => route('home')],
-        ['name' => 'Insight', 'url' => route('insights.index')],
+        ['name' => 'Editorial', 'url' => route('insights.index')],
         ['name' => $definition['name'], 'url' => route('insights.categories.show', $categorySlug)],
     ])" />
     @if ($itemListSchemaItems !== [])

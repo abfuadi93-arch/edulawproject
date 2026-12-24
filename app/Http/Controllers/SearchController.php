@@ -92,7 +92,7 @@ class SearchController extends Controller
                 ->limit(8)
                 ->get()
                 ->map(fn (Opportunity $item) => [
-                    'type' => 'Opportunities',
+                    'type' => 'Peluang',
                     'title' => $item->title,
                     'excerpt' => $item->excerpt,
                     'date' => optional($item->deadline)->translatedFormat('d M Y'),

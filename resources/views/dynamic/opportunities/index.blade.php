@@ -12,11 +12,11 @@
 
 <main class="bg-transparent">
     <x-shared.page-header
-        title="Opportunities"
+        title="Peluang"
         description="Daftar peluang terbaru yang dikelola dari panel admin."
         :breadcrumbs="[
             ['label' => 'Beranda', 'url' => '/'],
-            ['label' => 'Opportunities'],
+            ['label' => 'Peluang'],
         ]"
     />
 
@@ -32,7 +32,7 @@
                         >
 
                         <div class="p-6 sm:p-8">
-                            <p class="text-xs font-bold uppercase tracking-[0.15em] text-brand-navy">Opportunity Pilihan</p>
+                            <p class="text-xs font-bold uppercase tracking-[0.15em] text-brand-navy">Peluang Pilihan</p>
                             <h2 class="mt-3 text-2xl font-bold text-brand-ink sm:text-3xl">{{ $featuredOpportunity->title }}</h2>
                             <p class="mt-3 text-slate-600">{{ $featuredOpportunity->excerpt }}</p>
                             <div class="mt-4 flex flex-wrap gap-3 type-role-meta text-slate-500">
@@ -56,7 +56,7 @@
 
             <form method="GET" action="{{ route('opportunities.index') }}" class="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200">
                 <div class="grid gap-3 md:grid-cols-3">
-                    <input type="search" name="q" value="{{ $search }}" placeholder="Cari opportunity..." class="rounded-xl border border-slate-200 px-4 py-2 text-sm">
+                    <input type="search" name="q" value="{{ $search }}" placeholder="Cari peluang..." class="rounded-xl border border-slate-200 px-4 py-2 text-sm">
                     <select name="type" class="rounded-xl border border-slate-200 px-4 py-2 text-sm">
                         <option value="">Semua jenis</option>
                         @foreach (['scholarship' => 'Beasiswa', 'internship' => 'Magang', 'volunteer' => 'Volunteer', 'fellowship' => 'Fellowship', 'call_for_paper' => 'Call for Papers', 'competition' => 'Kompetisi', 'career' => 'Karier', 'open_collaboration' => 'Kolaborasi Terbuka'] as $key => $label)
@@ -95,7 +95,7 @@
                         </a>
                     </article>
                 @empty
-                    <div class="rounded-2xl bg-white p-6 text-sm text-slate-600 shadow-sm ring-1 ring-slate-200">Belum ada opportunity tersedia.</div>
+                    <div class="rounded-2xl bg-white p-6 text-sm text-slate-600 shadow-sm ring-1 ring-slate-200">Belum ada peluang tersedia.</div>
                 @endforelse
             </div>
 

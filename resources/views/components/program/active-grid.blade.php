@@ -45,7 +45,7 @@
             <p class="mx-auto mt-1 max-w-2xl text-sm leading-6 text-slate-500">Jelajahi dokumentasi program terdahulu atau temukan peluang lain dari Edulaw.</p>
             <div class="mt-5 flex flex-col justify-center gap-3 sm:flex-row">
                 <a href="{{ $archiveUrl }}" class="inline-flex min-h-10 items-center justify-center rounded-lg bg-brand-navy px-5 text-sm font-bold text-white transition hover:bg-[#102B4B]">Lihat Program Arsip →</a>
-                <a href="{{ $opportunitiesUrl }}" class="inline-flex min-h-10 items-center justify-center rounded-lg border border-brand-navy/20 bg-white px-5 text-sm font-bold text-brand-navy transition hover:border-brand-navy">Lihat Opportunities →</a>
+                <a href="{{ $opportunitiesUrl }}" class="inline-flex min-h-10 items-center justify-center rounded-lg border border-brand-navy/20 bg-white px-5 text-sm font-bold text-brand-navy transition hover:border-brand-navy">Lihat Peluang →</a>
             </div>
         </div>
     @endif

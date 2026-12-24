@@ -35,7 +35,7 @@
             'active' => request()->routeIs('publications.*'),
         ],
         [
-            'label' => 'Opportunities',
+            'label' => 'Peluang',
             'url' => route('opportunities.index'),
             'active' => request()->routeIs('opportunities.*'),
         ],

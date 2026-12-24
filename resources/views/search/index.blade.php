@@ -22,7 +22,7 @@
     <x-shared.page-header
         title="Temukan Konten Edulaw"
         eyebrow="Pencarian"
-        description="Cari editorial, riset dan publikasi, program, multimedia, opportunities, atau topik hukum yang tersedia di Edulaw Project."
+        description="Cari editorial, riset dan publikasi, program, multimedia, peluang, atau topik hukum yang tersedia di Edulaw Project."
         background-image="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1800&q=85"
         background-alt="Pencarian konten hukum Edulaw Project"
         :breadcrumbs="[
@@ -172,7 +172,7 @@
 
                         <p class="mt-4 max-w-2xl text-base leading-7 text-slate-600">
                             Gunakan kolom pencarian di atas untuk menemukan konten tentang hukum,
-                            kebijakan publik, konstitusi, program, publikasi, atau opportunities.
+                            kebijakan publik, konstitusi, program, publikasi, atau peluang.
                         </p>
 
                         <div class="mt-8">
@@ -232,7 +232,7 @@
                             href="{{ url('/opportunities') }}"
                             class="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-bold text-white transition hover:bg-white/10"
                         >
-                            Opportunities
+                            Peluang
                         </a>
 
                         <a

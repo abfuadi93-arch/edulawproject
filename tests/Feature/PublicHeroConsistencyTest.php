@@ -5,7 +5,7 @@ test('hero halaman kanal utama memakai tinggi responsif yang seragam', function 
         [route('programs.index'), 'Program', 'Kanal Program', 'Program Edulaw Project dirancang sebagai ruang belajar'],
         [route('insights.index'), 'Editorial', 'Kanal Editorial', 'Editorial Edulaw menghadirkan analisis hukum'],
         [route('publications.index'), 'Riset & Publikasi', 'Kanal Riset & Publikasi', 'Repository kajian, policy brief, naskah akademik'],
-        [route('opportunities.index'), 'Opportunities', 'Kanal Opportunities', 'Temukan beasiswa, magang, fellowship'],
+        [route('opportunities.index'), 'Peluang', 'Kanal Peluang', 'Temukan beasiswa, magang, fellowship'],
         [route('multimedia.index'), 'Multimedia', 'Kanal Multimedia', 'Video, Shorts/Reels, dan dokumentasi kegiatan'],
         [route('about'), 'Tentang', 'Tentang Kami', 'Edulaw Project adalah ruang belajar'],
     ];

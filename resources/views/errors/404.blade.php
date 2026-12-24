@@ -23,7 +23,7 @@
             'url' => route('programs.index'),
         ],
         [
-            'title' => 'Opportunities',
+            'title' => 'Peluang',
             'description' => 'Peluang pengembangan yang masih tersedia.',
             'url' => route('opportunities.index'),
         ],

@@ -18,7 +18,7 @@
                     <span class="grid size-12 place-items-center rounded-xl border border-brand-navy/10 bg-white/70">
                         <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg>
                     </span>
-                    <span class="mt-4 text-xs font-bold uppercase tracking-[0.16em] text-brand-navy/55">Edulaw Opportunity</span>
+                    <span class="mt-4 text-xs font-bold uppercase tracking-[0.16em] text-brand-navy/55">Peluang Edulaw</span>
                 </div>
                 @if ($opportunity->poster_url)
                     <img

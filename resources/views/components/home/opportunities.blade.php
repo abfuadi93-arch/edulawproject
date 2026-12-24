@@ -10,7 +10,7 @@
     <div class="section-shell">
         <div class="home-section-header">
             <div class="home-section-copy">
-                <p class="home-section-eyebrow">Opportunities</p>
+                <p class="home-section-eyebrow">Peluang</p>
                 <h2 id="home-opportunities-title" class="home-section-title">Peluang untuk Tumbuh dan Berkontribusi</h2>
                 <p class="home-section-description">Ragam kesempatan untuk belajar, berkembang, dan memberi dampak nyata.</p>
             </div>

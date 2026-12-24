@@ -73,7 +73,7 @@
         [
             'title' => '7. Tautan ke Situs Pihak Ketiga',
             'content' => [
-                'Website Edulaw Project dapat memuat tautan ke situs pihak ketiga, seperti YouTube, Instagram, Google Photos, atau laman resmi penyelenggara opportunities.',
+                'Website Edulaw Project dapat memuat tautan ke situs pihak ketiga, seperti YouTube, Instagram, Google Photos, atau laman resmi penyelenggara peluang.',
                 'Edulaw Project tidak bertanggung jawab atas kebijakan privasi, isi, atau praktik pengelolaan data pada situs pihak ketiga tersebut. Pengguna disarankan membaca kebijakan privasi pada setiap situs yang dikunjungi.',
             ],
         ],
