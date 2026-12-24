@@ -5,7 +5,7 @@
 
 @section('content')
 @php
-    $updatedAt = '9 November 2026';
+    $updatedAt = '24 Desember 2026';
 
     $summaryItems = [
         [
@@ -34,6 +34,7 @@
             'title' => '2. Informasi yang Dapat Dikumpulkan',
             'content' => [
                 'Edulaw Project dapat mengumpulkan informasi yang secara sukarela diberikan oleh pengguna, antara lain nama lengkap, alamat email, nomor WhatsApp, nama instansi atau komunitas, jenis kolaborasi, subjek pesan, dan isi pesan.',
+                'Jika Anda mendaftar pada formulir pemberitahuan program, Edulaw Project menyimpan alamat email, waktu persetujuan, dan status langganan Anda.',
                 'Website juga dapat memproses informasi teknis dasar seperti alamat IP, jenis perangkat, browser, halaman yang diakses, dan waktu kunjungan untuk kebutuhan keamanan, statistik, dan peningkatan layanan website.',
             ],
         ],
@@ -41,6 +42,7 @@
             'title' => '3. Tujuan Penggunaan Informasi',
             'content' => [
                 'Informasi yang Anda berikan melalui formulir digunakan untuk menanggapi pertanyaan, menindaklanjuti usulan kerja sama, mengelola komunikasi, mengirimkan informasi terkait program atau kegiatan, serta meningkatkan kualitas layanan dan konten Edulaw Project.',
+                'Alamat email dari formulir pemberitahuan program hanya digunakan untuk mengirim konfirmasi pendaftaran dan kabar pembukaan program. Anda dapat berhenti kapan saja melalui tautan berhenti berlangganan di setiap email.',
                 'Pemrosesan data teknis oleh layanan periklanan dijelaskan pada bagian Google Ads, AdSense, dan Cookie.',
             ],
         ],

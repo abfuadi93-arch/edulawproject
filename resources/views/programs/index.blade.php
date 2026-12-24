@@ -47,6 +47,7 @@
 
     <section class="channel-section home-surface-paper">
         <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+            @if ($hasActivePrograms)
             <x-program.filters
                 :status-options="$statusOptions"
                 :category-options="$filterCategories"
@@ -61,10 +62,13 @@
                 :selected-view="$selectedView"
             />
 
-            <div class="mt-7">
+            @endif
+
+            <div @class(['mt-7' => $hasActivePrograms])>
                 <x-program.active-grid
                     :programs="$activePrograms"
                     :total="$activeTotal"
+                    :has-active="$hasActivePrograms"
                     :search="$activeSearch"
                     :selected-sort="$selectedSort"
                     :selected-view="$selectedView"

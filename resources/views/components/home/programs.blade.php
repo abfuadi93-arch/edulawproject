@@ -1,4 +1,4 @@
-@props(['programs' => collect()])
+@props(['programs' => collect(), 'hasActive' => true])
 
 @php
     $programCollection = collect($programs)->take(3)->values();
@@ -14,6 +14,14 @@
             </div>
             <a href="{{ route('programs.index') }}" class="home-section-link hidden sm:inline-flex">Semua Program →</a>
         </div>
+
+        @if (! $hasActive && \App\Models\ProgramSubscriber::formEnabled())
+            <div class="mt-5"><x-program.notify-form source="home" /></div>
+        @endif
+
+        @if (! $hasActive && $programCollection->isNotEmpty())
+            <h3 class="mt-5 text-base font-bold text-brand-navy">Program Terdahulu</h3>
+        @endif
 
         <div @class(['mt-8 grid gap-5 md:grid-cols-2', 'xl:grid-cols-3' => $usesThreeColumns])>
             @forelse ($programCollection as $program)

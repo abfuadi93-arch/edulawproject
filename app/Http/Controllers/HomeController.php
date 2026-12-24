@@ -92,7 +92,9 @@ class HomeController extends Controller
             ->limit(3)
             ->get();
 
-        if ($latestPrograms->isEmpty()) {
+        $hasActivePrograms = $latestPrograms->isNotEmpty();
+
+        if (! $hasActivePrograms) {
             $latestPrograms = Program::with('categoryRelation')
                 ->visible()
                 ->archived()
@@ -199,6 +201,7 @@ class HomeController extends Controller
             'homeTopics',
             'latestPublications',
             'latestPrograms',
+            'hasActivePrograms',
             'latestOpportunities',
             'homepageFeaturedMultimedia',
             'homepageSecondaryMultimedia',

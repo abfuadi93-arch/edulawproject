@@ -31,6 +31,11 @@ return [
         'linkedin_url' => 'https://www.linkedin.com/company/edulaw-project/',
     ],
 
+    // Aktifkan setelah SMTP di server terbukti dapat mengirim email.
+    'program_notifications' => [
+        'enabled' => (bool) env('PROGRAM_NOTIFICATIONS_ENABLED', false),
+    ],
+
     /*
     |--------------------------------------------------------------------------
     | Static Content Blocks

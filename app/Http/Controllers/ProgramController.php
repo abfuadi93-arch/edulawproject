@@ -71,6 +71,7 @@ class ProgramController extends Controller
 
         $featuredProgram = Program::with('categoryRelation')
             ->visible()
+            ->active()
             ->featured()
             ->orderByDesc('event_date')
             ->latest()
@@ -125,6 +126,7 @@ class ProgramController extends Controller
             'featuredProgram' => $featuredProgram,
             'activePrograms' => $activePrograms,
             'activeTotal' => $activeTotal,
+            'hasActivePrograms' => $activeCount > 0,
             'archivePrograms' => $archivePrograms,
             'programCategories' => $programCategories,
             'filterCategories' => $filterCategories,
@@ -139,18 +141,20 @@ class ProgramController extends Controller
             'selectedSort' => $selectedSort,
             'selectedView' => $selectedView,
             'audienceOptions' => collect(['Mahasiswa', 'Akademisi', 'Peneliti', 'Praktisi', 'Komunitas', 'Masyarakat']),
-            'stats' => [
+            'stats' => collect([
                 [
                     'label' => 'Program Aktif',
+                    'count' => $activeCount,
                     'value' => $this->formatStatNumber($activeCount),
                     'icon' => 'calendar',
                 ],
                 [
                     'label' => 'Portofolio',
+                    'count' => $portfolioCount,
                     'value' => $this->formatStatNumber($portfolioCount),
                     'icon' => 'briefcase',
                 ],
-            ],
+            ])->filter(fn (array $stat): bool => $stat['count'] > 0)->values()->all(),
         ]);
     }
 

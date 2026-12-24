@@ -18,7 +18,7 @@
     <div class="home-program-curation">
         <div class="section-shell home-program-curation-grid">
             <x-home.featured-editorial :insight="$featuredInsight" />
-            <x-home.programs :programs="$latestPrograms" />
+            <x-home.programs :programs="$latestPrograms" :has-active="$hasActivePrograms" />
         </div>
     </div>
     <x-home.publications :publications="$latestPublications" />

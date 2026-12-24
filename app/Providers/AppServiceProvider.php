@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Filament\Support\ViteAlpineComponent;
+use App\Http\Controllers\ProgramSubscriptionController;
 use App\Models\Author;
 use App\Models\CollaborationSubmission;
 use App\Models\ContactMessage;
@@ -33,9 +34,13 @@ use App\Policies\TagPolicy;
 use App\Policies\UserPolicy;
 use App\Support\EdulawSite;
 use Filament\Support\Facades\FilamentAsset;
+use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\ViteException;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\ServiceProvider;
@@ -91,6 +96,11 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(InsightCategory::class, InsightCategoryPolicy::class);
         Gate::policy(PublicationType::class, PublicationTypePolicy::class);
 
+        RateLimiter::for('program-subscriptions', fn (Request $request): array => [
+            Limit::perMinute(5)->by('minute:'.$request->ip())->response(fn () => $this->tooManySubscriptions($request)),
+            Limit::perHour(20)->by('hour:'.$request->ip())->response(fn () => $this->tooManySubscriptions($request)),
+        ]);
+
         View::composer('*', function ($view): void {
             static $siteSettings = null;
 
@@ -98,5 +108,14 @@ class AppServiceProvider extends ServiceProvider
 
             $view->with('siteSettings', $siteSettings);
         });
+    }
+
+    private function tooManySubscriptions(Request $request): RedirectResponse
+    {
+        $route = $request->input('source') === 'home' ? 'home' : 'programs.index';
+
+        return redirect()
+            ->to(route($route).'#'.ProgramSubscriptionController::FRAGMENT)
+            ->withErrors(['email' => 'Terlalu banyak percobaan. Silakan coba lagi beberapa saat lagi.'], ProgramSubscriptionController::ERROR_BAG);
     }
 }

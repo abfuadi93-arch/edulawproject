@@ -10,6 +10,7 @@ use App\Http\Controllers\OpportunityController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProgramController;
+use App\Http\Controllers\ProgramSubscriptionController;
 use App\Http\Controllers\PublicationController;
 use App\Http\Controllers\SearchController;
 use App\Http\Controllers\SitemapController;
@@ -27,6 +28,15 @@ Route::get('/media/image/{token}/{width}.webp', ImageVariantController::class)
     ->where('token', '[A-Za-z0-9_-]+')
     ->whereNumber('width')
     ->name('media.variant');
+
+Route::post('/program/pemberitahuan', [ProgramSubscriptionController::class, 'store'])
+    ->middleware('throttle:program-subscriptions')
+    ->name('program-subscriptions.store');
+Route::middleware('signed')->group(function (): void {
+    Route::get('/program/pemberitahuan/{subscriber}/berhenti', [ProgramSubscriptionController::class, 'confirmUnsubscribe'])
+        ->name('program-subscriptions.unsubscribe');
+    Route::post('/program/pemberitahuan/{subscriber}/berhenti', [ProgramSubscriptionController::class, 'unsubscribe']);
+});
 
 Route::middleware(TrackPageVisit::class)->group(function (): void {
     Route::get('/', [HomeController::class, 'index'])->middleware(PreventStaleOpportunityPages::class)->name('home');

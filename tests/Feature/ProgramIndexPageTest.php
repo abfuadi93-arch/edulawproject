@@ -8,21 +8,34 @@ it('renders the program catalogue as a compact editorial flow', function () {
 
     $response
         ->assertOk()
-        ->assertSee('data-program-filter-bar', false)
-        ->assertSee('Belum ada program aktif saat ini.')
+        ->assertDontSee('data-program-filter-bar', false)
+        ->assertSee('Belum ada jadwal program berikutnya.')
         ->assertSee('Lihat Program Arsip')
         ->assertSee('Lihat Peluang')
         ->assertSee(route('programs.archive'), false)
         ->assertSee(route('opportunities.index'), false)
         ->assertSeeInOrder([
-            'Program Aktif (0)',
-            'Belum ada program aktif saat ini.',
+            'Belum ada jadwal program berikutnya.',
             'Program Terdahulu',
             'Kolaborasi Program',
         ])
         ->assertDontSee('Untuk Siapa?')
-        ->assertDontSee('Ajukan Program');
+        ->assertDontSee('Ajukan Program')
+        ->assertDontSee('Program Aktif');
+});
 
+it('offers program filters when an active program exists', function () {
+    Program::query()->create([
+        'name' => 'Program Mendatang',
+        'slug' => 'program-mendatang',
+        'publication_status' => 'published',
+        'event_date' => now()->addWeek()->toDateString(),
+    ]);
+
+    $html = $this->get(route('programs.index', ['q' => 'tidak-ada']))
+        ->assertOk()
+        ->assertSee('Tidak ada program yang sesuai dengan filter.')
+        ->getContent();
     $document = new DOMDocument;
     @$document->loadHTML($html);
     $xpath = new DOMXPath($document);
