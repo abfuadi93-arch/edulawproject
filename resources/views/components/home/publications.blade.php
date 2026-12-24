@@ -10,7 +10,7 @@
             <div class="max-w-3xl">
                 <p class="home-section-eyebrow">Pengetahuan Terbitan</p>
                 <h2 id="home-publications-title" class="home-section-title">Riset &amp; Publikasi Pilihan</h2>
-                <p class="home-section-description">Repositori kajian, policy brief, naskah akademik, dan buku digital.</p>
+                <p class="home-section-description">Kumpulan artikel jurnal karya tim Edulaw Project tentang hukum dan ketatanegaraan.</p>
             </div>
             <a href="{{ route('publications.index') }}" class="home-section-link inline-flex">Lihat Semua Publikasi →</a>
         </div>

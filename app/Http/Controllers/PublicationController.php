@@ -49,7 +49,11 @@ class PublicationController extends Controller
         return view('publications.index', [
             'featuredPublication' => $featuredPublication,
             'publications' => $publications,
-            'publicationTypes' => PublicationType::query()->where('is_active', true)->orderBy('sort_order')->get(),
+            'publicationTypes' => PublicationType::query()
+                ->where('is_active', true)
+                ->whereHas('publications', fn ($query) => $query->published())
+                ->orderBy('sort_order')
+                ->get(),
             'selectedType' => $type,
             'search' => $search,
         ]);

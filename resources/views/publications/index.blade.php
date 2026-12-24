@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Riset dan Publikasi Hukum | Edulaw Project')
-@section('meta_description', 'Jelajahi hasil riset, policy brief, laporan, dan publikasi hukum Edulaw Project yang menyajikan analisis berbasis bukti untuk kepentingan publik.')
+@section('meta_description', 'Kumpulan artikel jurnal karya tim Edulaw Project tentang hukum dan ketatanegaraan, lengkap dengan nama penulis, tahun terbit, dan format sitasi.')
 
 @push('head')
     @php
@@ -146,7 +146,7 @@
     <x-shared.primary-hero
         title="Riset & Publikasi"
         eyebrow="Kanal Riset & Publikasi"
-        description="Repository kajian, policy brief, naskah akademik, working paper, research report, dan buku digital untuk memperkuat literasi hukum dan kebijakan publik."
+        description="Kumpulan artikel jurnal karya tim Edulaw Project tentang hukum dan ketatanegaraan."
         :background-image="asset('images/hero/channels/publications-1600.webp')"
         background-alt="Riset dan publikasi hukum Edulaw Project"
         :breadcrumbs="[

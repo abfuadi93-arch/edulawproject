@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\Publication;
+use App\Models\PublicationType;
 
 test('featured publication uses a compact cover and clamped description', function () {
     Publication::query()->create([
@@ -46,3 +47,21 @@ test('publication catalog paginates grid and list views in complete sets of twel
             && $publications->currentPage() === 2
             && $publications->count() === 1);
 })->with(['grid', 'list']);
+
+test('publication copy and type filters only promise content that has been published', function () {
+    $journal = PublicationType::query()->create(['name' => 'Artikel Jurnal', 'slug' => 'artikel-jurnal', 'is_active' => true]);
+    $brief = PublicationType::query()->create(['name' => 'Policy Brief', 'slug' => 'policy-brief', 'is_active' => true]);
+    Publication::query()->create(['title' => 'Jurnal Terbit', 'slug' => 'jurnal-terbit', 'status' => 'published', 'published_at' => now()->subDay(), 'publication_type_id' => $journal->id]);
+    Publication::query()->create(['title' => 'Brief Draf', 'slug' => 'brief-draf', 'status' => 'draft', 'publication_type_id' => $brief->id]);
+
+    $description = 'Kumpulan artikel jurnal karya tim Edulaw Project tentang hukum dan ketatanegaraan.';
+
+    $this->get(route('publications.index'))
+        ->assertOk()
+        ->assertSee('<meta name="description" content="Kumpulan artikel jurnal karya tim Edulaw Project', false)
+        ->assertSee($description)
+        ->assertDontSee('naskah akademik')
+        ->assertViewHas('publicationTypes', fn ($types): bool => $types->pluck('slug')->all() === ['artikel-jurnal']);
+
+    $this->get(route('home'))->assertSee($description);
+});
