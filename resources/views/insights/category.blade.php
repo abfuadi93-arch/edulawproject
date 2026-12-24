@@ -114,6 +114,9 @@
                             @endif
                             <p class="mt-4 type-role-meta font-normal text-slate-500">
                                 {{ Carbon::parse($article->published_at)->translatedFormat('d M Y') }}
+                                @if ($article->article_format)
+                                    · {{ $article->article_format->label() }}
+                                @endif
                                 @if ($article->reading_time)
                                     · {{ $article->reading_time }} menit baca
                                 @endif

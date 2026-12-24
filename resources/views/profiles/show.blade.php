@@ -979,6 +979,7 @@
                                 <div class="profile-card-foot">
                                     <span>{{ $publishedDate($featuredInsight->published_at) }}</span>
                                     <span aria-hidden="true">&middot;</span>
+                                    @if ($featuredInsight->article_format)<span>{{ $featuredInsight->article_format->label() }}</span>@endif
                                     <span>{{ $featuredInsight->reading_time ? $featuredInsight->reading_time.' menit baca' : 'Editorial' }}</span>
                                 </div>
                             </div>
@@ -1002,6 +1003,7 @@
                                                 <span aria-hidden="true">&middot;</span>
                                                 <span>{{ $publishedDate($insight->published_at) }}</span>
                                                 <span aria-hidden="true">&middot;</span>
+                                                @if ($insight->article_format)<span>{{ $insight->article_format->label() }}</span>@endif
                                                 <span>{{ $insight->reading_time ? $insight->reading_time.' menit baca' : 'Editorial' }}</span>
                                             </div>
                                         </div>

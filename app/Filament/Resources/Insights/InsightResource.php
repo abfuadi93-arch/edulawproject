@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Insights;
 
+use App\Enums\ArticleFormat;
 use App\Enums\InsightStatus;
 use App\Filament\Forms\Components\TinyMceEditor;
 use App\Filament\Resources\Editorial\EditorialResource;
@@ -213,6 +214,28 @@ class InsightResource extends Resource
                                     ->label('Estimasi baca')
                                     ->content(fn ($get): string => static::estimateReadingTime($get('content')).' menit'),
                             ]),
+                        Section::make('Format Artikel')
+                            ->description('Ditentukan redaksi. Jumlah kata hanya menjadi saran.')
+                            ->schema([
+                                Placeholder::make('article_format_suggestion')
+                                    ->label('Saran')
+                                    ->content(fn ($get): string => static::articleFormatSuggestion($get('content'))),
+                                Select::make('article_format')
+                                    ->label('Format')
+                                    ->options(ArticleFormat::options())
+                                    ->placeholder('Belum ditentukan')
+                                    ->live(),
+                                Repeater::make('key_points')
+                                    ->label('Pokok Gagasan')
+                                    ->helperText('Tulis 3–5 butir. Tampil sebelum isi artikel.')
+                                    ->simple(Textarea::make('point')->hiddenLabel()->rows(2)->required()->maxLength(300))
+                                    ->defaultItems(0)
+                                    ->minItems(fn ($state): int => filled($state) ? 3 : 0)
+                                    ->maxItems(5)
+                                    ->addActionLabel('Tambah butir')
+                                    ->visible(fn ($get): bool => static::isAnalysisFormat($get('article_format'))),
+                            ])
+                            ->visible(fn (): bool => static::canManageEditorialWorkflow()),
                         Section::make('Gambar Sampul')
                             ->icon('heroicon-o-photo')
                             ->schema([
@@ -241,6 +264,21 @@ class InsightResource extends Resource
                 ])
                 ->columnSpanFull(),
         ]);
+    }
+
+    public static function isAnalysisFormat(mixed $format): bool
+    {
+        return ($format instanceof ArticleFormat ? $format : ArticleFormat::tryFrom((string) $format)) === ArticleFormat::Analysis;
+    }
+
+    public static function articleFormatSuggestion(?string $html): string
+    {
+        $words = ArticleFormat::wordCount($html);
+        $format = ArticleFormat::suggestFor($words);
+
+        return $format
+            ? $format->label().' ('.number_format($words, 0, ',', '.').' kata tanpa catatan kaki)'
+            : 'Tersedia setelah isi artikel ditulis.';
     }
 
     public static function formCompletenessSummary($get): string

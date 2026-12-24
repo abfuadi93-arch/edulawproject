@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\ArticleFormat;
 use App\Enums\InsightStatus;
 use App\Models\Concerns\TracksContentRevision;
 use Illuminate\Database\Eloquent\Builder;
@@ -44,6 +45,8 @@ class Insight extends Model
         'published_at',
         'archived_at',
         'reading_time',
+        'article_format',
+        'key_points',
         'featured',
         'editor_pick',
         'sort_order',
@@ -67,6 +70,8 @@ class Insight extends Model
         'featured' => 'boolean',
         'editor_pick' => 'boolean',
         'status' => InsightStatus::class,
+        'article_format' => ArticleFormat::class,
+        'key_points' => 'array',
         'published_at' => 'datetime',
         'archived_at' => 'datetime',
         'reviewed_at' => 'datetime',
@@ -228,6 +233,21 @@ class Insight extends Model
     public function scopeOrdered(Builder $query): Builder
     {
         return $query->orderBy('sort_order')->orderByDesc('published_at')->latest();
+    }
+
+    /** @return array<int, string> Pokok gagasan redaksi, hanya untuk format Analisis. */
+    public function getPublicKeyPointsAttribute(): array
+    {
+        if ($this->article_format !== ArticleFormat::Analysis) {
+            return [];
+        }
+
+        return collect($this->key_points)
+            ->map(fn ($point): string => is_string($point) ? trim($point) : '')
+            ->filter()
+            ->take(5)
+            ->values()
+            ->all();
     }
 
     public function getDisplayCategoryAttribute(): string

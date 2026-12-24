@@ -58,13 +58,15 @@
     };
 
     $readingTime = function ($article): string {
+        $format = $article?->article_format ? $article->article_format->label().' · ' : '';
+
         if (filled($article?->reading_time)) {
-            return $article->reading_time.' menit baca';
+            return $format.$article->reading_time.' menit baca';
         }
 
         $words = str_word_count(strip_tags((string) ($article?->content ?? '')));
 
-        return max(1, (int) ceil($words / 200)).' menit baca';
+        return $format.max(1, (int) ceil($words / 200)).' menit baca';
     };
 
     $authorName = function ($article): string {

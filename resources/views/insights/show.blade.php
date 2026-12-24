@@ -24,13 +24,15 @@
 @section('content')
 @php
     $readingTime = function ($item) {
+        $format = $item?->article_format ? $item->article_format->label() . ' · ' : '';
+
         if ($item?->reading_time) {
-            return $item->reading_time . ' menit baca';
+            return $format . $item->reading_time . ' menit baca';
         }
 
         $words = str_word_count(strip_tags($item?->content ?? ''));
 
-        return max(1, (int) ceil($words / 200)) . ' menit baca';
+        return $format . max(1, (int) ceil($words / 200)) . ' menit baca';
     };
 
     $coverImage = $insight->cover_image_url;
@@ -129,6 +131,17 @@
                     <p class="article-lead">
                         {{ $insight->excerpt }}
                     </p>
+                @endif
+
+                @if ($insight->public_key_points !== [])
+                    <section data-key-points class="mb-8 rounded-xl border border-slate-200 border-l-4 border-l-brand-amber bg-white p-5 sm:p-6" aria-labelledby="key-points-heading">
+                        <h2 id="key-points-heading" class="text-lg font-bold text-brand-navy">Pokok Gagasan</h2>
+                        <ul class="mt-3 list-disc space-y-2 pl-5 text-base leading-7 text-slate-700">
+                            @foreach ($insight->public_key_points as $point)
+                                <li>{{ $point }}</li>
+                            @endforeach
+                        </ul>
+                    </section>
                 @endif
 
                 <div class="article-content edulaw-readable insight-article-body prose prose-slate max-w-none
