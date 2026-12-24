@@ -1,5 +1,3 @@
-@props(['stats' => collect()])
-
 @php
     $settings = \App\Support\EdulawSite::settings();
     $siteName = $settings['site.name'] ?? 'Edulaw Project';
@@ -9,7 +7,6 @@
         ->map(fn (string $value): string => trim($value))
         ->filter()
         ->take(3);
-    $impactStats = collect($stats)->take(3)->values();
 @endphp
 
 <section id="tentang-edulaw" class="scroll-mt-20 bg-white py-6 sm:py-10" aria-labelledby="home-about-title">
@@ -38,14 +35,6 @@
                 <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#f5c451]">Dampak Edulaw</p>
                 <h3 class="mt-2 max-w-sm text-white">Pengetahuan yang terus bertumbuh.</h3>
                 <p class="mt-3 max-w-md text-sm leading-6 text-slate-200">Kerja editorial, riset, dan kolaborasi yang terhubung dalam satu ekosistem pembelajaran hukum.</p>
-                <dl class="mt-auto grid grid-cols-3 gap-4 border-t border-white/15 pt-6" aria-label="Statistik Edulaw Project">
-                    @foreach ($impactStats as $stat)
-                        <div class="min-w-0" data-home-stat="{{ $stat['label'] }}">
-                            <dd class="font-display text-2xl font-bold tracking-tight text-[#f5c451] sm:text-3xl">{{ number_format($stat['value'], 0, ',', '.') }}</dd>
-                            <dt class="mt-1.5 text-xs font-bold uppercase leading-4 tracking-[0.06em] text-slate-200">{{ $stat['label'] }}</dt>
-                        </div>
-                    @endforeach
-                </dl>
             </div>
         </article>
     </div>

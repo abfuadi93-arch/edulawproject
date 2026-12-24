@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Author;
+use App\Models\Program;
+use App\Models\SiteMetric;
 use App\Support\EdulawSite;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
@@ -59,7 +61,8 @@ class PageController extends Controller
 
         return view('pages.about', [
             'aboutHero' => EdulawSite::block('about.hero'),
-            'aboutStats' => EdulawSite::blocks('about.stats'),
+            'programCount' => Program::publicCount(),
+            'participantCount' => SiteMetric::publicValue(SiteMetric::PARTICIPANTS),
             'aboutWhy' => EdulawSite::block('about.why'),
             'aboutFocusIntro' => EdulawSite::block('about.focus_intro'),
             'aboutFocusAreas' => EdulawSite::blocks('about.focus'),

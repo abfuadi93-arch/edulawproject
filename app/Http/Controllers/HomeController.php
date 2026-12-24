@@ -9,6 +9,7 @@ use App\Models\Multimedia;
 use App\Models\Opportunity;
 use App\Models\Program;
 use App\Models\Publication;
+use App\Models\SiteMetric;
 use App\Support\EdulawSite;
 use Illuminate\View\View;
 
@@ -164,11 +165,11 @@ class HomeController extends Controller
             ],
             [
                 'label' => 'Program Edulaw',
-                'value' => Program::query()->visible()->count(),
+                'value' => Program::publicCount(),
             ],
             [
-                'label' => 'Riset & Publikasi',
-                'value' => Publication::query()->published()->count(),
+                'label' => 'Peserta',
+                'value' => SiteMetric::publicValue(SiteMetric::PARTICIPANTS),
             ],
             [
                 'label' => 'Konten Multimedia',
@@ -186,7 +187,7 @@ class HomeController extends Controller
                 'label' => 'Peluang Aktif',
                 'value' => Opportunity::query()->active()->withExternalLink()->count(),
             ],
-        ]);
+        ])->whereNotNull('value')->values();
 
         $homeHero = EdulawSite::block('home.hero');
         $homeValues = EdulawSite::blocks('home.values');

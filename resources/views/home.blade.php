@@ -24,7 +24,7 @@
     <x-home.publications :publications="$latestPublications" />
     <x-home.opportunities :opportunities="$latestOpportunities" />
     <x-home.multimedia :featured="$homepageFeaturedMultimedia" :items="$homepageSecondaryMultimedia" />
-    <x-home.about :stats="$credibilityStats" />
+    <x-home.about />
     <x-home.cta :block="$sharedCta" />
 @endsection
 

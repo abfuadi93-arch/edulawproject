@@ -235,7 +235,7 @@ it('falls back to the nearest archived programs when no active program exists', 
     expect(substr_count($html, 'data-home-program'))->toBe(3);
 });
 
-it('combines one editor pick with one lead and two compact latest editorial items without duplicates', function () {
+it('combines one editor pick with five latest editorial items without duplicates', function () {
     $featured = Insight::query()->create([
         'title' => 'Insight Utama Beranda',
         'slug' => 'insight-utama-beranda',
@@ -268,8 +268,8 @@ it('combines one editor pick with one lead and two compact latest editorial item
 
     $response = $this->get(route('home'));
     $html = $response->getContent();
-    $editorialSection = Str::between($html, '<section id="editorial-pilihan"', '</section>');
-    $latestEditorials = Str::before($editorialSection, 'aria-labelledby="home-featured-editorial-title"');
+    $editorialSection = Str::betweenFirst($html, '<section id="editorial-pilihan"', '</section>');
+    $latestEditorials = Str::betweenFirst($html, '<section id="artikel-terbaru"', '</section>');
 
     $response
         ->assertOk()
@@ -278,23 +278,19 @@ it('combines one editor pick with one lead and two compact latest editorial item
         ->assertDontSee($reviewed->title)
         ->assertSee(route('insights.index'), false);
 
-    expect(substr_count($editorialSection, '<article data-home-insight '))->toBe(3)
+    expect(substr_count($latestEditorials, '<article data-home-insight '))->toBe(5)
         ->and(substr_count($editorialSection, 'data-home-insight-featured'))->toBe(1)
         ->and(substr_count($html, 'id="editorial-pilihan"'))->toBe(1)
         ->and($html)->not->toContain('id="edulaw-insight"')
-        ->and($editorialSection)->toContain($latest[0]->title)
-        ->and($editorialSection)->toContain($latest[1]->title)
-        ->and($editorialSection)->toContain($latest[2]->title)
-        ->and($editorialSection)->not->toContain($latest[0]->excerpt)
-        ->and($editorialSection)->not->toContain($latest[1]->excerpt)
-        ->and($editorialSection)->not->toContain($latest[2]->excerpt)
-        ->and($editorialSection)->not->toContain($latest[3]->title)
+        ->and($editorialSection)->toContain($featured->title)
         ->and($latestEditorials)->not->toContain($featured->title)
-        ->and(strpos($editorialSection, $latest[0]->title))->toBeLessThan(strpos($editorialSection, $latest[1]->title))
-        ->and(strpos($editorialSection, $latest[1]->title))->toBeLessThan(strpos($editorialSection, $latest[2]->title));
+        ->and($latestEditorials)->not->toContain($latest[0]->excerpt)
+        ->and($latestEditorials)->not->toContain($latest[5]->title)
+        ->and(strpos($latestEditorials, $latest[0]->title))->toBeLessThan(strpos($latestEditorials, $latest[1]->title))
+        ->and(strpos($latestEditorials, $latest[1]->title))->toBeLessThan(strpos($latestEditorials, $latest[2]->title));
 });
 
-it('keeps three latest editorial items when the editor pick uses the newest fallback', function () {
+it('keeps the latest editorial items distinct when the editor pick uses the newest fallback', function () {
     $insights = collect(range(1, 7))->map(fn (int $position) => Insight::query()->create([
         'title' => "Insight Fallback {$position}",
         'slug' => "insight-fallback-{$position}",
@@ -303,19 +299,19 @@ it('keeps three latest editorial items when the editor pick uses the newest fall
     ]));
 
     $html = $this->get(route('home'))->assertOk()->getContent();
-    $editorialSection = Str::between($html, '<section id="editorial-pilihan"', '</section>');
-    $latestEditorials = Str::before($editorialSection, 'aria-labelledby="home-featured-editorial-title"');
+    $editorialSection = Str::betweenFirst($html, '<section id="editorial-pilihan"', '</section>');
+    $latestEditorials = Str::betweenFirst($html, '<section id="artikel-terbaru"', '</section>');
 
-    expect(substr_count($editorialSection, '<article data-home-insight '))->toBe(3)
+    expect(substr_count($latestEditorials, '<article data-home-insight '))->toBe(5)
         ->and(substr_count($editorialSection, 'data-home-insight-featured'))->toBe(1)
         ->and($latestEditorials)->not->toContain($insights[0]->title)
         ->and($latestEditorials)->toContain($insights[1]->title)
         ->and($latestEditorials)->toContain($insights[2]->title)
         ->and($latestEditorials)->toContain($insights[3]->title)
-        ->and($latestEditorials)->not->toContain($insights[4]->title);
+        ->and($latestEditorials)->not->toContain($insights[6]->title);
 });
 
-it('limits publications to three published records and excludes non-published records', function () {
+it('limits publications to two published records and excludes non-published records', function () {
     $published = collect(range(1, 5))->map(fn (int $position) => Publication::query()->create([
         'title' => "Publikasi Published {$position}",
         'slug' => "publikasi-published-{$position}",
@@ -345,7 +341,7 @@ it('limits publications to three published records and excludes non-published re
         ->assertOk()
         ->assertSee($published[0]->title)
         ->assertSee($published[1]->title)
-        ->assertSee($published[2]->title)
+        ->assertDontSee($published[2]->title)
         ->assertDontSee($published[3]->title)
         ->assertDontSee($published[4]->title)
         ->assertDontSee($draft->title)
@@ -353,9 +349,9 @@ it('limits publications to three published records and excludes non-published re
         ->assertSee(route('publications.index'), false)
         ->assertSee(route('publications.show', $published[0]->slug), false);
 
-    expect(substr_count($html, 'data-home-publication'))->toBe(3)
-        ->and($xpath->query('//article[@data-home-publication]//h3')->length)->toBe(3)
-        ->and($xpath->query('//article[@data-home-publication]/a')->length)->toBe(3)
+    expect($xpath->query('//article[@data-home-publication]')->length)->toBe(2)
+        ->and($xpath->query('//article[@data-home-publication]//h3')->length)->toBe(2)
+        ->and($xpath->query('//article[@data-home-publication]/a')->length)->toBe(2)
         ->and($xpath->query('//article[@data-home-publication]//a//a')->length)->toBe(0);
 });
 
@@ -500,17 +496,14 @@ it('shows all dynamic credibility statistics using only public record statuses',
     $document->loadHTML($html, LIBXML_NOERROR | LIBXML_NOWARNING);
     $xpath = new DOMXPath($document);
 
-    expect(substr_count($html, 'data-home-stat='))->toBe(3)
-        ->and(substr_count($html, 'data-home-impact-stat='))->toBe(6);
+    expect($html)->not->toContain('data-home-stat=')
+        ->and(substr_count($html, 'data-home-impact-stat='))->toBe(5)
+        ->and($html)->not->toContain('data-home-impact-stat="Riset &amp; Publikasi"')
+        ->and($html)->not->toContain('data-home-impact-stat="Peserta"');
 
-    foreach (['Tulisan Terbit', 'Program Edulaw', 'Riset & Publikasi', 'Konten Multimedia', 'Kontributor Aktif', 'Peluang Aktif'] as $label) {
+    foreach (['Tulisan Terbit', 'Program Edulaw', 'Konten Multimedia', 'Kontributor Aktif', 'Peluang Aktif'] as $label) {
         $response->assertSee('data-home-impact-stat="'.e($label).'"', false);
         expect(trim($xpath->query('//*[@data-home-impact-stat="'.$label.'"]//dd')->item(0)?->textContent ?? ''))->toBe('1');
-    }
-
-    foreach (['Tulisan Terbit', 'Program Edulaw', 'Riset & Publikasi'] as $label) {
-        $response->assertSee('data-home-stat="'.e($label).'"', false);
-        expect(trim($xpath->query('//*[@data-home-stat="'.$label.'"]/dd')->item(0)?->textContent ?? ''))->toBe('1');
     }
 });
 
@@ -524,12 +517,10 @@ it('keeps every dynamic credibility statistic visible when its value is zero', f
 
     $response = $this->get(route('home'))->assertOk();
 
-    expect(substr_count($response->getContent(), 'data-home-stat='))->toBe(3)
-        ->and(substr_count($response->getContent(), 'data-home-impact-stat='))->toBe(6);
+    expect(substr_count($response->getContent(), 'data-home-impact-stat='))->toBe(5);
     $response
-        ->assertSee('data-home-stat="Tulisan Terbit"', false)
-        ->assertSee('data-home-stat="Program Edulaw"', false)
-        ->assertSee('data-home-stat="Riset &amp; Publikasi"', false);
+        ->assertSee('data-home-impact-stat="Tulisan Terbit"', false)
+        ->assertSee('data-home-impact-stat="Program Edulaw"', false);
 });
 
 it('keeps contributor profile cards off the homepage', function () {
@@ -628,7 +619,7 @@ it('moves the dynamic impact statistics below the hero', function () {
     $response->assertOk();
 
     expect(substr_count($html, 'data-home-pillar'))->toBe(0)
-        ->and(substr_count($html, 'data-home-impact-stat='))->toBe(6)
+        ->and(substr_count($html, 'data-home-impact-stat='))->toBe(5)
         ->and(strpos($html, 'data-home-hero'))->toBeLessThan(strpos($html, 'data-home-impact-stat='))
         ->and(strpos($html, 'data-home-impact-stat='))->toBeLessThan(strpos($html, 'id="editorial-pilihan"'));
 });

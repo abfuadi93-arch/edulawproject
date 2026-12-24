@@ -22,19 +22,12 @@
         $value
     );
 
-    $stats = collect($aboutStats ?? [])->map(fn ($block): array => [
-        'value' => $block->subtitle,
-        'label' => $block->title,
-        'icon' => $block->icon ?: 'book',
-    ]);
-    if ($stats->isEmpty()) {
-        $stats = collect([
-            ['value' => '21+', 'label' => 'Program & Aktivitas', 'icon' => 'calendar'],
-            ['value' => '3.800+', 'label' => 'Peserta', 'icon' => 'users'],
-            ['value' => '23', 'label' => 'Kolaborator', 'icon' => 'handshake'],
-            ['value' => '10+', 'label' => 'Komunitas & Jejaring', 'icon' => 'network'],
-        ]);
-    }
+    $stats = collect([
+        ['value' => number_format($programCount, 0, ',', '.'), 'label' => 'Program & Aktivitas', 'icon' => 'calendar'],
+        ['value' => $participantCount, 'label' => 'Peserta', 'icon' => 'users'],
+        ['value' => '23', 'label' => 'Kolaborator', 'icon' => 'handshake'],
+        ['value' => '10+', 'label' => 'Komunitas & Jejaring', 'icon' => 'network'],
+    ])->whereNotNull('value');
     $heroStats = $stats->take(4)->values();
 
     $vision = 'Menjadi wadah edukasi hukum yang berorientasi pada kesetaraan, kemanusiaan, dan kemajuan guna mewujudkan insan yuris yang siap mengabdi kepada kepentingan bangsa dan negara.';

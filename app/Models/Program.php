@@ -172,6 +172,12 @@ class Program extends Model
         return $query;
     }
 
+    /** Satu-satunya sumber jumlah program untuk statistik publik. */
+    public static function publicCount(): int
+    {
+        return static::query()->visible()->count();
+    }
+
     public function scopeActive(Builder $query): Builder
     {
         return $query->where(function (Builder $query): void {
