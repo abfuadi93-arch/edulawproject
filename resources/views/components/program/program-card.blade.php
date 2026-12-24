@@ -14,7 +14,7 @@
         $category = $program->display_category ?? $program->categoryRelation?->name ?? 'Program';
         $statusLabel = match ($program->status) {
             'upcoming' => 'Akan Datang',
-            'ongoing' => 'Program Aktif',
+            'ongoing' => 'Berlangsung',
             default => 'Program',
         };
         $statusClass = $program->status === 'ongoing'
@@ -26,29 +26,25 @@
     @endphp
 
     <article class="group flex h-full min-w-0 flex-col overflow-hidden rounded-xl border border-[#e1e7e6] bg-white transition duration-200 hover:border-brand-navy/25">
-        <a href="{{ $detailUrl }}" class="relative block aspect-[16/10] shrink-0 overflow-hidden bg-slate-200">
+        <a href="{{ $detailUrl }}" class="relative block aspect-[4/5] max-h-[420px] w-full shrink-0 overflow-hidden bg-slate-100">
             @if ($image)
                 <img
                     src="{{ $image }}"
                     alt="{{ $title }}"
-                    class="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]"
+                    class="h-full w-full object-contain"
                     loading="lazy"
                 >
             @else
                 <div class="h-full w-full bg-linear-to-br from-brand-navy via-[#224C7D] to-brand-teal"></div>
             @endif
-
-            <div class="absolute left-3 top-3 flex flex-wrap gap-2">
-                <span class="rounded-full bg-white/92 px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.11em] text-brand-navy shadow-sm backdrop-blur">
-                    {{ $category }}
-                </span>
-                <span class="rounded-full px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.11em] shadow-sm {{ $statusClass }}">
-                    {{ $statusLabel }}
-                </span>
-            </div>
         </a>
 
         <div class="flex flex-1 flex-col p-4">
+            <div data-program-labels class="mb-2 flex flex-wrap gap-1.5">
+                <span class="rounded bg-[#EAF2FF] px-2 py-1 text-xs font-bold leading-4 text-brand-navy">{{ $category }}</span>
+                <span class="rounded px-2 py-1 text-xs font-bold leading-4 {{ $statusClass }}">{{ $statusLabel }}</span>
+            </div>
+
             <h3 class="type-role-compact  text-base font-bold leading-snug tracking-normal text-brand-ink">
                 <a href="{{ $detailUrl }}" class="transition hover:text-brand-navy">
                     {{ $title }}

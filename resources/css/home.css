@@ -102,13 +102,6 @@
     margin-top: auto;
     padding-top: 14px;
 }
-    .home-program-curation [data-home-program] > a > div:first-child > div.absolute {
-    gap: 4px;
-}
-    .home-program-curation [data-home-program] > a > div:first-child > div.absolute > span {
-    padding: 4px 6px;
-    font-size: 10px;
-}
 }
 
 @media (min-width: 1024px) {
@@ -487,11 +480,6 @@ section[aria-labelledby="home-collaboration-title"] a {
 #tentang-edulaw .section-shell > article:first-child { padding-block: 8px; }
 #tentang-edulaw .section-shell > article:last-child > div { padding-block: 24px; }
 [data-home-publication] > a { padding-block: 14px; }
-@media (min-width: 640px) {
-    .home-program-curation [data-home-program] > a > div:first-child {
-        aspect-ratio: 1;
-    }
-}
 
 /* Center the two publication summaries beside the section identity. */
 #riset-publikasi [data-home-publication] > a > div:first-child {

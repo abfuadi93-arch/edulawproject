@@ -13,9 +13,9 @@
 
     <article data-program-archive-card class="group h-full min-w-0 overflow-hidden rounded-xl border border-[#e1e7e6] bg-white transition hover:border-brand-navy/25">
         <a href="{{ $detailUrl }}" class="block h-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-amber">
-            <div class="relative aspect-[4/3] overflow-hidden bg-slate-200">
+            <div class="relative aspect-[4/5] overflow-hidden bg-slate-100">
                 @if ($image)
-                    <img src="{{ $image }}" alt="Poster {{ $title }}" width="480" height="360" class="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]" loading="lazy" decoding="async" onerror="this.remove()">
+                    <img src="{{ $image }}" alt="Poster {{ $title }}" width="480" height="600" class="h-full w-full object-contain" loading="lazy" decoding="async" onerror="this.remove()">
                 @else
                     <div class="h-full w-full bg-linear-to-br from-brand-navy via-[#224C7D] to-brand-teal"></div>
                 @endif

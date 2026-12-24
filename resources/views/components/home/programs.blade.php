@@ -40,14 +40,14 @@
                         <div class="relative min-h-32 overflow-hidden sm:aspect-video sm:min-h-0">
                             <x-home.media-fallback kind="program" :label="$program->categoryRelation?->name ?? 'Program Edulaw'" />
                             @if ($image)
-                                <x-responsive-image :src="$image" alt="Poster {{ $program->display_title }}" :widths="[320, 480, 640, 960]" sizes="(min-width: 1280px) 390px, (min-width: 768px) 50vw, 100vw" width="640" height="360" class="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-[1.02]" onerror="this.remove()" />
+                                <x-responsive-image :src="$image" alt="Poster {{ $program->display_title }}" :widths="[320, 480, 640, 960]" sizes="(min-width: 1280px) 390px, (min-width: 768px) 50vw, 100vw" width="640" height="360" class="absolute inset-0 h-full w-full bg-slate-100 object-contain" onerror="this.remove()" />
                             @endif
-                            <div class="absolute inset-x-3 top-3 flex items-center justify-between gap-2">
-                                <span class="max-w-40  rounded bg-[#17375f]/90 px-2.5 py-1.5 text-xs font-bold uppercase tracking-wide text-white">{{ $program->categoryRelation?->name ?? 'Program' }}</span>
-                                <span class="hidden rounded-full bg-white/95 px-2.5 py-1.5 text-xs font-bold text-[#102f56] sm:inline-flex">{{ $statusLabel }}</span>
-                            </div>
                         </div>
                         <div class="flex min-w-0 flex-col p-4 sm:block sm:p-5">
+                            <div data-program-labels class="mb-2 flex flex-wrap items-center gap-1.5">
+                                <span class="rounded bg-[#17375f] px-2 py-1 text-xs font-bold leading-4 text-white">{{ $program->categoryRelation?->name ?? 'Program' }}</span>
+                                <span class="rounded bg-slate-100 px-2 py-1 text-xs font-bold leading-4 text-[#102f56]">{{ $statusLabel }}</span>
+                            </div>
                             <h3 class=" text-base font-bold leading-[1.35] text-brand-navy  sm:text-lg">{{ $program->display_title }}</h3>
                             <div class="home-card-meta flex flex-wrap gap-x-3 gap-y-1">
                                 @if ($eventDate)<span>{{ $eventDate->translatedFormat('d M Y') }}</span>@endif

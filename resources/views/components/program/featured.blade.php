@@ -38,13 +38,11 @@
                         <img
                             src="{{ $image }}"
                             alt="{{ $title }}"
-                            class="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                            class="absolute inset-0 h-full w-full object-contain"
                         >
                     @else
                         <div class="absolute inset-0 bg-linear-to-br from-brand-navy via-[#123D68] to-brand-teal"></div>
                     @endif
-
-                    <div class="absolute inset-0 bg-linear-to-t from-[#071426]/55 via-transparent to-transparent"></div>
                 </a>
 
                 <div class="flex flex-col justify-center channel-feature-content">
