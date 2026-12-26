@@ -163,7 +163,7 @@
                         <ol>
                             @foreach ($articleFootnotes as $item)
                                 <li id="fn-{{ $item['number'] }}">
-                                    <span>{{ $item['footnote']->content }}</span>
+                                    <span>{!! \App\Services\FootnoteHtml::clean($item['footnote']->content, true) !!}</span>
                                     <a
                                         href="#fnref-{{ $item['number'] }}"
                                         class="insight-footnote-backlink"

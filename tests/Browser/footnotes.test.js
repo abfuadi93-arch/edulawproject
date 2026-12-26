@@ -1,0 +1,31 @@
+
+import {registerFootnotes,convertWordFootnotes,cleanNote} from '../../resources/js/filament/footnotes.js';
+const results=document.getElementById('results'), root=document.getElementById('root');
+const checks=[];
+const check=(name,ok)=>{checks.push((ok?'PASS ':'FAIL ')+name);results.textContent=checks.join('\n');if(!ok)throw new Error(name)};
+const word='<p>Naskah<a href="#_ftn1" name="_ftnref1"><sup>1</sup></a></p><div style="mso-element:footnote" id="ftn1"><p><a href="#_ftnref1" name="_ftn1">1</a>Nama <i>Buku</i> https://example.test</p></div>';
+const converted=convertWordFootnotes(word), dom=new DOMParser().parseFromString(converted,'text/html');
+check('Word memiliki marker dan isi berformat',dom.querySelectorAll('sup[data-footnote-id]').length===1&&dom.querySelector('sup').getAttribute('data-footnote-content').includes('<em>Buku</em>'));
+try{convertWordFootnotes('<p><a href="#_ftn1">1</a></p>');check('Word tanpa isi ditolak',false)}catch{check('Word tanpa isi ditolak',true)}
+check('Sanitasi client membatasi format',cleanNote('<b>Bold</b><i>Italic</i><script>x()</script><a href="javascript:x">bad</a>')==='Bold<em>Italic</em>bad');
+const editors=await tinymce.init({target:document.getElementById('editor'),license_key:'gpl',base_url:'/public/build/tinymce',suffix:'.min',height:400,plugins:'link code',toolbar:'undo redo footnote code',extended_valid_elements:'sup[class|data-footnote-id|data-footnote-content|data-footnote-number|data-footnote-persisted],span[hidden|data-footnote-deleted-id|data-footnote-orphan-id|data-footnote-content|data-footnote-persisted]',setup:ed=>registerFootnotes(ed,root,()=>{})});
+const ed=editors[0];
+ed.setContent('<p>Awal<sup data-footnote-id="abc" data-footnote-content="Sumber" data-footnote-persisted="true">9</sup></p>');
+check('Nomor mengikuti posisi',ed.getBody().querySelector('sup').textContent==='1');
+ed.getBody().querySelector('sup').click();
+check('Klik nomor membuka popover',!!root.querySelector('[role="dialog"] textarea'));
+let input=root.querySelector('[role="dialog"] textarea');input.value='<em>Baru</em> <a href="https://example.test">Sumber</a>';
+[...root.querySelectorAll('[role="dialog"] button')].find(b=>b.textContent==='Simpan').click();
+check('Popover mengubah isi marker',ed.getBody().querySelector('sup').getAttribute('data-footnote-content').includes('<em>Baru</em>'));
+root.querySelector('section li button').click();
+check('Daftar bernomor membuka catatan',!!root.querySelector('[role="dialog"]'));
+const nativeConfirm=window.confirm;window.confirm=()=>true;
+[...root.querySelectorAll('[role="dialog"] button')].find(b=>b.textContent==='Hapus').click();window.confirm=nativeConfirm;
+check('Hapus eksplisit mempertahankan tombstone di HTML',!ed.getBody().querySelector('sup')&&ed.getContent().includes('data-footnote-deleted-id'));
+ed.undoManager.undo();
+check('Undo memulihkan pasangan catatan',!!ed.getBody().querySelector('sup')&&!ed.getContent().includes('data-footnote-deleted-id'));
+ed.undoManager.redo();
+check('Redo mengulang penghapusan eksplisit',!ed.getBody().querySelector('sup')&&ed.getContent().includes('data-footnote-deleted-id'));
+ed.setContent(converted);
+check('Word dimuat TinyMCE tanpa kehilangan isi',ed.getContent().includes('data-footnote-content'));
+window.testEditor=ed;

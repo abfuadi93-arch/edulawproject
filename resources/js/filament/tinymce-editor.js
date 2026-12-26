@@ -1,3 +1,5 @@
+import { registerFootnotes, convertWordFootnotes } from './footnotes.js'
+
 const activeContentElements = 'script, iframe, object, embed, form, input, button, textarea, select, option, meta, link, style'
 
 const loadTinyMce = (scriptUrl) => {
@@ -19,17 +21,6 @@ const loadTinyMce = (scriptUrl) => {
     })
 
     return window.edulawTinyMcePromise
-}
-
-const createUuid = () => {
-    if (window.crypto?.randomUUID) return window.crypto.randomUUID()
-
-    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (character) => {
-        const random = Math.floor(Math.random() * 16)
-        const value = character === 'x' ? random : (random & 0x3) | 0x8
-
-        return value.toString(16)
-    })
 }
 
 const cleanPastedHtml = (html) => {
@@ -83,57 +74,6 @@ const cleanPastedHtml = (html) => {
     document.body.querySelectorAll('o\\:p').forEach((element) => element.remove())
 
     return document.body.innerHTML
-}
-
-const registerFootnoteButton = (editor) => {
-    const renumber = () => {
-        editor.dom.select('sup[data-footnote-id]').forEach((marker, index) => {
-            const number = index + 1
-            editor.dom.setAttrib(marker, 'data-footnote-number', String(number))
-            marker.textContent = String(number)
-        })
-    }
-
-    editor.ui.registry.addButton('footnote', {
-        text: 'Footnote',
-        tooltip: 'Tambahkan catatan kaki',
-        onAction: () => {
-            editor.windowManager.open({
-                title: 'Tambahkan Catatan Kaki',
-                body: {
-                    type: 'panel',
-                    items: [
-                        {
-                            type: 'textarea',
-                            name: 'content',
-                            label: 'Isi catatan kaki',
-                        },
-                    ],
-                },
-                buttons: [
-                    { type: 'cancel', text: 'Batal' },
-                    { type: 'submit', text: 'Tambahkan', buttonType: 'primary' },
-                ],
-                initialData: { content: '' },
-                onSubmit: (dialog) => {
-                    const content = dialog.getData().content.trim()
-
-                    if (!content) return
-
-                    const number = editor.dom.select('sup[data-footnote-id]').length + 1
-                    const encodedContent = editor.dom.encode(content)
-
-                    editor.insertContent(
-                        `<sup class="edulaw-footnote-ref" data-footnote-id="${createUuid()}" data-footnote-number="${number}" data-footnote-content="${encodedContent}">${number}</sup>&nbsp;`,
-                    )
-                    renumber()
-                    dialog.close()
-                },
-            })
-        },
-    })
-
-    editor.on('SetContent', renumber)
 }
 
 export default function tinyMceEditorFormComponent({
@@ -232,10 +172,16 @@ export default function tinyMceEditorFormComponent({
                     images_upload_handler: (blobInfo, progress) =>
                         uploadFileAttachmentUsing(blobInfo.blob(), progress),
                     setup: (editor) => {
-                        registerFootnoteButton(editor)
+                        registerFootnotes(editor, this.$root, () => this.syncState())
 
                         editor.on('PastePreProcess', (event) => {
-                            event.content = cleanPastedHtml(event.content)
+                            try {
+                                event.content = cleanPastedHtml(convertWordFootnotes(event.content))
+                            } catch (error) {
+                                event.preventDefault()
+                                event.content = ''
+                                editor.notificationManager.open({ text: error.message, type: 'error', timeout: 0 })
+                            }
                         })
                         editor.on('input change undo redo PastePostProcess', syncState)
                         editor.on('blur', () => this.syncState())

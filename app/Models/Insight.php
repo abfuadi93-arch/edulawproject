@@ -11,9 +11,19 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Validation\ValidationException;
 
 class Insight extends Model
 {
+    protected static function booted(): void
+    {
+        static::updating(function (Insight $record): void {
+            if ($record->isDirty('slug') && ($record->getRawOriginal('published_at') || $record->getRawOriginal('status') === 'published')) {
+                throw ValidationException::withMessages(['data.slug' => 'Slug artikel yang sudah terbit tidak dapat diubah.']);
+            }
+        });
+    }
+
     public function needsRevision(): bool
     {
         return $this->status->canonical() === InsightStatus::Draft

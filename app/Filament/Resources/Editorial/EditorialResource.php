@@ -15,7 +15,6 @@ use Filament\Actions\Action;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Placeholder;
-use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -31,7 +30,6 @@ use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\HtmlString;
-use Illuminate\Support\Str;
 use Throwable;
 
 class EditorialResource extends Resource
@@ -165,27 +163,6 @@ class EditorialResource extends Resource
                                 ->fileAttachmentsVisibility('public')
                                 ->fileAttachmentsAcceptedFileTypes(['image/jpeg', 'image/png', 'image/webp', 'image/gif'])
                                 ->fileAttachmentsMaxSize(4096)
-                                ->columnSpanFull(),
-                            Repeater::make('footnotes')
-                                ->label('Sumber & Rujukan')
-                                ->helperText('Cantumkan peraturan, putusan, jurnal, buku, atau URL resmi yang benar-benar digunakan. Tambahkan melalui tombol Catatan Kaki pada toolbar.')
-                                ->relationship('footnotes')
-                                ->defaultItems(0)
-                                ->schema([
-                                    Textarea::make('content')
-                                        ->label('Rujukan')
-                                        ->rows(4)
-                                        ->required()
-                                        ->maxLength(10000)
-                                        ->columnSpanFull(),
-                                ])
-                                ->itemLabel(fn (array $state): string => Str::limit((string) ($state['content'] ?? 'Catatan kaki'), 80))
-                                ->itemNumbers()
-                                ->addable(false)
-                                ->deletable()
-                                ->reorderable(false)
-                                ->orderColumn('sort_order')
-                                ->collapsible()
                                 ->columnSpanFull(),
                         ])
                         ->extraAttributes(['class' => 'edulaw-editorial-body-section'])

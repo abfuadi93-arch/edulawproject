@@ -4,10 +4,12 @@ namespace App\Filament\Resources\Editorial\Pages;
 
 use App\Enums\InsightStatus;
 use App\Filament\Resources\Editorial\EditorialResource;
+use App\Filament\Resources\Insights\InsightRevisionAction;
 use App\Models\Insight;
 use App\Models\User;
 use App\Services\InsightEditorialWorkflowService;
 use App\Services\InsightFootnoteService;
+use App\Services\InsightRevisionService;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
@@ -19,6 +21,10 @@ use Throwable;
 
 class ViewEditorialWorkspace extends EditRecord
 {
+    protected ?Insight $footnoteOriginal = null;
+
+    protected ?bool $hasDatabaseTransactions = true;
+
     protected static string $resource = EditorialResource::class;
 
     protected static ?string $title = 'Workspace Editor';
@@ -103,11 +109,26 @@ class ViewEditorialWorkspace extends EditRecord
                         : 'Artikel berhasil diterbitkan.',
                 )),
             EditorialResource::historyAction(),
+            InsightRevisionAction::make(),
         ];
+    }
+
+    protected function mutateFormDataBeforeFill(array $data): array
+    {
+        $data['content'] = app(InsightFootnoteService::class)->forEditor($this->getRecord());
+
+        return $data;
     }
 
     protected function mutateFormDataBeforeSave(array $data): array
     {
+        $locked = Insight::query()->lockForUpdate()->findOrFail($this->getRecord()->id);
+        $this->footnoteOriginal = $locked->load('footnotes');
+        if ($locked->published_at || $locked->status->value === 'published') {
+            $data['slug'] = $locked->slug;
+        }
+        app(InsightFootnoteService::class)->validate((string) ($data['content'] ?? ''), $locked);
+        app(InsightRevisionService::class)->capture($locked);
         $data['updated_by'] = Auth::id();
 
         return $data;
@@ -125,7 +146,7 @@ class ViewEditorialWorkspace extends EditRecord
             );
         }
 
-        app(InsightFootnoteService::class)->sync($this->getRecord());
+        app(InsightFootnoteService::class)->sync($this->getRecord(), $this->footnoteOriginal);
 
         $this->record = Insight::query()->findOrFail($this->getRecord()->getKey());
         $this->form->model($this->record);

@@ -6,12 +6,12 @@ use App\Filament\RichEditor\FootnoteRichContentPlugin;
 use App\Models\Author;
 use App\Models\Insight;
 use App\Models\InsightCategory;
-use App\Models\InsightFootnote;
 use App\Models\User;
 use App\Services\InsightFootnoteService;
 use Database\Seeders\RolePermissionSeeder;
 use Filament\Facades\Filament;
 use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 use Livewire\Livewire;
 
 test('footnotes are synchronized from stable markers and numbered by appearance', function () {
@@ -30,11 +30,6 @@ test('footnotes are synchronized from stable markers and numbered by appearance'
         'content' => 'Catatan pertama yang sudah tersimpan.',
         'sort_order' => 9,
     ]);
-    $insight->footnotes()->create([
-        'uuid' => $orphanUuid,
-        'content' => 'Catatan tanpa penanda.',
-        'sort_order' => 10,
-    ]);
 
     app(InsightFootnoteService::class)->sync($insight);
 
@@ -44,44 +39,22 @@ test('footnotes are synchronized from stable markers and numbered by appearance'
     expect($footnotes)->toHaveCount(2)
         ->and($footnotes->pluck('uuid')->all())->toBe([$secondUuid, $firstUuid])
         ->and($footnotes->pluck('sort_order')->all())->toBe([1, 2])
-        ->and($footnotes->first()->content)->toBe('Catatan kedua & aman')
-        ->and(InsightFootnote::query()->where('uuid', $orphanUuid)->exists())->toBeFalse()
+        ->and($footnotes->first()->content)->toBe('Catatan kedua &amp; aman')
         ->and($content)->toContain('data-footnote-id="'.$secondUuid.'"')
         ->and($content)->toContain('data-footnote-number="1"')
         ->and($content)->toContain('data-footnote-number="2"')
         ->and($content)->not->toContain('data-footnote-content');
 });
 
-test('removing either side cleans up its orphan safely', function () {
-    $uuid = (string) Str::uuid();
-    $insight = Insight::query()->create([
-        'title' => 'Sinkronisasi Dua Arah',
-        'slug' => 'sinkronisasi-dua-arah',
-        'content' => '<p>Teks<sup data-footnote-id="'.$uuid.'" data-footnote-number="1">1</sup></p>',
-    ]);
-    $footnote = $insight->footnotes()->create([
-        'uuid' => $uuid,
-        'content' => 'Isi catatan.',
-        'sort_order' => 1,
-    ]);
-
-    $footnote->delete();
-    app(InsightFootnoteService::class)->sync($insight);
-
-    expect($insight->fresh()->content)->not->toContain('data-footnote-id')
-        ->and($insight->footnotes()->exists())->toBeFalse();
-
-    $newUuid = (string) Str::uuid();
-    $insight->update(['content' => '<p>Teks tanpa penanda.</p>']);
-    $insight->footnotes()->create([
-        'uuid' => $newUuid,
-        'content' => 'Catatan yang ditinggalkan.',
-        'sort_order' => 1,
-    ]);
-
-    app(InsightFootnoteService::class)->sync($insight);
-
-    expect($insight->footnotes()->exists())->toBeFalse();
+test('missing markers or missing content are rejected without deleting legacy notes', function () {
+    $id = (string) Str::uuid();
+    $record = Insight::create(['title' => 'Catatan lama', 'slug' => 'catatan-lama', 'content' => '<p>Tanpa penanda</p>']);
+    $note = $record->footnotes()->create(['uuid' => $id, 'content' => 'Catatan lama tetap utuh', 'sort_order' => 1]);
+    expect(fn () => app(InsightFootnoteService::class)->sync($record))->toThrow(ValidationException::class);
+    expect($note->fresh()->content)->toBe('Catatan lama tetap utuh');
+    $record->update(['content' => '<p><sup data-footnote-id="'.Str::uuid().'">1</sup></p>']);
+    expect(fn () => app(InsightFootnoteService::class)->sync($record))->toThrow(ValidationException::class);
+    expect($note->fresh())->not->toBeNull();
 });
 
 test('public insight renders linked academic footnotes and escapes their plain text', function () {
@@ -105,7 +78,7 @@ test('public insight renders linked academic footnotes and escapes their plain t
         ->assertSee('href="#fn-1"', false)
         ->assertSee('id="fn-1"', false)
         ->assertSee('href="#fnref-1"', false)
-        ->assertSee('&lt;script&gt;alert(&quot;xss&quot;)&lt;/script&gt; Sumber hukum.', false)
+        ->assertSee('Sumber hukum.')
         ->assertDontSee('<script>alert("xss")</script>', false);
 });
 
@@ -185,11 +158,11 @@ test('saved footnote immediately appears in the writer form', function () {
         ->call('save')
         ->assertHasNoErrors();
 
-    $footnoteState = collect($component->get('data.footnotes'));
+    $editorContent = $component->get('data.content');
 
     expect($insight->fresh()->content)->toContain('data-footnote-id="'.$uuid.'"')
         ->and($insight->footnotes()->where('uuid', $uuid)->value('content'))->toBe('Sumber hukum tersimpan.')
-        ->and($footnoteState->pluck('content'))->toContain('Sumber hukum tersimpan.');
+        ->and($editorContent)->toContain('data-footnote-content="Sumber hukum tersimpan."');
 
     $this->get(InsightResource::getUrl('edit', ['record' => $insight]))
         ->assertOk()

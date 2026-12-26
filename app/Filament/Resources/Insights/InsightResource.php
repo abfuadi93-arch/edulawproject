@@ -96,7 +96,10 @@ class InsightResource extends Resource
                                     ->required()
                                     ->maxLength(255)
                                     ->live(onBlur: true)
-                                    ->afterStateUpdated(function ($get, $set, ?string $old, ?string $state): void {
+                                    ->afterStateUpdated(function ($get, $set, ?string $old, ?string $state, ?Insight $record): void {
+                                        if ($record?->published_at || $record?->status?->canonical() === InsightStatus::Published) {
+                                            return;
+                                        }
                                         $currentSlug = (string) ($get('slug') ?? '');
 
                                         if (filled($currentSlug) && $currentSlug !== Str::slug((string) $old)) {
@@ -147,35 +150,13 @@ class InsightResource extends Resource
                                         };
                                     })
                                     ->columnSpanFull(),
-                                Repeater::make('footnotes')
-                                    ->label('Sumber & Rujukan')
-                                    ->helperText('Cantumkan peraturan, putusan, jurnal, buku, atau URL resmi yang benar-benar digunakan. Catatan baru dibuat melalui tombol Catatan Kaki pada toolbar.')
-                                    ->relationship('footnotes')
-                                    ->defaultItems(0)
-                                    ->schema([
-                                        Textarea::make('content')
-                                            ->label('Rujukan')
-                                            ->rows(4)
-                                            ->required()
-                                            ->maxLength(10000)
-                                            ->columnSpanFull(),
-                                    ])
-                                    ->itemLabel(fn (array $state): string => Str::limit((string) ($state['content'] ?? 'Catatan kaki'), 80))
-                                    ->itemNumbers()
-                                    ->addable(false)
-                                    ->deletable()
-                                    ->reorderable(false)
-                                    ->orderColumn('sort_order')
-                                    ->collapsible()
-                                    ->collapsed()
-                                    ->columnSpanFull(),
                             ]),
                         Section::make('Metadata')
                             ->description('Ringkasan, topik, alamat artikel, dan metadata pencarian.')
                             ->schema([
                                 Textarea::make('excerpt')->label('Excerpt')->rows(4)->maxLength(500)->columnSpanFull(),
                                 Select::make('tags')->label('Tag')->relationship('tags', 'name')->multiple()->searchable()->preload()->columnSpanFull(),
-                                TextInput::make('slug')->label('Slug')->required()->unique(ignoreRecord: true)->maxLength(255)->columnSpanFull(),
+                                TextInput::make('slug')->label('Slug')->disabled(fn (?Insight $record): bool => (bool) ($record?->published_at || $record?->status?->canonical() === InsightStatus::Published))->required()->unique(ignoreRecord: true)->maxLength(255)->columnSpanFull(),
                                 TextInput::make('seo_title')->label('SEO Title')->maxLength(300)->columnSpanFull(),
                                 Textarea::make('seo_description')->label('SEO Description')->rows(3)->maxLength(180)->columnSpanFull(),
                                 FileUpload::make('og_image')

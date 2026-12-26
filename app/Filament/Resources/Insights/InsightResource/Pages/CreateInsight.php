@@ -9,6 +9,8 @@ use App\Services\InsightFootnoteService;
 
 class CreateInsight extends CreateRecordAndReturn
 {
+    protected ?bool $hasDatabaseTransactions = true;
+
     protected static string $resource = InsightResource::class;
 
     protected function mutateFormDataBeforeCreate(array $data): array
@@ -20,6 +22,7 @@ class CreateInsight extends CreateRecordAndReturn
         $data['status'] = 'draft';
         $data = InsightResource::prepareFormDataForPersistence($data);
 
+        app(InsightFootnoteService::class)->validate((string) ($data['content'] ?? ''));
         $data['published_at'] = null;
         $data['reviewed_by'] = null;
         $data['reviewed_at'] = null;

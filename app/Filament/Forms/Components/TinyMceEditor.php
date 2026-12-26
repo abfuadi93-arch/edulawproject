@@ -64,6 +64,7 @@ class TinyMceEditor extends Field implements CanBeLengthConstrainedContract
                 'a { color: #3b82f6; text-decoration: underline; }',
                 '.edulaw-footnote-ref { color: #3b82f6; font-weight: 700; }',
             ]),
+            'extended_valid_elements' => 'sup[class|data-footnote-id|data-footnote-number|data-footnote-content|data-footnote-persisted],span[hidden|data-footnote-deleted-id|data-footnote-orphan-id|data-footnote-content|data-footnote-persisted]',
             'contextmenu' => 'link image table',
             'convert_unsafe_embeds' => true,
             'image_advtab' => true,

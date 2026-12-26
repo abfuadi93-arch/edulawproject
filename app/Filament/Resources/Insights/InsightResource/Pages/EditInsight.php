@@ -3,10 +3,12 @@
 namespace App\Filament\Resources\Insights\InsightResource\Pages;
 
 use App\Filament\Resources\Insights\InsightResource;
+use App\Filament\Resources\Insights\InsightRevisionAction;
 use App\Filament\Resources\Pages\EditRecordAndReturn;
 use App\Models\Insight;
 use App\Services\InsightEditorialWorkflowService;
 use App\Services\InsightFootnoteService;
+use App\Services\InsightRevisionService;
 use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
 use Filament\Actions\DeleteAction;
@@ -19,6 +21,10 @@ use Throwable;
 
 class EditInsight extends EditRecordAndReturn
 {
+    protected ?Insight $footnoteOriginal = null;
+
+    protected ?bool $hasDatabaseTransactions = true;
+
     protected static string $resource = InsightResource::class;
 
     public function getHeading(): string
@@ -93,6 +99,8 @@ class EditInsight extends EditRecordAndReturn
                     }
                 }),
 
+            InsightRevisionAction::make(),
+
             Action::make('preview')
                 ->label('Pratinjau')
                 ->icon('heroicon-o-eye')
@@ -114,6 +122,7 @@ class EditInsight extends EditRecordAndReturn
 
     protected function mutateFormDataBeforeFill(array $data): array
     {
+        $data['content'] = app(InsightFootnoteService::class)->forEditor($this->getRecord());
         $data['status'] = InsightResource::normalizeStatusForDisplay($data['status'] ?? null);
 
         return $data;
@@ -125,14 +134,21 @@ class EditInsight extends EditRecordAndReturn
 
         $data['updated_by'] = $user?->id;
         $data['status'] = $this->record->status->value;
+        $locked = Insight::query()->lockForUpdate()->findOrFail($this->record->id);
+        $this->footnoteOriginal = $locked->load('footnotes');
+        if ($locked->published_at || $locked->status->value === 'published') {
+            $data['slug'] = $locked->slug;
+        }
         $data = InsightResource::prepareFormDataForPersistence($data);
+        app(InsightFootnoteService::class)->validate((string) ($data['content'] ?? ''), $locked);
+        app(InsightRevisionService::class)->capture($locked);
 
         return $data;
     }
 
     protected function afterSave(): void
     {
-        app(InsightFootnoteService::class)->sync($this->getRecord());
+        app(InsightFootnoteService::class)->sync($this->getRecord(), $this->footnoteOriginal);
 
         $this->record = Insight::query()->findOrFail($this->getRecord()->getKey());
         $this->form->model($this->record);
