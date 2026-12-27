@@ -235,7 +235,7 @@
                                 </h3>
 
                                 <p class="mt-1  text-[13px] leading-5 text-slate-600">
-                                    {{ $opportunity->excerpt }}
+                                    {{ $opportunity->card_summary }}
                                 </p>
 
                                 <div class="mt-3 flex items-end justify-between gap-4 border-t border-brand-ink/10 pt-3">

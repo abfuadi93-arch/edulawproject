@@ -94,7 +94,7 @@ class SearchController extends Controller
                 ->map(fn (Opportunity $item) => [
                     'type' => 'Peluang',
                     'title' => $item->title,
-                    'excerpt' => $item->excerpt,
+                    'excerpt' => $item->card_summary,
                     'date' => optional($item->deadline)->translatedFormat('d M Y'),
                     'url' => $item->application_link,
                     'meta' => ucfirst(str_replace('_', ' ', (string) $item->type)),

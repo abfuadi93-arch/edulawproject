@@ -1,8 +1,7 @@
 @props(['opportunity', 'view' => 'grid'])
 
 @php
-    $summary = $opportunity->excerpt
-        ?: (strip_tags($opportunity->description ?? ''));
+    $summary = $opportunity->card_summary;
     $isOpen = $opportunity->is_open_for_applications;
     $officialUrl = $opportunity->external_url;
     $detailUrl = route('opportunities.show', $opportunity->slug);

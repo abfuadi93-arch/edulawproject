@@ -8,6 +8,7 @@ use App\Models\InsightCategory;
 use App\Models\LegalField;
 use App\Models\PageVisit;
 use App\Models\Tag;
+use App\Services\RelatedInsights;
 use App\Support\InsightAdsEligibility;
 use App\Support\PublicContentQuality;
 use Carbon\CarbonInterface;
@@ -240,47 +241,19 @@ class InsightController extends Controller
         ]);
     }
 
-    public function show(Request $request, string $slug): View|RedirectResponse
+    public function show(Request $request, RelatedInsights $relatedInsightFinder, string $slug): View|RedirectResponse
     {
         if (array_key_exists($slug, self::LEGACY_SLUG_REDIRECTS)) {
             return redirect()->route('insights.show', ['slug' => self::LEGACY_SLUG_REDIRECTS[$slug]], 301);
         }
 
         $insight = Insight::query()
-            ->with(['categoryRelation', 'authors.user', 'tags', 'creator', 'reviewer', 'assignedEditor', 'footnotes'])
+            ->with(['categoryRelation', 'authors.user', 'tags', 'legalFields', 'creator', 'reviewer', 'assignedEditor', 'footnotes'])
             ->published()
             ->where('slug', $slug)
             ->firstOrFail();
 
-        $relatedInsights = Insight::query()
-            ->with(['categoryRelation', 'authors.user'])
-            ->published()
-            ->whereKeyNot($insight->id)
-            ->when($insight->insight_category_id, fn ($query) => $query->where('insight_category_id', $insight->insight_category_id))
-            ->latest('published_at')
-            ->take(3)
-            ->get();
-
-        if ($relatedInsights->count() < 3) {
-            $excludedIds = $relatedInsights
-                ->pluck('id')
-                ->push($insight->id)
-                ->filter()
-                ->all();
-
-            $fallbackInsights = Insight::query()
-                ->with(['categoryRelation', 'authors.user'])
-                ->published()
-                ->whereNotIn('id', $excludedIds)
-                ->latest('published_at')
-                ->take(3 - $relatedInsights->count())
-                ->get();
-
-            $relatedInsights = $relatedInsights
-                ->concat($fallbackInsights)
-                ->take(3)
-                ->values();
-        }
+        $relatedInsights = $relatedInsightFinder->for($insight);
 
         $categorySlug = $insight->categoryRelation?->slug;
         $categoryPageSlug = $categorySlug ? $this->categoryPageSlug($categorySlug) : null;

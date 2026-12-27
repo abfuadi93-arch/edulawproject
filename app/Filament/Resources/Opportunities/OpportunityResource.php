@@ -110,7 +110,7 @@ class OpportunityResource extends Resource
                                             ->label('Ringkasan')
                                             ->rows(3)
                                             ->maxLength(500)
-                                            ->helperText('Opsional. Tulis 1–2 kalimat untuk ringkasan pada kartu peluang.')
+                                            ->helperText('Opsional. Maksimal 500 karakter. Tampil utuh di halaman detail; kartu menampilkan bagian awalnya.')
                                             ->columnSpanFull(),
                                     ]),
 
@@ -356,7 +356,7 @@ class OpportunityResource extends Resource
             ? trim((string) $data['second_link_url'])
             : null;
         $data['excerpt'] = filled($data['excerpt'] ?? null)
-            ? static::excerptFromDescription((string) $data['excerpt'])
+            ? static::plainText((string) $data['excerpt'])
             : static::excerptFromDescription($data['description'] ?? null);
 
         $posterState = array_key_exists('additional_posters', $data)
@@ -389,9 +389,14 @@ class OpportunityResource extends Resource
         return $data;
     }
 
+    private static function plainText(?string $html): string
+    {
+        return trim(preg_replace('/\s+/', ' ', html_entity_decode(strip_tags((string) $html), ENT_QUOTES, 'UTF-8')) ?? '');
+    }
+
     public static function excerptFromDescription(?string $html, int $limit = 220): ?string
     {
-        $text = trim(preg_replace('/\s+/', ' ', html_entity_decode(strip_tags((string) $html), ENT_QUOTES, 'UTF-8')) ?? '');
+        $text = static::plainText($html);
 
         if ($text === '') {
             return null;

@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\ArticleFormat;
+use App\Enums\ArticleType;
 use App\Enums\InsightStatus;
 use App\Models\Concerns\TracksContentRevision;
 use Illuminate\Database\Eloquent\Builder;
@@ -55,6 +56,7 @@ class Insight extends Model
         'published_at',
         'archived_at',
         'reading_time',
+        'article_type',
         'article_format',
         'key_points',
         'featured',
@@ -80,6 +82,7 @@ class Insight extends Model
         'featured' => 'boolean',
         'editor_pick' => 'boolean',
         'status' => InsightStatus::class,
+        'article_type' => ArticleType::class,
         'article_format' => ArticleFormat::class,
         'key_points' => 'array',
         'published_at' => 'datetime',

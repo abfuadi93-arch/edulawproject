@@ -26,7 +26,7 @@ it('lists only active fields that have published articles and filters the archiv
     legalInsight('draf-pidana', 'draft')->legalFields()->attach($ids['pidana']);
     legalInsight('tanpa-bidang');
 
-    $this->get(route('home'))->assertViewHas('homeTopics', fn ($topics): bool => $topics->pluck('count', 'name')->all() === ['Pemilu' => 1, 'Data & Teknologi' => 1]);
+    $this->get(route('home'))->assertViewHas('homeTopics', fn ($topics): bool => $topics->pluck('count', 'name')->all() === ['Pemilu' => 1, 'Teknologi dan Data' => 1]);
     $this->get(route('insights.index', ['bidang' => 'pemilu']))
         ->assertOk()
         ->assertSee('Bidang: Pemilu')
@@ -38,7 +38,7 @@ it('applies only approved CSV rows and only with the write option', function () 
     $approved = legalInsight('disetujui');
     $pending = legalInsight('belum-disetujui');
     $path = tempnam(sys_get_temp_dir(), 'bidang');
-    file_put_contents($path, "\u{FEFF}id,slug,judul,usulan_bidang,disetujui\n1,disetujui,\"A, B\",Pemilu; Data & Teknologi,ya\n2,belum-disetujui,C,Pidana,\n");
+    file_put_contents($path, "\u{FEFF}id,slug,judul,usulan_bidang,disetujui\n1,disetujui,\"A, B\",Pemilu; Teknologi dan Data,ya\n2,belum-disetujui,C,Pidana,\n");
 
     $this->artisan('edulaw:apply-legal-fields', ['csv' => $path])->assertSuccessful();
     expect($approved->legalFields()->count())->toBe(0);
@@ -53,5 +53,5 @@ it('shows the legal field admin list', function () {
     $user->assignRole(Role::findOrCreate('super_admin', 'web'));
     $this->actingAs($user);
 
-    Livewire::test(ListLegalFields::class)->assertOk()->assertSee('Data & Teknologi');
+    Livewire::test(ListLegalFields::class)->assertOk()->assertSee('Teknologi dan Data');
 });

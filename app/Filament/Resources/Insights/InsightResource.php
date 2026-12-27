@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Insights;
 
 use App\Enums\ArticleFormat;
+use App\Enums\ArticleType;
 use App\Enums\InsightStatus;
 use App\Filament\Forms\Components\TinyMceEditor;
 use App\Filament\Resources\Editorial\EditorialResource;
@@ -126,8 +127,12 @@ class InsightResource extends Resource
                                         ->relationship('legalFields', 'name', fn (Builder $query): Builder => $query->orderBy('sort_order'))
                                         ->helperText('Boleh lebih dari satu.')
                                         ->multiple()
-                                        ->preload()
-                                        ->columnSpanFull(),
+                                        ->preload(),
+                                    Select::make('article_type')
+                                        ->label('Jenis Tulisan')
+                                        ->options(ArticleType::options())
+                                        ->placeholder('Belum ditentukan')
+                                        ->helperText('Pembaruan Regulasi hanya untuk aturan yang sudah ditetapkan. Pembahasan RUU masuk Analisis.'),
                                 ])->columnSpanFull(),
                                 TinyMceEditor::make('content')
                                     ->label('Isi Artikel')

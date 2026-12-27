@@ -2,6 +2,7 @@
 
 use App\Filament\Resources\Opportunities\OpportunityResource;
 use App\Filament\Resources\Opportunities\Pages\CreateOpportunity;
+use App\Models\Opportunity;
 use App\Models\User;
 use Filament\Facades\Filament;
 use Livewire\Livewire;
@@ -200,4 +201,17 @@ test('saving an opportunity and creating another resets the form', function () {
         'additional_link_url' => 'mailto:contact@juristresia.com',
         'second_link_url' => 'mailto:contact@juristresia.com?subject=Lamaran',
     ]);
+});
+
+test('opportunity summary is kept in full and only shortened on cards', function () {
+    $text = trim(str_repeat('BCA membuka program bagi lulusan hukum. ', 12));
+    $data = OpportunityResource::prepareFormDataForPersistence(['title' => 'Legal Officer', 'excerpt' => $text, 'status' => 'open', 'type' => 'career']);
+    $opportunity = Opportunity::query()->create([...$data, 'application_link' => 'https://example.test/info']);
+
+    expect($opportunity->excerpt)->toBe($text)
+        ->and(mb_strlen($opportunity->card_summary))->toBeLessThanOrEqual(220)
+        ->and($opportunity->card_summary)->toEndWith('...');
+
+    $this->get(route('opportunities.show', $opportunity->slug))->assertOk()->assertSee($text);
+    $this->get(route('opportunities.index'))->assertOk()->assertSee($opportunity->card_summary)->assertDontSee($text);
 });

@@ -87,6 +87,14 @@ class Opportunity extends Model
         });
     }
 
+    /** Ringkasan pendek untuk kartu dan daftar; teks utuhnya ada di halaman detail. */
+    public function getCardSummaryAttribute(): ?string
+    {
+        $text = Str::squish(html_entity_decode(strip_tags((string) ($this->excerpt ?: $this->description)), ENT_QUOTES, 'UTF-8'));
+
+        return $text === '' ? null : Str::limit($text, 217, '...', preserveWords: true);
+    }
+
     public function getPosterUrlAttribute(): ?string
     {
         $primaryPoster = $this->poster_paths[0] ?? null;

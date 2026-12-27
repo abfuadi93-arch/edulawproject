@@ -1,0 +1,1163 @@
+[
+  {
+    "url": "https://edulawproject.id/",
+    "status": "200",
+    "ads": 0,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": null,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/search",
+    "status": "200",
+    "ads": 0,
+    "account": "ca-pub-7017591389930348",
+    "robots": "noindex,follow",
+    "words": null,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/search?q=hukum",
+    "status": "200",
+    "ads": 0,
+    "account": "ca-pub-7017591389930348",
+    "robots": "noindex,follow",
+    "words": null,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/halaman-uji-adsense-tidak-ada",
+    "status": "404",
+    "ads": 0,
+    "account": "ca-pub-7017591389930348",
+    "robots": "noindex,nofollow",
+    "words": null,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight",
+    "status": "200",
+    "ads": 0,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": null,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/kategori/legal-101",
+    "status": "200",
+    "ads": 0,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": null,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/multimedia",
+    "status": "200",
+    "ads": 0,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": null,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/program",
+    "status": "200",
+    "ads": 0,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": null,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/riset-publikasi",
+    "status": "200",
+    "ads": 0,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": null,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/tentang",
+    "status": "200",
+    "ads": 0,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": null,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/kontak",
+    "status": "200",
+    "ads": 0,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": null,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/kolaborasi",
+    "status": "200",
+    "ads": 0,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": null,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/kebijakan-privasi",
+    "status": "200",
+    "ads": 0,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": null,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/ads.txt",
+    "status": "200",
+    "ads": 0,
+    "account": null,
+    "robots": null,
+    "words": null,
+    "googleAds": false,
+    "consentBeforeAd": false,
+    "adsTxt": "google.com, pub-7017591389930348, DIRECT, f08c47fec0942fa0"
+  },
+  {
+    "url": "https://edulawproject.id/program/diskusi-literasi-konstitusi-seri-12",
+    "status": "200",
+    "ads": 0,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": null,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/riset-publikasi/menakar-ulang-kedudukan-tap-mpr-dalam-konstelasi-peraturan-perudang-udangan-pasca-amandemen",
+    "status": "200",
+    "ads": 0,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": null,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/profil/abdul-basid-fuadi",
+    "status": "200",
+    "ads": 0,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": null,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/kelemahan-perlindungan-pihak-ketiga-dalam-penyitaan-denda-kuhp-baru",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 631,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/mengenal-pejabat-atau-petugas-pelindungan-data-pribadi-alias-data-protection-officer",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 1701,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/apa-siapa-dan-bagaimana-kewajiban-pengendali-data-pribadi",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 2008,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/mengurai-hak-serta-alasan-penamaan-subjek-data-pribadi",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 1937,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/pertanggungjawaban-hukum-manajemen-pt-danantara-investment-management-atas-rendahnya-laba-investasi",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 1374,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/right-of-reversion-dalam-ruu-hak-cipta-antara-kepastian-kontrak-dan-pelindungan-hak-ekonomi-pencipta",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 2321,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/memaknai-kata-hari-dalam-pasal-8-ayat-2-uud-nri-tahun-1945-hari-kalender-atau-hari-kerja",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 826,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/menakar-monopoli-bumn-ketenagalistrikan-terhadap-transisi-energi-nasional",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 1357,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/dekolonisasi-ilmu-hukum-menakar-ilmu-hukum-profetik-sebagai-paradigma-pembebasan",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 1158,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/perubahan-kualifikasi-hukum-aset-kripto-dan-konsekuensinya-terhadap-kebijakan-pajak-di-indonesia",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 679,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/gagasan-negara-hukum-dan-demokrasi",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 1993,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/apakah-perusahaan-yang-telah-dinyatakan-pailit-tetap-dapat-melanjutkan-usahanya-going-concern",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 709,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/memahami-kewenangan-rapat-umum-pemegang-saham-dalam-perseroan-terbatas",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 1272,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/mengenal-kpu-bawaslu-dan-dkpp-tiga-lembaga-dalam-penyelenggaraan-pemilu",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 1146,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/memahami-kewenangan-dewan-komisaris-dalam-perseroan-terbatas",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 846,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/dari-demokrasi-parlementer-hingga-pemilu-serentak-sudah-berapa-kali-indonesia-menyelenggarakan-pemilu",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 871,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/pengangkatan-26-anggota-wantimpres-yang-melampaui-batas-waktu",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 615,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/bagaimana-indonesia-membangun-kepercayaan-masyarakat-terhadap-perbankan-pascakrisis-moneter-1998",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 966,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/sejarah-dan-konsep-agreement-on-rules-of-origin-dalam-hukum-perdagangan-internasional",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 1350,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/kapan-merger-akuisisi-wajib-lapor-ke-komisi-pengawas-persaingan-usaha",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 1341,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/beda-konsep-afiliasi-dalam-hukum-persaingan-usaha-dengan-hukum-pasar-modal",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 1359,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/mk-tak-temukan-bukti-gibran-memiliki-ijazah-mengapa-tetap-tak-membatalkan-jabatannya",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 1029,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/pendekatan-per-se-illegal-dan-rule-of-reason-dalam-hukum-persaingan-usaha",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 1058,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/inkonstitusionalitas-presiden-memilih-calon-wakil-presiden-dalam-kekosongan-jabatan",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 1216,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/sekuritisasi-aset-menjadikan-aset-menjadi-efek",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 953,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/dpr-dari-masa-ke-masa-perjalanan-lembaga-perwakilan-dalam-dinamika-ketatanegaraan",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 1003,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/hakim-dalami-kedudukan-certificate-of-attendance-dalam-pendidikan-gibran",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 721,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/kpu-persoalan-syarat-pendidikan-dinilai-bukan-sengketa-hasil",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 751,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/sidang-pertama-phpu-presiden-pemohon-meminta-ruang-pembuktian",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 622,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/bisakah-presiden-kembali-dipilih-mpr-membaca-batas-perubahan-uud-nri-1945",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 871,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/pp-no-33-tahun-2026-dan-penguatan-rezim-pelindungan-data-pribadi-di-indonesia-dari-persetujuan-formal-menuju-tata-kelola-data-yang-akuntabel",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 1935,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/ai-dalam-kampanye-pemilu-indonesia-belajar-dari-korea-selatan",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 754,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/permohonan-diajukan-ke-mk-perkara-phpu-presiden-2024-diregistrasi",
+    "status": "200",
+    "ads": 0,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 491,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/restorative-justice-di-sektor-keuangan-antara-pemulihan-korban-dan-batas-kepentingan-publik",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 1339,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/tiga-fungsi-dpr-legislasi-anggaran-dan-pengawasan",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 963,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/memahami-kewenangan-direksi-dalam-perseroan-terbatas",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 1226,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/e-voting-dan-problem-kepercayaan-dari-trust-menuju-verifiability-dalam-desain-pemilu",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 1550,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/menanti-uu-perampasan-aset-belajar-dari-penerapan-non-conviction-based-asset-forfeiture",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 1254,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/constitutional-complaint-mekanisme-perlindungan-hak-yang-belum-dimiliki-indonesia",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 983,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/siapa-yang-berwenang-mengubah-konstitusi-mengenal-primary-dan-secondary-constituent-power",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 820,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/mengenal-apa-itu-perseroan-terbatas",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 1194,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/konstitusionalisme-membatasi-kekuasaan-menjaga-kebebasan",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 749,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/judicial-review-wujud-checks-and-balances-dalam-negara-hukum",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 933,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/setelah-bertahun-tahun-berstatus-hubungan-kemitraan-akankah-ruu-pelindungan-ketenagakerjaan-mengubah-nasib-pekerja-platform-digital",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 764,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/tatib-mpr-melampaui-uu-md3-menyoal-batas-kewenangan-membentuk-alat-kelengkapan",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 974,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/mengenal-apa-itu-pengesahan-perjanjian-internasional-dan-undang-undang-ratifikasi",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 586,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/kilas-singkat-seputar-administrative-penal-law",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 959,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/pemangkasan-dana-desa-untuk-kopdes-membaca-pergeseran-prioritas-pembangunan-desa",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 546,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/hak-prerogratif-presiden-seberapa-jauh-kekuasaan-itu-dapat-digunakan",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 659,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/bukan-sekadar-putusan-mengapa-yurisprudensi-penting-dalam-praktik-peradilan",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 798,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/asas-legalitas-membatasi-kekuasaan-negara-dalam-hukum-pidana",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 552,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/dissenting-dan-concurring-opinion-jejak-perbedaan-dalam-putusan-hakim",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 501,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/dari-pedoman-kabinet-merah-putih-menuju-ruu-lembaga-kepresidenan",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 974,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/konstitusi-membentuk-dan-membatasi-kekuasaan",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 502,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/memahami-hukum-dari-berbagai-sudut-pandang",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 535,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/dissenting-opinion-dalam-sistem-peradilan-di-indonesia",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 1125,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/putusan-mahkamah-konstitusi-mengubah-nasib-kuota-internet-yang-hangus",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 822,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/kenapa-direksi-bumn-butuh-payung-hukum-bernama-business-judgment-rule",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 693,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/permen-komdigi-92026-batasi-penggunaan-media-sosial-bagi-anak",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 660,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/negara-sebagai-aktor-utama-dalam-tata-kelola-ekspor-sda-strategis-membaca-pp-no-24-tahun-2026",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 863,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/menelusuri-perjalanan-kelembagaan-kpk-dalam-dua-dekade",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 685,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/sah-mahkamah-konstitusi-putuskan-program-mbg-tidak-lagi-dapat-menggunakan-anggaran-pendidikan-dalam-apbn",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 2055,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/ketika-media-sosial-menghakimi-di-mana-letak-asas-praduga-tak-bersalah",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 791,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/meneropong-masa-depan-ky-dalam-pengawasan-etik-hakim-konstitusi",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 732,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/polemik-pemberian-status-hubungan-kemitraan-terhadap-pekerja-platform-digital",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 839,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/ketika-aparat-penegak-hukum-diduga-korupsi-siapa-yang-berwenang",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 679,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/bolehkah-rumah-jaksa-dijaga-oleh-tni-menelaah-batas-kewenangan-perpres-nomor-66-tahun-2025",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 1212,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/norma-tanpa-sanksi-nestapa-kepastian-hukum-dalam-keterwakilan-perempuan-di-daerah-pemilihan",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 721,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/ketika-penyebaran-budaya-lgbtq-masuk-dokumen-pertahanan-negara-apa-yang-sebenarnya-diatur",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 545,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/fiksi-hukum-dalam-negara-modern-mengapa-semua-orang-dianggap-tahu-hukum",
+    "status": "200",
+    "ads": 0,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 469,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/ketika-viralitas-menjadi-jalan-pintas-menuju-keadilan",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 775,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/kekosongan-jabatan-direksi-pada-perseroan-siapa-yang-berwenang-menggantikannya",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 808,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/asas-utmost-good-faith-dalam-perjanjian-asuransi-apa-yang-berubah-setelah-putusan-mk-no-83puu-xxii2024",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 802,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/bisakah-kerugian-konstitusional-diukur",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 844,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/permenaker-baru-permenaker-72026-pangkas-ruang-alih-daya",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 605,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/diskursus-tap-mpr-hierarki-peraturan-perundang-undangan",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 646,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/ketika-tni-polri-turun-ke-sawah-menakar-ulang-batas-peran-tni-dan-polri-dalam-ketahanan-pangan",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 859,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/mengapa-presiden-dilarang-rangkap-jabatan-sebagai-ketua-umum-partai-politik",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 965,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/work-life-balance-di-era-hustle-culture-menakar-perlindungan-hukum-terhadap-hak-atas-kesehatan-mental",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 740,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/mengenal-apa-itu-tri-suci-waisak-dalam-ajaran-buddha",
+    "status": "200",
+    "ads": 0,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 478,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/berbekallah-makna-takwa-di-balik-haji-dan-kurban",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 653,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/pembakaran-buku-tidak-selalu-menggunakan-api",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 522,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/makna-spiritualitas-kenaikan-yesus-kristus",
+    "status": "200",
+    "ads": 0,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 412,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/problematika-pengakuan-hak-ulayat-suku-anak-dalam",
+    "status": "200",
+    "ads": 0,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 450,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/dialektika-asas-nebis-in-idem-dalam-hukum-acara-perdata",
+    "status": "200",
+    "ads": 0,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 394,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/hukum-di-era-validasi-digital-masih-relevan-atau-kalah-cepat-2",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 694,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/ujian-berat-reformasi-birokrasi-di-indonesia",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 536,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/menjaga-marwah-perguruan-tinggi-dari-kejahatan-seksual",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 612,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/dwaling-dwang-bedrog-saat-sepakat-ternyata-tidak-pernah-benar-benar-sepakat",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 898,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/judicial-pardon-di-antara-kepastian-proporsionalitas-dan-keadilan-substantif",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 999,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/ketika-kepastian-hukum-tidak-cukup-membaca-peringatan-radbruch-tentang-keadilan-dan-kemanfaatan",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 879,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/mpr-dpr-dan-dpd-tiga-wajah-perwakilan-dalam-demokrasi-konstitusional",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 1130,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/r-a-kartini-jejak-perempuan-pencerah-bangsa",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 579,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/where-law-ends-tyranny-begins",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 550,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/ruu-kuhap-pembaruan-yang-menguatkan-akuntabilitas-atau-memperluas-diskresi",
+    "status": "200",
+    "ads": 1,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": 1178,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/kelemahan-perlindungan-pihak-ketiga-dalam-penyitaan-denda-kuhp-baru?preview=1",
+    "status": "200",
+    "ads": 0,
+    "account": "ca-pub-7017591389930348",
+    "robots": "noindex,follow",
+    "words": 631,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/insight/kelemahan-perlindungan-pihak-ketiga-dalam-penyitaan-denda-kuhp-baru?page=2",
+    "status": "200",
+    "ads": 0,
+    "account": "ca-pub-7017591389930348",
+    "robots": "noindex,follow",
+    "words": 631,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/opportunities/legal-officer-program-bca-2026",
+    "status": "200",
+    "ads": 0,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": null,
+    "googleAds": true,
+    "consentBeforeAd": true
+  },
+  {
+    "url": "https://edulawproject.id/multimedia/diskusi-literasi-konstitusi-diksi-seri-16",
+    "status": "200",
+    "ads": 0,
+    "account": "ca-pub-7017591389930348",
+    "robots": "index,follow",
+    "words": null,
+    "googleAds": true,
+    "consentBeforeAd": true
+  }
+]

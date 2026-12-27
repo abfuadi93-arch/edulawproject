@@ -1,9 +1,7 @@
 @props(['opportunity'])
 
 @php
-    $summary = filled($opportunity->excerpt)
-        ? (Illuminate\Support\Str::squish(strip_tags($opportunity->excerpt)))
-        : null;
+    $summary = filled($opportunity->excerpt) ? $opportunity->card_summary : null;
     $officialUrl = $opportunity->external_url;
     $detailUrl = route('opportunities.show', $opportunity->slug);
     $optionalLinks = $opportunity->optional_links;

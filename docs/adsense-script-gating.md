@@ -31,3 +31,11 @@ Meta google-adsense-account tetap di layout publik. ads.txt serta partial Google
 3. Periksa HTML respons akhir untuk: satu artikel published/indexable >=500 kata, satu <500 kata, beranda, pencarian kosong dan berisi, URL 404, detail peluang dan multimedia. Hanya artikel yang memenuhi syarat boleh mengandung URL adsbygoogle.js; meta akun tetap ada pada layout publik.
 4. Ulangi pada artikel dengan parameter noindex dan halaman galat lain. Pastikan hanya satu skrip di artikel yang memenuhi syarat, client ID benar, dan blok consent muncul lebih dahulu.
 5. Pemeriksaan produksi serta purge CDN belum dikerjakan dan tidak diklaim berhasil. Perubahan ini tidak mengonfigurasi CMP atau mengubah keputusan pengunjung pada consent.
+
+## Verifikasi setelah pengelola melakukan deployment
+
+116 URL produksi diperiksa melalui HTTP GET: 89 halaman artikel memuat tepat satu skrip AdSense; enam artikel di bawah 500 kata tidak memuatnya. Tidak ditemukan ketidaksesuaian antara estimasi kata body HTML, meta robots, dan pemuatan skrip pada artikel yang diperiksa. Pencarian kosong/berisi, beranda, kanal, kategori, halaman 404, detail Peluang/Program/Publikasi/profil dan satu halaman tonton multimedia tidak memuat skrip. Dua varian artikel panjang dengan preview=1 dan page=2 menghasilkan noindex tanpa skrip.
+
+Meta akun tetap tersedia pada seluruh 115 respons HTML yang diperiksa; satu URL lainnya adalah ads.txt, merespons 200 dan berisi entri publisher yang sama. Tag Google Ads tetap ada; blok consent default mendahului skrip AdSense di seluruh 89 halaman yang mengaktifkannya.
+
+Bukti per URL: adsense-production-verification.json. Pemeriksaan ini memakai HTML yang dikirim server, bukan evaluasi perilaku CMP atau seluruh navigasi sesi browser. Tidak sengaja memicu 403/419/429/500/503 produksi, dan tidak mengakses login admin/draft. Purge cache CDN tidak dilakukan dari sesi ini; HTML yang diamati sudah mencerminkan konfigurasi baru.
