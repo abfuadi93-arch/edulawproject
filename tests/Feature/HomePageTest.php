@@ -47,10 +47,10 @@ it('serves the brand fonts locally without a third-party stylesheet chain', func
         ->assertDontSee('/build/assets/lato-900-normal-', false);
 });
 
-it('loads the requested async AdSense script once in the head', function () {
+it('does not load AdSense on the home page', function () {
     $response = $this->get(route('home'))
         ->assertOk()
-        ->assertSee('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7017591389930348', false)
+        ->assertDontSee('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7017591389930348', false)
         ->assertDontSee('fundingchoicesmessages.google.com', false);
 
     $manifest = json_decode(file_get_contents(public_path('build/manifest.json')), true, flags: JSON_THROW_ON_ERROR);
@@ -59,9 +59,7 @@ it('loads the requested async AdSense script once in the head', function () {
     $document = new DOMDocument;
     $document->loadHTML($response->getContent(), LIBXML_NOERROR | LIBXML_NOWARNING);
     $scripts = (new DOMXPath($document))->query('//head/script[contains(@src, "pagead2.googlesyndication.com/pagead/js/adsbygoogle.js")]');
-    expect($scripts->length)->toBe(1)
-        ->and($scripts->item(0)->hasAttribute('async'))->toBeTrue()
-        ->and($scripts->item(0)->getAttribute('crossorigin'))->toBe('anonymous')
+    expect($scripts->length)->toBe(0)
         ->and(file_get_contents($scriptPath))->not->toContain('adsbygoogle.js')
         ->and(filesize($scriptPath))->toBeLessThan(10 * 1024)
         ->and($response->getContent())->toContain(basename($scriptPath));

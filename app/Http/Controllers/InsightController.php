@@ -8,6 +8,7 @@ use App\Models\InsightCategory;
 use App\Models\LegalField;
 use App\Models\PageVisit;
 use App\Models\Tag;
+use App\Support\InsightAdsEligibility;
 use App\Support\PublicContentQuality;
 use Carbon\CarbonInterface;
 use Illuminate\Http\RedirectResponse;
@@ -239,7 +240,7 @@ class InsightController extends Controller
         ]);
     }
 
-    public function show(string $slug): View|RedirectResponse
+    public function show(Request $request, string $slug): View|RedirectResponse
     {
         if (array_key_exists($slug, self::LEGACY_SLUG_REDIRECTS)) {
             return redirect()->route('insights.show', ['slug' => self::LEGACY_SLUG_REDIRECTS[$slug]], 301);
@@ -291,6 +292,7 @@ class InsightController extends Controller
                 ? route('insights.categories.show', $categoryPageSlug)
                 : ($categorySlug ? route('insights.index', ['category' => $categorySlug]) : null),
             'isIndexable' => PublicContentQuality::insight($insight),
+            'showAds' => InsightAdsEligibility::allows($insight, $request),
         ]);
     }
 

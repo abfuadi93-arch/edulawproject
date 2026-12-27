@@ -2,8 +2,6 @@
 <html lang="id">
 <head>
     @include('partials.google-tag')
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7017591389930348"
-        crossorigin="anonymous"></script>
 
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -99,6 +97,10 @@
             ? $robotsOverride
             : ($queryParameters !== [] && ! $isIndexablePagination ? 'noindex,follow' : 'index,follow');
     @endphp
+
+    @if (($showAds ?? false) === true && ! preg_match('/(?:noindex|none)/i', $robots))
+        @include('partials.adsense')
+    @endif
 
     <x-seo
         :title="$pageTitle"
