@@ -35,6 +35,7 @@ use App\Policies\RolePolicy;
 use App\Policies\TagPolicy;
 use App\Policies\UserPolicy;
 use App\Support\EdulawSite;
+use App\Support\RateLimitedMySqlConnector;
 use Filament\Support\Facades\FilamentAsset;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Model;
@@ -56,7 +57,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $this->app->bind('db.connector.mysql', RateLimitedMySqlConnector::class);
     }
 
     /**

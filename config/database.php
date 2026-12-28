@@ -61,6 +61,8 @@ return [
             'engine' => null,
             'options' => extension_loaded('pdo_mysql') ? array_filter([
                 Mysql::ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA'),
+                // Pakai ulang koneksi: hosting membatasi 20 koneksi baru per detik.
+                PDO::ATTR_PERSISTENT => (bool) env('DB_PERSISTENT', true),
             ]) : [],
         ],
 
