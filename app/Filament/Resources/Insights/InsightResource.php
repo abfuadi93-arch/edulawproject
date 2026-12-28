@@ -37,11 +37,15 @@ use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\HtmlString;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
 class InsightResource extends Resource
 {
+    /** Panjang ringkasan yang masih nyaman dibaca di bawah judul, terutama di ponsel. */
+    public const EXCERPT_IDEAL = 200;
+
     protected static ?string $model = Insight::class;
 
     protected static string|\UnitEnum|null $navigationGroup = 'Editorial';
@@ -159,7 +163,13 @@ class InsightResource extends Resource
                         Section::make('Metadata')
                             ->description('Ringkasan, topik, alamat artikel, dan metadata pencarian.')
                             ->schema([
-                                Textarea::make('excerpt')->label('Excerpt')->rows(4)->maxLength(500)->columnSpanFull(),
+                                Textarea::make('excerpt')
+                                    ->label('Ringkasan')
+                                    ->rows(3)
+                                    ->maxLength(500)
+                                    ->helperText('Satu atau dua kalimat, sebaiknya paling banyak '.self::EXCERPT_IDEAL.' karakter. Tampil besar di bawah judul artikel.')
+                                    ->hint(new HtmlString('<span x-data x-text="($wire.$get(\'data.excerpt\') ?? \'\').length + \' / '.self::EXCERPT_IDEAL.' karakter\'" x-bind:style="($wire.$get(\'data.excerpt\') ?? \'\').length > '.self::EXCERPT_IDEAL.' ? \'color:#b45309;font-weight:700\' : \'\'"></span>'))
+                                    ->columnSpanFull(),
                                 Textarea::make('disclosure')
                                     ->label('Pengungkapan Kepentingan')
                                     ->rows(3)
@@ -311,7 +321,7 @@ class InsightResource extends Resource
         if (($data['status'] ?? null) === InsightStatus::Published->value) {
             $errors = collect([
                 'cover_image' => blank($data['cover_image'] ?? null) ? 'Cover wajib diisi sebelum artikel diterbitkan.' : null,
-                'excerpt' => blank($data['excerpt'] ?? null) ? 'Excerpt wajib diisi sebelum artikel diterbitkan.' : null,
+                'excerpt' => blank($data['excerpt'] ?? null) ? 'Ringkasan wajib diisi sebelum artikel diterbitkan.' : null,
             ])->filter()->all();
 
             if ($errors !== []) {

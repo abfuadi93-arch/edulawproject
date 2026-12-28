@@ -12,13 +12,12 @@
     padding-block: 28px 56px;
 }
 #main-content > .article-page, #main-content .article-page { background: #fff; }
-.article-shell { max-width: 1120px; margin-inline: auto; padding-inline: 20px; }
 
 /* Kepala artikel */
 .article-crumbs { display: flex; flex-wrap: wrap; gap: 4px 8px; color: var(--article-muted); font-size: 13px; }
 .article-crumbs a:hover { color: var(--article-navy); text-decoration: underline; }
 #main-content .article-page h1 {
-    max-width: min(100%, 860px);
+    max-width: 960px;
     margin-top: 14px;
     color: var(--article-navy);
     font-family: var(--article-serif);
@@ -29,7 +28,7 @@
     overflow-wrap: anywhere;
     text-wrap: balance;
 }
-.article-dek { max-width: 760px; margin-top: 16px; color: var(--article-muted); font-family: var(--article-serif); font-size: clamp(1.125rem, 1.05rem + .35vw, 1.3125rem); line-height: 1.55; }
+.article-dek { max-width: 740px; margin-top: 16px; color: var(--article-muted); font-family: var(--article-serif); font-size: clamp(1.125rem, 1.05rem + .35vw, 1.3125rem); line-height: 1.55; }
 .article-byline { display: flex; flex-wrap: wrap; gap: 2px .4em; margin-top: 22px; color: var(--article-muted); font-size: 1rem; line-height: 1.6; }
 .article-byline :is(a, strong) { color: var(--article-navy); font-weight: 700; }
 .article-byline a { text-decoration: underline; text-decoration-color: #e5b128; text-decoration-thickness: 2px; text-underline-offset: 4px; }
@@ -39,7 +38,7 @@
 .article-cover { position: relative; aspect-ratio: 2 / 1; margin-bottom: 26px; overflow: hidden; border-radius: 10px; background: #edf3fa; }
 
 /* Isi tulisan */
-#main-content .article-page .article-content { max-width: 68ch; color: var(--article-text); font-family: var(--article-serif); font-size: 1.1875rem; line-height: 1.75; }
+#main-content .article-page .article-content { max-width: none; color: var(--article-text); font-family: var(--article-serif); font-size: 1.1875rem; line-height: 1.75; }
 #main-content .article-page .article-content p { margin-block: 0 1.35em; }
 #main-content .article-page .article-content li { color: inherit; line-height: 1.7; }
 #main-content .article-page .article-content :is(h1, h2, h3, h4) { padding-left: 0; border: 0; color: var(--article-navy); font-family: var(--article-serif); font-weight: 650; }
@@ -58,14 +57,13 @@
 #main-content .article-page :is(.article-content ol > li, .insight-footnotes li)::marker { color: var(--article-navy); }
 
 /* Bagian pelengkap dipisah garis, tanpa kotak */
-.article-points, .article-note { max-width: 720px; }
 .article-points { margin-bottom: 32px; padding-block: 20px; border-block: 1px solid var(--article-rule); }
 .article-points ul { margin-top: 10px; padding-left: 20px; list-style: disc; color: var(--article-text); line-height: 1.7; }
 .article-points li + li { margin-top: 6px; }
 .article-note { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--article-rule); color: var(--article-muted); }
 #main-content .article-page :is(.article-points, .article-note, .insight-footnotes, .article-aside) h2 { color: var(--article-navy); font-family: var(--font-sans); font-size: 1rem; font-weight: 700; letter-spacing: 0; line-height: 1.4; }
 .article-note p { margin-top: 8px; font-size: .9375rem; line-height: 1.7; overflow-wrap: anywhere; }
-#main-content .article-page .insight-footnotes { max-width: 720px; margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--article-rule); }
+#main-content .article-page .insight-footnotes { max-width: 100%; margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--article-rule); }
 .article-copy { min-height: 44px; margin-top: 12px; padding: 0 16px; border: 1px solid #cbd5e1; border-radius: 8px; color: var(--article-navy); font-size: .9rem; font-weight: 700; }
 .article-copy:hover { background: #edf3fa; }
 
@@ -94,7 +92,7 @@
 @media (min-width: 1024px) {
     .article-page { padding-block: 28px 72px; }
     .article-cover { aspect-ratio: 21 / 9; }
-    .article-shell { padding-inline: 32px; }
-    .article-grid { grid-template-columns: minmax(0, 720px) 272px; justify-content: space-between; align-items: start; margin-top: 26px; }
-    .article-aside { position: sticky; top: 104px; max-height: calc(100vh - 128px); overflow-y: auto; scrollbar-width: thin; }
+    .article-grid { grid-template-columns: minmax(0, 740px) minmax(280px, 360px); column-gap: 48px; justify-content: space-between; align-items: start; margin-top: 26px; }
+    #main-content .article-page .article-content { font-size: 1.25rem; }
+    .article-aside { padding-left: 40px; border-left: 1px solid var(--article-rule); position: sticky; top: 104px; max-height: calc(100vh - 128px); overflow-y: auto; scrollbar-width: thin; }
 }

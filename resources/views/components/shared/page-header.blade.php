@@ -22,8 +22,8 @@
     $hasBackground = filled($backgroundImage);
     $isDarkHero = true;
     $defaultGridClass = $compact
-        ? 'gap-5 px-4 py-7 sm:w-full sm:px-6 lg:min-h-[240px] lg:grid-cols-2 lg:items-center lg:px-8 lg:py-8'
-        : 'gap-8 px-4 py-11 sm:w-full sm:px-6 lg:min-h-[300px] lg:grid-cols-2 lg:items-center lg:px-8 lg:py-16';
+        ? 'gap-5 px-5 py-7 sm:w-full sm:px-6 lg:min-h-[240px] lg:grid-cols-2 lg:items-center lg:px-8 lg:py-8'
+        : 'gap-8 px-5 py-11 sm:w-full sm:px-6 lg:min-h-[300px] lg:grid-cols-2 lg:items-center lg:px-8 lg:py-16';
     $defaultTitleClass = $compact
         ? 'text-3xl sm:text-4xl lg:text-[2.45rem]'
         : 'text-4xl sm:text-5xl lg:text-[3.25rem]';

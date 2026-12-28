@@ -78,7 +78,9 @@
 
     .profile-shell {
         margin-inline: auto;
-        width: min(100% - 2rem, 1180px);
+        max-width: 80rem;
+        padding-inline: 1.25rem;
+        width: 100%;
     }
 
     .profile-hero {
@@ -226,7 +228,7 @@
         border: 1px solid rgba(217, 154, 37, .55);
         border-radius: 1.5rem;
         content: "";
-        inset: 1.25rem -1rem -1rem 1.25rem;
+        inset: 1.25rem 1.25rem -1rem -1rem;
         pointer-events: none;
         position: absolute;
     }
@@ -603,6 +605,14 @@
         max-width: 520px;
     }
 
+    @media (min-width: 640px) {
+        .profile-shell { padding-inline: 1.5rem; }
+    }
+
+    @media (min-width: 1024px) {
+        .profile-shell { padding-inline: 2rem; }
+    }
+
     @media (max-width: 900px) {
         .profile-hero__inner,
         .profile-layout {
@@ -638,10 +648,6 @@
             background: linear-gradient(180deg, rgba(8, 27, 51, .96), rgba(16, 42, 76, .86));
         }
 
-        .profile-shell {
-            width: min(100% - 1.25rem, 1180px);
-        }
-
         .profile-hero__inner {
             gap: 2.75rem;
             padding-block: 2rem 3.5rem;
@@ -674,7 +680,7 @@
         }
 
         .profile-photo-panel::before {
-            inset: .85rem -.65rem -.65rem .85rem;
+            inset: .85rem .85rem -.65rem -.65rem;
         }
 
         .profile-stats {

@@ -11,7 +11,7 @@
         <div class="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-amber-200/50 blur-3xl"></div>
         <div class="pointer-events-none absolute -left-32 bottom-0 h-96 w-96 rounded-full bg-slate-200/70 blur-3xl"></div>
 
-        <div class="relative mx-auto grid min-h-[calc(100vh-82px)] max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[0.95fr_1.05fr] lg:px-8">
+        <div class="relative mx-auto grid min-h-[calc(100vh-82px)] max-w-7xl items-center gap-12 px-5 py-16 sm:px-6 lg:grid-cols-[0.95fr_1.05fr] lg:px-8">
             {{-- Text --}}
             <div>
                 <div class="edulaw-badge edulaw-badge-lg edulaw-badge-amber">

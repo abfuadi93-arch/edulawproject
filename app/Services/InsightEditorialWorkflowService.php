@@ -300,7 +300,7 @@ class InsightEditorialWorkflowService
             'title' => blank($insight->title) ? 'Judul wajib diisi.' : null,
             'insight_category_id' => blank($insight->insight_category_id) ? 'Kategori wajib dipilih.' : null,
             'authors' => ! $insight->authors()->exists() ? 'Minimal satu penulis wajib dipilih.' : null,
-            'excerpt' => blank($insight->excerpt) ? 'Excerpt wajib diisi.' : null,
+            'excerpt' => blank($insight->excerpt) ? 'Ringkasan wajib diisi.' : null,
             'content' => blank($insight->content) ? 'Isi artikel wajib diisi.' : null,
             'cover_image' => blank($insight->cover_image) ? 'Cover wajib diisi.' : null,
             'slug' => blank($insight->slug) ? 'Slug wajib diisi.' : null,

@@ -70,7 +70,7 @@
 
     {{-- Content --}}
     <section class="py-14 lg:py-20">
-        <div class="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_320px] lg:px-8">
+        <div class="mx-auto grid max-w-7xl gap-10 px-5 sm:px-6 lg:grid-cols-[minmax(0,1fr)_320px] lg:px-8">
             {{-- Results --}}
             <div>
                 @if ($query !== '')

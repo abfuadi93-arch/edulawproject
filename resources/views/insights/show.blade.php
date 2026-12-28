@@ -107,7 +107,7 @@
 
 <div class="bg-transparent">
     <section class="article-page">
-        <div class="article-shell">
+        <div class="section-shell">
             <header>
                 <nav class="article-crumbs" aria-label="Breadcrumb">
                     <a href="{{ route('home') }}">Beranda</a>
@@ -296,7 +296,7 @@
 
     @if ($displayRelatedInsights->isNotEmpty())
         <section class="border-t border-slate-200 bg-white py-14 lg:py-16" aria-labelledby="related-editorials-heading">
-            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
                 <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
                     <div>
                         <p class="text-xs font-bold uppercase tracking-[0.2em] text-[#a8660a]">
