@@ -36,8 +36,8 @@
     };
 
     $coverImage = $insight->cover_image_url;
-    $categoryName = $insight->display_category;
-    $publishedDate = optional($insight->published_at)->translatedFormat('d F Y') ?? 'Belum dijadwalkan';
+    $categoryName = $insight->display_type;
+    $publishedDate = $insight->published_at?->locale('id')?->translatedFormat('d F Y') ?? 'Belum dijadwalkan';
     $description = $insight->excerpt
         ?: (strip_tags($insight->content ?? ''))
         ?: 'Editorial Edulaw Project menyajikan analisis hukum yang relevan, jernih, dan mudah dipahami.';
@@ -181,14 +181,19 @@
                     <h2 id="article-about-heading" class="type-role-label text-xs font-bold uppercase tracking-[0.22em] text-brand-teal">Tentang Artikel</h2>
 
                     <p class="mt-4 text-sm">
-                        <span class="font-bold text-slate-500">Kategori:</span>
-                        @if ($insight->categoryRelation?->slug)
-                            <a href="{{ $categoryUrl }}" class="font-bold text-brand-navy underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-teal">{{ $categoryName }}</a>
-                        @else
-                            <span class="font-bold text-brand-navy">{{ $categoryName }}</span>
-                        @endif
+                        <span class="font-bold text-slate-500">Jenis tulisan:</span>
+                        <a href="{{ route('insights.index', ['jenis' => $insight->article_type?->value]) }}#insight-archive" class="font-bold text-brand-navy hover:underline">{{ $insight->display_type }}</a>
                     </p>
-
+                    @if ($insight->legalFields->where('is_active', true)->isNotEmpty())
+                        <div class="mt-3 text-sm">
+                            <p class="font-bold text-slate-500">Bidang hukum:</p>
+                            <div class="mt-1 flex flex-wrap gap-2">
+                                @foreach ($insight->legalFields->where('is_active', true) as $field)
+                                    <a href="{{ route('insights.index', ['bidang' => $field->slug]) }}#insight-archive" class="font-bold text-brand-navy hover:underline">{{ $field->name }}</a>
+                                @endforeach
+                            </div>
+                        </div>
+                    @endif
                     <div class="mt-2 border-t border-slate-100 pt-2">
                         <p class="text-sm font-bold text-slate-500">Penulis</p>
 
@@ -358,7 +363,7 @@
 
                             <div class="flex flex-1 flex-col p-5 sm:p-6">
                                 <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-[#a8660a]">
-                                    {{ $item->display_category }}
+                                    {{ $item->display_type }}
                                 </p>
 
                                 <h3 class="type-role-compact mt-3  min-h-[2.75rem] text-base font-bold leading-snug text-brand-navy">
@@ -375,7 +380,7 @@
 
                                 <div class="mt-auto flex items-center gap-1.5 border-t border-slate-100 pt-5 type-role-meta font-normal text-slate-400">
                                     <time datetime="{{ optional($item->published_at)?->toDateString() }}">
-                                        {{ optional($item->published_at)->translatedFormat('d M Y') }}
+                                        {{ $item->published_at?->locale('id')?->translatedFormat('d F Y') }}
                                     </time>
                                     <span class="mx-1">&middot;</span>
                                     {{ $readingTime($item) }}

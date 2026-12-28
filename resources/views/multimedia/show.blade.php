@@ -37,7 +37,7 @@
     </div>
     <h1 class="mt-5 text-2xl font-bold text-brand-navy sm:text-3xl">{{ $video->title }}</h1>
     @if ($video->published_at)
-        <p class="mt-3 text-sm text-slate-500"><time datetime="{{ $video->published_at->toIso8601String() }}">{{ $video->published_at->translatedFormat('d F Y') }}</time></p>
+        <p class="mt-3 text-sm text-slate-500"><time datetime="{{ $video->published_at->toIso8601String() }}">{{ $video->published_at->locale('id')->translatedFormat('d F Y') }}</time></p>
     @endif
     <div class="mt-5 whitespace-pre-line text-base leading-7 text-slate-700">{{ trim(strip_tags($video->description ?? '')) }}</div>
     @if ($sourceUrl)

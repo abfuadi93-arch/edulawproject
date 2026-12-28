@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\ArticleType;
 use App\Models\Author;
 use App\Models\Insight;
 use App\Models\InsightCategory;
@@ -69,6 +70,10 @@ class InsightController extends Controller
         $selectedField = $request->filled('bidang')
             ? LegalField::query()->where('is_active', true)->where('slug', $request->string('bidang')->toString())->firstOrFail()
             : null;
+        $selectedType = $request->filled('jenis')
+            ? ArticleType::tryFrom($request->string('jenis')->toString()) ?? abort(404)
+            : null;
+        $legalFields = LegalField::query()->publiclyListed()->get();
         $search = mb_substr(trim((string) $request->query('q', '')), 0, 150);
         $featuredOnly = $request->boolean('featured');
         $sort = in_array($request->query('sort'), ['latest', 'oldest', 'title'], true)
@@ -86,17 +91,9 @@ class InsightController extends Controller
             ->when($author, fn ($query) => $query->whereHas('authors', fn ($authorQuery) => $authorQuery->where('slug', $author)))
             ->when(filled($tag), fn ($query) => $query->whereHas('tags', fn ($tagQuery) => $tagQuery->where('slug', $tag)))
             ->when($selectedField, fn ($query) => $query->whereHas('legalFields', fn ($fieldQuery) => $fieldQuery->whereKey($selectedField->getKey())))
+            ->when($selectedType, fn ($query) => $query->where('article_type', $selectedType->value))
             ->when($featuredOnly, fn ($query) => $query->featured())
             ->when($search !== '', fn ($query) => $query->search($search));
-
-        $insightCategories = InsightCategory::query()
-            ->visibleOnEditorialIndex()
-            ->withCount([
-                'insights as published_insights_count' => fn ($query) => $query->published(),
-            ])
-            ->orderBy('sort_order')
-            ->orderBy('name')
-            ->get();
 
         $latestInsights = Insight::query()
             ->with(['categoryRelation', 'authors.user'])
@@ -123,10 +120,21 @@ class InsightController extends Controller
 
         $shownIds = $featuredEditorials->pluck('id')->filter()->values();
         $editorialPicks = $this->editorialPicks($shownIds->all());
-        $shownIds = $shownIds->merge($editorialPicks->pluck('id'))->unique()->values();
 
-        $insightChannels = $this->insightChannels($insightCategories);
-        $categorySections = $this->categorySections($insightChannels, $shownIds);
+        $insightChannels = $legalFields->map(fn (LegalField $field): array => [
+            'label' => $field->name,
+            'field' => $field,
+            'category' => null,
+            'article_count' => (int) $field->published_insights_count,
+            'url' => route('insights.index', ['bidang' => $field->slug]),
+        ]);
+        $categorySections = $legalFields->map(fn (LegalField $field): array => [
+            'title' => $field->name,
+            'description' => null,
+            'article_count' => (int) $field->published_insights_count,
+            'items' => $field->insights()->published()->latest('published_at')->latest('id')->take(1)->get(),
+            'url' => route('insights.index', ['bidang' => $field->slug]).'#insight-archive',
+        ]);
 
         $latestEditorials = $latestInsights
             ->whereNotIn('id', [$featuredMain?->id])
@@ -167,17 +175,18 @@ class InsightController extends Controller
             'editorialContributors' => $this->editorialContributors(),
             'insights' => $insights,
             'publishedEditorialCount' => Insight::query()->published()->count(),
-            'editorialCategoryCount' => $insightCategories->count(),
-            'insightCategories' => $insightCategories,
+            'editorialCategoryCount' => $legalFields->count(),
             'selectedCategory' => $category,
             'selectedAuthor' => $author,
             'selectedTag' => $tag,
             'selectedField' => $selectedField,
+            'selectedType' => $selectedType,
+            'legalFields' => $legalFields,
             'selectedTagName' => filled($tag) ? Tag::query()->where('slug', $tag)->value('name') : null,
             'search' => $search,
             'featuredOnly' => $featuredOnly,
             'selectedSort' => $sort,
-            'showFilteredArchive' => $search !== '' || filled($category) || filled($author) || filled($tag) || $selectedField || $featuredOnly || $request->filled('archive') || (int) $request->query('page', 1) > 1,
+            'showFilteredArchive' => $search !== '' || filled($category) || filled($author) || filled($tag) || $selectedField || $selectedType || $featuredOnly || $request->filled('archive') || (int) $request->query('page', 1) > 1,
         ]);
     }
 
@@ -255,15 +264,10 @@ class InsightController extends Controller
 
         $relatedInsights = $relatedInsightFinder->for($insight);
 
-        $categorySlug = $insight->categoryRelation?->slug;
-        $categoryPageSlug = $categorySlug ? $this->categoryPageSlug($categorySlug) : null;
-
         return view('insights.show', [
             'insight' => $insight,
             'relatedInsights' => $relatedInsights,
-            'categoryUrl' => $categoryPageSlug
-                ? route('insights.categories.show', $categoryPageSlug)
-                : ($categorySlug ? route('insights.index', ['category' => $categorySlug]) : null),
+            'categoryUrl' => route('insights.index', ['jenis' => $insight->article_type?->value]),
             'isIndexable' => PublicContentQuality::insight($insight),
             'showAds' => InsightAdsEligibility::allows($insight, $request),
         ]);
@@ -382,124 +386,6 @@ class InsightController extends Controller
             ->orderBy('name')
             ->take(10)
             ->get();
-    }
-
-    private function insightChannels(Collection $categories): Collection
-    {
-        $definitions = collect([
-            [
-                'label' => 'Law & Governance',
-                'icon' => 'column',
-                'description' => 'Kajian hukum tata negara, kebijakan publik, dan perkembangan regulasi.',
-                'aliases' => ['law governance', 'law and governance', 'constitution governance', 'constitution and governance', 'kebijakan publik'],
-            ],
-            [
-                'label' => 'Legal 101',
-                'icon' => 'book',
-                'description' => 'Dasar-dasar hukum yang penting untuk dipahami semua orang.',
-                'aliases' => ['legal 101', 'law 101'],
-            ],
-            [
-                'label' => 'Regulatory Update',
-                'icon' => 'document',
-                'description' => 'Update regulasi terbaru dan dampaknya terhadap masyarakat.',
-                'aliases' => ['regulatory update', 'regulation update', 'regulasi', 'pembaruan regulasi'],
-            ],
-            [
-                'label' => 'Edulaw Insight',
-                'icon' => 'spark',
-                'description' => 'Analisis hukum terkini dari riset dan pengalaman tim Edulaw Project.',
-                'aliases' => ['edulaw insight', 'insight', 'editorial', 'legal insight', 'legal editorial', 'opini hukum', 'riset hukum'],
-            ],
-            [
-                'label' => 'Teknologi Hukum',
-                'icon' => 'tech',
-                'description' => 'Perkembangan teknologi, data, AI, dan transformasi digital dalam hukum.',
-                'aliases' => ['teknologi hukum', 'law technology', 'legal tech', 'technology law'],
-            ],
-            [
-                'label' => 'Ekonomi & Bisnis',
-                'icon' => 'briefcase',
-                'description' => 'Analisis hukum bisnis, ekonomi, pasar, dan regulasi dunia usaha.',
-                'aliases' => ['ekonomi bisnis', 'ekonomi and bisnis', 'business law', 'ekonomi'],
-            ],
-            [
-                'label' => 'International Law',
-                'icon' => 'globe',
-                'description' => 'Catatan hukum internasional, diplomasi, hak asasi, dan isu lintas negara.',
-                'aliases' => ['international law', 'hukum internasional', 'internasional'],
-            ],
-        ]);
-
-        $articlesByCategory = $categories->isNotEmpty()
-            ? Insight::query()
-                ->with(['categoryRelation', 'authors.user'])
-                ->published()
-                ->whereIn('insight_category_id', $categories->pluck('id')->all())
-                ->orderByDesc('published_at')
-                ->latest('id')
-                ->get()
-                ->groupBy('insight_category_id')
-                ->map(fn (Collection $items): Collection => $items->take(8)->values())
-            : collect();
-
-        return $categories->map(function (InsightCategory $category) use ($definitions, $articlesByCategory): array {
-            $normalizedCategory = collect([$category->name, $category->slug])
-                ->map(fn (string $value): string => $this->normalizeCategoryName($value));
-            $definition = $definitions->first(function (array $candidate) use ($normalizedCategory): bool {
-                $aliases = collect([$candidate['label'], ...$candidate['aliases']])
-                    ->map(fn (string $alias): string => $this->normalizeCategoryName($alias));
-
-                return $normalizedCategory->contains(fn (string $value): bool => $aliases->contains($value));
-            });
-            $label = $definition['label'] ?? $category->name;
-            $pageSlug = $this->categoryPageSlug($category->slug)
-                ?? $this->categoryPageSlug($category->name);
-
-            return [
-                'label' => $label,
-                'icon' => $definition['icon'] ?? 'column',
-                'description' => $category->description ?: ($definition['description'] ?? 'Kumpulan editorial pilihan Edulaw Project.'),
-                'aliases' => $definition['aliases'] ?? [$category->slug],
-                'category' => $category,
-                'article_count' => (int) ($category->published_insights_count ?? 0),
-                'articles' => $articlesByCategory->get($category->id, collect()),
-                'url' => $pageSlug
-                    ? route('insights.categories.show', $pageSlug)
-                    : route('insights.index', ['category' => $category->slug]),
-            ];
-        })->values();
-    }
-
-    private function categorySections(Collection $channels, Collection $shownIds): Collection
-    {
-        return $channels
-            ->take(4)
-            ->map(function (array $channel) use ($shownIds): array {
-                $allArticles = collect($channel['articles'] ?? [])->unique('id')->values();
-                $articles = $allArticles
-                    ->whereNotIn('id', $shownIds->all())
-                    ->take(3)
-                    ->values();
-
-                if ($articles->count() < 3) {
-                    $articles = $articles
-                        ->concat($allArticles->whereNotIn('id', $articles->pluck('id')->all()))
-                        ->unique('id')
-                        ->take(3)
-                        ->values();
-                }
-
-                return [
-                    'title' => $channel['label'],
-                    'description' => $channel['category']?->description ?: ($channel['description'] ?? null),
-                    'article_count' => (int) ($channel['article_count'] ?? $allArticles->count()),
-                    'items' => $articles,
-                    'url' => ($channel['url'] ?? route('insights.index')).'#insight-archive',
-                ];
-            })
-            ->filter(fn (array $section): bool => collect($section['items'])->isNotEmpty())
-            ->values();
     }
 
     private function resolveInsightCategory(Collection $categories, array $aliases): ?InsightCategory

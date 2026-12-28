@@ -7,6 +7,8 @@
     'selectedView' => 'grid',
     'selectedTag' => null,
     'selectedField' => null,
+    'selectedType' => null,
+    'legalFields' => collect(),
 ])
 
 @php
@@ -14,7 +16,7 @@
     $gridParams = array_filter([
         'archive' => 'latest',
         'q' => $search ?: null,
-        'category' => $selectedCategory ?: null,
+        'jenis' => $selectedType,
         'tag' => $selectedTag,
         'bidang' => $selectedField,
         'featured' => $featuredOnly ? 1 : null,
@@ -25,14 +27,11 @@
 @endphp
 
 <div class="mt-5 rounded-[13px] bg-white p-3">
-    <form method="GET" action="{{ route('insights.index') }}#insight-archive" class="grid gap-2 sm:grid-cols-2 lg:grid-cols-[minmax(280px,1fr)_190px_150px_auto_auto]">
+    <form method="GET" action="{{ route('insights.index') }}#insight-archive" class="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
         <input type="hidden" name="archive" value="latest">
         <input type="hidden" name="view" value="{{ $selectedView }}">
         @if (filled($selectedTag))
             <input type="hidden" name="tag" value="{{ $selectedTag }}">
-        @endif
-        @if (filled($selectedField))
-            <input type="hidden" name="bidang" value="{{ $selectedField }}">
         @endif
         @if ($featuredOnly)
             <input type="hidden" name="featured" value="1">
@@ -44,14 +43,18 @@
             <input id="editorial-search" name="q" value="{{ $search }}" type="search" placeholder="Cari judul, isu, putusan, atau kata kunci..." class="h-11 w-full rounded-lg border border-slate-200 bg-[#f8fafc] pl-10 pr-3 text-sm font-medium text-brand-ink outline-none transition placeholder:text-slate-400 focus:border-brand-navy focus:bg-white focus:ring-2 focus:ring-brand-navy/10">
         </div>
 
-        <label class="sr-only" for="editorial-category">Kategori editorial</label>
-        <select id="editorial-category" name="category" class="h-11 min-w-0 rounded-lg border border-slate-200 bg-[#f8fafc] px-3 text-sm font-bold text-brand-navy outline-none focus:border-brand-navy focus:ring-2 focus:ring-brand-navy/10">
-            <option value="">Semua Kategori</option>
-            @foreach ($channels as $channel)
-                @php($category = $channel['category'] ?? null)
-                @if ($category)
-                    <option value="{{ $category->slug }}" @selected($selectedCategory === $category->slug)>{{ $channel['label'] }}</option>
-                @endif
+        <label class="sr-only" for="editorial-field">Bidang hukum</label>
+        <select id="editorial-field" name="bidang" class="h-11 min-w-0 rounded-lg border border-slate-200 bg-[#f8fafc] px-3 text-sm font-bold text-brand-navy">
+            <option value="">Semua Bidang Hukum</option>
+            @foreach ($legalFields as $field)
+                <option value="{{ $field->slug }}" @selected($selectedField === $field->slug)>{{ $field->name }}</option>
+            @endforeach
+        </select>
+        <label class="sr-only" for="editorial-type">Jenis tulisan</label>
+        <select id="editorial-type" name="jenis" class="h-11 min-w-0 rounded-lg border border-slate-200 bg-[#f8fafc] px-3 text-sm font-bold text-brand-navy">
+            <option value="">Semua Jenis Tulisan</option>
+            @foreach (\App\Enums\ArticleType::options() as $value => $label)
+                <option value="{{ $value }}" @selected($selectedType === $value)>{{ $label }}</option>
             @endforeach
         </select>
 
@@ -74,14 +77,11 @@
         </div>
     </form>
 
-    @if ($channels->isNotEmpty())
-        <nav aria-label="Kategori editorial" class="mt-2 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            <a href="{{ route('insights.index', ['archive' => 'latest', 'tag' => $selectedTag, 'bidang' => $selectedField]) }}#insight-archive" class="inline-flex min-h-8 shrink-0 items-center rounded-full px-3 text-xs font-bold {{ blank($selectedCategory) ? 'bg-brand-navy text-white' : 'bg-slate-100 text-brand-navy' }}">Semua</a>
-            @foreach ($channels as $channel)
-                @php($category = $channel['category'] ?? null)
-                @if ($category)
-                    <a href="{{ filled($selectedTag) || filled($selectedField) ? route('insights.index', ['archive' => 'latest', 'category' => $category->slug, 'tag' => $selectedTag, 'bidang' => $selectedField]) : $channel['url'] }}#insight-archive" class="inline-flex min-h-8 shrink-0 items-center rounded-full px-3 text-xs font-bold {{ $selectedCategory === $category->slug ? 'bg-brand-navy text-white' : 'bg-slate-100 text-brand-navy' }}">{{ $channel['label'] }}</a>
-                @endif
+    @if (collect($legalFields)->isNotEmpty())
+        <nav aria-label="Bidang hukum" class="mt-2 flex gap-2 overflow-x-auto pb-1">
+            <a href="{{ route('insights.index', array_merge($gridParams, ['bidang' => null, 'view' => $selectedView])) }}#insight-archive" @if (blank($selectedField)) aria-current="true" @endif class="inline-flex min-h-8 shrink-0 items-center rounded-full px-3 text-xs font-bold {{ blank($selectedField) ? 'bg-brand-navy text-white' : 'bg-slate-100 text-brand-navy' }}">Semua Bidang</a>
+            @foreach ($legalFields as $field)
+                <a href="{{ route('insights.index', array_merge($gridParams, ['bidang' => $field->slug, 'view' => $selectedView])) }}#insight-archive" @if ($selectedField === $field->slug) aria-current="true" @endif class="inline-flex min-h-8 shrink-0 items-center rounded-full px-3 text-xs font-bold {{ $selectedField === $field->slug ? 'bg-brand-navy text-white' : 'bg-slate-100 text-brand-navy' }}">{{ $field->name }}</a>
             @endforeach
         </nav>
     @endif

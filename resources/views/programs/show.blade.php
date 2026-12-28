@@ -594,7 +594,7 @@
                     @php
                         $relatedImage = $related->image_url ?: $related->hero_image_url;
                         $relatedMeta = $related->event_date
-                            ? $related->event_date->translatedFormat('d M Y')
+                            ? $related->event_date->locale('id')->translatedFormat('d F Y')
                             : ($related->display_format ?: 'Program Edulaw');
                     @endphp
 

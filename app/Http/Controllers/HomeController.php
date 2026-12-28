@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Models\Author;
 use App\Models\Insight;
-use App\Models\InsightCategory;
 use App\Models\LegalField;
 use App\Models\Multimedia;
 use App\Models\Opportunity;
@@ -47,36 +46,6 @@ class HomeController extends Controller
             'url' => route('insights.index', ['archive' => 'latest', 'bidang' => $field->slug]).'#insight-archive',
             'count' => (int) $field->published_insights_count,
         ]);
-
-        // Selama belum ada bidang yang aktif, tampilkan kategori lama.
-        if ($homeTopics->isEmpty()) {
-            $topicDefinitions = collect([
-                ['slug' => 'law-governance', 'name' => 'Law & Governance', 'description' => 'Tata kelola, kelembagaan, dan kebijakan publik.', 'aliases' => ['law-governance', 'law governance', 'law and governance']],
-                ['slug' => 'legal-101', 'name' => 'Legal 101', 'description' => 'Memahami konsep, asas, dan istilah hukum.', 'aliases' => ['legal-101', 'legal 101', 'law 101']],
-                ['slug' => 'regulatory-update', 'name' => 'Regulatory Update', 'description' => 'Perkembangan regulasi dan kebijakan terbaru.', 'aliases' => ['regulatory-update', 'regulatory update', 'regulation update']],
-                ['slug' => 'edulaw-insight', 'name' => 'Edulaw Insight', 'description' => 'Analisis isu hukum dan kebijakan kontemporer.', 'aliases' => ['edulaw-insight', 'edulaw insight', 'insight', 'editorial']],
-            ]);
-            $topicCategories = InsightCategory::query()
-                ->where('is_active', true)
-                ->withCount(['insights as published_insights_count' => fn ($query) => $query->published()])
-                ->get();
-            $homeTopics = $topicDefinitions->map(function (array $definition) use ($topicCategories): array {
-                $aliases = collect($definition['aliases'])->map(fn (string $value): string => str($value)->lower()->replace('-', ' ')->squish()->toString());
-                $category = $topicCategories->first(function (InsightCategory $category) use ($aliases): bool {
-                    $keys = collect([$category->slug, $category->getRawOriginal('name')])
-                        ->map(fn ($value): string => str((string) $value)->lower()->replace('-', ' ')->squish()->toString());
-
-                    return $keys->intersect($aliases)->isNotEmpty();
-                });
-
-                return [
-                    'name' => $definition['name'],
-                    'description' => $definition['description'],
-                    'url' => route('insights.categories.show', $definition['slug']),
-                    'count' => (int) ($category?->published_insights_count ?? 0),
-                ];
-            });
-        }
 
         $latestPublications = Publication::with(['type', 'authors.user', 'tags'])
             ->published()

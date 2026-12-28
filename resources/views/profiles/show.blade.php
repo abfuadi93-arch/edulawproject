@@ -743,7 +743,7 @@
         ->filter()
         ->values();
 
-    $joinedAt = $author->joined_at ? $author->joined_at->translatedFormat('M Y') : null;
+    $joinedAt = $author->joined_at ? $author->joined_at->locale('id')->translatedFormat('F Y') : null;
 
     $parseTopics = function ($value) {
         if (is_array($value)) {
@@ -801,8 +801,8 @@
 
         try {
             return $date instanceof Carbon
-                ? $date->translatedFormat('d M Y')
-                : Carbon::parse($date)->translatedFormat('d M Y');
+                ? $date->locale('id')->translatedFormat('d F Y')
+                : Carbon::parse($date)->locale('id')->translatedFormat('d F Y');
         } catch (\Throwable $e) {
             return (string) $date;
         }
@@ -973,7 +973,7 @@
                                 @endif
                             </div>
                             <div class="profile-featured-body">
-                                <p class="profile-card-meta">{{ $featuredInsight->display_category }}</p>
+                                <p class="profile-card-meta">{{ $featuredInsight->display_type }}</p>
                                 <h3 class="type-role-card profile-card-title">{{ $featuredInsight->title }}</h3>
                                 <p class="profile-card-desc">{{ $excerpt($featuredInsight->excerpt ?: $featuredInsight->content, 165) }}</p>
                                 <div class="profile-card-foot">
@@ -999,7 +999,7 @@
                                         <div class="min-w-0">
                                             <h3 class="type-role-compact profile-compact-title">{{ $insight->title }}</h3>
                                             <div class="profile-card-foot">
-                                                <span>{{ $insight->display_category }}</span>
+                                                <span>{{ $insight->display_type }}</span>
                                                 <span aria-hidden="true">&middot;</span>
                                                 <span>{{ $publishedDate($insight->published_at) }}</span>
                                                 <span aria-hidden="true">&middot;</span>

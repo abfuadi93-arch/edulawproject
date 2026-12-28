@@ -263,6 +263,11 @@ class Insight extends Model
             ->all();
     }
 
+    public function getDisplayTypeAttribute(): string
+    {
+        return $this->article_type?->label() ?? 'Editorial';
+    }
+
     public function getDisplayCategoryAttribute(): string
     {
         $category = $this->relationLoaded('categoryRelation') ? $this->categoryRelation : $this->category;

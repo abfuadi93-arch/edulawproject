@@ -27,15 +27,15 @@
                     <article data-home-insight data-home-insight-latest class="group overflow-hidden rounded-xl border border-slate-200 bg-white transition duration-200 hover:border-slate-300 hover:shadow-sm">
                         <a href="{{ route('insights.show', $primaryItem->slug) }}" class="block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-amber">
                             <div class="relative h-44 overflow-hidden sm:h-60 lg:h-[260px] xl:h-[270px]">
-                                <x-home.media-fallback kind="editorial" :label="$primaryItem->display_category" />
+                                <x-home.media-fallback kind="editorial" :label="$primaryItem->display_type" />
                                 @if ($primaryItem->cover_image_url)
                                     <x-responsive-image :src="$primaryItem->cover_image_url" alt="Sampul {{ $primaryItem->title }}" :widths="[480, 640, 960]" sizes="(min-width: 1280px) 596px, (min-width: 1024px) 48vw, 100vw" width="760" height="428" class="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-[1.02]" onerror="this.remove()" />
                                 @endif
                             </div>
                             <div class="p-5 sm:p-6">
                                 <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
-                                    <p class="home-card-kicker">{{ $primaryItem->display_category }}</p>
-                                    @if ($primaryItem->published_at)<p class="type-role-meta font-normal text-slate-500">{{ $primaryItem->published_at->translatedFormat('d M Y') }}</p>@endif
+                                    <p class="home-card-kicker">{{ $primaryItem->display_type }}</p>
+                                    @if ($primaryItem->published_at)<p class="type-role-meta font-normal text-slate-500">{{ $primaryItem->published_at->locale('id')->translatedFormat('d F Y') }}</p>@endif
                                 </div>
                                 <h3 class="mt-3  text-[22px] font-bold leading-[1.24] tracking-[-0.018em] text-brand-navy sm:text-2xl">{{ $primaryItem->title }}</h3>
                                 <div class="mt-4 flex flex-wrap items-center justify-between gap-x-5 gap-y-3">
@@ -62,10 +62,10 @@
                                             @endif
                                         </div>
                                         <div class="flex min-w-0 flex-col py-0.5">
-                                            <p class="home-card-kicker ">{{ $item->display_category }}</p>
+                                            <p class="home-card-kicker ">{{ $item->display_type }}</p>
                                             <h3 class="mt-1.5  text-[15px] font-bold leading-[1.4] text-brand-navy sm:text-base">{{ $item->title }}</h3>
                                             <div class="mt-2 flex flex-wrap gap-x-2 type-role-meta font-normal text-slate-500">
-                                                @if ($item->published_at)<span>{{ $item->published_at->translatedFormat('d M Y') }}</span>@endif
+                                                @if ($item->published_at)<span>{{ $item->published_at->locale('id')->translatedFormat('d F Y') }}</span>@endif
                                                 @if ($item->article_format)<span>· {{ $item->article_format->label() }}</span>@endif
                                                 @if ($item->reading_time)<span>· {{ $item->reading_time }} menit</span>@endif
                                             </div>

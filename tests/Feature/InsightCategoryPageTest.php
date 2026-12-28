@@ -47,7 +47,7 @@ test('core editorial categories have permanent indexable landing pages', functio
 
     $this->get(route('insights.show', $insight->slug))
         ->assertOk()
-        ->assertSee('href="'.$url.'"', false)
+        ->assertSee('Jenis tulisan:')
         ->assertDontSee('href="'.route('insights.index', ['category' => $slug]).'"', false);
 
     $html = $response->getContent();
@@ -80,7 +80,7 @@ test('legacy category query redirects permanently to its clean category URL', fu
         ]));
 });
 
-test('editorial index links directly to all permanent core category URLs', function () {
+test('editorial index stops promoting legacy category URLs', function () {
     foreach ([
         'Law & Governance' => 'law-governance',
         'Legal 101' => 'legal-101',
@@ -97,12 +97,12 @@ test('editorial index links directly to all permanent core category URLs', funct
     $response = $this->get(route('insights.index'))->assertOk();
 
     foreach (['law-governance', 'legal-101', 'regulatory-update', 'edulaw-insight'] as $slug) {
-        $response->assertSee(route('insights.categories.show', $slug), false)
+        $response->assertDontSee(route('insights.categories.show', $slug), false)
             ->assertDontSee('href="'.route('insights.index', ['archive' => 'latest', 'category' => $slug]), false);
     }
 });
 
-test('editorial index only exposes curated active categories in configured order', function () {
+test('editorial index does not use legacy categories as theme navigation', function () {
     foreach ([
         ['name' => 'Hukum Keluarga', 'slug' => 'hukum-keluarga', 'sort_order' => 20, 'is_active' => true, 'show' => true],
         ['name' => 'Hak Digital', 'slug' => 'hak-digital', 'sort_order' => 10, 'is_active' => true, 'show' => true],
@@ -121,13 +121,7 @@ test('editorial index only exposes curated active categories in configured order
 
     $this->get(route('insights.index'))
         ->assertOk()
-        ->assertViewHas('insightChannels', function ($channels): bool {
-            return $channels->pluck('label')->all() === ['Hak Digital', 'Hukum Keluarga']
-                && $channels->pluck('description')->all() === [
-                    'Deskripsi Hak Digital.',
-                    'Deskripsi Hukum Keluarga.',
-                ];
-        })
+        ->assertViewHas('insightChannels', fn ($channels): bool => $channels->isEmpty())
         ->assertDontSee('Kategori Tersembunyi')
         ->assertDontSee('Kategori Nonaktif');
 });

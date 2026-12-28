@@ -12,10 +12,10 @@ function legalInsight(string $slug, string $status = 'published'): Insight
     return Insight::query()->create(['title' => str($slug)->headline(), 'slug' => $slug, 'status' => $status, 'published_at' => now()->subDay()]);
 }
 
-it('keeps the old categories on the homepage until a field is activated', function () {
+it('hides unactivated fields without showing legacy categories', function () {
     legalInsight('pemilu-serentak')->legalFields()->attach(LegalField::query()->where('slug', 'pemilu')->value('id'));
 
-    $this->get(route('home'))->assertViewHas('homeTopics', fn ($topics): bool => $topics->pluck('name')->contains('Edulaw Insight'));
+    $this->get(route('home'))->assertViewHas('homeTopics', fn ($topics): bool => $topics->isEmpty());
     $this->get(route('insights.index', ['bidang' => 'pemilu']))->assertNotFound();
 });
 

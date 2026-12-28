@@ -7,7 +7,7 @@
         $url = route('insights.show', $article->slug);
         $image = $article->cover_image_url;
         $date = $article->published_at
-            ? \Illuminate\Support\Carbon::parse($article->published_at)->translatedFormat('d M Y')
+            ? \Illuminate\Support\Carbon::parse($article->published_at)->locale('id')->translatedFormat('d F Y')
             : 'Belum dijadwalkan';
     @endphp
 

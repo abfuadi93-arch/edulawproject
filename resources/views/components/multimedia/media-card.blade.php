@@ -20,7 +20,7 @@
         'google_photos' => 'Google Photos',
         default => 'YouTube',
     };
-    $date = $item->published_at?->locale('id')->translatedFormat('d M Y') ?: $item->display_type;
+    $date = $item->published_at?->locale('id')->translatedFormat('d F Y') ?: $item->display_type;
     $meta = collect([$date, filled($item->duration) ? $item->duration : null])->filter()->join(' · ');
     $ctaLabel = match (true) {
         $platform === 'instagram' => 'Lihat di Instagram →',

@@ -39,11 +39,9 @@
     $selectedSort = $selectedSort ?? request('sort', 'latest');
     $selectedView = request('view') === 'list' ? 'list' : 'grid';
     $showFilteredArchive = true;
-    $hasEditorialFilters = filled($selectedCategory) || filled($selectedTag) || filled($selectedField ?? null) || filled($search) || $featuredOnly || request()->filled('author') || $selectedSort !== 'latest';
+    $hasEditorialFilters = filled($selectedCategory) || filled($selectedTag) || filled($selectedField ?? null) || filled($selectedType ?? null) || filled($search) || $featuredOnly || request()->filled('author') || $selectedSort !== 'latest';
 
-    $categoryName = fn ($article): string => $article?->display_category
-        ?? $article?->categoryRelation?->name
-        ?? 'Editorial';
+    $categoryName = fn ($article): string => $article?->display_type ?? 'Editorial';
 
     $publishedDate = function ($article): string {
         if (blank($article?->published_at)) {
@@ -51,7 +49,7 @@
         }
 
         try {
-            return Carbon::parse($article->published_at)->translatedFormat('d M Y');
+            return Carbon::parse($article->published_at)->locale('id')->translatedFormat('d F Y');
         } catch (Throwable) {
             return (string) $article->published_at;
         }
@@ -127,11 +125,11 @@
             <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
                 <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                     <div>
-                        <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-brand-navy">Kategori Editorial</p>
+                        <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-brand-navy">Bidang Hukum</p>
                         <h2 id="editorial-categories-heading" class="mt-1 text-balance font-display text-2xl font-bold text-brand-navy sm:text-3xl">Jelajahi Berdasarkan Tema</h2>
-                        <p class="mt-1.5 max-w-2xl text-base leading-7 text-slate-600">Empat kanal editorial untuk membantu pembaca menemukan jenis analisis yang paling relevan.</p>
+                        <p class="mt-1.5 max-w-2xl text-base leading-7 text-slate-600">Telusuri tulisan berdasarkan bidang hukum, lalu pilih jenis tulisan yang ingin dibaca.</p>
                     </div>
-                    <a href="{{ $latestArchiveUrl }}" class="text-sm font-bold text-brand-navy underline decoration-brand-amber decoration-2 underline-offset-4">Semua Kategori <span aria-hidden="true">→</span></a>
+                    <a href="{{ $latestArchiveUrl }}" class="text-sm font-bold text-brand-navy underline decoration-brand-amber decoration-2 underline-offset-4">Semua Bidang <span aria-hidden="true">→</span></a>
                 </div>
 
                 <div class="mt-7 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -143,8 +141,6 @@
                 </div>
             </div>
         </section>
-    @else
-        <x-insight.category-section :channels="$orderedChannels" />
     @endif
 
     <x-insight.editorial-latest-list
@@ -164,12 +160,15 @@
                     <div>
                         <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-brand-navy">Arsip Editorial</p>
                         <h2 class="mt-1 font-display text-2xl font-bold text-brand-navy sm:text-3xl">{{ $featuredOnly ? 'Semua Pilihan Editor' : ($hasEditorialFilters ? 'Hasil Jelajah Editorial' : 'Semua Editorial') }}</h2>
-                        <p class="mt-1.5 text-base leading-7 text-slate-600">Cari dan telusuri artikel berdasarkan kategori, kata kunci, dan urutan publikasi.</p>
+                        <p class="mt-1.5 text-base leading-7 text-slate-600">Cari dan telusuri artikel berdasarkan bidang hukum, jenis tulisan, kata kunci, dan urutan publikasi.</p>
                         @if (filled($search))
                             <p class="mt-2 text-sm font-bold text-brand-teal">{{ $insights->total() }} hasil untuk “{{ $search }}”</p>
                         @endif
                         @if ($selectedField ?? null)
                             <p class="mt-2 text-sm font-bold text-brand-teal">Bidang: {{ $selectedField->name }}</p>
+                        @endif
+                        @if ($selectedType ?? null)
+                            <p class="mt-2 text-sm font-bold text-brand-teal">Jenis: {{ $selectedType->label() }}</p>
                         @endif
                         @if (filled($selectedTag))
                             <p class="mt-2 text-sm font-bold text-brand-teal">Topik: {{ $selectedTagName ?? $selectedTag }}</p>
@@ -185,6 +184,8 @@
                     :selected-category="$selectedCategory"
                     :selected-tag="$selectedTag"
                     :selected-field="$selectedField?->slug"
+                    :selected-type="$selectedType?->value"
+                    :legal-fields="$legalFields"
                     :search="$search"
                     :featured-only="$featuredOnly"
                     :selected-sort="$selectedSort"

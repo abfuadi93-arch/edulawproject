@@ -20,7 +20,7 @@
         $statusClass = $program->status === 'ongoing'
             ? 'bg-[#DFF7EF] text-[#087B65]'
             : 'bg-[#FFF1CF] text-[#9A640B]';
-        $date = $program->event_date ? $program->event_date->translatedFormat('d M Y') : 'Tanggal menyusul';
+        $date = $program->event_date ? $program->event_date->locale('id')->translatedFormat('d F Y') : 'Tanggal menyusul';
         $format = $program->display_format ?? \Illuminate\Support\Str::headline((string) ($program->format ?? 'Fleksibel'));
         $level = $program->display_level ?? \Illuminate\Support\Str::headline((string) ($program->level ?? 'Umum'));
     @endphp

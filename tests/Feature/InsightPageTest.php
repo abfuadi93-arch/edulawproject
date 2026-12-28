@@ -3,8 +3,10 @@
 use App\Models\Author;
 use App\Models\Insight;
 use App\Models\InsightCategory;
+use App\Models\LegalField;
 use App\Models\PageVisit;
 use App\Models\Tag;
+use Illuminate\Support\Carbon;
 
 test('article topics link to an exact tag filter and exclude unpublished articles', function () {
     $tag = Tag::query()->create(['name' => 'Mahkamah Konstitusi', 'slug' => 'mahkamah-konstitusi']);
@@ -96,9 +98,9 @@ test('published insight index and detail pages render', function () {
     $this->get(route('insights.index'))
         ->assertOk()
         ->assertSee('Membaca Hukum Secara Publik')
-        ->assertSee('Edulaw Insight')
+        ->assertSee('Editorial')
         ->assertSee('Artikel Terbit')
-        ->assertSee('Kategori Editorial')
+        ->assertSee('Bidang Hukum')
         ->assertSee('Ajukan Kolaborasi')
         ->assertSee(route('collaboration.index'), false)
         ->assertDontSee('Jelajahi Arsip')
@@ -129,7 +131,7 @@ test('published insight index and detail pages render', function () {
         ->toContain('property="og:url" content="'.route('insights.show', $insight->slug).'"')
         ->toContain('name="twitter:card" content="summary_large_image"')
         ->and(substr_count($html, 'Bagikan Artikel'))->toBe(0)
-        ->and(substr_count($html, now()->translatedFormat('d F Y')))->toBe(2);
+        ->and(substr_count($html, now()->locale('id')->translatedFormat('d F Y')))->toBe(2);
 });
 
 test('insight detail normalizes body headings and renders a useful article outline', function () {
@@ -343,50 +345,24 @@ test('editorial picks do not fallback to ordinary latest articles', function () 
         ->assertViewHas('editorialPicks', fn ($picks): bool => $picks->isEmpty());
 });
 
-test('editorial category section is capped to four compact blocks', function () {
-    $categories = collect([
-        ['name' => 'Regulatory Update', 'slug' => 'regulatory-update'],
-        ['name' => 'Edulaw Insight', 'slug' => 'edulaw-insight'],
-        ['name' => 'Legal 101', 'slug' => 'legal-101'],
-        ['name' => 'Law & Governance', 'slug' => 'law-governance'],
-        ['name' => 'Teknologi Hukum', 'slug' => 'teknologi-hukum'],
-    ])->map(fn (array $category, int $index): InsightCategory => InsightCategory::query()->create([
-        'name' => $category['name'],
-        'slug' => $category['slug'],
-        'description' => "Deskripsi {$category['name']}.",
-        'is_active' => true,
-        'sort_order' => $index + 1,
-    ]));
-
-    $offset = 0;
-    foreach (range(1, 5) as $round) {
-        foreach ($categories as $category) {
-            Insight::query()->create([
-                'insight_category_id' => $category->id,
-                'title' => "{$category->name} Artikel {$round}",
-                'slug' => "{$category->slug}-artikel-{$round}",
-                'content' => '<p>Konten editorial kategori.</p>',
-                'status' => 'published',
-                'published_at' => now()->subHours($offset++),
+test('editorial theme section displays all active fields with published articles', function () {
+    $fields = LegalField::query()->orderBy('sort_order')->take(5)->get();
+    foreach ($fields as $index => $field) {
+        $field->update(['is_active' => true]);
+        foreach (range(1, 5) as $round) {
+            $article = Insight::query()->create([
+                'title' => "{$field->name} Artikel {$round}",
+                'slug' => "{$field->slug}-artikel-{$round}",
+                'status' => 'published', 'published_at' => now()->subHours($index + $round),
             ]);
+            $article->legalFields()->attach($field);
         }
     }
-
-    $html = $this->get(route('insights.index'))
-        ->assertOk()
-        ->assertSee('Jelajahi Berdasarkan Tema')
-        ->assertSee('Semua Kategori')
-        ->assertSee('5 artikel')
-        ->getContent();
-
-    expect(substr_count($html, 'data-editorial-category-block='))
-        ->toBe(4);
-
-    expect(substr_count($html, 'data-category-featured='))
-        ->toBe(4);
-
-    expect(substr_count($html, 'data-category-list-item='))
-        ->toBeLessThanOrEqual(8);
+    $html = $this->get(route('insights.index'))->assertOk()
+        ->assertSee('Jelajahi Berdasarkan Tema')->assertSee('Semua Bidang')
+        ->assertSee('5 artikel')->getContent();
+    expect(substr_count($html, 'data-editorial-category-block='))->toBe(5)
+        ->and(substr_count($html, 'data-category-featured='))->toBe(5);
 });
 
 test('most read insights are ordered by page visits from the last 30 days', function () {
@@ -907,9 +883,8 @@ test('empty optional editorial sections stay hidden and featured article is not 
         ->not->toContain('data-latest-editorial="'.$featured->id.'"');
 });
 
-
 test('popular periods rank successful visits within calendar boundaries and keep five published articles', function () {
-    $this->travelTo(\Illuminate\Support\Carbon::parse('2026-09-26 12:00:00', config('app.timezone')));
+    $this->travelTo(Carbon::parse('2026-09-26 12:00:00', config('app.timezone')));
     $articles = collect(range(1, 6))->map(fn ($i) => Insight::query()->create([
         'title' => "Period Article {$i}", 'slug' => "period-article-{$i}",
         'content' => '<p>Period test</p>', 'status' => 'published',
@@ -922,13 +897,19 @@ test('popular periods rank successful visits within calendar boundaries and keep
             'route_name' => 'insights.show', 'status_code' => $status, 'visited_at' => $time,
         ]);
     };
-    foreach ($articles as $article) $visit($article, now());
+    foreach ($articles as $article) {
+        $visit($article, now());
+    }
     $visit($articles[0], now()->startOfDay());
     $visit($articles[1], now()->startOfDay()->subSecond());
     $visit($articles[1], now()->startOfWeek());
-    foreach (range(1, 4) as $i) $visit($articles[2], now()->startOfWeek()->subSecond());
+    foreach (range(1, 4) as $i) {
+        $visit($articles[2], now()->startOfWeek()->subSecond());
+    }
     $visit($articles[2], now()->startOfMonth());
-    foreach (range(1, 7) as $i) $visit($articles[3], now()->startOfMonth()->subSecond());
+    foreach (range(1, 7) as $i) {
+        $visit($articles[3], now()->startOfMonth()->subSecond());
+    }
     foreach (range(1, 10) as $i) {
         $visit($articles[4], now()->addDay());
         $visit($articles[5], now(), 404);
@@ -939,7 +920,9 @@ test('popular periods rank successful visits within calendar boundaries and keep
             && $items->first()->id === $articles[$index]->id
             && $items->first()->visit_count === $count);
         expect(substr_count($response->getContent(), 'data-most-read-item'))->toBe(5);
-        foreach (['Hari Ini', 'Minggu Ini', 'Bulan Ini', 'Semua'] as $label) $response->assertSee($label);
+        foreach (['Hari Ini', 'Minggu Ini', 'Bulan Ini', 'Semua'] as $label) {
+            $response->assertSee($label);
+        }
     }
     $this->get(route('insights.index', ['popular_period' => 'invalid']))->assertOk()->assertViewHas('popularPeriod', 'all');
     $this->travelBack();

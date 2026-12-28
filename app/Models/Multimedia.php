@@ -349,13 +349,13 @@ class Multimedia extends Model
         }
 
         if ($type === 'poster') {
-            return optional($this->published_at)->translatedFormat('d M Y') ?: 'Belum terjadwal';
+            return $this->published_at?->locale('id')->translatedFormat('d F Y') ?: 'Belum terjadwal';
         }
 
         if (filled($this->attributes['duration'] ?? null)) {
             return $this->attributes['duration'];
         }
 
-        return optional($this->published_at)->translatedFormat('d M Y') ?: 'Belum terjadwal';
+        return $this->published_at?->locale('id')->translatedFormat('d F Y') ?: 'Belum terjadwal';
     }
 }

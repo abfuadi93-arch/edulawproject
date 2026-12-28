@@ -16,7 +16,7 @@
     ]"
     :stats="[
         ['value' => number_format((int) $articleCount, 0, ',', '.'), 'label' => 'Artikel Terbit'],
-        ['value' => number_format((int) $categoryCount, 0, ',', '.'), 'label' => 'Kategori Editorial'],
+        ['value' => number_format((int) $categoryCount, 0, ',', '.'), 'label' => 'Bidang Hukum'],
     ]"
     panel-label="Statistik Editorial"
     uniform-height

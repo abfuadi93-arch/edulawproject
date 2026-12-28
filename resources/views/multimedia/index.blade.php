@@ -46,7 +46,7 @@
     $collaborationUrl = route('collaboration.index');
     $contactUrl = route('contact.index');
 
-    $dateLabel = fn ($item) => $item?->published_at?->locale('id')->translatedFormat('d M Y') ?: 'Kanal resmi Edulaw';
+    $dateLabel = fn ($item) => $item?->published_at?->locale('id')->translatedFormat('d F Y') ?: 'Kanal resmi Edulaw';
     $shortPlatform = fn ($item) => $item?->platform === 'youtube' ? 'youtube' : 'instagram';
 @endphp
 

@@ -114,8 +114,8 @@
 
         try {
             return $publication->published_at instanceof Carbon
-                ? $publication->published_at->translatedFormat('d M Y')
-                : Carbon::parse($publication->published_at)->translatedFormat('d M Y');
+                ? $publication->published_at->locale('id')->translatedFormat('d F Y')
+                : Carbon::parse($publication->published_at)->locale('id')->translatedFormat('d F Y');
         } catch (Throwable) {
             return (string) $publication->published_at;
         }

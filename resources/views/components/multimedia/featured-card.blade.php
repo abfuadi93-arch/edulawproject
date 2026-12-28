@@ -5,7 +5,7 @@
 
 @php
     $isHome = $variant === 'home';
-    $date = $item->published_at?->locale('id')->translatedFormat('d M Y') ?: 'Kanal resmi Edulaw';
+    $date = $item->published_at?->locale('id')->translatedFormat('d F Y') ?: 'Kanal resmi Edulaw';
     $meta = collect([$date, filled($item->duration) ? $item->duration : null])->filter()->join(' · ');
     $summary = trim(strip_tags((string) $item->description));
     $fallbackThumbnail = $item->youtube_thumbnail_fallback_url;

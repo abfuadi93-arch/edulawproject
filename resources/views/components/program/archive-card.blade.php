@@ -8,7 +8,7 @@
         $image = edulaw_file_url($program->image ?? null);
         $title = $program->display_title ?? $program->name ?? 'Program Edulaw';
         $category = $program->display_category ?? $program->categoryRelation?->name ?? 'Program';
-        $date = $program->event_date ? $program->event_date->translatedFormat('d M Y') : 'Tanggal arsip';
+        $date = $program->event_date ? $program->event_date->locale('id')->translatedFormat('d F Y') : 'Tanggal arsip';
     @endphp
 
     <article data-program-archive-card class="group h-full min-w-0 overflow-hidden rounded-xl border border-[#e1e7e6] bg-white transition hover:border-brand-navy/25">

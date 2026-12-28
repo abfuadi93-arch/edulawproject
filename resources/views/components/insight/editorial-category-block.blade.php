@@ -23,7 +23,7 @@
                 @if (filled($block['description'] ?? null))
                     <p class="mt-2  text-sm leading-6 text-slate-600">{{ $block['description'] }}</p>
                 @endif
-                <span class="mt-3 inline-flex text-xs font-bold text-brand-navy">Jelajahi kategori <span class="ml-1" aria-hidden="true">→</span></span>
+                <span class="mt-3 inline-flex text-xs font-bold text-brand-navy">Jelajahi bidang <span class="ml-1" aria-hidden="true">→</span></span>
             </div>
         </a>
     </article>

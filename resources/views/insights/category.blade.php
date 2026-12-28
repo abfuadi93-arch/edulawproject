@@ -113,7 +113,7 @@
                                 </p>
                             @endif
                             <p class="mt-4 type-role-meta font-normal text-slate-500">
-                                {{ Carbon::parse($article->published_at)->translatedFormat('d M Y') }}
+                                {{ Carbon::parse($article->published_at)->locale('id')->translatedFormat('d F Y') }}
                                 @if ($article->article_format)
                                     · {{ $article->article_format->label() }}
                                 @endif
