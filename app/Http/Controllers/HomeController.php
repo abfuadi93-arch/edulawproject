@@ -11,6 +11,7 @@ use App\Models\Program;
 use App\Models\Publication;
 use App\Models\SiteMetric;
 use App\Support\EdulawSite;
+use App\Support\PopularInsights;
 use Illuminate\View\View;
 
 class HomeController extends Controller
@@ -27,10 +28,20 @@ class HomeController extends Controller
         $featuredInsight = $insights()->featured()->whereKeyNot($leadInsight?->id)->first();
         $latestInsights = $insights()
             ->whereKeyNot(array_filter([$leadInsight?->id, $featuredInsight?->id]))
-            ->limit($featuredInsight ? 5 : 6)
+            ->limit($featuredInsight ? 7 : 8)
             ->get();
 
         $featuredInsight ??= $latestInsights->shift();
+
+        // Daftar samping melewati tulisan yang sudah tampil; tanpa data kunjungan, tulisan berikutnya dipakai.
+        $companionInsights = collect([$featuredInsight])->concat($latestInsights)->filter()->take(3)->values();
+        $shownInsightIds = $companionInsights->pluck('id')->push($leadInsight?->id)->all();
+        $popularInsights = PopularInsights::forHome($shownInsightIds);
+        $hasPopularInsights = $popularInsights->isNotEmpty();
+
+        if (! $hasPopularInsights) {
+            $popularInsights = $latestInsights->whereNotIn('id', $shownInsightIds)->take(5)->values();
+        }
 
         $homeTopics = LegalField::query()->publiclyListed()->get()->map(fn (LegalField $field): array => [
             'name' => $field->name,
@@ -43,7 +54,7 @@ class HomeController extends Controller
             ->orderByDesc('featured')
             ->orderByDesc('published_at')
             ->orderByDesc('id')
-            ->limit(3)
+            ->limit(2)
             ->get();
 
         $today = now()->toDateString();
@@ -59,7 +70,7 @@ class HomeController extends Controller
             ->orderByRaw('CASE WHEN event_date IS NULL THEN 1 ELSE 0 END')
             ->orderBy('event_date')
             ->orderByDesc('id')
-            ->limit(3)
+            ->limit(2)
             ->get();
 
         $hasActivePrograms = $latestPrograms->isNotEmpty();
@@ -71,7 +82,7 @@ class HomeController extends Controller
                 ->orderByRaw('CASE WHEN COALESCE(end_date, event_date) IS NULL THEN 1 ELSE 0 END')
                 ->orderByRaw('COALESCE(end_date, event_date) DESC')
                 ->orderByDesc('id')
-                ->limit(3)
+                ->limit(2)
                 ->get();
         }
 
@@ -82,10 +93,10 @@ class HomeController extends Controller
             ->orderBy('deadline')
             ->orderByDesc('featured')
             ->orderByDesc('id')
-            ->limit(4)
+            ->limit(3)
             ->get();
 
-        $homepageYoutubeVideos = Multimedia::query()
+        $homepageFeaturedMultimedia = Multimedia::query()
             ->published()
             ->youtubeVideos()
             ->whereNotNull('media_url')
@@ -93,43 +104,7 @@ class HomeController extends Controller
             ->orderByDesc('featured')
             ->orderByDesc('published_at')
             ->orderByDesc('id')
-            ->limit(5)
-            ->get();
-
-        $homepageFeaturedMultimedia = $homepageYoutubeVideos->first();
-        $homepageVideoFallbacks = $homepageYoutubeVideos
-            ->when($homepageFeaturedMultimedia, fn ($items) => $items->where('id', '!=', $homepageFeaturedMultimedia->id))
-            ->values();
-
-        $homepageShort = Multimedia::query()
-            ->published()
-            ->shortsReels()
-            ->whereNotNull('media_url')
-            ->where('media_url', '!=', '')
-            ->orderByDesc('published_at')
-            ->orderByDesc('id')
             ->first();
-
-        $homepageAlbum = Multimedia::query()
-            ->published()
-            ->photoAlbums()
-            ->whereNotNull('media_url')
-            ->where('media_url', '!=', '')
-            ->orderByDesc('published_at')
-            ->orderByDesc('id')
-            ->first();
-
-        $homepageSecondaryMultimedia = collect([
-            $homepageVideoFallbacks->shift(),
-            $homepageShort,
-            $homepageAlbum,
-        ])
-            ->filter()
-            ->concat($homepageVideoFallbacks)
-            ->unique('id')
-            ->take(3)
-            ->values();
-
         $credibilityStats = collect([
             [
                 'label' => 'Tulisan Terbit',
@@ -144,10 +119,6 @@ class HomeController extends Controller
                 'value' => SiteMetric::publicValue(SiteMetric::PARTICIPANTS),
             ],
             [
-                'label' => 'Konten Multimedia',
-                'value' => Multimedia::query()->published()->count(),
-            ],
-            [
                 'label' => 'Kontributor Aktif',
                 'value' => Author::query()
                     ->publicProfile()
@@ -155,30 +126,26 @@ class HomeController extends Controller
                     ->withPublicContribution()
                     ->count(),
             ],
-            [
-                'label' => 'Peluang Aktif',
-                'value' => Opportunity::query()->active()->withExternalLink()->count(),
-            ],
         ])->whereNotNull('value')->values();
 
         $homeHero = EdulawSite::block('home.hero');
-        $homeValues = EdulawSite::blocks('home.values');
         $sharedCta = EdulawSite::block('shared.cta');
 
         return view('home', compact(
             'leadInsight',
             'featuredInsight',
             'latestInsights',
+            'companionInsights',
+            'popularInsights',
+            'hasPopularInsights',
             'homeTopics',
             'latestPublications',
             'latestPrograms',
             'hasActivePrograms',
             'latestOpportunities',
             'homepageFeaturedMultimedia',
-            'homepageSecondaryMultimedia',
             'credibilityStats',
             'homeHero',
-            'homeValues',
             'sharedCta',
         ));
     }

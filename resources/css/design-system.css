@@ -16,14 +16,9 @@
     background-color: var(--section-surface, #edf3fa);
 }
 
-/* Homepage groups share one band, including the paired program/editorial block. */
-#main-content .home-program-curation { --section-surface: #ffffff; }
-#main-content #artikel-terbaru { --section-surface: #edf3fa; }
-#main-content #topik-editorial { --section-surface: #ffffff; }
-#main-content #riset-publikasi { --section-surface: #edf3fa; }
-#main-content #opportunities { --section-surface: #ffffff; }
-#main-content #multimedia { --section-surface: #edf3fa; }
-#main-content #tentang-edulaw { --section-surface: #ffffff; }
+/* Homepage: white pages separated by rules and one navy band. */
+#main-content #artikel-terbaru { --section-surface: #ffffff; }
+#main-content #peluang-riset { --section-surface: #ffffff; }
 
 #main-content :is(article, aside, section, div).bg-white[class*="rounded-"] {
     background-color: #ffffff;

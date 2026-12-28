@@ -20,7 +20,7 @@ it('keeps homepage and finder consistent across midnight without retaining yeste
         foreach ([['2026-09-26 16:59:59', 28], ['2026-09-26 17:00:00', 26]] as [$instant, $count]) {
             $this->travelTo(CarbonImmutable::parse($instant, 'UTC'));
             $home = $this->get(route('home'))->assertOk()
-                ->assertViewHas('credibilityStats', fn ($stats) => $stats->firstWhere('label', 'Peluang Aktif')['value'] === $count);
+                ->assertViewHas('latestOpportunities', fn ($items) => $items->first()->deadline->toDateString() === ($count === 28 ? '2026-09-26' : '2026-09-30'));
             $finder = $this->get(route('opportunities.index'))->assertOk()
                 ->assertViewHas('statistics', fn ($stats) => $stats['total'] === 34 && $stats['open'] === $count)
                 ->assertViewHas('opportunities', fn ($items) => $items->total() === $count - 1)

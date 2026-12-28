@@ -31,7 +31,7 @@ it('replaces the zero figure with the notification form when no program is activ
 
     $this->get(route('home'))
         ->assertOk()
-        ->assertSeeInOrder(['Beri tahu saya saat program berikutnya dibuka', 'Program Terdahulu', 'Kelas Lama']);
+        ->assertSeeInOrder(['Beri tahu saya saat program berikutnya dibuka', 'Kelas Lama', 'Program terdahulu']);
 });
 
 it('shows active programs instead of the form when one is scheduled', function () {
@@ -41,7 +41,7 @@ it('shows active programs instead of the form when one is scheduled', function (
     $this->get(route('programs.index'))
         ->assertSeeInOrder(['Program Aktif (1)', 'Kelas Baru', 'Program Terdahulu', 'Kelas Lama'])
         ->assertDontSee('data-program-notify', false);
-    $this->get(route('home'))->assertSee('Kelas Baru')->assertDontSee('data-program-notify', false)->assertDontSee('Program Terdahulu');
+    $this->get(route('home'))->assertSee('Kelas Baru')->assertDontSee('data-program-notify', false)->assertDontSee('Program terdahulu');
 });
 
 it('keeps the form closed until email delivery is enabled', function () {

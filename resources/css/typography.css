@@ -35,12 +35,6 @@
     letter-spacing: -.025em;
 }
 
-/* Hero has the strongest emphasis without overpowering small screens. */
-#main-content [data-home-hero] h1 {
-    font-size: clamp(36px, 4.1vw, 56px);
-    line-height: 1.1;
-}
-
 #main-content h2 {
     font-size: var(--site-text-section);
     line-height: var(--type-half-step);
@@ -55,26 +49,6 @@
 
 #main-content h4 {
     font-size: var(--site-text-card);
-    line-height: var(--type-half-step);
-}
-
-/* Assign a scale level by content role rather than giving every card equal emphasis. */
-#main-content :is([data-home-program], .home-latest-secondary) h3 {
-    font-size: var(--site-text-card);
-}
-
-#main-content :is([data-home-publication], [data-home-opportunity-secondary], [data-home-multimedia-secondary], #topik-editorial) h3 {
-    font-size: var(--site-text-body);
-    line-height: var(--type-half-step);
-}
-
-#main-content :is([data-home-insight-featured], [data-home-opportunity-featured], [data-home-multimedia-featured]) h3 {
-    font-size: var(--site-text-feature);
-    line-height: var(--type-half-step);
-}
-
-#main-content [data-home-insight-latest] h3 {
-    font-size: var(--site-text-display);
     line-height: var(--type-half-step);
 }
 
@@ -197,8 +171,7 @@ footer a:not(:hover), footer p {
 #main-content :is(p, li, dd):not(.font-bold):not(.type-role-label):not(.section-kicker):not(.home-section-eyebrow):not(.home-card-kicker):not(.uppercase) {
     font-weight: var(--type-weight-body);
 }
-#main-content :is(strong, b, button, .btn, label, dt),
-#main-content [data-home-impact-stat] dd {
+#main-content :is(strong, b, button, .btn, label, dt) {
     font-weight: var(--type-weight-heading);
 }
 #main-content :is(.home-card-meta, .home-publication-meta, .type-role-meta, time, figcaption),

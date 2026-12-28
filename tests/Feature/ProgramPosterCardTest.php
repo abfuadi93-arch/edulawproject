@@ -22,7 +22,5 @@ it('places program labels below the uncropped poster and above the title', funct
         ->and($xpath->query('ancestor::article//img[contains(@class, "object-contain")]', $labels)->length)->toBe(1)
         ->and($xpath->query('ancestor::article//img[contains(@class, "object-cover")]', $labels)->length)->toBe(0);
 })->with([
-    'beranda, arsip' => ['home', -10, 'Arsip'],
-    'beranda, mendatang' => ['home', 10, 'Akan Datang'],
     'kanal program' => ['programs.index', 10, 'Akan Datang'],
 ]);

@@ -62,6 +62,4 @@ test('publication copy and type filters only promise content that has been publi
         ->assertSee($description)
         ->assertDontSee('naskah akademik')
         ->assertViewHas('publicationTypes', fn ($types): bool => $types->pluck('slug')->all() === ['artikel-jurnal']);
-
-    $this->get(route('home'))->assertSee($description);
 });

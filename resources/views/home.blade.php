@@ -9,21 +9,17 @@
 @endpush
 
 @section('content')
-    <x-home.hero :hero="$homeHero" :lead="$leadInsight" />
-    <x-home.latest-insights :insight="$featuredInsight" :insights="$latestInsights" />
-    <x-home.opportunities :opportunities="$latestOpportunities" />
-    <x-home.topics :topics="$homeTopics" />
-    <div class="home-program-curation">
-        <div class="section-shell home-program-curation-grid">
-            <x-home.featured-editorial :insight="$featuredInsight" />
-            <x-home.programs :programs="$latestPrograms" :has-active="$hasActivePrograms" />
-        </div>
-    </div>
-    <x-home.publications :publications="$latestPublications" />
-    <x-home.multimedia :featured="$homepageFeaturedMultimedia" :items="$homepageSecondaryMultimedia" />
-    <x-home.impact :stats="$credibilityStats" />
-    <x-home.about />
-    <x-home.cta :block="$sharedCta" />
+    <x-home.opening
+        :hero="$homeHero"
+        :lead="$leadInsight"
+        :companions="$companionInsights"
+        :popular="$popularInsights"
+        :has-popular="$hasPopularInsights"
+        :topics="$homeTopics"
+    />
+    <x-home.band :programs="$latestPrograms" :has-active="$hasActivePrograms" :video="$homepageFeaturedMultimedia" />
+    <x-home.listings :opportunities="$latestOpportunities" :publications="$latestPublications" />
+    <x-home.closing :stats="$credibilityStats" :block="$sharedCta" />
 @endsection
 
 @push('head')

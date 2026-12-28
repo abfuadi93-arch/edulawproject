@@ -35,8 +35,7 @@ test('opportunity deadlines switch at midnight WIB even with a UTC server', func
 
         $this->get('/')
             ->assertOk()
-            ->assertViewHas('latestOpportunities', fn ($items) => $items->contains('id', $opportunity->id) === $open)
-            ->assertViewHas('credibilityStats', fn ($items) => $items->firstWhere('label', 'Peluang Aktif')['value'] === ($open ? 1 : 0));
+            ->assertViewHas('latestOpportunities', fn ($items) => $items->contains('id', $opportunity->id) === $open);
         $this->get(route('opportunities.index', ['deadline' => '7_days']))
             ->assertOk()
             ->assertViewHas('opportunities', fn ($items) => $items->contains('id', $opportunity->id) === $open)

@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Insight;
 use App\Support\ResponsiveImage;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
@@ -61,10 +62,12 @@ it('does not proxy remote images or accept arbitrary variant requests', function
 });
 
 it('adds responsive candidates to local homepage images', function () {
+    Insight::query()->create(['title' => 'Artikel Bergambar', 'slug' => 'artikel-bergambar', 'status' => 'published', 'published_at' => now()->subDay()]);
+
     $this->get(route('home'))
         ->assertOk()
         ->assertSee('srcset="', false)
         ->assertSee('/media/image/', false)
         ->assertSee('fetchpriority="high"', false)
-        ->assertSee('sizes="100vw"', false);
+        ->assertSee('64vw, 100vw"', false);
 });

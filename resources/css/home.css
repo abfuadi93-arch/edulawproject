@@ -1,515 +1,121 @@
-/* Homepage-only polish; shared component styling stays unchanged elsewhere. */
+@import './serif.css';
 
-/* Hero: identitas di kiri, tulisan terbaru di kanan agar langsung terlihat. */
-.home-hero-grid {
-    display: grid;
-    gap: 20px;
-    padding-block: 32px;
-}
-#main-content [data-home-hero] .home-hero-copy h1 {
-    margin-top: 12px;
-    font-size: clamp(1.875rem, 1.35rem + 2.3vw, 3.25rem);
-    line-height: 1.1;
-}
-.home-hero-description { margin-top: 14px; max-width: 40rem; line-height: 1.65; }
-.home-hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-.home-lead { overflow: hidden; border-radius: 14px; background: #fff; }
-.home-lead-link { display: grid; grid-template-columns: 116px minmax(0, 1fr); }
-.home-lead-link:focus-visible { outline: 3px solid var(--color-brand-amber); outline-offset: -3px; }
-.home-lead-media { position: relative; min-height: 116px; overflow: hidden; }
-.home-lead-body { padding: 14px 16px; }
-#main-content .home-lead .home-lead-title {
-    margin-top: 6px;
-    color: var(--color-brand-navy);
-    font-size: 1.125rem;
-    font-weight: 700;
-    line-height: 1.35;
-    overflow-wrap: anywhere;
-}
-.home-lead:hover .home-lead-title { text-decoration: underline; text-underline-offset: 3px; }
-#main-content [data-home-hero] .home-lead .home-lead-meta { margin-top: 8px; color: #475569; font-size: 14px; line-height: 1.5; }
-@media (max-width: 1023px) {
-    .home-hero-description { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
-}
-@media (min-width: 640px) and (max-width: 1023px) {
-    .home-lead-link { grid-template-columns: 240px minmax(0, 1fr); }
-    .home-lead-body { align-self: center; padding: 20px 24px; }
-}
-@media (min-width: 1024px) {
-    .home-hero-grid { align-content: center; min-height: 500px; padding-block: 44px; }
-    .home-hero-grid-lead { grid-template-columns: minmax(0, 1fr) minmax(0, 460px); grid-template-rows: auto auto; column-gap: 56px; }
-    .home-hero-copy { align-self: end; }
-    .home-hero-actions { align-self: start; margin-top: 8px; }
-    .home-lead { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
-    .home-lead-link { grid-template-columns: minmax(0, 1fr); }
-    .home-lead-media { aspect-ratio: 16 / 9; }
-    .home-lead-body { padding: 20px 24px 24px; }
-    #main-content .home-lead .home-lead-title { font-size: 1.375rem; line-height: 1.28; }
-}
+/* Beranda: susunan majalah. Judul berhuruf serif, garis tipis sebagai pemisah, satu bidang navy. */
+:is(.home-opening, .home-band, .home-listings, .home-closing) { --home-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif; --home-rule: #cfd8e3; --home-muted: #526175; }
+#main-content :is(.home-opening, .home-band, .home-listings, .home-closing) :is(h2, h3) { font-family: var(--home-serif); font-weight: 600; letter-spacing: -.015em; overflow-wrap: anywhere; }
+#main-content :is(.home-opening, .home-listings) :is(h2, h3) { color: var(--color-brand-navy); }
 
-#main-content [data-home-impact] { padding-block: 24px 0; }
+.home-kicker { color: var(--color-brand-brick); font-size: 12px; line-height: 1.5; letter-spacing: .1em; }
+.home-byline { margin-top: 8px; color: var(--home-muted); font-size: 14px; line-height: 1.5; }
+.home-more { display: inline-flex; min-height: 44px; align-items: center; color: var(--color-brand-navy); font-size: 14px; font-weight: 700; }
+.home-more:hover { text-decoration: underline; text-underline-offset: 4px; }
+.home-photo { position: relative; overflow: hidden; border-radius: 10px; background: #e8eef4; }
+.home-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+:is(.home-front, .home-band, .home-listings) :is(article, li) a { display: block; border-radius: 6px; }
+:is(.home-front, .home-band, .home-listings) :is(article, li) a:hover :is(h2, h3) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+:is(.home-opening, .home-band, .home-listings, .home-closing) a:focus-visible { outline: 2px solid var(--color-brand-amber); outline-offset: 4px; }
 
-#main-content > section:not([data-home-hero]):not(.shared-cta-section):not(:has([data-home-impact-stat])) {
-    padding-block: 24px;
-}
+/* Pembuka */
+.home-strip { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 32px; padding-block: 12px; border-bottom: 1px solid var(--home-rule); color: var(--home-muted); font-size: 14px; line-height: 1.6; }
+#main-content .home-strip h1 { color: inherit; font-family: var(--font-sans); font-size: 14px; font-weight: 400; line-height: 1.6; letter-spacing: 0; }
+.home-front { display: grid; gap: 36px; padding-block: 24px 36px; }
 
-#main-content #topik-editorial, #main-content #riset-publikasi {
-    padding-block: 24px;
-}
+.home-cover { position: relative; overflow: hidden; border-radius: 12px; background: #0c2443; }
+#main-content .home-front .home-cover a { position: relative; display: flex; min-height: 440px; border-radius: 12px; }
+#main-content .home-front .home-cover a:focus-visible { outline-offset: -5px; }
+.home-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* Sampul Edulaw kerap memuat tulisan; lapisan pekat menjaga judul tetap terbaca. */
+.home-cover a::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, #0c2443 22%, rgb(12 36 67 / .88) 48%, rgb(12 36 67 / .3) 72%, rgb(12 36 67 / 0) 90%); }
+.home-cover-body { position: relative; z-index: 1; margin-top: auto; padding: 24px; }
+.home-cover .home-kicker { color: #f7d57e; }
+#main-content .home-cover h2 { max-width: 24ch; margin-top: 10px; color: #fff; font-size: clamp(27px, 3.1vw, 42px); line-height: 1.14; }
+.home-cover-text { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; max-width: 56ch; margin-top: 12px; color: #e3eaf3; font-family: var(--home-serif); font-size: 18px; line-height: 1.5; }
+.home-cover .home-byline { margin-top: 14px; color: #c5d2e2; }
 
-/* Full-width content sections share the public ice-blue surface. */
+.home-companions { display: grid; gap: 24px; margin-top: 24px; }
+.home-front .home-companions article a { display: grid; grid-template-columns: 116px minmax(0, 1fr); align-items: start; gap: 16px; }
+.home-companions .home-photo { aspect-ratio: 1; }
+#main-content .home-companions h3 { margin-top: 6px; font-size: 19px; line-height: 1.3; }
 
-.home-program-curation {
-    background: var(--section-surface, var(--color-brand-ice));
-    padding: 20px 0 24px;
-}
+.home-ranking { min-width: 0; }
+#main-content .home-ranking h2 { padding-bottom: 14px; border-bottom: 2px solid var(--color-brand-navy); font-size: 26px; line-height: 1.2; }
+.home-ranking li { border-bottom: 1px solid var(--home-rule); }
+.home-ranking li a { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 12px; padding-block: 16px; }
+.home-ranking-plain li a { grid-template-columns: minmax(0, 1fr); }
+.home-rank { color: var(--color-brand-gold-deep); font-family: var(--home-serif); font-size: 30px; font-style: italic; line-height: 1; }
+#main-content .home-ranking h3 { font-size: 17px; line-height: 1.35; }
+.home-ranking .home-byline { margin-top: 4px; }
+.home-ranking > .home-more { margin-top: 8px; }
 
-.home-program-curation-grid {
-    display: grid;
-    gap: 32px;
-}
+.home-topics { display: flex; flex-wrap: wrap; gap: 0 24px; padding-block: 16px; border-top: 1px solid var(--home-rule); font-size: 14px; line-height: 36px; }
+.home-topics > span { color: var(--home-muted); }
+.home-topics ul { display: flex; flex: 1; flex-wrap: wrap; gap: 0 24px; }
+.home-topics a { display: inline-block; color: var(--color-brand-navy); font-weight: 700; }
+.home-topics a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
-#main-content .home-program-curation #program-edulaw,
-#main-content .home-program-curation #editorial-pilihan {
-    min-width: 0;
-    padding: 0;
-    background: transparent;
-}
+/* Program dan diskusi */
+.home-band { padding-block: 48px; }
+#main-content > .home-band { background: #0c2443; color: #fff; }
+.home-band-grid { display: grid; gap: 40px; }
+.home-band-video { min-width: 0; }
+.home-band .home-photo { aspect-ratio: 16 / 9; margin-bottom: 18px; background: #1f3c69; }
+.home-band .home-kicker { color: #f7d57e; }
+.home-band .home-byline { color: #c5d2e2; }
+#main-content .home-band h2 { color: #fff; font-size: clamp(28px, 2.8vw, 36px); line-height: 1.15; }
+#main-content .home-band :is(.home-band-video, .home-band-list) h3 { margin-top: 6px; color: #fff; font-size: 20px; line-height: 1.35; }
+#main-content .home-band .home-band-video h3 { font-size: clamp(22px, 2vw, 26px); }
+.home-band-list { margin-top: 24px; border-top: 1px solid rgb(255 255 255 / .24); }
+.home-band-list article { padding-block: 16px; border-bottom: 1px solid rgb(255 255 255 / .24); }
+#main-content .home-band .home-band-list h3 { margin-top: 0; }
+.home-band-links { display: flex; flex-wrap: wrap; gap: 0 28px; margin-top: 12px; }
+.home-band .home-more { color: #fff; }
+.home-play { position: absolute; inset: 0; display: grid; place-items: center; width: 60px; height: 60px; margin: auto; border-radius: 999px; background: rgb(255 255 255 / .94); color: var(--color-brand-navy); }
+.home-play svg { width: 26px; height: 26px; margin-left: 3px; }
 
-.home-program-curation-grid > section > .section-shell {
-    width: 100%;
-    max-width: none;
-    padding: 0;
-}
+/* Peluang dan riset */
+.home-listings { padding-block: 48px; }
+.home-listings-grid { display: grid; gap: 48px; }
+#main-content .home-ruled { display: flex; align-items: center; gap: 20px; font-size: clamp(28px, 2.8vw, 36px); line-height: 1.15; }
+.home-ruled::after { content: ''; flex: 1; height: 1px; background: var(--color-brand-navy); }
+.home-listings article { border-bottom: 1px solid var(--home-rule); }
+.home-listings article a { display: grid; grid-template-columns: 92px minmax(0, 1fr); align-items: start; gap: 20px; padding-block: 22px; }
+.home-listings .home-kicker { color: var(--home-muted); }
+#main-content .home-listings h3 { margin-top: 6px; font-size: 20px; line-height: 1.3; }
+.home-listings .home-byline { margin-top: 6px; }
+.home-listings .home-more { margin-top: 12px; }
+.home-day { color: var(--color-brand-gold-deep); font-family: var(--home-serif); font-size: 44px; line-height: .95; letter-spacing: -.03em; }
+.home-month { margin-top: 6px; color: var(--color-brand-gold-deep); font-size: 12px; line-height: 1.4; }
+.home-page { aspect-ratio: 210 / 297; border: 1px solid var(--home-rule); border-radius: 6px; }
 
-.home-program-curation #editorial-pilihan,
-.home-program-curation #editorial-pilihan > .section-shell,
-.home-program-curation #editorial-pilihan > .section-shell > div {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-}
-
-@media (min-width: 640px) {
-    .home-program-curation #program-edulaw .section-shell > div:has(> [data-home-program]) {
-    gap: 12px;
-    margin-top: 20px;
-}
-    .home-program-curation [data-home-program] > a {
-    display: flex;
-    flex-direction: column;
-}
-    .home-program-curation [data-home-program] > a > div:first-child {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 4 / 5;
-    flex-shrink: 0;
-}
-    .home-program-curation [data-home-program] > a > div:last-child {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    padding: 14px;
-}
-    .home-program-curation [data-home-program] h3 {
-    -webkit-line-clamp: unset;
-}
-    .home-program-curation [data-home-program] .home-card-action {
-    margin-top: auto;
-    padding-top: 14px;
-}
-}
-
-@media (min-width: 1024px) {
-    .home-program-curation {
-    padding-bottom: 20px;
-}
-    .home-program-curation-grid {
-    grid-template-columns: minmax(340px, 1fr) minmax(0, 1.38fr);
-}
-}
-
-#main-content #program-edulaw {
-    background: var(--section-surface, var(--color-brand-ice));
-    padding-top: 24px;
-}
-
-#main-content #editorial-pilihan {
-    background: var(--section-surface, var(--color-brand-ice));
-}
-
-#main-content #artikel-terbaru {
-    background: var(--section-surface, var(--color-brand-ice));
-}
-
-#main-content #topik-editorial {
-    background: var(--section-surface, var(--color-brand-ice));
-}
-
-#main-content #riset-publikasi {
-    background: var(--section-surface, var(--color-brand-ice));
-}
-
-#main-content #opportunities {
-    background: var(--section-surface, var(--color-brand-ice));
-}
-
-#main-content #multimedia {
-    background: var(--section-surface, var(--color-brand-ice));
-}
-
-#main-content #tentang-edulaw {
-    background: var(--section-surface, var(--color-brand-ice));
-}
-
-
-#editorial-pilihan [data-home-insight-featured] {
-    aspect-ratio: auto;
-    min-height: 320px;
-}
-
-#editorial-pilihan [data-home-insight-featured] > a {
-    min-height: 320px;
-}
-
-#editorial-pilihan [data-home-insight-featured] h3 {
-    max-width: 760px;
-}
-
-#main-content [data-home-insight-featured] > a {
-    color: #ffffff;
-}
-
-#main-content [data-home-insight-featured] :is(h3, p) {
-    color: #ffffff;
-}
-
-#main-content [data-home-insight-featured] .home-card-kicker {
-    color: #f0c55e;
-}
+/* Penutup */
+.home-closing { padding-block: 56px; color: #fff; }
+/* Lebih tua daripada footer agar keduanya tidak menyatu. */
+#main-content > .home-closing { background: #0c2443; }
+.home-closing-grid { display: grid; gap: 40px; }
+#main-content .home-closing h2 { max-width: 22ch; color: #fff; }
+.home-closing p { margin-top: 14px; max-width: 52ch; color: #dbe4ef; }
+.home-closing-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.home-closing-actions a { display: inline-flex; min-height: 48px; align-items: center; border-radius: 8px; padding: 0 24px; font-size: 14px; font-weight: 700; }
+.home-closing-primary { background: var(--color-brand-amber); color: var(--color-brand-navy); }
+.home-closing-primary:hover { background: #f7d57e; }
+.home-closing-secondary { border: 1px solid rgb(255 255 255 / .4); }
+.home-closing-secondary:hover { background: rgb(255 255 255 / .1); }
+.home-closing dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 32px; align-content: center; }
+#main-content .home-closing dd { font-size: 32px; font-weight: 700 !important; line-height: 1.1; color: #f7d57e; }
+#main-content .home-closing dt { margin-top: 6px; font-size: 14px; font-weight: 400; color: #dbe4ef; }
 
 @media (min-width: 640px) {
-    #program-edulaw .section-shell > div:has(> [data-home-program]) {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    .home-companions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .home-front .home-companions article a { display: block; }
+    .home-companions .home-photo { aspect-ratio: 3 / 2; margin-bottom: 14px; }
 }
-}
-
-/* Latest editorial: balanced lead and compact supporting rows. */
 @media (min-width: 1024px) {
-    .home-latest-insights > .home-latest-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 24px;
-        align-items: stretch;
-    }
-    .home-latest-grid > .home-latest-secondary {
-        margin-top: 0;
-        grid-template-columns: minmax(0, 1fr);
-        grid-auto-rows: auto;
-        gap: 0;
-    }
-    #artikel-terbaru .home-latest-secondary [data-home-insight] {
-        min-width: 0;
-        border: 1px solid #e2e8f0;
-        border-radius: 12px;
-        overflow: hidden;
-    }
-    #artikel-terbaru .home-latest-secondary [data-home-insight]:not([data-home-insight-latest]) > a {
-        grid-template-columns: 144px minmax(0, 1fr);
-        align-items: center;
-        gap: 16px;
-        padding: 12px;
-    }
-    #artikel-terbaru .home-latest-secondary [data-home-insight]:not([data-home-insight-latest]) > a > div:first-child {
-        width: 144px;
-        aspect-ratio: 16 / 9;
-    }
-    #artikel-terbaru [data-home-insight-latest] > a {
-        display: flex;
-        flex-direction: column;
-        height: 100%;
-    }
-    #artikel-terbaru [data-home-insight-latest] > a > div:first-child {
-        flex: 1;
-        min-height: 260px;
-    }
-}
-
-[data-home-impact-stat] dd {
-    font-size: 22px;
-    font-weight: 700;
-}
-
-[data-home-impact-stat] dt {
-    font-size: 12px;
-    color: #475569;
-}
-
-[data-home-impact-stat] > span {
-    opacity: .7;
-    width: 28px;
-}
-
-#artikel-terbaru [data-home-insight]:not([data-home-insight-latest]) > a {
-    grid-template-columns: 112px minmax(0,1fr);
-}
-
-#artikel-terbaru [data-home-insight]:not([data-home-insight-latest]) > a > div:first-child {
-    width: 112px;
-}
-
-#topik-editorial .group {
-    min-height: 80px;
-    align-items: center;
-    padding: 14px;
-}
-
-#topik-editorial .group > span {
-    width: 36px;
-    height: 36px;
-}
-
-#topik-editorial .group p {
-    font-size: 12px;
-    margin-top: 4px;
-    font-weight: 400;
-}
-
-[data-home-publication] > a {
-    gap: 18px;
-    padding-block: 20px;
-}
-
-[data-home-publication] > a > div:first-child {
-    width: 64px;
-}
-
-[data-home-opportunity-featured] .home-opportunity-deadline {
-    margin-top: 16px;
-    border-left: 3px solid #c58a22;
-    padding-left: 12px;
-}
-
-[data-home-opportunity-featured] .home-opportunity-deadline > p:nth-child(2) {
-    font-size: 20px;
-    color: #875008;
-}
-
-[data-home-opportunity-secondary] a {
-    padding-block: 10px;
-}
-
-[data-home-opportunity-secondary] a > div:last-child {
-    padding-block: 0;
-}
-
-[data-home-multimedia-secondary] {
-    border: 0;
-    border-radius: 0;
-    box-shadow: none;
-}
-
-[data-home-multimedia-secondary] > a {
-    min-height: 108px;
-    padding-block: 16px;
-}
-
-[data-home-multimedia-secondary] > a > div:first-child {
-    width: 112px;
-}
-
-[data-home-multimedia-secondary] p {
-    font-size: 12px;
-}
-
-[data-home-multimedia-featured] {
-    box-shadow: none;
-}
-
-section[aria-labelledby="home-collaboration-title"] .section-shell > div {
-    padding-block: 24px;
-}
-
-section[aria-labelledby="home-collaboration-title"] a {
-    min-height: 48px;
-    padding-inline: 24px;
-}
-
-@media (min-width: 640px) {
-    [data-home-program] > a > div:first-child {
-    aspect-ratio: 16 / 8;
-}
-    [data-home-program] > a > div:last-child {
-    padding: 22px;
-}
-}
-
-@media (min-width: 768px) {
-    [data-home-opportunity-featured] > a {
-    grid-template-columns: minmax(0,3fr) minmax(0,2fr);
-}
-}
-
-@media (min-width: 1024px) {
-    #program-edulaw .section-shell > div:has(> [data-home-program]:nth-child(3)) {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-    #main-content > section:not([data-home-hero]):not(.shared-cta-section):not(:has([data-home-impact-stat])) {
-    padding-block: 24px;
-}
-    #main-content #topik-editorial, #main-content #riset-publikasi {
-    padding-block: 24px;
-}
-}
-
-[data-home-hero] p:not(:first-child) {
-    font-size: 1rem;
-}
-
-[data-home-impact-stat] {
-    min-height: 92px;
-}
-
-[data-home-impact-stat] dt {
-    line-height: 1.4;
-}
-
-[data-home-publication] > a > div:first-child {
-    align-self: start;
-    aspect-ratio: 210 / 297;
-}
-
-[data-home-opportunity-featured] > a > div:first-child {
-    padding: 16px;
-}
-
-[data-home-opportunity-secondary] a {
-    align-items: center;
-}
-
-[data-home-opportunity-secondary] h3 {
-    margin-top: 6px;
-}
-
-[data-home-opportunity-secondary] a > div:last-child > div:last-child {
-    padding-top: 8px;
-}
-
-[data-home-multimedia-secondary] + [data-home-multimedia-secondary] {
-    border-top: 1px solid #e2e8f0;
-}
-
-[data-home-multimedia-secondary] > a {
-    gap: 16px;
-}
-
-#tentang-edulaw article:last-child {
-    background: var(--color-brand-navy);
-}
-
-#main-content article:hover {
-    box-shadow: 0 1px 2px rgb(15 23 42 / .05);
-}
-
-#main-content [data-home-publication]:hover,
-#main-content [data-home-opportunity-secondary]:hover,
-#main-content [data-home-multimedia-secondary]:hover {
-    box-shadow: none;
-}
-
-@media (max-width: 639px) {
-    [data-home-impact-stat] {
-    padding: 14px 12px;
-    gap: 8px;
-}
-    [data-home-opportunity-featured] > a > div:first-child {
-    padding: 14px;
-}
-    [data-home-publication] > a {
-    gap: 16px;
-}
-    [data-home-program] > a > div:first-child {
-    width: 112px;
-    height: 140px;
-    min-height: 0;
-    aspect-ratio: 4 / 5;
-    align-self: start;
-}
-    [data-home-multimedia-secondary] > a > div:first-child {
-    width: 108px;
-}
-    footer a {
-    line-height: 1.6;
-}
-}
-
-@media (min-width: 1024px) {
-    [data-home-opportunity-featured] > a {
-    grid-template-columns: minmax(0,3fr) minmax(0,2fr);
-}
-    #tentang-edulaw .section-shell {
-    gap: 40px;
-}
-}
-
-@media (prefers-reduced-motion: reduce) {
-    #main-content article, #main-content article img {
-    transition: none;
-    transform: none;
-}
-}
-
-/* Keep latest-article copy readable without letting long titles widen a row. */
-#artikel-terbaru .home-latest-grid > * { min-width: 0; }
-#artikel-terbaru .home-latest-secondary h3 { font-size: 16px; line-height: 1.4; overflow-wrap: anywhere; }
-#artikel-terbaru .type-role-meta { font-size: 12px; line-height: 1.5; }
-#artikel-terbaru .home-latest-secondary .home-card-kicker { font-size: 12px; line-height: 1.5; }
-#artikel-terbaru .home-latest-secondary [data-home-insight] > a { align-items: start; }
-#artikel-terbaru .home-latest-secondary [data-home-insight] > a > div:first-child { aspect-ratio: 16 / 9; }
-#artikel-terbaru .home-latest-secondary [data-home-insight] > a > div:last-child { min-height: 80px; }
-#artikel-terbaru [data-home-insight-latest] h3 { overflow-wrap: anywhere; }
-@media (min-width: 1024px) {
-    #artikel-terbaru .home-latest-secondary [data-home-insight] { border: 0; border-bottom: 1px solid #e2e8f0; border-radius: 0; }
-    #artikel-terbaru .home-latest-secondary [data-home-insight] > a { padding: 12px 0; }
-    #artikel-terbaru .home-latest-secondary [data-home-insight]:first-child > a { padding-top: 0; }
-    #artikel-terbaru .home-latest-secondary {
-        align-self: stretch;
-        grid-auto-rows: 1fr;
-        align-content: stretch;
-    }
-    #artikel-terbaru [data-home-insight-latest] > a > div:first-child { flex: 1 0 260px; }
-    #artikel-terbaru [data-home-insight-latest] > a > div:last-child { flex: none; }
-    #artikel-terbaru [data-home-insight-latest] > a > div:last-child > div:last-child { margin-top: 16px; }
-}
-
-/* Compact homepage rhythm without reducing type sizes or touch targets. */
-#tentang-edulaw .section-shell > article:first-child { padding-block: 8px; }
-#tentang-edulaw .section-shell > article:last-child > div { padding-block: 24px; }
-[data-home-publication] > a { padding-block: 14px; }
-
-/* Center the two publication summaries beside the section identity. */
-#riset-publikasi [data-home-publication] > a > div:first-child {
-    align-self: center;
-}
-
-#riset-publikasi .home-publication-intro .home-section-title {
-    margin-top: 4px;
-    line-height: 1.2;
-}
-#riset-publikasi .home-publication-intro .home-section-description {
-    margin-top: 6px;
-    line-height: 1.5;
-}
-
-/* Beranda ringkas di ponsel: tata letak dipadatkan, ukuran teks tetap. */
-@media (max-width: 639px) {
-    #main-content [data-home-impact] dl { grid-auto-rows: 72px; }
-    #main-content [data-home-impact-stat] { min-height: 72px; padding-block: 10px; }
-    #topik-editorial .group { padding: 12px; gap: 10px; }
-    [data-home-opportunity-featured] > a > div:first-child { padding-inline: 0; }
-    [data-home-multimedia-featured] > a > div { width: 100%; height: 260px; min-height: 0; aspect-ratio: auto; }
-    [data-home-multimedia-featured] [aria-label^="Putar video"] { left: auto; right: 16px; top: 16px; width: 44px; height: 44px; translate: none; }
-    .home-section-link-top { position: absolute; top: -12px; right: 0; }
-    #editorial-pilihan [data-home-insight-featured],
-    #editorial-pilihan [data-home-insight-featured] > a { min-height: 280px; }
+    .home-front { grid-template-columns: minmax(0, 2.15fr) minmax(0, 1fr); gap: 48px; }
+    #main-content .home-front .home-cover a { min-height: 500px; }
+    .home-cover-body { padding: 36px; }
+    :is(.home-band, .home-listings) { padding-block: 64px; }
+    .home-band-grid { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: center; gap: 56px; }
+    .home-listings-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 72px; }
+    .home-closing { padding-block: 72px; }
+    .home-closing-grid { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 56px; }
 }

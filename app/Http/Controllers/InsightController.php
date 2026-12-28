@@ -7,12 +7,11 @@ use App\Models\Author;
 use App\Models\Insight;
 use App\Models\InsightCategory;
 use App\Models\LegalField;
-use App\Models\PageVisit;
 use App\Models\Tag;
 use App\Services\RelatedInsights;
 use App\Support\InsightAdsEligibility;
+use App\Support\PopularInsights;
 use App\Support\PublicContentQuality;
-use Carbon\CarbonInterface;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
@@ -148,7 +147,7 @@ class InsightController extends Controller
         $popularPeriod = in_array($request->query('popular_period'), ['today', 'week', 'month', 'all'], true)
             ? $request->query('popular_period')
             : 'all';
-        $popularInsights = $this->popularInsights($popularPeriod);
+        $popularInsights = PopularInsights::get($popularPeriod);
 
         $query = $query->when($search !== '', fn ($query) => $query->orderBySearchRelevance($search));
 
@@ -295,56 +294,6 @@ class InsightController extends Controller
             ->latest('id')
             ->take(4)
             ->get();
-    }
-
-    private function popularInsights(string $period = 'all'): Collection
-    {
-        $now = now();
-        $start = match ($period) {
-            'today' => $now->copy()->startOfDay(),
-            'week' => $now->copy()->startOfWeek(CarbonInterface::MONDAY),
-            'month' => $now->copy()->startOfMonth(),
-            default => null,
-        };
-
-        $visitsBySlug = PageVisit::query()
-            ->selectRaw('path, COUNT(*) as visit_count')
-            ->where('route_name', 'insights.show')
-            ->where('status_code', 200)
-            ->where('method', 'GET')
-            ->when($start, fn ($query) => $query->since($start))
-            ->where('visited_at', '<=', $now)
-            ->groupBy('path')
-            ->orderByDesc('visit_count')
-            ->get()
-            ->groupBy(fn (PageVisit $visit): string => Str::afterLast(rtrim(rawurldecode($visit->path), '/'), '/'))
-            ->map(fn (Collection $visits): int => (int) $visits->sum('visit_count'));
-
-        if ($visitsBySlug->isEmpty()) {
-            return collect();
-        }
-
-        $insightsBySlug = Insight::query()
-            ->with(['categoryRelation', 'authors.user'])
-            ->published()
-            ->whereIn('slug', $visitsBySlug->keys()->all())
-            ->get()
-            ->keyBy('slug');
-
-        return $visitsBySlug
-            ->map(function (int $visitCount, string $slug) use ($insightsBySlug): ?Insight {
-                $insight = $insightsBySlug->get($slug);
-
-                if ($insight) {
-                    $insight->setAttribute('visit_count', $visitCount);
-                }
-
-                return $insight;
-            })
-            ->filter()
-            ->sort(fn (Insight $a, Insight $b): int => ($b->visit_count <=> $a->visit_count) ?: ($a->id <=> $b->id))
-            ->take(5)
-            ->values();
     }
 
     private function popularTags(): Collection

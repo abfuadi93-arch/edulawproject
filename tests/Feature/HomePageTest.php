@@ -4,6 +4,7 @@ use App\Models\Author;
 use App\Models\Insight;
 use App\Models\Multimedia;
 use App\Models\Opportunity;
+use App\Models\PageVisit;
 use App\Models\Program;
 use App\Models\Publication;
 use Illuminate\Support\Facades\Route;
@@ -89,12 +90,10 @@ it('shows compact empty states and omits unavailable publication statistics', fu
     $this->get(route('home'))
         ->assertOk()
         ->assertSee('Editorial terbaru sedang disiapkan.')
-        ->assertSee('Lihat Semua Editorial')
+        ->assertSee('Semua Editorial')
         ->assertSee('Publikasi sedang disiapkan.')
         ->assertSee('Program terbaru sedang disiapkan.')
         ->assertSee('Belum ada peluang yang sedang dibuka.')
-        ->assertDontSee('Peluang aktif dengan tenggat terdekat')
-        ->assertDontSee('Belajar Hukum Melalui Beragam Format')
         ->assertDontSee('Total Unduhan')
         ->assertDontSee('Dokumen Tersedia')
         ->assertDontSee('Terpopuler (30 hari)')
@@ -145,7 +144,7 @@ it('renders available homepage data safely without inventing missing metadata', 
         ->assertSee(route('publications.show', $publication->slug), false)
         ->assertSee($program->name)
         ->assertSee(route('programs.show', $program->slug), false)
-        ->assertDontSee($insight->excerpt)
+        ->assertSee($insight->excerpt)
         ->assertDontSee($publication->excerpt)
         ->assertDontSee($program->short_description)
         ->assertDontSee('<script>alert("x")</script>', false)
@@ -156,7 +155,7 @@ it('renders available homepage data safely without inventing missing metadata', 
     expect($xpath->query('//article[@data-home-publication]//a//a')->length)->toBe(0);
 });
 
-it('prioritizes ongoing programs and limits the homepage program section to three active records', function () {
+it('prioritizes ongoing programs and limits the homepage program section to two active records', function () {
     $ongoing = Program::query()->create([
         'name' => 'Program Sedang Berjalan',
         'slug' => 'program-sedang-berjalan',
@@ -189,15 +188,15 @@ it('prioritizes ongoing programs and limits the homepage program section to thre
         ->assertSeeInOrder([
             $ongoing->name,
             $upcomingPrograms[0]->name,
-            $upcomingPrograms[1]->name,
         ])
+        ->assertDontSee($upcomingPrograms[1]->name)
         ->assertDontSee($upcomingPrograms[2]->name)
         ->assertDontSee($upcomingPrograms[3]->name)
         ->assertDontSee($archived->name)
         ->assertSee(route('programs.index'), false)
         ->assertSee(route('programs.show', $ongoing->slug), false);
 
-    expect(substr_count($html, 'data-home-program'))->toBe(3);
+    expect(substr_count($html, 'data-home-program'))->toBe(2);
 });
 
 it('falls back to the nearest archived programs when no active program exists', function () {
@@ -223,17 +222,17 @@ it('falls back to the nearest archived programs when no active program exists', 
         ->assertSeeInOrder([
             $archivedPrograms[0]->name,
             $archivedPrograms[1]->name,
-            $archivedPrograms[2]->name,
         ])
+        ->assertDontSee($archivedPrograms[2]->name)
         ->assertDontSee($archivedPrograms[3]->name)
         ->assertDontSee($draftArchive->name)
         ->assertDontSee('Program terbaru sedang disiapkan.')
-        ->assertSee('Arsip');
+        ->assertSee('Program terdahulu');
 
-    expect(substr_count($html, 'data-home-program'))->toBe(3);
+    expect(substr_count($html, 'data-home-program'))->toBe(2);
 });
 
-it('combines one editor pick with five latest editorial items without duplicates', function () {
+it('leads with the newest article, then the editor pick and latest items without duplicates', function () {
     $featured = Insight::query()->create([
         'title' => 'Insight Utama Beranda',
         'slug' => 'insight-utama-beranda',
@@ -242,74 +241,76 @@ it('combines one editor pick with five latest editorial items without duplicates
         'featured' => true,
     ]);
 
-    $latest = collect(range(1, 7))->map(fn (int $position) => Insight::query()->create([
+    $latest = collect(range(1, 9))->map(fn (int $position) => Insight::query()->create([
         'title' => "Insight Published {$position}",
         'slug' => "insight-published-{$position}",
-        'excerpt' => "Ringkasan Insight Published {$position}",
         'status' => 'published',
         'published_at' => now()->subDays($position),
     ]));
 
-    $draft = Insight::query()->create([
-        'title' => 'Insight Draft Beranda',
-        'slug' => 'insight-draft-beranda',
-        'status' => 'draft',
-        'published_at' => now(),
-    ]);
+    foreach (['draft', 'reviewed'] as $status) {
+        Insight::query()->create([
+            'title' => "Insight Status {$status}", 'slug' => "insight-status-{$status}", 'status' => $status, 'published_at' => now(),
+        ]);
+    }
 
-    $reviewed = Insight::query()->create([
-        'title' => 'Insight Reviewed Beranda',
-        'slug' => 'insight-reviewed-beranda',
-        'status' => 'reviewed',
-        'published_at' => now(),
-    ]);
-
-    $response = $this->get(route('home'));
+    $response = $this->get(route('home'))->assertOk()
+        ->assertDontSee('Insight Status draft')
+        ->assertDontSee('Insight Status reviewed')
+        ->assertDontSee('Paling banyak dibaca')
+        ->assertSee('Tulisan lainnya')
+        ->assertSeeInOrder(['data-home-lead', $latest[0]->title, 'Pilihan Editor', $featured->title, $latest[1]->title, $latest[2]->title, 'data-home-popular', $latest[3]->title, $latest[7]->title], false)
+        ->assertDontSee($latest[8]->title);
     $html = $response->getContent();
-    $editorialSection = Str::betweenFirst($html, '<section id="editorial-pilihan"', '</section>');
-    $latestEditorials = Str::betweenFirst($html, '<section id="artikel-terbaru"', '</section>');
 
-    $response
-        ->assertOk()
-        ->assertSee($featured->title)
-        ->assertDontSee($draft->title)
-        ->assertDontSee($reviewed->title)
-        ->assertSee(route('insights.index'), false);
+    expect(substr_count($html, 'data-home-insight'))->toBe(3)
+        ->and(substr_count($html, 'data-home-popular'))->toBe(5);
 
-    expect(substr_count($latestEditorials, '<article data-home-insight '))->toBe(5)
-        ->and(substr_count($editorialSection, 'data-home-insight-featured'))->toBe(1)
-        ->and(substr_count($html, 'id="editorial-pilihan"'))->toBe(1)
-        ->and($html)->not->toContain('id="edulaw-insight"')
-        ->and($editorialSection)->toContain($featured->title)
-        ->and($latestEditorials)->not->toContain($featured->title)
-        ->and($latestEditorials)->not->toContain($latest[0]->excerpt)
-        ->and(Str::betweenFirst($html, 'data-home-lead', '</article>'))->toContain($latest[0]->title)
-        ->and($latestEditorials)->not->toContain($latest[0]->title)
-        ->and($latestEditorials)->toContain($latest[5]->title)
-        ->and($latestEditorials)->not->toContain($latest[6]->title)
-        ->and(strpos($latestEditorials, $latest[1]->title))->toBeLessThan(strpos($latestEditorials, $latest[2]->title));
+    foreach ([$featured, ...$latest->take(8)] as $insight) {
+        expect(substr_count($html, 'href="'.route('insights.show', $insight->slug).'"'))->toBe(1);
+    }
 });
 
-it('keeps the latest editorial items distinct when the editor pick uses the newest fallback', function () {
+it('ranks the most read articles and skips the ones already shown beside them', function () {
     $insights = collect(range(1, 7))->map(fn (int $position) => Insight::query()->create([
-        'title' => "Insight Fallback {$position}",
-        'slug' => "insight-fallback-{$position}",
+        'title' => "Insight Ranking {$position}",
+        'slug' => "insight-ranking-{$position}",
         'status' => 'published',
         'published_at' => now()->subDays($position),
     ]));
 
-    $html = $this->get(route('home'))->assertOk()->getContent();
-    $editorialSection = Str::betweenFirst($html, '<section id="editorial-pilihan"', '</section>');
-    $latestEditorials = Str::betweenFirst($html, '<section id="artikel-terbaru"', '</section>');
+    foreach ([0 => 9, 1 => 8, 5 => 2, 6 => 4] as $index => $visits) {
+        foreach (range(1, $visits) as $visit) {
+            PageVisit::query()->create([
+                'visitor_id' => "visitor-{$index}-{$visit}",
+                'path' => '/insight/'.$insights[$index]->slug,
+                'full_url' => route('insights.show', $insights[$index]->slug),
+                'route_name' => 'insights.show',
+                'method' => 'GET',
+                'status_code' => 200,
+                'visited_at' => now()->subHour(),
+            ]);
+        }
+    }
 
-    expect(substr_count($latestEditorials, '<article data-home-insight '))->toBe(5)
-        ->and(substr_count($editorialSection, 'data-home-insight-featured'))->toBe(1)
-        ->and($latestEditorials)->not->toContain($insights[0]->title)
-        ->and(Str::betweenFirst($html, 'data-home-lead', '</article>'))->toContain($insights[0]->title)
-        ->and($editorialSection)->toContain($insights[1]->title)
-        ->and($latestEditorials)->not->toContain($insights[1]->title)
-        ->and($latestEditorials)->toContain($insights[2]->title)
-        ->and($latestEditorials)->toContain($insights[6]->title);
+    $response = $this->get(route('home'))->assertOk()
+        ->assertSeeInOrder(['Paling banyak dibaca', $insights[6]->title, $insights[5]->title])
+        ->assertDontSee('Tulisan lainnya');
+
+    expect($response->viewData('popularInsights')->pluck('id')->all())->toBe([$insights[6]->id, $insights[5]->id]);
+});
+
+it('does not label the newest fallback as an editor pick', function () {
+    foreach (range(1, 4) as $position) {
+        Insight::query()->create([
+            'title' => "Insight Fallback {$position}", 'slug' => "insight-fallback-{$position}",
+            'status' => 'published', 'published_at' => now()->subDays($position),
+        ]);
+    }
+
+    $this->get(route('home'))->assertOk()
+        ->assertSeeInOrder(['Insight Fallback 1', 'Insight Fallback 2', 'Insight Fallback 3', 'Insight Fallback 4'])
+        ->assertDontSee('Pilihan Editor');
 });
 
 it('limits publications to two published records and excludes non-published records', function () {
@@ -356,29 +357,20 @@ it('limits publications to two published records and excludes non-published reco
         ->and($xpath->query('//article[@data-home-publication]//a//a')->length)->toBe(0);
 });
 
-it('renders the about section followed by the active collaboration call to action', function () {
-    $this->get(route('home'))
+it('keeps the homepage to four sections and closes with one collaboration invitation', function () {
+    $response = $this->get(route('home'))
         ->assertOk()
-        ->assertSeeInOrder([
-            'id="artikel-terbaru"',
-            'id="opportunities"',
-            'id="topik-editorial"',
-            'id="editorial-pilihan"',
-            'id="program-edulaw"',
-            'id="riset-publikasi"',
-            'id="tentang-edulaw"',
-            'Bangun ruang literasi hukum bersama Edulaw Project.',
-        ], false)
-        ->assertSee('Tentang Edulaw')
+        ->assertSeeInOrder(['id="artikel-terbaru"', 'id="program-edulaw"', 'id="opportunities"', 'id="riset-publikasi"', 'id="tentang-edulaw"'], false)
         ->assertSee('Ruang belajar dan riset hukum untuk kepentingan publik.')
-        ->assertSee(route('about'), false)
-        ->assertSee('Ajukan Kolaborasi')
-        ->assertSee(route('collaboration.index'), false)
-        ->assertDontSee('Open Submission')
-        ->assertDontSee('Kanal pengiriman tulisan belum dibuka.');
+        ->assertDontSee('Open Submission');
+    $main = Str::betweenFirst($response->getContent(), 'id="main-content"', '</main>');
+
+    expect(substr_count($main, '<section'))->toBe(4)
+        ->and(substr_count($main, 'href="'.route('about').'"'))->toBe(1)
+        ->and(substr_count($main, 'href="'.route('collaboration.index').'"'))->toBe(1);
 });
 
-it('uses the two canonical hero calls to action', function () {
+it('shows the site slogan as the page heading and links every channel once', function () {
     Multimedia::query()->create([
         'title' => 'Video untuk Anchor Multimedia',
         'type' => 'video',
@@ -387,26 +379,14 @@ it('uses the two canonical hero calls to action', function () {
         'status' => 'published',
     ]);
 
-    $response = $this->get(route('home'));
-    $html = $response->getContent();
-    $document = new DOMDocument;
-    $document->loadHTML($html, LIBXML_NOERROR | LIBXML_NOWARNING);
-    $xpath = new DOMXPath($document);
+    $response = $this->get(route('home'))->assertOk()->assertSee('id="multimedia"', false);
+    $main = Str::betweenFirst($response->getContent(), 'id="main-content"', '</main>');
 
-    $response
-        ->assertOk()
-        ->assertSee('Jelajahi Editorial')
-        ->assertSee('Lihat Riset &amp; Publikasi', false)
-        ->assertSee('id="program-edulaw"', false)
-        ->assertSee('id="editorial-pilihan"', false)
-        ->assertDontSee('id="edulaw-insight"', false)
-        ->assertSee('id="riset-publikasi"', false)
-        ->assertSee('id="multimedia"', false);
+    expect(trim(strip_tags(Str::betweenFirst($main, '<h1 id="home-slogan">', '</h1>'))))->not->toBe('');
 
-    expect($xpath->query('//*[@data-home-hero]//a')->length)->toBe(2)
-        ->and($xpath->query('//*[@data-home-hero]//a[@href="'.route('insights.index').'"]')->length)->toBe(1)
-        ->and($xpath->query('//*[@data-home-hero]//a[@href="'.route('publications.index').'"]')->length)->toBe(1)
-        ->and($xpath->query('//*[@data-home-hero]//a[@href="'.route('collaboration.index').'"]')->length)->toBe(0);
+    foreach (['insights.index', 'programs.index', 'multimedia.index', 'opportunities.index', 'publications.index'] as $route) {
+        expect(substr_count($main, 'href="'.route($route).'"'))->toBe(1);
+    }
 });
 
 it('shows all dynamic credibility statistics using only public record statuses', function () {
@@ -497,11 +477,11 @@ it('shows all dynamic credibility statistics using only public record statuses',
     $xpath = new DOMXPath($document);
 
     expect($html)->not->toContain('data-home-stat=')
-        ->and(substr_count($html, 'data-home-impact-stat='))->toBe(5)
+        ->and(substr_count($html, 'data-home-impact-stat='))->toBe(3)
         ->and($html)->not->toContain('data-home-impact-stat="Riset &amp; Publikasi"')
         ->and($html)->not->toContain('data-home-impact-stat="Peserta"');
 
-    foreach (['Tulisan Terbit', 'Program Edulaw', 'Konten Multimedia', 'Kontributor Aktif', 'Peluang Aktif'] as $label) {
+    foreach (['Tulisan Terbit', 'Program Edulaw', 'Kontributor Aktif'] as $label) {
         $response->assertSee('data-home-impact-stat="'.e($label).'"', false);
         expect(trim($xpath->query('//*[@data-home-impact-stat="'.$label.'"]//dd')->item(0)?->textContent ?? ''))->toBe('1');
     }
@@ -517,7 +497,7 @@ it('keeps every dynamic credibility statistic visible when its value is zero', f
 
     $response = $this->get(route('home'))->assertOk();
 
-    expect(substr_count($response->getContent(), 'data-home-impact-stat='))->toBe(5);
+    expect(substr_count($response->getContent(), 'data-home-impact-stat='))->toBe(3);
     $response
         ->assertSee('data-home-impact-stat="Tulisan Terbit"', false)
         ->assertSee('data-home-impact-stat="Program Edulaw"', false);
@@ -612,20 +592,7 @@ it('does not fail when optional site identity and contact settings are null', fu
         ->assertDontSee('wa.me', false);
 });
 
-it('shows the dynamic impact statistics just above the about section', function () {
-    $response = $this->get(route('home'));
-    $html = $response->getContent();
-
-    $response->assertOk();
-
-    expect(substr_count($html, 'data-home-pillar'))->toBe(0)
-        ->and(substr_count($html, 'data-home-impact-stat='))->toBe(5)
-        ->and(strpos($html, 'data-home-hero'))->toBeLessThan(strpos($html, 'data-home-impact-stat='))
-        ->and(strpos($html, 'id="editorial-pilihan"'))->toBeLessThan(strpos($html, 'data-home-impact-stat='))
-        ->and(strpos($html, 'data-home-impact-stat='))->toBeLessThan(strpos($html, 'id="tentang-edulaw"'));
-});
-
-it('shows at most four active opportunities ordered by nearest deadline in a one plus three hierarchy', function () {
+it('shows at most three active opportunities ordered by nearest deadline', function () {
     $types = ['competition', 'fellowship', 'scholarship', 'call_for_paper', 'internship', 'open_collaboration'];
     $opportunities = collect(range(1, 6))->map(fn (int $position) => Opportunity::query()->create([
         'title' => "Peluang Aktif {$position}",
@@ -677,8 +644,8 @@ it('shows at most four active opportunities ordered by nearest deadline in a one
             $opportunities[0]->title,
             $opportunities[1]->title,
             $opportunities[2]->title,
-            $opportunities[3]->title,
         ])
+        ->assertDontSee($opportunities[3]->title)
         ->assertDontSee($opportunities[4]->title)
         ->assertDontSee($opportunities[5]->title)
         ->assertDontSee($expired->title)
@@ -686,27 +653,15 @@ it('shows at most four active opportunities ordered by nearest deadline in a one
         ->assertDontSee($invalid->title)
         ->assertDontSee('href="https://example.test/apply/1"', false)
         ->assertSee('href="'.route('opportunities.show', $opportunities[0]->slug).'"', false)
-        ->assertSee('alt="Poster Peluang Aktif 1"', false)
-        ->assertSee('Jakarta')
-        ->assertSee('Hybrid')
-        ->assertSee('Lihat Detail →')
-        ->assertDontSee('Lihat Peluang')
-        ->assertSee('Ragam kesempatan untuk belajar, berkembang, dan memberi dampak nyata.');
+        ->assertSee('Batas akhir '.$opportunities[0]->deadline_display);
 
-    foreach ($opportunities->take(4) as $opportunity) {
+    foreach ($opportunities->take(3) as $opportunity) {
         $response->assertDontSee($opportunity->excerpt)
             ->assertSee('href="'.route('opportunities.show', $opportunity->slug).'"', false);
     }
 
-    expect($xpath->query('//*[@data-home-opportunity]')->length)->toBe(4)
-        ->and($xpath->query('//*[@data-home-opportunity-featured]')->length)->toBe(1)
-        ->and($xpath->query('//*[@data-home-opportunity-secondary]')->length)->toBe(3)
-        ->and($xpath->query('//*[@data-home-opportunity-bottom]')->length)->toBe(0)
-        ->and($xpath->query('//*[@data-home-opportunity]//img')->length)->toBe(4)
-        ->and($xpath->query('//*[@data-home-opportunity]//*[@data-home-opportunity-fallback]')->length)->toBe(4)
-        ->and($xpath->query('//*[@data-home-opportunity]//a[contains(@href, "example.test/apply/")]')->length)->toBe(0)
-        ->and($xpath->query('//*[@data-home-opportunity]//a[@target="_blank" and @rel="noopener noreferrer"]')->length)->toBe(0)
-        ->and($xpath->query('//*[@data-home-opportunity-secondary]//*[contains(text(), "Batas akhir")]')->length)->toBe(3);
+    expect($xpath->query('//*[@data-home-opportunity]')->length)->toBe(3)
+        ->and($xpath->query('//*[@data-home-opportunity]//a')->length)->toBe(3);
 });
 
 it('excludes expired open opportunities and renders the opportunities empty state', function () {
@@ -728,87 +683,31 @@ it('excludes expired open opportunities and renders the opportunities empty stat
         ->assertDontSee('data-home-opportunity', false);
 });
 
-it('shows one featured and at most three secondary multimedia teasers', function () {
-    $items = collect(range(1, 4))->map(fn (int $position) => Multimedia::query()->create([
-        'title' => "Multimedia Terbaru {$position}",
-        'slug' => "multimedia-terbaru-{$position}",
-        'type' => 'video',
-        'description' => "Deskripsi multimedia {$position}.",
-        'media_url' => "https://video.example.test/watch/{$position}",
-        'platform' => 'youtube',
-        'published_at' => now()->subDays($position),
-        'status' => 'published',
-    ]));
-
-    $draft = Multimedia::query()->create([
-        'title' => 'Multimedia Draft',
-        'slug' => 'multimedia-draft',
-        'type' => 'video',
-        'media_url' => 'https://video.example.test/draft',
-        'published_at' => now(),
-        'status' => 'draft',
-    ]);
-
-    $withoutLink = Multimedia::query()->create([
-        'title' => 'Multimedia Tanpa Tautan',
-        'slug' => 'multimedia-tanpa-tautan',
-        'type' => 'video',
-        'media_url' => '',
-        'platform' => 'youtube',
-        'published_at' => now(),
-        'status' => 'published',
-    ]);
-
-    $response = $this->get(route('home'));
-    $html = $response->getContent();
-    $featuredEditorialStart = strpos($html, '<section id="editorial-pilihan"');
-    $topicsStart = strpos($html, '<section id="topik-editorial"');
-    $programStart = strpos($html, '<section id="program-edulaw"');
-    $publicationStart = strpos($html, '<section id="riset-publikasi"');
-    $opportunityStart = strpos($html, '<section id="opportunities"');
-    $aboutStart = strpos($html, '<section id="tentang-edulaw"');
-    $multimediaStart = strpos($html, '<section id="multimedia"');
-    $nextSectionStart = strpos($html, '<section', $multimediaStart + 1);
-
-    $response
-        ->assertOk()
-        ->assertSeeInOrder($items->pluck('title')->all())
-        ->assertDontSee($draft->title)
-        ->assertDontSee($withoutLink->title)
-        ->assertSee(route('multimedia.index'), false)
-        ->assertSee('Belajar Hukum Melalui Beragam Format')
-        ->assertSee('Lihat Semua Multimedia')
-        ->assertSeeInOrder([
-            'Belajar Hukum Melalui Beragam Format',
-            'Tentang Edulaw',
-            'Bangun ruang literasi hukum bersama Edulaw Project.',
-        ])
-        ->assertDontSee('<iframe', false)
-        ->assertDontSee('autoplay', false);
-
-    foreach ($items as $item) {
-        $response->assertDontSee($item->description);
+it('shows a single published youtube video without embedding a player', function () {
+    foreach (range(1, 3) as $position) {
+        Multimedia::query()->create([
+            'title' => "Multimedia Terbaru {$position}", 'slug' => "multimedia-terbaru-{$position}", 'type' => 'video',
+            'media_url' => "https://video.example.test/watch/{$position}", 'platform' => 'youtube',
+            'published_at' => now()->subDays($position), 'status' => 'published',
+        ]);
     }
 
-    $multimediaSection = substr(
-        $html,
-        $multimediaStart,
-        $nextSectionStart - $multimediaStart,
-    );
+    Multimedia::query()->create([
+        'title' => 'Multimedia Draft', 'slug' => 'multimedia-draft', 'type' => 'video', 'platform' => 'youtube',
+        'media_url' => 'https://video.example.test/draft', 'published_at' => now(), 'status' => 'draft',
+    ]);
+    Multimedia::query()->create([
+        'title' => 'Multimedia Tanpa Tautan', 'slug' => 'multimedia-tanpa-tautan', 'type' => 'video', 'platform' => 'youtube',
+        'media_url' => '', 'published_at' => now(), 'status' => 'published',
+    ]);
 
-    expect($featuredEditorialStart)->toBeLessThan($topicsStart)
-        ->and($topicsStart)->toBeLessThan($publicationStart)
-        ->and($publicationStart)->toBeLessThan($programStart)
-        ->and($programStart)->toBeLessThan($opportunityStart)
-        ->and($opportunityStart)->toBeLessThan($multimediaStart)
-        ->and($multimediaStart)->toBeLessThan($aboutStart)
-        ->and(substr_count($html, 'data-home-multimedia '))->toBe(4)
-        ->and(substr_count($html, 'data-home-multimedia-featured'))->toBe(1)
-        ->and(substr_count($html, 'data-home-multimedia-secondary'))->toBe(3)
-        ->and($multimediaSection)->toContain('from-slate-950/95')
-        ->and($multimediaSection)->toContain('Tonton Video')
-        ->and($multimediaSection)->toContain('aspect-video w-28')
-        ->and($multimediaSection)->not->toContain('home-empty-state');
+    $this->get(route('home'))->assertOk()
+        ->assertSee('Multimedia Terbaru 1')
+        ->assertDontSee('Multimedia Terbaru 2')
+        ->assertDontSee('Multimedia Draft')
+        ->assertDontSee('Multimedia Tanpa Tautan')
+        ->assertDontSee('<iframe', false)
+        ->assertDontSee('autoplay', false);
 });
 
 it('hides the homepage multimedia section when there is no published youtube video', function () {
@@ -822,11 +721,12 @@ it('hides the homepage multimedia section when there is no published youtube vid
 
     $this->get(route('home'))
         ->assertOk()
-        ->assertDontSee('Belajar Hukum Melalui Beragam Format')
         ->assertDontSee('data-home-multimedia', false);
 });
 
 it('provides semantic landmarks, a single page heading, and accessible mobile navigation controls', function () {
+    Insight::query()->create(['title' => 'Artikel Bergambar', 'slug' => 'artikel-bergambar', 'status' => 'published', 'published_at' => now()->subDay()]);
+
     $response = $this->get(route('home'));
     $html = $response->getContent();
     $document = new DOMDocument;
@@ -870,13 +770,6 @@ it('names the opportunities channel Peluang and the editorial channel Editorial 
     expect($text)->not->toMatch('/\bOpportunit(y|ies)\b/i')
         ->and($text)->not->toMatch('/(?<!Edulaw )\bInsight\b/');
 })->with(['/', '/insight', '/riset-publikasi', '/program', '/opportunities', '/multimedia', '/search', '/syarat-ketentuan', '/kebijakan-privasi']);
-
-it('places opportunities directly after the latest articles', function () {
-    $html = $this->get(route('home'))->assertOk()->getContent();
-
-    expect($html)->toContain('Belum ada peluang yang sedang dibuka.')
-        ->toMatch('/id="artikel-terbaru".*?<\/section>\s*<section id="opportunities"/s');
-});
 
 it('orders homepage opportunities by nearest deadline and leaves out expired ones', function () {
     foreach (['Tanpa Tenggat' => null, 'Tenggat Jauh' => 20, 'Sudah Lewat' => -2, 'Tenggat Dekat' => 3] as $title => $days) {
