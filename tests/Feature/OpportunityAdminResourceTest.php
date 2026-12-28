@@ -215,3 +215,17 @@ test('opportunity summary is kept in full and only shortened on cards', function
     $this->get(route('opportunities.show', $opportunity->slug))->assertOk()->assertSee($text);
     $this->get(route('opportunities.index'))->assertOk()->assertSee($opportunity->card_summary)->assertDontSee($text);
 });
+
+test('ampersands in page metadata are escaped once and markup is removed', function () {
+    $opportunity = Opportunity::query()->create([
+        'title' => 'Senior Associate – Leks&Co', 'slug' => 'leks-co', 'type' => 'career', 'status' => 'open',
+        'excerpt' => 'Ringkasan.', 'seo_description' => 'Lowongan di Leks&Co <script>alert(1)</script>"> bagi advokat.',
+        'application_link' => 'https://example.test/info',
+    ]);
+
+    $this->get(route('opportunities.show', $opportunity->slug))->assertOk()
+        ->assertSee('<title>Senior Associate – Leks&amp;Co | Edulaw Project</title>', false)
+        ->assertSee('content="Lowongan di Leks&amp;Co', false)
+        ->assertDontSee('&amp;amp;', false)
+        ->assertDontSee('<script>alert(1)', false);
+});

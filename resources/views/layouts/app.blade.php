@@ -12,7 +12,8 @@
         $defaultTitle = $siteSettings['site.meta_title'] ?? 'Literasi dan Riset Hukum';
         $defaultDescription = $siteSettings['site.meta_description'] ?? 'Akses edukasi, riset, publikasi, dan analisis hukum yang relevan untuk membantu masyarakat memahami isu hukum secara jernih.';
         $defaultImage = asset('images/hero/hero-edulaw.jpg');
-        $section = fn (string $name, ?string $fallback = null): string => trim($__env->yieldContent($name, $fallback ?? ''));
+        // @section sudah meng-escape nilainya; komponen SEO meng-escape lagi saat menampilkan.
+        $section = fn (string $name, ?string $fallback = null): string => trim(html_entity_decode($__env->yieldContent($name, $fallback ?? ''), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
         $absoluteUrl = function (?string $value): string {
             $value = trim((string) $value);
 
