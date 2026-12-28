@@ -19,6 +19,7 @@
 /* Homepage: white pages separated by rules and one navy band. */
 #main-content #artikel-terbaru { --section-surface: #ffffff; }
 #main-content #peluang-riset { --section-surface: #ffffff; }
+#main-content #tentang-edulaw { --section-surface: #edf3fa; }
 
 #main-content :is(article, aside, section, div).bg-white[class*="rounded-"] {
     background-color: #ffffff;

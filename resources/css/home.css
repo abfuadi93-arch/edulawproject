@@ -1,8 +1,11 @@
 @import './serif.css';
 
-/* Beranda: susunan majalah. Judul berhuruf serif, garis tipis sebagai pemisah, satu bidang navy. */
+/* Beranda: susunan majalah. Judul berhuruf serif, garis tipis sebagai pemisah, satu bidang navy.
+ * Skala serif: 40 judul utama, 28 judul bagian, 20 judul tulisan, 18 ringkasan dan daftar terpopuler. */
 :is(.home-opening, .home-band, .home-listings, .home-closing) { --home-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif; --home-rule: #cfd8e3; --home-muted: #526175; }
-#main-content :is(.home-opening, .home-band, .home-listings, .home-closing) :is(h2, h3) { font-family: var(--home-serif); font-weight: 600; letter-spacing: -.015em; overflow-wrap: anywhere; }
+#main-content :is(.home-opening, .home-band, .home-listings, .home-closing) :is(h2, h3) { font-family: var(--home-serif); font-weight: 600; letter-spacing: -.01em; overflow-wrap: anywhere; }
+#main-content :is(.home-ranking, .home-band, .home-listings, .home-closing) h2 { font-size: clamp(25px, 2.2vw, 28px); line-height: 1.25; letter-spacing: -.015em; }
+#main-content :is(.home-companions, .home-band-video, .home-band-list, .home-listings) h3 { font-size: 20px; line-height: 1.3; }
 #main-content :is(.home-opening, .home-listings) :is(h2, h3) { color: var(--color-brand-navy); }
 
 .home-kicker { color: var(--color-brand-brick); font-size: 12px; line-height: 1.5; letter-spacing: .1em; }
@@ -16,7 +19,7 @@
 :is(.home-opening, .home-band, .home-listings, .home-closing) a:focus-visible { outline: 2px solid var(--color-brand-amber); outline-offset: 4px; }
 
 /* Pembuka */
-.home-strip { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 32px; padding-block: 12px; border-bottom: 1px solid var(--home-rule); color: var(--home-muted); font-size: 14px; line-height: 1.6; }
+.home-strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 32px; padding-block: 10px; border-bottom: 1px solid var(--home-rule); color: var(--home-muted); font-size: 14px; line-height: 1.6; }
 #main-content .home-strip h1 { color: inherit; font-family: var(--font-sans); font-size: 14px; font-weight: 400; line-height: 1.6; letter-spacing: 0; }
 .home-front { display: grid; gap: 36px; padding-block: 24px 36px; }
 
@@ -25,25 +28,26 @@
 #main-content .home-front .home-cover a:focus-visible { outline-offset: -5px; }
 .home-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 /* Sampul Edulaw kerap memuat tulisan; lapisan pekat menjaga judul tetap terbaca. */
-.home-cover a::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, #0c2443 22%, rgb(12 36 67 / .88) 48%, rgb(12 36 67 / .3) 72%, rgb(12 36 67 / 0) 90%); }
+.home-cover a::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, #0c2443 22%, rgb(12 36 67 / .9) 44%, rgb(12 36 67 / .5) 60%, rgb(12 36 67 / 0) 82%); }
 .home-cover-body { position: relative; z-index: 1; margin-top: auto; padding: 24px; }
 .home-cover .home-kicker { color: #f7d57e; }
-#main-content .home-cover h2 { max-width: 24ch; margin-top: 10px; color: #fff; font-size: clamp(27px, 3.1vw, 42px); line-height: 1.14; }
-.home-cover-text { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; max-width: 56ch; margin-top: 12px; color: #e3eaf3; font-family: var(--home-serif); font-size: 18px; line-height: 1.5; }
+#main-content .home-cover h2 { max-width: 20em; margin-top: 8px; color: #fff; font-size: clamp(27px, 3.1vw, 40px); line-height: 1.16; letter-spacing: -.02em; text-wrap: balance; }
+.home-cover-text { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; max-width: 62ch; margin-top: 12px; color: #e3eaf3; font-family: var(--home-serif); font-size: 18px; line-height: 1.5; }
 .home-cover .home-byline { margin-top: 14px; color: #c5d2e2; }
 
 .home-companions { display: grid; gap: 24px; margin-top: 24px; }
 .home-front .home-companions article a { display: grid; grid-template-columns: 116px minmax(0, 1fr); align-items: start; gap: 16px; }
 .home-companions .home-photo { aspect-ratio: 1; }
-#main-content .home-companions h3 { margin-top: 6px; font-size: 19px; line-height: 1.3; }
+#main-content .home-companions h3 { margin-top: 6px; }
 
-.home-ranking { min-width: 0; }
-#main-content .home-ranking h2 { padding-bottom: 14px; border-bottom: 2px solid var(--color-brand-navy); font-size: 26px; line-height: 1.2; }
-.home-ranking li { border-bottom: 1px solid var(--home-rule); }
-.home-ranking li a { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 12px; padding-block: 16px; }
+.home-ranking { display: flex; min-width: 0; flex-direction: column; }
+.home-ranking ol { display: flex; flex: 1; flex-direction: column; }
+#main-content .home-ranking h2 { padding-bottom: 14px; border-bottom: 2px solid var(--color-brand-navy); }
+.home-ranking li { display: flex; flex: 1 0 auto; align-items: center; border-bottom: 1px solid var(--home-rule); }
+.home-ranking li a { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 12px; padding-block: 14px; }
 .home-ranking-plain li a { grid-template-columns: minmax(0, 1fr); }
-.home-rank { color: var(--color-brand-gold-deep); font-family: var(--home-serif); font-size: 30px; font-style: italic; line-height: 1; }
-#main-content .home-ranking h3 { font-size: 17px; line-height: 1.35; }
+.home-rank { color: var(--color-brand-gold-deep); font-family: var(--home-serif); font-size: 28px; font-style: italic; line-height: 1; }
+#main-content .home-ranking h3 { font-size: 18px; font-weight: 500; line-height: 1.35; letter-spacing: 0; text-wrap: wrap; }
 .home-ranking .home-byline { margin-top: 4px; }
 .home-ranking > .home-more { margin-top: 8px; }
 
@@ -61,10 +65,9 @@
 .home-band .home-photo { aspect-ratio: 16 / 9; margin-bottom: 18px; background: #1f3c69; }
 .home-band .home-kicker { color: #f7d57e; }
 .home-band .home-byline { color: #c5d2e2; }
-#main-content .home-band h2 { color: #fff; font-size: clamp(28px, 2.8vw, 36px); line-height: 1.15; }
-#main-content .home-band :is(.home-band-video, .home-band-list) h3 { margin-top: 6px; color: #fff; font-size: 20px; line-height: 1.35; }
-#main-content .home-band .home-band-video h3 { font-size: clamp(22px, 2vw, 26px); }
-.home-band-list { margin-top: 24px; border-top: 1px solid rgb(255 255 255 / .24); }
+#main-content .home-band h2 { color: #fff; }
+#main-content .home-band :is(.home-band-video, .home-band-list) h3 { margin-top: 6px; color: #fff; }
+.home-band-list { margin-top: 18px; border-top: 1px solid rgb(255 255 255 / .24); }
 .home-band-list article { padding-block: 16px; border-bottom: 1px solid rgb(255 255 255 / .24); }
 #main-content .home-band .home-band-list h3 { margin-top: 0; }
 .home-band-links { display: flex; flex-wrap: wrap; gap: 0 28px; margin-top: 12px; }
@@ -75,34 +78,33 @@
 /* Peluang dan riset */
 .home-listings { padding-block: 48px; }
 .home-listings-grid { display: grid; gap: 48px; }
-#main-content .home-ruled { display: flex; align-items: center; gap: 20px; font-size: clamp(28px, 2.8vw, 36px); line-height: 1.15; }
+#main-content .home-ruled { display: flex; align-items: center; gap: 20px; }
 .home-ruled::after { content: ''; flex: 1; height: 1px; background: var(--color-brand-navy); }
 .home-listings article { border-bottom: 1px solid var(--home-rule); }
-.home-listings article a { display: grid; grid-template-columns: 92px minmax(0, 1fr); align-items: start; gap: 20px; padding-block: 22px; }
+.home-listings article a { display: grid; grid-template-columns: 84px minmax(0, 1fr); align-items: start; gap: 20px; padding-block: 20px; }
 .home-listings .home-kicker { color: var(--home-muted); }
-#main-content .home-listings h3 { margin-top: 6px; font-size: 20px; line-height: 1.3; }
+#main-content .home-listings h3 { margin-top: 4px; }
 .home-listings .home-byline { margin-top: 6px; }
 .home-listings .home-more { margin-top: 12px; }
-.home-day { color: var(--color-brand-gold-deep); font-family: var(--home-serif); font-size: 44px; line-height: .95; letter-spacing: -.03em; }
-.home-month { margin-top: 6px; color: var(--color-brand-gold-deep); font-size: 12px; line-height: 1.4; }
+.home-day { color: var(--color-brand-gold-deep); font-family: var(--home-serif); font-size: 40px; line-height: 1; letter-spacing: -.02em; }
+.home-month { margin-top: 4px; color: var(--color-brand-gold-deep); font-size: 12px; line-height: 1.4; }
 .home-page { aspect-ratio: 210 / 297; border: 1px solid var(--home-rule); border-radius: 6px; }
 
 /* Penutup */
-.home-closing { padding-block: 56px; color: #fff; }
-/* Lebih tua daripada footer agar keduanya tidak menyatu. */
-#main-content > .home-closing { background: #0c2443; }
-.home-closing-grid { display: grid; gap: 40px; }
-#main-content .home-closing h2 { max-width: 22ch; color: #fff; }
-.home-closing p { margin-top: 14px; max-width: 52ch; color: #dbe4ef; }
-.home-closing-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.home-closing { padding-block: 48px; }
+.home-closing-grid { display: grid; gap: 36px; align-items: center; }
+#main-content .home-closing h2 { max-width: 32ch; color: var(--color-brand-navy); text-wrap: balance; }
+.home-closing p { margin-top: 12px; max-width: 56ch; color: #475569; }
+.home-closing-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 .home-closing-actions a { display: inline-flex; min-height: 48px; align-items: center; border-radius: 8px; padding: 0 24px; font-size: 14px; font-weight: 700; }
-.home-closing-primary { background: var(--color-brand-amber); color: var(--color-brand-navy); }
-.home-closing-primary:hover { background: #f7d57e; }
-.home-closing-secondary { border: 1px solid rgb(255 255 255 / .4); }
-.home-closing-secondary:hover { background: rgb(255 255 255 / .1); }
-.home-closing dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 32px; align-content: center; }
-#main-content .home-closing dd { font-size: 32px; font-weight: 700 !important; line-height: 1.1; color: #f7d57e; }
-#main-content .home-closing dt { margin-top: 6px; font-size: 14px; font-weight: 400; color: #dbe4ef; }
+.home-closing-primary { background: var(--color-brand-navy); color: #fff; }
+.home-closing-primary:hover { background: #0c2443; }
+.home-closing-secondary { border: 1px solid #a9b8ca; color: var(--color-brand-navy); }
+.home-closing-secondary:hover { background: #fff; }
+.home-closing dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; }
+.home-closing dl > div { padding-block: 16px; border-top: 1px solid #c3d0df; }
+#main-content .home-closing dd { color: var(--color-brand-gold-deep); font-family: var(--home-serif); font-size: 40px; font-weight: 400; line-height: 1; letter-spacing: -.02em; }
+#main-content .home-closing dt { margin-top: 6px; color: #475569; font-size: 14px; font-weight: 400; }
 
 @media (min-width: 640px) {
     .home-companions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -113,9 +115,9 @@
     .home-front { grid-template-columns: minmax(0, 2.15fr) minmax(0, 1fr); gap: 48px; }
     #main-content .home-front .home-cover a { min-height: 500px; }
     .home-cover-body { padding: 36px; }
-    :is(.home-band, .home-listings) { padding-block: 64px; }
-    .home-band-grid { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: center; gap: 56px; }
+    :is(.home-band, .home-listings) { padding-block: 56px; }
+    .home-band-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: 64px; }
     .home-listings-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 72px; }
-    .home-closing { padding-block: 72px; }
-    .home-closing-grid { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 56px; }
+    .home-closing { padding-block: 56px; }
+    .home-closing-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 64px; }
 }

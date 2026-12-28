@@ -6,7 +6,7 @@
     $shownStats = collect($stats)->whereIn('label', ['Tulisan Terbit', 'Program Edulaw', 'Peserta', 'Kontributor Aktif'])->values();
 @endphp
 
-<section id="tentang-edulaw" class="home-closing text-white" data-home-impact aria-labelledby="home-about-title">
+<section id="tentang-edulaw" class="home-closing" data-home-impact aria-labelledby="home-about-title">
     <div class="section-shell home-closing-grid">
         <div>
             <h2 id="home-about-title">Ruang belajar dan riset hukum untuk kepentingan publik.</h2>
