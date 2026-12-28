@@ -51,7 +51,7 @@
                 </a>
             </h3>
 
-            <p class="mt-2  text-sm leading-6 text-slate-600">
+            <p class="mt-2  text-sm leading-normal text-slate-600">
                 {{ $excerpt }}
             </p>
 

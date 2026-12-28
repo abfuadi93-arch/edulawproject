@@ -58,7 +58,7 @@
             </a>
 
             @if ($siteDescription)
-                <p class="mt-4 max-w-sm text-sm leading-6 text-slate-200">{{ $siteDescription }}</p>
+                <p class="mt-4 max-w-sm text-sm leading-normal text-slate-200">{{ $siteDescription }}</p>
             @endif
 
             @if ($tagline)
@@ -93,7 +93,7 @@
                 @if ($whatsappUrl && $whatsappLabel)
                     <li><a href="{{ $whatsappUrl }}" target="_blank" rel="noopener noreferrer" class="text-sm font-medium text-slate-200 transition hover:text-brand-amber">{{ $whatsappLabel }}</a></li>
                 @endif
-                @if ($location)<li><p class="text-sm leading-6 text-slate-300">{{ $location }}</p></li>@endif
+                @if ($location)<li><p class="text-sm leading-normal text-slate-300">{{ $location }}</p></li>@endif
             </ul>
         </div>
 
@@ -121,7 +121,7 @@
     </div>
 
     <div class="border-t border-white/10">
-        <div class="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-5 text-[13px] leading-5 text-slate-300 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
+        <div class="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-5 text-sm leading-5 text-slate-300 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
             <p>© {{ now()->year }} {{ $siteName }}. Hak cipta dilindungi.</p>
             @if ($legalLinks->isNotEmpty())
                 <nav aria-label="Kebijakan situs" class="flex flex-wrap items-center gap-x-5 gap-y-2">

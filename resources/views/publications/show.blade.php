@@ -185,9 +185,9 @@
                     @if ($researchQuestions->isNotEmpty())
                         <section id="fokus-penelitian" class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
                             <p class="text-xs font-bold uppercase tracking-[0.24em] text-brand-teal">Pertanyaan / Fokus Penelitian</p>
-                            <ul class="mt-5 space-y-3 text-base leading-7 text-slate-700">
+                            <ul class="mt-5 space-y-3 text-base leading-[1.65] text-slate-700">
                                 @foreach ($researchQuestions as $question)
-                                    <li class="flex gap-3"><span class="mt-2 size-2 shrink-0 rounded-full bg-brand-amber" aria-hidden="true"></span><span>{{ $question }}</span></li>
+                                    <li class="flex gap-3"><span class="mt-2 size-2 shrink-0 rounded-full bg-brand-amber" aria-hidden="true"></span><span class="max-w-[65ch]">{{ $question }}</span></li>
                                 @endforeach
                             </ul>
                         </section>
@@ -198,9 +198,9 @@
                             <p class="text-xs font-bold uppercase tracking-[0.24em] text-brand-teal">Temuan Utama</p>
                             <ol class="mt-5 space-y-4">
                                 @foreach ($keyFindings as $finding)
-                                    <li class="grid grid-cols-[36px_minmax(0,1fr)] gap-3 text-base leading-7 text-slate-700">
+                                    <li class="grid grid-cols-[36px_minmax(0,1fr)] gap-3 text-base leading-[1.65] text-slate-700">
                                         <span class="grid size-9 place-items-center rounded-full bg-brand-amber-soft text-xs font-bold text-brand-navy">{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
-                                        <span class="pt-1">{{ $finding }}</span>
+                                        <span class="max-w-[65ch] pt-1">{{ $finding }}</span>
                                     </li>
                                 @endforeach
                             </ol>
@@ -237,7 +237,7 @@
                                 <iframe src="{{ $pdfPreviewUrl }}" title="Preview dokumen {{ $publication->title }}" loading="lazy" class="h-[520px] w-full bg-white lg:h-[720px]"></iframe>
                             @else
                                 <div class="flex min-h-[240px] items-center justify-center bg-linear-to-br from-brand-navy via-[#102f55] to-brand-teal/80 p-8 text-center text-white">
-                                    <div class="max-w-md"><p class="text-xs font-bold uppercase tracking-[0.24em] text-brand-amber">Dokumen PDF belum tersedia.</p><p class="mt-4 text-base font-bold leading-7 text-white/78">Gunakan sumber publikasi jika tersedia, atau kembali ke katalog untuk membaca publikasi lain.</p></div>
+                                    <div class="max-w-md"><p class="text-xs font-bold uppercase tracking-[0.24em] text-brand-amber">Dokumen PDF belum tersedia.</p><p class="mt-4 text-base font-bold leading-[1.65] text-white/78">Gunakan sumber publikasi jika tersedia, atau kembali ke katalog untuk membaca publikasi lain.</p></div>
                                 </div>
                             @endif
                         </div>
@@ -264,7 +264,7 @@
                             <div class="mt-6 grid gap-4 md:grid-cols-3">
                                 @foreach ($relatedCollection->take(3) as $relatedPublication)
                                     <article class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
-                                        <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-brand-teal">
+                                        <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-teal">
                                             {{ $relatedTypeName($relatedPublication) }}
                                         </p>
                                         <h3 class="type-role-compact mt-3  text-base font-bold leading-snug text-brand-navy">
@@ -300,7 +300,7 @@
 
                         @if ($tags->isNotEmpty())
                             <div class="mt-5 border-t border-slate-100 pt-5">
-                                <p class="text-[10px] font-bold uppercase tracking-[0.20em] text-slate-400">
+                                <p class="text-[11px] font-bold uppercase tracking-[0.20em] text-slate-400">
                                     Kata Kunci
                                 </p>
                                 <div class="mt-3 flex flex-wrap gap-2">

@@ -17,7 +17,7 @@
     </h2>
 
     @if ($description)
-        <p class="mt-4 text-base leading-7 text-slate-600 md:text-lg">
+        <p class="mt-4 text-base leading-[1.65] text-slate-600 md:text-lg">
             {{ $description }}
         </p>
     @endif

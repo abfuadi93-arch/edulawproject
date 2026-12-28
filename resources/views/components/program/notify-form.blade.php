@@ -9,7 +9,7 @@
     <h3 class="text-base font-bold leading-snug text-brand-navy">Beri tahu saya saat program berikutnya dibuka</h3>
 
     @if ($status)
-        <p class="mt-2 text-sm font-bold leading-6 text-[#087B65]" role="status">{{ $status }}</p>
+        <p class="mt-2 text-sm font-bold leading-normal text-[#087B65]" role="status">{{ $status }}</p>
     @else
         <form method="POST" action="{{ route('program-subscriptions.store') }}" class="mt-3" novalidate>
             @csrf
@@ -25,7 +25,7 @@
 
             <div class="mt-3 flex items-start gap-2.5">
                 <input id="program_notify_consent" name="consent" type="checkbox" value="1" required @if ($formErrors->has('consent')) aria-invalid="true" aria-describedby="program_notify_consent_error" @endif class="mt-0.5 size-5 shrink-0 accent-brand-navy">
-                <label for="program_notify_consent" class="text-sm leading-6 text-slate-700">Saya setuju menerima email tentang program Edulaw Project sesuai <a href="{{ route('privacy') }}" class="font-bold text-brand-navy underline underline-offset-2">Kebijakan Privasi</a>.</label>
+                <label for="program_notify_consent" class="text-sm leading-normal text-slate-700">Saya setuju menerima email tentang program Edulaw Project sesuai <a href="{{ route('privacy') }}" class="font-bold text-brand-navy underline underline-offset-2">Kebijakan Privasi</a>.</label>
             </div>
             @if ($formErrors->has('consent'))
                 <p id="program_notify_consent_error" class="mt-1.5 text-sm font-medium text-red-700" role="alert">{{ $formErrors->first('consent') }}</p>

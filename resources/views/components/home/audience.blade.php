@@ -21,9 +21,9 @@
                     <a href="{{ $audience['url'] }}" class="group flex min-h-40 items-start gap-3 p-4 transition hover:bg-slate-50">
                         <span class="grid size-10 shrink-0 place-items-center rounded-full text-sm font-bold {{ $audience['accent'] }}" aria-hidden="true">{{ $audience['symbol'] }}</span>
                         <div class="flex min-w-0 flex-1 self-stretch flex-col">
-                            <h3 class="text-[17px] font-bold leading-snug tracking-[-0.012em] text-[#142f57]">{{ $audience['title'] }}</h3>
+                            <h3 class="text-lg font-bold leading-snug tracking-[-0.012em] text-[#142f57]">{{ $audience['title'] }}</h3>
                             <p class="mt-2 text-sm leading-5 text-slate-500">{{ $audience['description'] }}</p>
-                            <span class="mt-2 inline-flex text-[13px] font-bold text-[#1f3c69] transition group-hover:text-brand-teal">{{ $audience['label'] }} →</span>
+                            <span class="mt-2 inline-flex text-sm font-bold text-[#1f3c69] transition group-hover:text-brand-teal">{{ $audience['label'] }} →</span>
                         </div>
                     </a>
                 </article>

@@ -103,7 +103,7 @@
             @else
                 <div class="rounded-[24px] border border-dashed border-slate-300 bg-white p-10 text-center shadow-sm">
                     <p class="text-sm font-bold uppercase tracking-[0.18em] text-brand-navy">Arsip belum ditemukan</p>
-                    <p class="mt-2 text-sm leading-6 text-slate-600">Coba gunakan kata kunci, kategori, atau tahun yang berbeda.</p>
+                    <p class="mt-2 text-sm leading-normal text-slate-600">Coba gunakan kata kunci, kategori, atau tahun yang berbeda.</p>
                 </div>
             @endif
 

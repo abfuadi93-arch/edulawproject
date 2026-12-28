@@ -14,7 +14,7 @@
         {{ $title }}
     </h2>
 
-    <p class="mt-2 text-base leading-7 text-slate-600">
+    <p class="mt-2 text-base leading-[1.65] text-slate-600">
         {{ $description }}
     </p>
 </div>

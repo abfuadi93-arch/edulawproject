@@ -52,7 +52,7 @@
                     {{ $label }}
                 </h3>
 
-                <p class="insight-clamp-2 mt-2 text-base leading-7 text-slate-600">
+                <p class="insight-clamp-2 mt-2 text-base leading-[1.65] text-slate-600">
                     {{ $description }}
                 </p>
             </div>
@@ -67,7 +67,7 @@
                 <x-insight.category-article :article="$article" />
             @empty
                 <div class="border-t border-slate-100 py-3">
-                    <p class="text-sm font-medium leading-6 text-slate-500">
+                    <p class="text-sm font-medium leading-normal text-slate-500">
                         Artikel sedang dipersiapkan.
                     </p>
 

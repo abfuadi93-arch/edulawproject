@@ -45,6 +45,10 @@
 
     --color-brand-coral: #f26f5e;
     --color-brand-coral-soft: #ffe3dd;
+    /* Text-safe companions: coral and gold are too pale for small text. */
+    --color-brand-brick: #b23a2a;
+    --color-brand-gold-deep: #8a5a0f;
+    --color-brand-gold-light: #f7d57e;
 
     --color-brand-teal: #147568;
     --color-brand-teal-soft: #dcfbf5;
@@ -358,11 +362,11 @@
     }
 
     .home-section-description {
-        @apply mt-3 max-w-2xl text-[15px] leading-7 text-slate-600 sm:text-base;
+        @apply mt-3 max-w-2xl text-base leading-[1.65] text-slate-600;
     }
 
     .home-section-link {
-        @apply inline-flex min-h-10 shrink-0 items-center text-[13px] font-extrabold text-brand-navy transition hover:text-brand-teal;
+        @apply inline-flex min-h-10 shrink-0 items-center text-sm font-extrabold text-brand-navy transition hover:text-brand-teal;
     }
 
     .home-card-kicker {
@@ -370,7 +374,7 @@
     }
 
     .home-card-title {
-        @apply mt-2 text-[17px] font-extrabold leading-[1.35] tracking-[-0.012em] text-brand-navy;
+        @apply mt-2 text-lg font-extrabold leading-[1.35] tracking-[-0.012em] text-brand-navy;
     }
 
     .home-card-meta {
@@ -378,7 +382,7 @@
     }
 
     .home-card-action {
-        @apply inline-flex text-[13px] font-extrabold text-brand-navy transition hover:text-brand-teal;
+        @apply inline-flex text-sm font-extrabold text-brand-navy transition hover:text-brand-teal;
     }
 
     .home-card {
@@ -394,7 +398,7 @@
     }
 
     .home-meta {
-        @apply text-xs font-semibold leading-5 text-slate-600 sm:text-[13px];
+        @apply text-xs font-semibold leading-5 text-slate-600;
     }
 
     .home-empty-state {

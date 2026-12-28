@@ -19,7 +19,7 @@
 }
 
 [data-site-header] nav[aria-label="Navigasi utama"] a {
-    font-size: 13px;
+    font-size: 14px;
 }
 
 [data-site-header] a[aria-label="Cari artikel, topik, atau publikasi"] {
@@ -28,7 +28,7 @@
 
 [data-site-header] nav + div > a:last-child {
     padding-inline: 16px;
-    font-size: 13px;
+    font-size: 14px;
     box-shadow: none;
 }
 

@@ -112,7 +112,7 @@
                                         {{ $mainMultimedia->title }}
                                     </h3>
 
-                                    <p class="mt-2 max-w-xl text-[15px] leading-7 text-white/80">
+                                    <p class="mt-2 max-w-xl text-base leading-[1.65] text-white/80">
                                         {{ $mainMultimedia->description }}
                                     </p>
                                 </div>
@@ -170,7 +170,7 @@
                                     </div>
 
                                     <div class="absolute right-3 top-3">
-                                        <span class="rounded-full bg-brand-black/70 px-2.5 py-1 text-[11px] font-bold text-white backdrop-blur">
+                                        <span class="rounded-full bg-brand-black/70 px-2.5 py-1 text-xs font-bold text-white backdrop-blur">
                                             {{ $item->display_meta }}
                                         </span>
                                     </div>
@@ -211,7 +211,7 @@
                         Peluang Terbaru
                     </h2>
 
-                    <p class="mt-2 text-[15px] leading-7 text-slate-600">
+                    <p class="mt-2 text-base leading-[1.65] text-slate-600">
                         Kanal pengembangan untuk belajar, berjejaring, dan bertumbuh di bidang hukum.
                     </p>
                 </div>
@@ -230,11 +230,11 @@
                                     </span>
                                 </div>
 
-                                <h3 class="mt-2 text-[15px] font-bold leading-snug text-brand-ink">
+                                <h3 class="mt-2 text-base font-bold leading-snug text-brand-ink">
                                     {{ $opportunity->title }}
                                 </h3>
 
-                                <p class="mt-1  text-[13px] leading-5 text-slate-600">
+                                <p class="mt-1  text-sm leading-5 text-slate-600">
                                     {{ $opportunity->card_summary }}
                                 </p>
 
@@ -244,7 +244,7 @@
                                             Batas Akhir
                                         </p>
 
-                                        <p class="mt-1 text-[15px] font-bold text-brand-ink">
+                                        <p class="mt-1 text-base font-bold text-brand-ink">
                                             {{ $opportunity->deadline || $opportunity->deadline_varies ? $opportunity->deadline_display : 'Tidak dibatasi' }}
                                         </p>
                                     </div>

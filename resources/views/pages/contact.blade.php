@@ -98,7 +98,7 @@
                     Pilih kanal komunikasi yang paling sesuai.
                 </h2>
 
-                <p class="mt-2 max-w-3xl text-base leading-7 text-slate-600">
+                <p class="mt-2 max-w-3xl text-base leading-[1.65] text-slate-600">
                     Edulaw Project menyediakan beberapa kanal untuk memudahkan komunikasi
                     terkait program, publikasi, kolaborasi, dan informasi umum.
                 </p>
@@ -141,7 +141,7 @@
                             </div>
                         </div>
 
-                        <p class="mt-4 text-sm leading-6 text-slate-600">
+                        <p class="mt-4 text-sm leading-normal text-slate-600">
                             {{ $channel['description'] }}
                         </p>
 
@@ -170,7 +170,7 @@
         <div class="section-shell grid gap-5 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
             <aside>
                 <div class="sticky top-24 rounded-[14px] bg-brand-navy p-6 text-white sm:p-7">
-                    <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-brand-amber">
+                    <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-amber">
                         Kirim Pesan
                     </p>
 
@@ -178,23 +178,23 @@
                         Sampaikan pertanyaan Anda kepada Edulaw.
                     </h2>
 
-                    <p class="mt-4 text-sm font-medium leading-6 text-white/85">
+                    <p class="mt-4 text-sm font-medium leading-normal text-white/85">
                         Gunakan formulir ini untuk pertanyaan umum, informasi program,
                         publikasi, multimedia, kerja sama, atau komunikasi lainnya.
                     </p>
 
                     <div class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
                         <div class="rounded-[12px] bg-white/8 p-4">
-                            <p class="text-[10px] font-bold uppercase tracking-[0.14em] text-brand-amber">
+                            <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-brand-gold-light">
                                 Respons
                             </p>
-                            <p class="mt-2 text-sm font-bold leading-6 text-white/75">
+                            <p class="mt-2 text-sm font-bold leading-normal text-white/75">
                                 Pesan akan ditinjau oleh pengelola Edulaw Project dan direspons melalui email atau kanal kontak yang tersedia.
                             </p>
                         </div>
 
                         <div class="rounded-[12px] bg-white/8 p-4">
-                            <p class="text-[10px] font-bold uppercase tracking-[0.14em] text-brand-amber">
+                            <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-brand-gold-light">
                                 Kolaborasi
                             </p>
                             <a
@@ -229,7 +229,7 @@
                     Informasi sebelum menghubungi kami.
                 </h2>
 
-                <p class="mt-2 text-base leading-7 text-slate-600">
+                <p class="mt-2 text-base leading-[1.65] text-slate-600">
                     Beberapa informasi berikut dapat membantu Anda menentukan kanal komunikasi
                     atau jenis pesan yang ingin disampaikan.
                 </p>
@@ -242,7 +242,7 @@
                             {{ $item['question'] }}
                         </h3>
 
-                        <p class="mt-3 text-sm leading-6 text-slate-600">
+                        <p class="mt-3 text-sm leading-normal text-slate-600">
                             {{ $item['answer'] }}
                         </p>
                     </article>

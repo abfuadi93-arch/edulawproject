@@ -37,12 +37,12 @@
                 @foreach ($summaryItems as $index => $item)
                     <article class="rounded-[14px] bg-[#f7f8fa] p-5 sm:p-6">
                         <div class="flex items-start gap-4">
-                            <span class="grid size-9 shrink-0 place-items-center rounded-full bg-brand-amber-soft text-[10px] font-bold text-brand-navy">
+                            <span class="grid size-9 shrink-0 place-items-center rounded-full bg-brand-amber-soft text-xs font-bold text-brand-navy">
                                 {{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}
                             </span>
                             <div class="min-w-0">
                                 <h2 class="type-role-subheading text-lg font-bold leading-snug text-brand-navy">{{ $item['title'] }}</h2>
-                                <p class="mt-2 text-[15px] leading-6 text-slate-600">{{ $item['description'] }}</p>
+                                <p class="mt-2 text-base leading-[1.65] text-slate-600">{{ $item['description'] }}</p>
                             </div>
                         </div>
                     </article>
@@ -76,7 +76,7 @@
 
             <aside class="lg:sticky lg:top-24">
                 <nav class="rounded-[14px] bg-white p-5" aria-label="Daftar bagian {{ $title }}">
-                    <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-brand-teal">Daftar Bagian</p>
+                    <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-teal">Daftar Bagian</p>
                     <ol class="mt-4 grid gap-1.5">
                         @foreach ($sections as $sectionIndex => $section)
                             <li>

@@ -1,5 +1,6 @@
 /* Responsive editorial type scale, shared by all public pages.
  * Roles: hero → page → section → featured → card → body → metadata.
+ * Text below headings uses 11 (uppercase labels only), 12, 14, 16 and 18px.
  */
 #main-content {
     --type-phi: 1.65;
@@ -8,7 +9,8 @@
     --type-weight-body: 400;
     --type-weight-heading: 700;
     --site-text-body: 16px;
-    --site-text-small: 13px;
+    --site-text-small: 14px;
+    --site-text-label: 12px;
     --site-text-card: clamp(18px, 1.5vw, 20px);
     --site-text-subheading: clamp(20px, 1.8vw, 24px);
     --site-text-section: clamp(24px, 2.3vw, 32px);
@@ -89,7 +91,7 @@
 }
 
 #main-content :is(.home-card-kicker, .home-section-eyebrow, .section-kicker) {
-    font-size: var(--site-text-small);
+    font-size: var(--site-text-label);
     font-weight: var(--type-weight-heading);
     line-height: var(--type-phi);
     letter-spacing: .08em;
@@ -117,12 +119,12 @@
 }
 
 footer h2 {
-    font-size: 13px;
+    font-size: 14px;
     font-weight: var(--type-weight-heading, 700);
 }
 
 footer p {
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1.7;
 }
 
@@ -142,6 +144,10 @@ footer a:not(:hover), footer p {
 #main-content .edulaw-readable :where(p, li) {
     line-height: var(--type-phi);
 }
+/* About 75 characters per line; articles set their own column width. */
+#main-content .edulaw-readable:not(.article-content) > :is(p, ul, ol, blockquote) {
+    max-width: 65ch;
+}
 #main-content .edulaw-readable :where(h2, h3, h4) {
     margin-block: 1.618em .618em;
 }
@@ -159,7 +165,7 @@ footer a:not(:hover), footer p {
  */
 #main-content :is(h2, h3, h4).type-role-label {
     font-family: var(--font-sans);
-    font-size: var(--site-text-small);
+    font-size: var(--site-text-label);
     font-weight: var(--type-weight-heading, 700);
     line-height: var(--type-phi);
     letter-spacing: .08em;
@@ -202,7 +208,7 @@ footer a:not(:hover), footer p {
 
 /* Metadata also appears in navigation, pagination and standalone error views. */
 .type-role-meta {
-    font-size: var(--site-text-small, 13px);
+    font-size: var(--site-text-small, 14px);
     font-weight: 400;
     line-height: 1.618034;
 }

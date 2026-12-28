@@ -84,7 +84,7 @@
                                 Hasil untuk “{{ $query }}”
                             </h2>
 
-                            <p class="mt-3 text-sm leading-6 text-slate-600">
+                            <p class="mt-3 text-sm leading-normal text-slate-600">
                                 Menampilkan hingga delapan hasil dari setiap kanal.
                             </p>
                         </div>
@@ -120,7 +120,7 @@
                                         {{ $result['title'] }}
                                     </h3>
 
-                                    <p class="mt-3 text-sm leading-6 text-slate-600 sm:text-[15px]">
+                                    <p class="mt-3 text-sm leading-normal text-slate-600 sm:text-base sm:leading-[1.65]">
                                         {{ \Illuminate\Support\Str::limit(\Illuminate\Support\Str::squish(strip_tags((string) $result['excerpt'])), 220) }}
                                     </p>
 
@@ -150,7 +150,7 @@
                                     Tidak ada hasil ditemukan.
                                 </h2>
 
-                                <p class="mt-3 text-sm leading-6 text-slate-600">
+                                <p class="mt-3 text-sm leading-normal text-slate-600">
                                     Coba gunakan kata kunci lain atau jelajahi kanal utama Edulaw Project.
                                 </p>
                             </div>
@@ -170,7 +170,7 @@
                             Masukkan kata kunci untuk mulai mencari.
                         </h2>
 
-                        <p class="mt-4 max-w-2xl text-base leading-7 text-slate-600">
+                        <p class="mt-4 max-w-2xl text-base leading-[1.65] text-slate-600">
                             Gunakan kolom pencarian di atas untuk menemukan konten tentang hukum,
                             kebijakan publik, konstitusi, program, publikasi, atau peluang.
                         </p>
@@ -198,7 +198,7 @@
             {{-- Sidebar --}}
             <aside class="space-y-6">
                 <div class="rounded-4xl bg-brand-navy p-6 text-white shadow-sm">
-                    <p class="text-xs font-bold uppercase tracking-[0.18em] text-brand-silver">
+                    <p class="text-xs font-bold uppercase tracking-[0.18em] text-slate-300">
                         Jelajahi Kanal
                     </p>
 

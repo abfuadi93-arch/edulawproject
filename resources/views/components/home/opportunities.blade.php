@@ -64,7 +64,7 @@
                                     </div>
                                     <div class="flex min-w-0 flex-col py-1.5 pr-2">
                                         <p class="home-card-kicker">{{ $opportunity->display_type }}</p>
-                                        <h3 class="mt-2  text-[15px] font-bold leading-[1.35] text-[#102f56]">{{ $opportunity->title }}</h3>
+                                        <h3 class="mt-2  text-base font-bold leading-[1.35] text-[#102f56]">{{ $opportunity->title }}</h3>
                                         @if ($opportunity->organizer)
                                             <p class="mt-2  type-role-meta font-normal text-slate-500">{{ $opportunity->organizer }}</p>
                                         @endif
@@ -79,7 +79,7 @@
                 @endif
             </div>
         @else
-            <div class="home-empty-state mt-5"><p class="text-sm leading-6 text-slate-600">Belum ada peluang yang sedang dibuka.</p></div>
+            <div class="home-empty-state mt-5"><p class="text-sm leading-normal text-slate-600">Belum ada peluang yang sedang dibuka.</p></div>
         @endif
     </div>
 </section>

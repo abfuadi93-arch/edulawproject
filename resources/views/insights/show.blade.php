@@ -306,7 +306,7 @@
                         <h2 id="related-editorials-heading" class="mt-3 border-l-4 border-brand-amber pl-4 text-3xl font-bold tracking-tight text-brand-navy sm:text-4xl">
                             Editorial Terkait
                         </h2>
-                        <p class="mt-4 max-w-2xl text-sm leading-6 text-slate-500 sm:text-base">
+                        <p class="mt-4 max-w-2xl text-sm leading-normal text-slate-500 sm:text-base">
                             Lanjutkan membaca perspektif dan analisis hukum yang masih berkaitan dengan topik ini.
                         </p>
                     </div>
@@ -338,7 +338,7 @@
                             </a>
 
                             <div class="flex flex-1 flex-col p-5 sm:p-6">
-                                <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-[#a8660a]">
+                                <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-[#a8660a]">
                                     {{ $item->display_type }}
                                 </p>
 

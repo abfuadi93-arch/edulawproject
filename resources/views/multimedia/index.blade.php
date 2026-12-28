@@ -72,7 +72,7 @@
             ]) as $channel)
                 <a href="{{ $channel['href'] }}" class="flex min-h-14 min-w-0 items-center gap-2.5 rounded-xl px-2.5 py-2 text-white transition hover:bg-white/10 sm:min-w-32">
                     <span class="grid size-9 shrink-0 place-items-center rounded-xl bg-white text-sm font-bold text-brand-navy">{{ $channel['icon'] }}</span>
-                    <span class="min-w-0"><strong class="block text-xs font-bold">{{ $channel['label'] }}</strong><span class="mt-0.5 block  text-[11px] font-bold text-white/70">{{ $channel['meta'] }}</span></span>
+                    <span class="min-w-0"><strong class="block text-xs font-bold">{{ $channel['label'] }}</strong><span class="mt-0.5 block  text-xs font-bold text-white/70">{{ $channel['meta'] }}</span></span>
                 </a>
             @endforeach
         </div>
@@ -97,7 +97,7 @@
                 />
 
                 @if ($youtubeUrl)
-                    <a href="{{ $youtubeUrl }}" target="_blank" rel="noopener noreferrer" aria-label="Lihat kanal YouTube Edulaw (membuka tab baru)" class="inline-flex items-center gap-2 self-start text-sm font-bold text-brand-navy transition hover:text-brand-coral focus-visible:rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy lg:self-auto">
+                    <a href="{{ $youtubeUrl }}" target="_blank" rel="noopener noreferrer" aria-label="Lihat kanal YouTube Edulaw (membuka tab baru)" class="inline-flex items-center gap-2 self-start text-sm font-bold text-brand-navy transition hover:text-brand-brick focus-visible:rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy lg:self-auto">
                         Lihat Kanal YouTube
                         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                     </a>
@@ -126,7 +126,7 @@
                 <div class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
                     <x-multimedia.section-heading platform="instagram" eyebrow="Instagram" title="Hukum dalam Format Singkat" description="Cuplikan ringkas, fakta hukum, dan dokumentasi pendek dari kanal Edulaw." />
                     @if ($instagramUrl)
-                        <a href="{{ $instagramUrl }}" target="_blank" rel="noopener noreferrer" aria-label="Lihat Instagram Edulaw (membuka tab baru)" class="inline-flex items-center gap-2 self-start text-sm font-bold text-brand-navy transition hover:text-brand-coral focus-visible:rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy lg:self-auto">
+                        <a href="{{ $instagramUrl }}" target="_blank" rel="noopener noreferrer" aria-label="Lihat Instagram Edulaw (membuka tab baru)" class="inline-flex items-center gap-2 self-start text-sm font-bold text-brand-navy transition hover:text-brand-brick focus-visible:rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy lg:self-auto">
                             Lihat Instagram
                             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                         </a>

@@ -127,7 +127,7 @@
                     <div>
                         <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-brand-navy">Bidang Hukum</p>
                         <h2 id="editorial-categories-heading" class="mt-1 text-balance font-display text-2xl font-bold text-brand-navy sm:text-3xl">Jelajahi Berdasarkan Tema</h2>
-                        <p class="mt-1.5 max-w-2xl text-base leading-7 text-slate-600">Telusuri tulisan berdasarkan bidang hukum, lalu pilih jenis tulisan yang ingin dibaca.</p>
+                        <p class="mt-1.5 max-w-2xl text-base leading-[1.65] text-slate-600">Telusuri tulisan berdasarkan bidang hukum, lalu pilih jenis tulisan yang ingin dibaca.</p>
                     </div>
                     <a href="{{ $latestArchiveUrl }}" class="text-sm font-bold text-brand-navy underline decoration-brand-amber decoration-2 underline-offset-4">Semua Bidang <span aria-hidden="true">→</span></a>
                 </div>
@@ -160,7 +160,7 @@
                     <div>
                         <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-brand-navy">Arsip Editorial</p>
                         <h2 class="mt-1 font-display text-2xl font-bold text-brand-navy sm:text-3xl">{{ $featuredOnly ? 'Semua Pilihan Editor' : ($hasEditorialFilters ? 'Hasil Jelajah Editorial' : 'Semua Editorial') }}</h2>
-                        <p class="mt-1.5 text-base leading-7 text-slate-600">Cari dan telusuri artikel berdasarkan bidang hukum, jenis tulisan, kata kunci, dan urutan publikasi.</p>
+                        <p class="mt-1.5 text-base leading-[1.65] text-slate-600">Cari dan telusuri artikel berdasarkan bidang hukum, jenis tulisan, kata kunci, dan urutan publikasi.</p>
                         @if (filled($search))
                             <p class="mt-2 text-sm font-bold text-brand-teal">{{ $insights->total() }} hasil untuk “{{ $search }}”</p>
                         @endif
@@ -205,7 +205,7 @@
                                         @endif
                                     </div>
                                     <div class="pt-4">
-                                        <p class="text-[11px] font-bold uppercase tracking-[0.1em] text-brand-coral">{{ $categoryName($article) }}</p>
+                                        <p class="text-[11px] font-bold uppercase tracking-[0.1em] text-brand-brick">{{ $categoryName($article) }}</p>
                                         <h3 class="type-role-compact mt-1.5  text-base font-bold leading-snug text-brand-ink transition group-hover:text-brand-navy">{{ $article->title }}</h3>
                                         <p class="mt-2.5 type-role-meta font-normal text-slate-500">{{ $publishedDate($article) }} · {{ $readingTime($article) }}</p>
                                     </div>
@@ -222,10 +222,10 @@
                                         @endif
                                     </div>
                                     <div class="min-w-0 self-center">
-                                        <p class="text-[11px] font-bold uppercase tracking-[0.1em] text-brand-coral">{{ $categoryName($article) }}</p>
+                                        <p class="text-[11px] font-bold uppercase tracking-[0.1em] text-brand-brick">{{ $categoryName($article) }}</p>
                                         <h3 class="type-role-card mt-1.5  text-lg font-bold leading-snug text-brand-ink group-hover:text-brand-navy">{{ $article->title }}</h3>
                                         @if ($excerpt($article, 150) !== '')
-                                            <p class="mt-2  text-base leading-7 text-slate-600">{{ $excerpt($article, 150) }}</p>
+                                            <p class="mt-2  text-base leading-[1.65] text-slate-600">{{ $excerpt($article, 150) }}</p>
                                         @endif
                                         <p class="mt-2 type-role-meta font-normal text-slate-500">{{ $publishedDate($article) }} · {{ $readingTime($article) }}</p>
                                     </div>

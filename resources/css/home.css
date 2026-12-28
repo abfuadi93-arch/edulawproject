@@ -21,13 +21,13 @@
 #main-content .home-lead .home-lead-title {
     margin-top: 6px;
     color: var(--color-brand-navy);
-    font-size: 1.0625rem;
+    font-size: 1.125rem;
     font-weight: 700;
     line-height: 1.35;
     overflow-wrap: anywhere;
 }
 .home-lead:hover .home-lead-title { text-decoration: underline; text-underline-offset: 3px; }
-#main-content [data-home-hero] .home-lead .home-lead-meta { margin-top: 8px; color: #475569; font-size: 13px; line-height: 1.5; }
+#main-content [data-home-hero] .home-lead .home-lead-meta { margin-top: 8px; color: #475569; font-size: 14px; line-height: 1.5; }
 @media (max-width: 1023px) {
     .home-hero-description { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
 }
@@ -363,7 +363,7 @@ section[aria-labelledby="home-collaboration-title"] a {
 }
 
 [data-home-hero] p:not(:first-child) {
-    font-size: max(15px, 1rem);
+    font-size: 1rem;
 }
 
 [data-home-impact-stat] {
@@ -461,7 +461,7 @@ section[aria-labelledby="home-collaboration-title"] a {
 
 /* Keep latest-article copy readable without letting long titles widen a row. */
 #artikel-terbaru .home-latest-grid > * { min-width: 0; }
-#artikel-terbaru .home-latest-secondary h3 { font-size: 15px; line-height: 1.4; overflow-wrap: anywhere; }
+#artikel-terbaru .home-latest-secondary h3 { font-size: 16px; line-height: 1.4; overflow-wrap: anywhere; }
 #artikel-terbaru .type-role-meta { font-size: 12px; line-height: 1.5; }
 #artikel-terbaru .home-latest-secondary .home-card-kicker { font-size: 12px; line-height: 1.5; }
 #artikel-terbaru .home-latest-secondary [data-home-insight] > a { align-items: start; }

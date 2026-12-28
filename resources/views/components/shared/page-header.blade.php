@@ -122,7 +122,7 @@
             </h1>
 
             @if ($channelHeader && $description)
-                <p class="mt-1 max-w-2xl text-pretty text-base leading-7 text-white/82">
+                <p class="mt-1 max-w-2xl text-pretty text-base leading-[1.65] text-white/82">
                     {{ $description }}
                 </p>
             @endif
@@ -131,7 +131,7 @@
         @if ((! $channelHeader && $description) || ! $slot->isEmpty())
             <div class="edulaw-page-header-right min-w-0 lg:ml-auto lg:w-full lg:justify-self-end lg:text-left">
                 @if (! $channelHeader && $description)
-                    <p class="edulaw-page-header-description {{ $descriptionClass ?: 'max-w-[calc(100vw-2rem)] '.($compact ? 'text-base leading-7' : 'text-base leading-8').' '.($isDarkHero ? 'text-white/84' : 'text-slate-600').' sm:max-w-2xl lg:ml-auto lg:text-left' }}">
+                    <p class="edulaw-page-header-description {{ $descriptionClass ?: 'max-w-[calc(100vw-2rem)] '.($compact ? 'text-base leading-[1.65]' : 'text-base leading-[1.65]').' '.($isDarkHero ? 'text-white/84' : 'text-slate-600').' sm:max-w-2xl lg:ml-auto lg:text-left' }}">
                         {{ $description }}
                     </p>
 

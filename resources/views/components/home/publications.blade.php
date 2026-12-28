@@ -52,7 +52,7 @@
             </div>
         @else
             <div class="home-empty-state lg:col-span-2">
-                <p class="text-sm leading-6 text-slate-600">Publikasi sedang disiapkan.</p>
+                <p class="text-sm leading-normal text-slate-600">Publikasi sedang disiapkan.</p>
                 <a href="{{ route('publications.index') }}" class="home-section-link mt-3">Buka Repositori →</a>
             </div>
         @endif

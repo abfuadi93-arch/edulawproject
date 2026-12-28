@@ -20,11 +20,11 @@
     </section>
 
     <section class="overflow-hidden rounded-[24px] border border-[#EBDCB9] bg-[#FFF8EA] p-5 shadow-[0_18px_45px_rgba(15,23,42,0.06)]">
-        <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-[#B87316]">Ajukan Program</p>
+        <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-gold-deep">Ajukan Program</p>
         <h2 class="type-role-subheading mt-2 text-xl font-bold leading-tight tracking-normal text-brand-ink">
             Punya ide program? Ajukan kolaborasi bersama Edulaw.
         </h2>
-        <p class="mt-3 text-sm leading-6 text-slate-600">
+        <p class="mt-3 text-sm leading-normal text-slate-600">
             Ceritakan kebutuhan kelas, diskusi, pelatihan, atau program riset yang ingin dikembangkan.
         </p>
 

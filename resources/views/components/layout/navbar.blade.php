@@ -77,7 +77,7 @@
                 </div>
 
                 <div class="min-w-0 leading-none">
-                    <div class="whitespace-nowrap text-[12px] font-extrabold uppercase tracking-[0.16em] text-brand-navy sm:text-sm sm:tracking-[0.17em]">
+                    <div class="whitespace-nowrap text-xs font-extrabold uppercase tracking-[0.16em] text-brand-navy sm:text-sm sm:tracking-[0.17em]">
                         {{ $siteName }}
                     </div>
 
@@ -97,7 +97,7 @@
             >
                     @foreach ($navItems as $item)
                         <a href="{{ $item['url'] }}" @if ($item['active']) aria-current="page" @endif
-                           class="relative whitespace-nowrap rounded-lg px-3 py-2 text-[13px] font-bold transition hover:bg-slate-50 hover:text-brand-navy {{ $item['active'] ? 'bg-slate-50 text-brand-navy' : 'text-slate-600' }}">
+                           class="relative whitespace-nowrap rounded-lg px-3 py-2 text-sm font-bold transition hover:bg-slate-50 hover:text-brand-navy {{ $item['active'] ? 'bg-slate-50 text-brand-navy' : 'text-slate-600' }}">
                             {{ $item['label'] }}
                             @if ($item['active'])
                                 <span class="absolute inset-x-3 -bottom-[17px] h-0.5 rounded-full bg-brand-amber" aria-hidden="true"></span>
@@ -139,7 +139,7 @@
                 <a
                     href="{{ route('collaboration.index') }}"
                     class="inline-flex h-10 items-center justify-center rounded-lg
-                           bg-brand-navy px-4 text-[13px] font-bold text-white
+                           bg-brand-navy px-4 text-sm font-bold text-white
                            shadow-sm transition duration-300
                            hover:-translate-y-px hover:bg-slate-900 hover:shadow-sm"
                 >
@@ -221,7 +221,7 @@
                 <div>
                     <div class="flex items-end justify-between gap-4 border-b border-slate-300 pb-4">
                         <div>
-                            <p class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-brand-caramel">Jelajahi Edulaw</p>
+                            <p class="text-[11px] font-extrabold uppercase tracking-[0.2em] text-brand-caramel">Jelajahi Edulaw</p>
                             <h2 id="mobile-navigation-title" class="mt-1 text-2xl font-extrabold tracking-[-0.03em] text-brand-navy sm:text-3xl">Menu utama</h2>
                         </div>
                         <span class="hidden text-xs font-semibold text-slate-500 sm:block">Equal · Educative · Embrace</span>
@@ -251,7 +251,7 @@
                         @foreach ($mobileNavItems as $item)
                             <a href="{{ $item['url'] }}" @if ($item['active']) aria-current="page" @endif
                                class="group flex min-h-[58px] items-center gap-4 border-b border-slate-300 py-3 transition {{ $item['active'] ? 'text-brand-navy' : 'text-slate-700 hover:text-brand-navy' }}">
-                                <span class="w-5 shrink-0 text-[10px] font-extrabold tabular-nums tracking-[0.08em] {{ $item['active'] ? 'text-brand-caramel' : 'text-slate-400' }}">
+                                <span class="w-5 shrink-0 text-xs font-extrabold tabular-nums tracking-[0.08em] {{ $item['active'] ? 'text-brand-caramel' : 'text-slate-400' }}">
                                     {{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}
                                 </span>
                                 <span class="min-w-0 flex-1 text-base font-extrabold tracking-[-0.01em] sm:text-lg">{{ $item['label'] }}</span>
@@ -262,9 +262,9 @@
                 </div>
 
                 <aside class="self-start rounded-2xl bg-brand-navy p-5 text-white shadow-lg shadow-brand-navy/10 sm:p-6 lg:mt-[60px]" aria-label="Kolaborasi Edulaw">
-                    <p class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-brand-amber">Ruang Kolaborasi</p>
+                    <p class="text-[11px] font-extrabold uppercase tracking-[0.18em] text-brand-amber">Ruang Kolaborasi</p>
                     <p class="mt-3 text-xl font-extrabold leading-snug tracking-[-0.02em]">Tumbuhkan literasi hukum bersama Edulaw.</p>
-                    <p class="mt-2 text-sm leading-6 text-slate-300">Terbuka untuk kampus, komunitas, lembaga, dan mitra strategis.</p>
+                    <p class="mt-2 text-sm leading-normal text-slate-300">Terbuka untuk kampus, komunitas, lembaga, dan mitra strategis.</p>
 
                 <a
                         href="{{ route('collaboration.index') }}"
@@ -278,7 +278,7 @@
                 </aside>
             </div>
 
-            <div class="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-slate-300 pt-5 text-[11px] font-semibold text-slate-500">
+            <div class="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-slate-300 pt-5 text-xs font-semibold text-slate-500">
                 <span>{{ $navSubtitle }}</span>
                 <span>{{ now()->year }} · Edulaw Project</span>
             </div>

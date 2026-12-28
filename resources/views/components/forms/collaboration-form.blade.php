@@ -19,7 +19,7 @@
     <x-forms.spam-guard />
 
     <div>
-        <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-brand-teal">
+        <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-teal">
             Form Kolaborasi
         </p>
 
@@ -27,7 +27,7 @@
             Ajukan Kolaborasi
         </h2>
 
-        <p class="mt-3 text-sm leading-6 text-slate-600">
+        <p class="mt-3 text-sm leading-normal text-slate-600">
             Isi formulir berikut untuk menyampaikan usulan kerja sama dengan Edulaw Project.
         </p>
     </div>
@@ -157,7 +157,7 @@
                 rows="5"
                 placeholder="Ceritakan bentuk kerja sama yang ingin diajukan..."
                 required
-                class="mt-2 block w-full resize-y rounded-lg border border-slate-200 bg-white px-3.5 py-3 text-sm leading-6 text-brand-ink outline-none transition placeholder:text-slate-400 focus:border-brand-navy focus:ring-2 focus:ring-brand-navy/10"
+                class="mt-2 block w-full resize-y rounded-lg border border-slate-200 bg-white px-3.5 py-3 text-sm leading-normal text-brand-ink outline-none transition placeholder:text-slate-400 focus:border-brand-navy focus:ring-2 focus:ring-brand-navy/10"
             >{{ old('message') }}</textarea>
 
             @error('message')
@@ -167,7 +167,7 @@
     </div>
 
     {{-- Privacy note --}}
-    <div class="mt-5 flex gap-3 rounded-[12px] bg-white p-4 text-sm leading-6 text-slate-700">
+    <div class="mt-5 flex gap-3 rounded-[12px] bg-white p-4 text-sm leading-normal text-slate-700">
         <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-silver text-brand-ink">
             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M12 3 5 6v6c0 4.4 2.8 7.4 7 9 4.2-1.6 7-4.6 7-9V6l-7-3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>

@@ -23,7 +23,7 @@
                     Terjadi kesalahan pada server.
                 </h1>
 
-                <p class="mt-5 max-w-2xl text-base leading-8 text-slate-600 sm:text-lg">
+                <p class="mt-5 max-w-2xl text-base leading-[1.65] text-slate-600 sm:text-lg">
                     Maaf, halaman belum dapat ditampilkan karena terjadi gangguan teknis.
                     Silakan coba beberapa saat lagi atau kembali ke halaman utama Edulaw Project.
                 </p>
@@ -116,7 +116,7 @@
                                 Sistem sedang mengalami gangguan sementara.
                             </h2>
 
-                            <p class="mt-4 max-w-md text-sm leading-6 text-white/70">
+                            <p class="mt-4 max-w-md text-sm leading-normal text-white/70">
                                 Tim pengelola dapat memeriksa log aplikasi dan konfigurasi server
                                 untuk memastikan layanan kembali berjalan normal.
                             </p>
@@ -125,17 +125,17 @@
 
                     <div class="mt-6 grid gap-4 sm:grid-cols-2">
                         <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
-                            <p class="text-[10px] font-bold uppercase tracking-[0.14em] text-amber-300">
+                            <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-amber-300">
                                 Saran Teknis
                             </p>
 
-                            <p class="mt-2 text-sm font-bold leading-6 text-white/75">
+                            <p class="mt-2 text-sm font-bold leading-normal text-white/75">
                                 Periksa file log Laravel jika error masih muncul.
                             </p>
                         </div>
 
                         <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
-                            <p class="text-[10px] font-bold uppercase tracking-[0.14em] text-amber-300">
+                            <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-amber-300">
                                 Bantuan
                             </p>
 

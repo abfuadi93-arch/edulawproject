@@ -39,7 +39,7 @@
         <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
             <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                 <div class="max-w-2xl">
-                    <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-coral">Penulis dan peneliti</p>
+                    <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-brick">Penulis dan peneliti</p>
                     <h2 class="mt-2 font-display text-3xl font-bold text-brand-ink sm:text-4xl">Kontributor Editorial</h2>
                 </div>
                 <a href="{{ route('about') }}#tim" class="inline-flex min-h-11 w-fit items-center justify-center rounded-full border border-brand-amber/50 bg-white px-4 text-sm font-bold text-brand-navy shadow-sm transition duration-200 hover:border-brand-amber hover:bg-brand-amber-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-amber">Lihat Semua Kontributor</a>
@@ -55,9 +55,9 @@
                             @endif
                         </span>
                         <span class="min-w-0">
-                            <span class="block  text-[13px] font-bold leading-5 tracking-[-0.01em] text-brand-ink transition group-hover:text-brand-navy" title="{{ $author->name }}">{{ $author->name }}</span>
-                            <span class="mt-0.5  block text-[11px] font-medium leading-4 text-slate-500">{{ $publicRoleLabel($author) }}</span>
-                            <span class="mt-1.5 block text-[11px] font-bold leading-4 tracking-[0.01em] text-brand-coral">{{ $author->published_insights_count }} tulisan terbit</span>
+                            <span class="block  text-sm font-bold leading-5 tracking-[-0.01em] text-brand-ink transition group-hover:text-brand-navy" title="{{ $author->name }}">{{ $author->name }}</span>
+                            <span class="mt-0.5  block text-xs font-medium leading-4 text-slate-500">{{ $publicRoleLabel($author) }}</span>
+                            <span class="mt-1.5 block text-xs font-bold leading-4 tracking-[0.01em] text-brand-brick">{{ $author->published_insights_count }} tulisan terbit</span>
                         </span>
                     </a>
                 @endforeach

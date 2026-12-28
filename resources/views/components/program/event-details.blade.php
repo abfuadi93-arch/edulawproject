@@ -5,7 +5,7 @@
     <h2 id="event-details-title" class="mt-3 text-2xl font-bold tracking-tight text-brand-navy">Jadwal & lokasi</h2>
 
     @if (in_array($program->event_status, ['EventCancelled', 'EventPostponed', 'EventRescheduled'], true))
-        <p class="mt-4 rounded-xl bg-brand-mist px-4 py-3 text-sm font-bold leading-6 text-brand-navy">
+        <p class="mt-4 rounded-xl bg-brand-mist px-4 py-3 text-sm font-bold leading-normal text-brand-navy">
             {{ match ($program->event_status) {
                 'EventCancelled' => 'Acara dibatalkan. Jadwal di bawah adalah jadwal yang semula diumumkan.',
                 'EventPostponed' => 'Acara ditunda. Jadwal di bawah adalah jadwal semula; tanggal baru belum diumumkan.',

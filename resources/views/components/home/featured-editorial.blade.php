@@ -23,7 +23,7 @@
                         <p class="home-card-kicker mt-5 text-[#f0c55e]">{{ $insight->display_type }}</p>
                         <h3 class="mt-3  text-xl font-bold leading-[1.2] tracking-[-0.015em] text-white sm:text-2xl">{{ $insight->title }}</h3>
                         <div class="mt-4 flex flex-wrap items-end justify-between gap-4">
-                            <p class="min-w-0 text-sm leading-6 text-slate-200">
+                            <p class="min-w-0 text-sm leading-normal text-slate-200">
                                 @if ($insight->published_at){{ $insight->published_at->locale('id')->translatedFormat('d F Y') }} · @endif{{ $insight->display_author }}{{ $insight->article_format ? ' · '.$insight->article_format->label() : '' }}{{ $insight->reading_time ? ' · '.$insight->reading_time.' menit baca' : '' }}
                             </p>
                             <span class="ml-auto inline-flex shrink-0 items-center text-sm font-bold text-white transition group-hover:text-brand-amber">Baca Editorial →</span>
@@ -31,7 +31,7 @@
                     </a>
                 </article>
             @else
-                <div class="home-empty-state mt-5 flex-1"><p class="text-sm leading-6 text-slate-600">Pilihan editor sedang disiapkan.</p></div>
+                <div class="home-empty-state mt-5 flex-1"><p class="text-sm leading-normal text-slate-600">Pilihan editor sedang disiapkan.</p></div>
             @endif
         </div>
     </div>

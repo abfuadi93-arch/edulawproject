@@ -105,7 +105,7 @@
                 <div>
                     <p class="text-[11px] font-bold uppercase tracking-[0.15em] text-brand-navy">Pencari Peluang</p>
                     <h2 id="opportunity-results-title" class="mt-1 font-display text-2xl font-bold text-brand-navy sm:text-3xl">{{ $resultsTitle }}</h2>
-                    <p class="mt-1.5 max-w-3xl text-base leading-7 text-slate-600">Cari peluang berdasarkan kata kunci, kategori, format, lokasi, dan deadline.</p>
+                    <p class="mt-1.5 max-w-3xl text-base leading-[1.65] text-slate-600">Cari peluang berdasarkan kata kunci, kategori, format, lokasi, dan deadline.</p>
                 </div>
                 <div class="text-sm text-slate-500">
                     <p class="font-bold"><strong class="text-brand-navy">{{ number_format($opportunities->total()) }}</strong> kesempatan ditemukan</p>
@@ -150,7 +150,7 @@
                     <button type="button" class="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-slate-200 bg-[#f8fafc] px-4 text-sm font-bold text-brand-navy" data-opportunity-filters-toggle aria-expanded="{{ $hasAdvancedFilters ? 'true' : 'false' }}" aria-controls="opportunity-advanced-filters">
                         Filter Lanjutan
                         @if ($activeFilterCount > 0)
-                            <span class="grid h-5 min-w-5 place-items-center rounded-full bg-brand-navy px-1 text-[11px] text-white">{{ $activeFilterCount }}</span>
+                            <span class="grid h-5 min-w-5 place-items-center rounded-full bg-brand-navy px-1 text-xs text-white">{{ $activeFilterCount }}</span>
                         @endif
                     </button>
 
@@ -228,7 +228,7 @@
             @else
                 <div class="mt-6 rounded-[14px] border border-dashed border-slate-300 bg-white px-6 py-10 text-center">
                     <h3 class="font-display text-xl font-bold text-brand-navy">Belum ada peluang yang sesuai</h3>
-                    <p class="mx-auto mt-2 max-w-lg text-base leading-7 text-slate-600">{{ $hasActiveFilters ? 'Coba ubah kata kunci atau filter untuk memperluas hasil pencarian.' : 'Belum ada peluang yang tersedia untuk daftar ini saat ini.' }}</p>
+                    <p class="mx-auto mt-2 max-w-lg text-base leading-[1.65] text-slate-600">{{ $hasActiveFilters ? 'Coba ubah kata kunci atau filter untuk memperluas hasil pencarian.' : 'Belum ada peluang yang tersedia untuk daftar ini saat ini.' }}</p>
                     @if ($hasActiveFilters)
                         <a href="{{ $indexUrl }}#opportunity-finder" class="mt-4 inline-flex min-h-11 items-center rounded-lg bg-brand-navy px-5 text-sm font-bold text-white">Hapus Filter</a>
                     @endif
@@ -244,7 +244,7 @@
                     <p class="text-[11px] font-bold uppercase tracking-[0.15em] text-brand-teal">Kurasi Edulaw</p>
                     <h2 id="opportunity-curation-heading" class="mt-2 font-display text-2xl font-bold text-brand-navy">Informasi peluang yang lebih mudah dipindai.</h2>
                 </div>
-                <p class="mt-3 text-base leading-7 text-slate-600 sm:mt-0">Setiap peluang diringkas melalui kategori, format, lokasi, dan deadline agar pembaca dapat mengambil keputusan dengan cepat.</p>
+                <p class="mt-3 text-base leading-[1.65] text-slate-600 sm:mt-0">Setiap peluang diringkas melalui kategori, format, lokasi, dan deadline agar pembaca dapat mengambil keputusan dengan cepat.</p>
             </article>
         </div>
     </section>

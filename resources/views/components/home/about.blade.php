@@ -17,7 +17,7 @@
             @endif
             <p class="home-section-eyebrow">Tentang Edulaw</p>
             <h2 id="home-about-title" class="mt-3 max-w-lg text-2xl font-bold leading-[1.18] tracking-[-0.02em] text-[#102f56] sm:pr-20 sm:text-3xl">Ruang belajar dan riset hukum untuk kepentingan publik.</h2>
-            <p class="mt-4 max-w-2xl text-[15px] leading-7 text-slate-600">{{ $siteName }} — {{ $siteDescription }}</p>
+            <p class="mt-4 max-w-2xl text-base leading-[1.65] text-slate-600">{{ $siteName }} — {{ $siteDescription }}</p>
             <div class="mt-auto flex flex-col items-start gap-4 pt-6 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
                 @if ($siteValues->isNotEmpty())
                     <div class="flex flex-wrap gap-2" aria-label="Nilai Edulaw">
@@ -34,7 +34,7 @@
             <div class="flex w-full flex-col px-6 py-7 sm:px-8 sm:py-8">
                 <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#f5c451]">Dampak Edulaw</p>
                 <h3 class="mt-2 max-w-sm text-white">Pengetahuan yang terus bertumbuh.</h3>
-                <p class="mt-3 max-w-md text-sm leading-6 text-slate-200">Kerja editorial, riset, dan kolaborasi yang terhubung dalam satu ekosistem pembelajaran hukum.</p>
+                <p class="mt-3 max-w-md text-sm leading-normal text-slate-200">Kerja editorial, riset, dan kolaborasi yang terhubung dalam satu ekosistem pembelajaran hukum.</p>
             </div>
         </article>
     </div>

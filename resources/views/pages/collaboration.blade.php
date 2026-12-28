@@ -91,7 +91,7 @@
                     Ruang kerja sama yang dapat dikembangkan bersama.
                 </h2>
 
-                <p class="mt-2 max-w-3xl text-base leading-7 text-slate-600">
+                <p class="mt-2 max-w-3xl text-base leading-[1.65] text-slate-600">
                     Kolaborasi dapat disesuaikan dengan kebutuhan mitra, sasaran peserta,
                     format kegiatan, dan tujuan pengembangan literasi hukum.
                 </p>
@@ -100,7 +100,7 @@
             <div class="mt-6 grid gap-3 md:grid-cols-2 lg:grid-cols-4">
                 @foreach ($collaborationScopes as $index => $scope)
                     <article class="rounded-[14px] bg-[#f7f8fa] p-5">
-                        <div class="grid size-9 place-items-center rounded-full bg-brand-amber-soft text-[10px] font-bold text-brand-navy">
+                        <div class="grid size-9 place-items-center rounded-full bg-brand-amber-soft text-xs font-bold text-brand-navy">
                             {{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}
                         </div>
 
@@ -108,7 +108,7 @@
                             {{ $scope['title'] }}
                         </h3>
 
-                        <p class="mt-3 text-sm leading-6 text-slate-600">
+                        <p class="mt-3 text-sm leading-normal text-slate-600">
                             {{ $scope['description'] }}
                         </p>
                     </article>
@@ -129,7 +129,7 @@
                     Dari usulan hingga pelaksanaan program.
                 </h2>
 
-                <p class="mt-2 max-w-3xl text-base leading-7 text-slate-600">
+                <p class="mt-2 max-w-3xl text-base leading-[1.65] text-slate-600">
                     Setiap usulan kolaborasi akan ditinjau secara bertahap agar kegiatan yang
                     dirancang sesuai dengan kebutuhan mitra dan arah pengembangan Edulaw Project.
                 </p>
@@ -138,7 +138,7 @@
             <div class="mt-6 grid gap-3 md:grid-cols-2 lg:grid-cols-4">
                 @foreach ($steps as $index => $step)
                     <article class="rounded-[14px] bg-white p-5">
-                        <div class="grid size-9 place-items-center rounded-full bg-brand-teal-soft text-[10px] font-bold text-brand-navy">
+                        <div class="grid size-9 place-items-center rounded-full bg-brand-teal-soft text-xs font-bold text-brand-navy">
                             {{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}
                         </div>
 
@@ -147,7 +147,7 @@
                                 {{ $step['title'] }}
                             </h3>
 
-                            <p class="mt-2 text-sm leading-6 text-slate-600">
+                            <p class="mt-2 text-sm leading-normal text-slate-600">
                                 {{ $step['description'] }}
                             </p>
                         </div>
@@ -162,7 +162,7 @@
         <div class="section-shell grid gap-5 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
             <aside>
                 <div class="sticky top-24 rounded-[14px] bg-brand-navy p-6 text-white sm:p-7">
-                    <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-brand-amber">
+                    <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-amber">
                         Ajukan Kolaborasi
                     </p>
 
@@ -170,23 +170,23 @@
                         Ceritakan gagasan kerja sama Anda.
                     </h2>
 
-                    <p class="mt-4 text-sm font-medium leading-6 text-white/85">
+                    <p class="mt-4 text-sm font-medium leading-normal text-white/85">
                         Gunakan formulir ini untuk menyampaikan usulan program, diskusi,
                         riset, publikasi, pelatihan, atau bentuk kerja sama lain yang relevan.
                     </p>
 
                     <div class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
                         <div class="rounded-[12px] bg-white/8 p-4">
-                            <p class="text-[10px] font-bold uppercase tracking-[0.14em] text-brand-amber">
+                            <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-brand-gold-light">
                                 Respons
                             </p>
-                            <p class="mt-2 text-sm font-bold leading-6 text-white/75">
+                            <p class="mt-2 text-sm font-bold leading-normal text-white/75">
                                 Tim Edulaw Project akan meninjau usulan dan menghubungi Anda melalui kontak yang tersedia.
                             </p>
                         </div>
 
                         <div class="rounded-[12px] bg-white/8 p-4">
-                            <p class="text-[10px] font-bold uppercase tracking-[0.14em] text-brand-amber">
+                            <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-brand-gold-light">
                                 Kontak Cepat
                             </p>
                             <a

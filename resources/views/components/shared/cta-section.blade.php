@@ -27,7 +27,7 @@
             <div class="min-w-0">
                 <p class="text-xs font-bold uppercase tracking-[0.16em] text-white">{{ $eyebrow }}</p>
                 <h2 id="{{ $resolvedHeadingId }}" class="shared-cta-title mt-2 text-2xl font-bold leading-tight text-white sm:text-3xl {{ $titleClass }}">{{ $title }}</h2>
-                <p class="mt-2 max-w-3xl text-sm leading-6 text-slate-200">{{ $summary }}</p>
+                <p class="mt-2 max-w-3xl text-sm leading-normal text-slate-200">{{ $summary }}</p>
             </div>
 
             <div class="mt-6 flex min-w-0 flex-col gap-3 sm:flex-row lg:mt-0 lg:flex-col">

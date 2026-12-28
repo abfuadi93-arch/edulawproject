@@ -11,7 +11,7 @@
         </span>
         <div>
             <p class="text-sm font-bold text-brand-ink">Tidak menemukan program yang sesuai?</p>
-            <p class="mt-1 text-sm leading-6 text-slate-600">Lihat seluruh dokumentasi program yang telah selesai.</p>
+            <p class="mt-1 text-sm leading-normal text-slate-600">Lihat seluruh dokumentasi program yang telah selesai.</p>
         </div>
     </div>
 

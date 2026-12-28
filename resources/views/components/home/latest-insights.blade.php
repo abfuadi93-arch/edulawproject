@@ -63,7 +63,7 @@
                                         </div>
                                         <div class="flex min-w-0 flex-col py-0.5">
                                             <p class="home-card-kicker ">{{ $item->display_type }}</p>
-                                            <h3 class="mt-1.5  text-[15px] font-bold leading-[1.4] text-brand-navy sm:text-base">{{ $item->title }}</h3>
+                                            <h3 class="mt-1.5  text-base font-bold leading-[1.4] text-brand-navy sm:text-base">{{ $item->title }}</h3>
                                             <div class="mt-2 flex flex-wrap gap-x-2 type-role-meta font-normal text-slate-500">
                                                 @if ($item->published_at)<span>{{ $item->published_at->locale('id')->translatedFormat('d F Y') }}</span>@endif
                                                 @if ($item->article_format)<span>· {{ $item->article_format->label() }}</span>@endif
@@ -78,7 +78,7 @@
                 </div>
             @else
                 <div class="home-empty-state mt-7 py-4">
-                    <p class="text-sm leading-6 text-slate-600">Editorial terbaru sedang disiapkan.</p>
+                    <p class="text-sm leading-normal text-slate-600">Editorial terbaru sedang disiapkan.</p>
                     <a href="{{ route('insights.index') }}" class="home-section-link mt-3">Lihat Semua Editorial →</a>
                 </div>
             @endif

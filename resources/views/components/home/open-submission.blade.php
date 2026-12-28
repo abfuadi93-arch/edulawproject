@@ -16,7 +16,7 @@
     <div class="section-shell">
         <div class="home-section-header">
             <div class="home-section-copy">
-                <p class="home-section-eyebrow text-brand-coral">
+                <p class="home-section-eyebrow text-brand-brick">
                     Open Submission
                 </p>
 
@@ -38,10 +38,10 @@
                 <h3 class="mt-2 text-xl font-bold text-brand-ink">
                     Kirim Tulisan
                 </h3>
-                <p class="mt-2 text-sm leading-6 text-slate-600">
+                <p class="mt-2 text-sm leading-normal text-slate-600">
                     Edulaw menerima opini atau analisis eksternal mengenai hukum, kebijakan, dan isu publik untuk melalui moderasi editorial sebelum diterbitkan.
                 </p>
-                <ul class="mt-4 space-y-2 text-sm leading-6 text-slate-600">
+                <ul class="mt-4 space-y-2 text-sm leading-normal text-slate-600">
                     <li class="flex gap-2"><span aria-hidden="true">•</span><span>Topik relevan dan rujukan disampaikan dengan jelas.</span></li>
                     <li class="flex gap-2"><span aria-hidden="true">•</span><span>Redaksi dapat meminta perbaikan sebelum penerbitan.</span></li>
                 </ul>
@@ -76,7 +76,7 @@
                 <h3 class="mt-2 text-xl font-bold text-brand-ink">
                     Ajukan Kolaborasi
                 </h3>
-                <p class="mt-2 text-sm leading-6 text-slate-600">
+                <p class="mt-2 text-sm leading-normal text-slate-600">
                     Gunakan jalur ini untuk program, diskusi, pelatihan, riset, publikasi, atau kerja sama kelembagaan bersama Edulaw Project.
                 </p>
 

@@ -59,7 +59,7 @@
                     </a>
                 </article>
             @empty
-                <div class="home-empty-state col-span-full"><p class="text-sm leading-6 text-slate-600">Program terbaru sedang disiapkan.</p></div>
+                <div class="home-empty-state col-span-full"><p class="text-sm leading-normal text-slate-600">Program terbaru sedang disiapkan.</p></div>
             @endforelse
         </div>
     </div>

@@ -72,6 +72,8 @@
         --profile-paper: #f6f8fb;
         --profile-white: #ffffff;
         --profile-gold: #d99a25;
+        --profile-gold-text: #8a5a0f;
+        --profile-muted: #526175;
         background: var(--profile-paper);
         color: var(--profile-navy);
     }
@@ -137,7 +139,7 @@
         color: rgba(255, 255, 255, .68);
         display: flex;
         flex-wrap: wrap;
-        font-size: .78rem;
+        font-size: .75rem;
         font-weight: 700;
         gap: .55rem;
         letter-spacing: .02em;
@@ -198,7 +200,7 @@
         color: rgba(255, 255, 255, .9);
         display: flex;
         flex-wrap: wrap;
-        font-size: .95rem;
+        font-size: 1rem;
         font-weight: 700;
         gap: .6rem .75rem;
         line-height: 1.5;
@@ -286,13 +288,13 @@
     .profile-stat strong {
         color: var(--profile-navy);
         display: block;
-        font-size: 1.2rem;
+        font-size: 1.125rem;
         font-weight: 900;
         line-height: 1;
     }
 
     .profile-stat span {
-        color: rgba(16, 42, 76, .58);
+        color: var(--profile-muted);
         display: block;
         font-size: .75rem;
         font-weight: 900;
@@ -331,8 +333,8 @@
     }
 
     .profile-kicker {
-        color: var(--profile-gold);
-        font-size: .72rem;
+        color: var(--profile-gold-text);
+        font-size: .6875rem;
         font-weight: 900;
         letter-spacing: .14em;
         text-transform: uppercase;
@@ -347,9 +349,9 @@
     }
 
     .profile-copy {
-        color: rgba(16, 42, 76, .68);
-        font-size: .96rem;
-        line-height: 1.85;
+        color: var(--profile-muted);
+        font-size: 1rem;
+        line-height: 1.65;
     }
 
     .profile-info-list {
@@ -359,8 +361,8 @@
     }
 
     .profile-info-list dt {
-        color: rgba(16, 42, 76, .44);
-        font-size: .68rem;
+        color: var(--profile-muted);
+        font-size: .6875rem;
         font-weight: 900;
         letter-spacing: .12em;
         text-transform: uppercase;
@@ -368,7 +370,7 @@
 
     .profile-info-list dd {
         color: var(--profile-navy);
-        font-size: .92rem;
+        font-size: .875rem;
         font-weight: 700;
         line-height: 1.45;
         margin-top: .25rem;
@@ -386,7 +388,7 @@
         border-radius: 999px;
         color: var(--profile-navy);
         display: inline-flex;
-        font-size: .76rem;
+        font-size: .75rem;
         font-weight: 700;
         line-height: 1;
         padding: .52rem .72rem;
@@ -407,9 +409,9 @@
     }
 
     .profile-section-link {
-        color: var(--profile-gold);
+        color: var(--profile-gold-text);
         flex: none;
-        font-size: .86rem;
+        font-size: .875rem;
         font-weight: 900;
         white-space: nowrap;
     }
@@ -459,8 +461,8 @@
     }
 
     .profile-card-meta {
-        color: var(--profile-gold);
-        font-size: .7rem;
+        color: var(--profile-gold-text);
+        font-size: .6875rem;
         font-weight: 900;
         letter-spacing: .12em;
         text-transform: uppercase;
@@ -468,7 +470,7 @@
 
     .profile-card-title {
         color: var(--profile-navy);
-        font-size: 1.12rem;
+        font-size: 1.125rem;
         font-weight: 900;
         letter-spacing: 0;
         line-height: 1.25;
@@ -476,9 +478,9 @@
     }
 
     .profile-card-desc {
-        color: rgba(16, 42, 76, .64);
+        color: var(--profile-muted);
         display: -webkit-box;
-        font-size: .9rem;
+        font-size: .875rem;
         -webkit-box-orient: vertical;
 
 
@@ -489,10 +491,10 @@
 
     .profile-card-foot {
         align-items: center;
-        color: rgba(16, 42, 76, .5);
+        color: var(--profile-muted);
         display: flex;
         flex-wrap: wrap;
-        font-size: .78rem;
+        font-size: .75rem;
         font-weight: 700;
         gap: .45rem;
         margin-top: .9rem;
@@ -505,8 +507,8 @@
     }
 
     .profile-subhead {
-        color: rgba(16, 42, 76, .5);
-        font-size: .72rem;
+        color: var(--profile-muted);
+        font-size: .6875rem;
         font-weight: 900;
         letter-spacing: .12em;
         margin-bottom: .1rem;
@@ -529,7 +531,7 @@
     .profile-compact-title {
         color: var(--profile-navy);
         display: -webkit-box;
-        font-size: .98rem;
+        font-size: 1rem;
         font-weight: 900;
         -webkit-box-orient: vertical;
 
@@ -560,10 +562,10 @@
         align-items: center;
         border: 1px solid rgba(217, 154, 37, .34);
         border-radius: 999px;
-        color: var(--profile-gold);
+        color: var(--profile-gold-text);
         display: inline-flex;
         flex: none;
-        font-size: .78rem;
+        font-size: .75rem;
         font-weight: 900;
         min-height: 2.2rem;
         padding-inline: .85rem;
@@ -573,7 +575,7 @@
         align-items: center;
         border: 1px dashed rgba(16, 42, 76, .22);
         border-radius: 1.15rem;
-        color: rgba(16, 42, 76, .66);
+        color: var(--profile-muted);
         display: grid;
         gap: .7rem;
         justify-items: center;
@@ -586,7 +588,7 @@
         background: rgba(217, 154, 37, .12);
         border: 1px solid rgba(217, 154, 37, .22);
         border-radius: 999px;
-        color: var(--profile-gold);
+        color: var(--profile-gold-text);
         display: flex;
         height: 3rem;
         justify-content: center;
@@ -595,12 +597,12 @@
 
     .profile-empty strong {
         color: var(--profile-navy);
-        font-size: 1.05rem;
+        font-size: 1rem;
         font-weight: 900;
     }
 
     .profile-empty p {
-        font-size: .9rem;
+        font-size: .875rem;
         line-height: 1.65;
         max-width: 520px;
     }
@@ -692,7 +694,7 @@
         }
 
         .profile-stat strong {
-            font-size: 1.1rem;
+            font-size: 1.125rem;
         }
 
         .profile-section {

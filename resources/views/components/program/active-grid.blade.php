@@ -48,10 +48,10 @@
                 <div class="min-w-0">
                     @if ($hasActive)
                         <h2 class="type-role-subheading text-lg font-bold tracking-normal text-brand-navy">Tidak ada program yang sesuai dengan filter.</h2>
-                        <p class="mt-1 text-sm leading-6 text-slate-600">Ubah kata kunci atau filter untuk melihat program lain.</p>
+                        <p class="mt-1 text-sm leading-normal text-slate-600">Ubah kata kunci atau filter untuk melihat program lain.</p>
                     @else
                         <h2 id="program-active-title" class="type-role-subheading text-lg font-bold tracking-normal text-brand-navy">Belum ada jadwal program berikutnya.</h2>
-                        <p class="mt-1 text-sm leading-6 text-slate-600">Jelajahi dokumentasi program terdahulu atau temukan peluang lain dari Edulaw.</p>
+                        <p class="mt-1 text-sm leading-normal text-slate-600">Jelajahi dokumentasi program terdahulu atau temukan peluang lain dari Edulaw.</p>
                         @if (\App\Models\ProgramSubscriber::formEnabled())
                             <div class="mt-4 max-w-xl"><x-program.notify-form /></div>
                         @endif

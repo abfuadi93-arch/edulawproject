@@ -78,7 +78,7 @@
     <section id="insight-archive" aria-labelledby="category-articles-heading" class="mx-auto max-w-7xl px-5 py-12 sm:px-6 lg:px-8 lg:py-16">
         <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
-                <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-coral">Artikel Pilihan Kanal</p>
+                <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-brick">Artikel Pilihan Kanal</p>
                 <h2 id="category-articles-heading" class="mt-2 font-display text-3xl font-bold text-brand-navy">
                     Artikel {{ $definition['name'] }}
                 </h2>
@@ -101,14 +101,14 @@
                             @endif
                         </div>
                         <div class="pt-4">
-                            <p class="text-[10px] font-bold uppercase tracking-[0.15em] text-brand-coral">
+                            <p class="text-[11px] font-bold uppercase tracking-[0.15em] text-brand-brick">
                                 {{ $definition['name'] }}
                             </p>
                             <h3 class="type-role-card mt-2  text-xl font-bold leading-snug text-brand-ink transition group-hover:text-brand-navy">
                                 {{ $article->title }}
                             </h3>
                             @if (filled($article->excerpt))
-                                <p class="mt-3  text-sm leading-6 text-slate-600">
+                                <p class="mt-3  text-sm leading-normal text-slate-600">
                                     {{ (strip_tags($article->excerpt)) }}
                                 </p>
                             @endif
@@ -128,7 +128,7 @@
                 <div class="md:col-span-2 lg:col-span-3">
                     <div class="rounded-2xl border border-dashed border-slate-300 bg-[#fbfaf7] px-6 py-12 text-center">
                         <h3 class="text-lg font-bold text-brand-navy">Artikel sedang dipersiapkan</h3>
-                        <p class="mx-auto mt-2 max-w-xl text-sm leading-6 text-slate-600">Kunjungi kembali kanal ini atau jelajahi kanal editorial lain yang sudah memiliki artikel terbit.</p>
+                        <p class="mx-auto mt-2 max-w-xl text-sm leading-normal text-slate-600">Kunjungi kembali kanal ini atau jelajahi kanal editorial lain yang sudah memiliki artikel terbit.</p>
                     </div>
                 </div>
             @endforelse
@@ -144,15 +144,15 @@
     <section aria-labelledby="related-categories-heading" class="border-t border-slate-200 bg-[#fbfaf7] py-12 sm:py-14">
         <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
             <div class="max-w-2xl">
-                <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-coral">Kanal Terkait</p>
+                <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-brick">Kanal Terkait</p>
                 <h2 id="related-categories-heading" class="mt-2 font-display text-3xl font-bold text-brand-navy">Lanjutkan penelusuran</h2>
             </div>
             <div class="mt-7 grid gap-4 md:grid-cols-3">
                 @foreach ($relatedCategories as $related)
                     <a href="{{ $related['url'] }}" class="group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-brand-navy/30 hover:shadow-md">
-                        <p class="text-[10px] font-bold uppercase tracking-[0.14em] text-brand-coral">{{ number_format($related['article_count'], 0, ',', '.') }} artikel</p>
+                        <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-brand-brick">{{ number_format($related['article_count'], 0, ',', '.') }} artikel</p>
                         <h3 class="mt-2 text-lg font-bold text-brand-ink transition group-hover:text-brand-navy">{{ $related['name'] }}</h3>
-                        <p class="mt-2  text-sm leading-6 text-slate-600">{{ $related['seo_description'] }}</p>
+                        <p class="mt-2  text-sm leading-normal text-slate-600">{{ $related['seo_description'] }}</p>
                         <span class="mt-4 inline-flex text-sm font-bold text-brand-navy underline decoration-brand-amber decoration-2 underline-offset-4">Buka kanal</span>
                     </a>
                 @endforeach

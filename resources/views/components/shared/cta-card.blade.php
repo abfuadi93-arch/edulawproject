@@ -19,13 +19,13 @@
         {{ $title }}
     </h3>
 
-    <p class="mt-2 text-sm leading-6 text-white/72">
+    <p class="mt-2 text-sm leading-normal text-white/72">
         {{ $body }}
     </p>
 
     <a
         href="{{ $url }}"
-        class="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#B87316] px-4 py-3 text-sm font-bold text-white transition duration-300 hover:bg-[#D99A25] hover:text-white"
+        class="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand-amber px-4 py-3 text-sm font-bold text-brand-ink transition duration-300 hover:bg-brand-gold-hover"
     >
         {{ $label }}
         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden="true">

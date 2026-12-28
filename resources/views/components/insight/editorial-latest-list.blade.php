@@ -20,9 +20,9 @@
     <section class="channel-section bg-white" aria-labelledby="editorial-pulse-heading">
         <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
             <div>
-                <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-brand-coral"><span class="mr-1 text-brand-amber" aria-hidden="true">●</span> Editorial Pulse</p>
+                <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-brand-brick"><span class="mr-1 text-brand-amber" aria-hidden="true">●</span> Editorial Pulse</p>
                 <h2 id="editorial-pulse-heading" class="mt-1 font-display text-2xl font-bold text-brand-navy sm:text-3xl">Paling Dibaca &amp; Penulis Produktif</h2>
-                <p class="mt-1.5 text-base leading-7 text-slate-600">Tulisan yang paling banyak dibaca dan kontributor paling aktif di kanal Editorial Edulaw.</p>
+                <p class="mt-1.5 text-base leading-[1.65] text-slate-600">Tulisan yang paling banyak dibaca dan kontributor paling aktif di kanal Editorial Edulaw.</p>
             </div>
 
             <div class="mt-6 grid items-start gap-6 lg:grid-cols-[minmax(0,1.65fr)_minmax(300px,0.85fr)]" data-editorial-pulse-grid>
@@ -39,12 +39,12 @@
                             @foreach (['today' => 'Hari Ini', 'week' => 'Minggu Ini', 'month' => 'Bulan Ini', 'all' => 'Semua'] as $period => $label)
                                 @php
                                     $periodColor = $popularPeriod === $period
-                                        ? 'text-violet-600'
-                                        : 'text-teal-600 hover:text-violet-600';
+                                        ? 'border-brand-amber text-brand-navy'
+                                        : 'border-transparent text-slate-600 hover:border-slate-300 hover:text-brand-navy';
                                 @endphp
                                 <a href="{{ request()->fullUrlWithQuery(['popular_period' => $period]) }}#editorial-popular"
                                    @if ($popularPeriod === $period) aria-current="true" @endif
-                                   class="inline-flex shrink-0 items-center border-b-2 px-0 py-2 text-xs font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current {{ $periodColor }} {{ $popularPeriod === $period ? 'border-current' : 'border-transparent hover:border-current' }}">
+                                   class="inline-flex shrink-0 items-center border-b-2 px-0 py-2 text-xs font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current {{ $periodColor }}">
                                     {{ $label }}
                                 </a>
                             @endforeach
@@ -73,9 +73,9 @@
                                         <a href="{{ route('insights.show', $article->slug) }}" class="group grid grid-cols-[34px_minmax(0,1fr)] gap-3 py-3 first:pt-0 last:pb-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-amber">
                                             <span class="font-display text-xl font-bold tabular-nums text-brand-navy/25">{{ str_pad((string) ($index + 2), 2, '0', STR_PAD_LEFT) }}</span>
                                             <span class="min-w-0">
-                                                <span class="block text-[11px] font-bold uppercase tracking-[0.09em] text-brand-coral">{{ $categoryName($article) }}</span>
+                                                <span class="block text-[11px] font-bold uppercase tracking-[0.09em] text-brand-brick">{{ $categoryName($article) }}</span>
                                                 <span class="mt-1 block  text-sm font-bold leading-snug text-brand-ink group-hover:text-brand-navy">{{ $article->title }}</span>
-                                                <span class="mt-1 block text-[11px] font-medium text-slate-500">{{ number_format((int) $article->getAttribute('visit_count'), 0, ',', '.') }} kali dibaca</span>
+                                                <span class="mt-1 block text-xs font-medium text-slate-500">{{ number_format((int) $article->getAttribute('visit_count'), 0, ',', '.') }} kali dibaca</span>
                                             </span>
                                         </a>
                                     </li>
@@ -94,7 +94,7 @@
                                 <p class="text-[11px] font-bold uppercase tracking-[0.13em] text-slate-500">Kontributor Editorial</p>
                                 <h3 id="productive-heading" class="mt-1 font-display text-xl font-bold text-brand-navy">Penulis Terproduktif</h3>
                             </div>
-                            <a href="{{ route('about') }}#tim" class="text-right text-[11px] font-bold text-brand-navy">Lihat Semua Kontributor <span aria-hidden="true">→</span></a>
+                            <a href="{{ route('about') }}#tim" class="text-right text-xs font-bold text-brand-navy">Lihat Semua Kontributor <span aria-hidden="true">→</span></a>
                         </div>
 
                         <a href="{{ route('profiles.show', $leadContributor->slug) }}" class="mt-4 flex items-center gap-3 rounded-xl bg-[#eef4f8] p-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-amber" data-editorial-contributor="{{ $leadContributor->id }}">
@@ -105,9 +105,9 @@
                                 @endif
                             </span>
                             <span class="min-w-0">
-                                <span class="block text-[11px] font-bold uppercase tracking-[0.09em] text-brand-coral">#1 Penulis Terproduktif</span>
+                                <span class="block text-[11px] font-bold uppercase tracking-[0.09em] text-brand-brick">#1 Penulis Terproduktif</span>
                                 <strong class="mt-1 block  text-base text-brand-ink">{{ $leadContributor->name }}</strong>
-                                <span class="mt-1 block text-[11px] font-bold text-brand-navy">{{ $leadContributor->published_insights_count }} tulisan terbit</span>
+                                <span class="mt-1 block text-xs font-bold text-brand-navy">{{ $leadContributor->published_insights_count }} tulisan terbit</span>
                             </span>
                         </a>
 
@@ -115,8 +115,8 @@
                             @foreach ($contributors->skip(1)->values() as $index => $author)
                                 <li @if ($index >= 4) data-editorial-contributor-extra hidden @endif>
                                     <a href="{{ route('profiles.show', $author->slug) }}" class="grid grid-cols-[24px_34px_minmax(0,1fr)_auto] items-center gap-2 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-amber" data-editorial-contributor="{{ $author->id }}">
-                                        <span class="text-[11px] font-bold tabular-nums text-slate-500">{{ str_pad((string) ($index + 2), 2, '0', STR_PAD_LEFT) }}</span>
-                                        <span class="relative grid h-8 w-8 place-items-center overflow-hidden rounded-full bg-brand-navy text-[11px] font-bold text-white">
+                                        <span class="text-xs font-bold tabular-nums text-slate-500">{{ str_pad((string) ($index + 2), 2, '0', STR_PAD_LEFT) }}</span>
+                                        <span class="relative grid h-8 w-8 place-items-center overflow-hidden rounded-full bg-brand-navy text-xs font-bold text-white">
                                             <span aria-hidden="true">{{ $author->initials }}</span>
                                             @if ($author->photo_url)
                                                 <img src="{{ $author->photo_url }}" alt="Foto profil {{ $author->name }}" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()">
@@ -125,7 +125,7 @@
                                         <span class="min-w-0">
                                             <strong class="block  text-xs text-brand-ink">{{ $author->name }}</strong>
                                         </span>
-                                        <span class="text-[11px] font-bold text-slate-500">{{ $author->published_insights_count }} tulisan</span>
+                                        <span class="text-xs font-bold text-slate-500">{{ $author->published_insights_count }} tulisan</span>
                                     </a>
                                 </li>
                             @endforeach

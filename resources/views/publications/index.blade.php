@@ -22,20 +22,20 @@
 @push('styles')
 <style>
     [data-publication-page] .publication-feature-cover { position: absolute; inset: 0; width: 100%; height: 100%; object-position: center; }
-    [data-publication-page] .repository-cover { aspect-ratio: 210 / 297; height: auto; align-self: start; }
+    [data-publication-page] .repository-cover { min-height: calc(var(--cover-width) * 297 / 210); height: auto; align-self: stretch; }
     [data-publication-page] .publication-feature-fallback { position: absolute; inset: 0; width: 100%; height: 100%; }
     [data-publication-page] .publication-feature-fallback:not([hidden]),
     [data-publication-page] .repository-cover > span:not([hidden]) { display: block; }
-    [data-publication-page] [data-repository-card] { --cover-width: 90px; height: calc(var(--cover-width) * 297 / 210 + 2px); align-self: start; }
+    [data-publication-page] [data-repository-card] { --cover-width: 90px; min-height: calc(var(--cover-width) * 297 / 210 + 2px); align-self: start; }
     [data-publication-page] .repository-cover { width: var(--cover-width); }
-    [data-publication-page] .repository-content { height: 100%; display: flex; flex-direction: column; padding: 8px; gap: 4px; }
+    [data-publication-page] .repository-content { align-self: stretch; display: flex; flex-direction: column; padding: 8px; gap: 4px; }
     [data-publication-page] .repository-content h3 { margin: 0; font-size: 12px; line-height: 16px; display: -webkit-box; -webkit-box-orient: vertical;   overflow: hidden; }
     [data-publication-page] .repository-content > div:first-child { flex-wrap: nowrap; overflow: hidden; }
-    [data-publication-page] .repository-content > div:first-child span { padding: 2px 6px; font-size: 9px; white-space: nowrap; }
+    [data-publication-page] .repository-content > div:first-child span { padding: 2px 6px; font-size: 11px; white-space: nowrap; }
     [data-publication-page] [data-publication-card-footer] { margin-top: auto; gap: 6px; }
-    [data-publication-page] [data-publication-card-footer] > a { font-size: 10px; padding: 4px; min-height: 32px; }
+    [data-publication-page] [data-publication-card-footer] > a { font-size: 12px; padding: 4px 10px; white-space: nowrap; min-width: max-content; width: auto; min-height: 32px; }
     [data-publication-page] .repository-author-name { overflow: hidden; overflow-wrap: anywhere; white-space: normal; }
-    [data-publication-page] [data-publication-card-footer] time { margin-top: 2px; font-size: 10px; }
+    [data-publication-page] [data-publication-card-footer] time { margin-top: 2px; font-size: 12px; }
     @media (min-width: 640px) {
         [data-publication-page] [data-repository-card] { --cover-width: 120px; }
         [data-publication-page] .repository-content { padding: 12px 16px; gap: 8px; }
@@ -227,7 +227,7 @@
                 <div>
                     <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-brand-navy">Repository Publikasi</p>
                     <h2 id="publication-catalog-heading" class="mt-1 font-display text-2xl font-bold text-brand-navy sm:text-3xl">Jelajahi Riset & Publikasi</h2>
-                    <p class="mt-1.5 max-w-3xl text-base leading-7 text-slate-600">Temukan dokumen berdasarkan judul, topik, dan jenis publikasi yang dibutuhkan.</p>
+                    <p class="mt-1.5 max-w-3xl text-base leading-[1.65] text-slate-600">Temukan dokumen berdasarkan judul, topik, dan jenis publikasi yang dibutuhkan.</p>
                 </div>
                 <p class="text-sm font-bold text-slate-500"><strong class="text-brand-navy">{{ number_format($totalPublications, 0, ',', '.') }}</strong> dokumen tersedia{{ $featuredHiddenFromList ? ', termasuk Publikasi Utama di atas' : '' }}</p>
             </div>
@@ -294,23 +294,23 @@
                         </a>
                         <div class="repository-content min-w-0 flex-1">
                             <div class="flex flex-wrap items-center gap-1.5">
-                                <span class="rounded-full bg-brand-navy/8 px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-brand-navy">{{ $publicationTypeName($publication) }}</span>
+                                <span class="rounded-full bg-brand-navy/8 px-2 py-1 text-[11px] font-bold uppercase tracking-wide text-brand-navy">{{ $publicationTypeName($publication) }}</span>
                                 @if ($publication->featured)
-                                    <span class="rounded-full bg-[#fff1c9] px-2 py-1 text-[10px] font-bold text-[#875b12]">Pilihan</span>
+                                    <span class="rounded-full bg-[#fff1c9] px-2 py-1 text-xs font-bold text-[#875b12]">Pilihan</span>
                                 @endif
                             </div>
                             <h3 class="type-role-compact mt-2 text-base font-bold leading-snug text-brand-ink sm:text-lg [overflow-wrap:anywhere]">
                                 <a href="{{ route('publications.show', $publication->slug) }}">{{ $publication->title }}</a>
                             </h3>
-                            <div class="mt-4 grid grid-cols-[minmax(0,7fr)_minmax(0,3fr)] items-center gap-3" data-publication-card-footer>
+                            <div class="mt-4 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3" data-publication-card-footer>
                                 <div class="min-w-0">
                             <div class="flex items-center gap-2 text-xs font-bold text-slate-600">
                                 @php $primaryAuthor = $authorProfiles->first(); @endphp
                                 @if ($primaryAuthor?->photo_url)
                                     <img src="{{ $primaryAuthor->photo_url }}" alt="" width="24" height="24" class="size-6 shrink-0 rounded-full object-cover" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.hidden=false">
-                                    <span hidden class="publication-avatar-fallback size-6 shrink-0 rounded-full bg-slate-100 text-center text-[9px] leading-6 text-brand-navy">{{ $authorInitials($publicationAuthors($publication)) }}</span>
+                                    <span hidden class="publication-avatar-fallback size-6 shrink-0 rounded-full bg-slate-100 text-center text-xs leading-6 text-brand-navy">{{ $authorInitials($publicationAuthors($publication)) }}</span>
                                 @else
-                                    <span class="grid size-6 shrink-0 place-items-center rounded-full bg-slate-100 text-[9px] font-bold text-brand-navy" aria-hidden="true">{{ $authorInitials($publicationAuthors($publication)) }}</span>
+                                    <span class="grid size-6 shrink-0 place-items-center rounded-full bg-slate-100 text-xs font-bold text-brand-navy" aria-hidden="true">{{ $authorInitials($publicationAuthors($publication)) }}</span>
                                 @endif
                                 <span class="repository-author-name min-w-0" title="{{ $publicationAuthors($publication) }}">{{ $publicationAuthors($publication) }}</span>
                             </div>
@@ -323,7 +323,7 @@
                 @empty
                     <div class="col-span-full rounded-[14px] border border-dashed border-slate-300 bg-white px-6 py-10 text-center">
                         <h3 class="font-display text-xl font-bold text-brand-navy">Publikasi belum ditemukan</h3>
-                        <p class="mx-auto mt-2 max-w-lg text-base leading-7 text-slate-600">Coba gunakan kata kunci lain, pilih jenis publikasi berbeda, atau hapus filter untuk melihat seluruh koleksi.</p>
+                        <p class="mx-auto mt-2 max-w-lg text-base leading-[1.65] text-slate-600">Coba gunakan kata kunci lain, pilih jenis publikasi berbeda, atau hapus filter untuk melihat seluruh koleksi.</p>
                         @if (filled($search) || filled($selectedType))
                             <a href="{{ route('publications.index') }}#publication-catalog" class="mt-4 inline-flex min-h-11 items-center rounded-lg bg-brand-navy px-5 text-sm font-bold text-white">Hapus Filter</a>
                         @endif

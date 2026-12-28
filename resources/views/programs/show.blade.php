@@ -227,7 +227,7 @@
                             </span>
 
                             <div class="min-w-0">
-                                <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-brand-teal">
+                                <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-teal">
                                     {{ $item['label'] }}
                                 </p>
                                 <p class="mt-1 text-sm font-bold leading-snug text-brand-navy">
@@ -283,7 +283,7 @@
                                         <path d="m5 10 3 3 7-7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
                                     </svg>
                                 </span>
-                                <p class="text-sm font-bold leading-7 text-slate-600">
+                                <p class="text-sm font-bold leading-normal text-slate-600">
                                     {{ $item }}
                                 </p>
                             </li>
@@ -325,14 +325,14 @@
                                             <h3 class="type-role-compact text-base font-bold leading-snug text-brand-navy">
                                                 {{ $speaker['name'] }}
                                             </h3>
-                                            <p class="mt-1 text-sm font-bold leading-6 text-slate-500">
+                                            <p class="mt-1 text-sm font-bold leading-normal text-slate-500">
                                                 {{ collect([$speaker['role'] ?? null, $speaker['title'] ?: ($speaker['type'] === 'PerformingGroup' ? 'Kelompok' : 'Narasumber')])->filter()->join(' · ') }}
                                             </p>
                                         </div>
                                     </div>
 
                                     @if ($speaker['bio'])
-                                        <p class="mt-4 text-sm leading-7 text-slate-600">
+                                        <p class="mt-4 text-sm leading-normal text-slate-600">
                                             {{ $speaker['bio'] }}
                                         </p>
                                     @endif
@@ -344,7 +344,7 @@
                     @if ($moderator)
                         <div class="mt-5 flex flex-col gap-2 rounded-2xl border border-brand-teal/15 bg-brand-teal/5 p-5 sm:flex-row sm:items-center sm:justify-between">
                             <div>
-                                <p class="text-[10px] font-bold uppercase tracking-[0.22em] text-brand-teal">
+                                <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-brand-teal">
                                     Moderator
                                 </p>
                                 <p class="mt-2 text-base font-bold text-brand-navy">
@@ -353,7 +353,7 @@
                             </div>
 
                             @if ($moderator['title'])
-                                <p class="text-sm font-bold leading-6 text-slate-600 sm:max-w-xs sm:text-right">
+                                <p class="text-sm font-bold leading-normal text-slate-600 sm:max-w-xs sm:text-right">
                                     {{ $moderator['title'] }}
                                 </p>
                             @endif
@@ -397,7 +397,7 @@
                                     </h3>
                                 </div>
 
-                                <p class="mt-4 text-sm leading-7 text-slate-600">
+                                <p class="mt-4 text-sm leading-normal text-slate-600">
                                     {{ $card['body'] }}
                                 </p>
                             </article>
@@ -421,10 +421,10 @@
 
             @if ($program->notes)
                 <aside class="rounded-2xl border border-brand-amber/25 bg-brand-amber-soft/70 p-5">
-                    <p class="text-[10px] font-bold uppercase tracking-[0.22em] text-brand-navy">
+                    <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-brand-navy">
                         Catatan
                     </p>
-                    <p class="mt-2 text-sm font-bold leading-7 text-slate-700">
+                    <p class="mt-2 text-sm font-bold leading-normal text-slate-700">
                         {{ $program->notes }}
                     </p>
                 </aside>
@@ -434,7 +434,7 @@
         <aside class="space-y-6 lg:sticky lg:top-28 lg:self-start">
             <section class="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
                 <div class="border-b border-slate-100 px-6 py-5">
-                    <p class="text-[10px] font-bold uppercase tracking-[0.22em] text-brand-teal">
+                    <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-brand-teal">
                         Poster Kegiatan
                     </p>
                     <h2 class="type-role-subheading mt-2 text-lg font-bold tracking-tight text-brand-navy">
@@ -464,7 +464,7 @@
                     @else
                         <div class="flex aspect-[4/5] items-center justify-center rounded-2xl bg-linear-to-br from-brand-navy via-[#102f55] to-brand-teal/80 p-6 text-center">
                             <div>
-                                <p class="text-[10px] font-bold uppercase tracking-[0.22em] text-brand-amber">
+                                <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-brand-amber">
                                     Edulaw Program
                                 </p>
                                 <h3 class="mt-3 text-xl font-bold leading-tight text-white">
@@ -482,7 +482,7 @@
             <section class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
                 <div class="flex items-start justify-between gap-4 border-b border-slate-100 pb-5">
                     <div>
-                        <p class="text-[10px] font-bold uppercase tracking-[0.22em] text-brand-teal">
+                        <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-brand-teal">
                             Informasi Program
                         </p>
                         <h2 class="type-role-subheading mt-2 text-lg font-bold text-brand-navy">
@@ -502,7 +502,7 @@
                         <p class="mt-3 rounded-xl bg-brand-mist px-3 py-2 text-sm font-bold text-brand-navy">{{ $program->registration_status_label }}</p>
                     @endif
                     @if ($program->registration_opens_date)
-                        <p class="mt-3 text-sm leading-6 text-slate-600">
+                        <p class="mt-3 text-sm leading-normal text-slate-600">
                             Pendaftaran dibuka pada
                             <time datetime="{{ $program->registration_opens_date->toIso8601String() }}" class="font-bold text-brand-navy">{{ $program->registration_opens_date->locale('id')->translatedFormat('d F Y, H:i') }} {{ $program->timezone_label }}</time>.
                         </p>
@@ -556,7 +556,7 @@
 
                 @if ($supportLinks->isNotEmpty())
                     <div class="mt-6 border-t border-slate-100 pt-5">
-                        <p class="text-[10px] font-bold uppercase tracking-[0.20em] text-slate-400">
+                        <p class="text-[11px] font-bold uppercase tracking-[0.20em] text-slate-400">
                             Tautan Tambahan
                         </p>
                         <div class="mt-3 grid gap-2">

@@ -19,7 +19,7 @@
             <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                 <div>
                     <h2 class="type-role-compact text-base font-bold uppercase tracking-[0.14em] text-brand-navy">Program Terdahulu</h2>
-                    <p class="mt-1 text-sm leading-6 text-slate-500">Dokumentasi program yang telah diselenggarakan Edulaw.</p>
+                    <p class="mt-1 text-sm leading-normal text-slate-500">Dokumentasi program yang telah diselenggarakan Edulaw.</p>
                 </div>
 
                 <a href="{{ $archiveUrl }}" class="inline-flex items-center gap-2 text-sm font-bold text-brand-navy transition hover:text-[#102B4B]">
@@ -69,7 +69,7 @@
             @else
                 <div class="rounded-[20px] border border-dashed border-slate-300 bg-[#F8FAFC] p-10 text-center">
                     <p class="text-sm font-bold uppercase tracking-[0.18em] text-brand-navy">Arsip belum tersedia</p>
-                    <p class="mt-2 text-sm leading-6 text-slate-600">Dokumentasi program selesai akan tampil di sini.</p>
+                    <p class="mt-2 text-sm leading-normal text-slate-600">Dokumentasi program selesai akan tampil di sini.</p>
                 </div>
             @endif
         </div>

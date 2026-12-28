@@ -283,7 +283,7 @@
                 <div>
                     <p class="about-kicker font-bold uppercase tracking-[0.16em]">{{ $aboutWhy?->eyebrow ?? 'Latar Belakang' }}</p>
                     <h2 id="why-edulaw-heading" class="type-role-feature channel-feature-title">{{ $aboutWhy?->title ?? 'Mengapa Edulaw Hadir?' }}</h2>
-                    <div class="mt-3 space-y-3 text-sm leading-6 text-slate-600 sm:text-base">
+                    <div class="mt-3 space-y-3 text-sm leading-normal text-slate-600 sm:text-base sm:leading-[1.65]">
                         @forelse ($whyParagraphs as $paragraph)
                             <p>{{ $paragraph }}</p>
                         @empty
@@ -321,8 +321,8 @@
                     <div class="mt-3 divide-y divide-slate-200">
                         @foreach ($missions as $mission)
                             <div class="grid grid-cols-[32px_minmax(0,1fr)] gap-3 py-3 first:pt-0 last:pb-0">
-                                <span class="grid size-8 place-items-center rounded-full bg-brand-amber-soft text-[11px] font-bold text-brand-navy">{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
-                                <p class="self-center text-base font-bold leading-7 text-slate-700">{{ $mission }}</p>
+                                <span class="grid size-8 place-items-center rounded-full bg-brand-amber-soft text-xs font-bold text-brand-navy">{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
+                                <p class="self-center text-base font-bold leading-[1.65] text-slate-700">{{ $mission }}</p>
                             </div>
                         @endforeach
                     </div>
@@ -352,7 +352,7 @@
                             </span>
                             <h3 class="min-w-0 text-lg font-bold leading-tight text-brand-navy">{{ $item['title'] }}</h3>
                         </div>
-                        <p class="mt-4 text-base leading-7 text-slate-600">{{ $item['description'] }}</p>
+                        <p class="mt-4 text-base leading-[1.65] text-slate-600">{{ $item['description'] }}</p>
                     </article>
                 @endforeach
             </div>
@@ -373,7 +373,7 @@
                             <span class="type-role-meta font-normal tabular-nums text-slate-400">{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
                         </div>
                         <h3 class="type-role-compact mt-3 text-base font-bold leading-snug text-brand-navy">{{ $item['title'] }}</h3>
-                        <p class="mt-2 text-[15px] leading-6 text-slate-600">{{ $item['description'] }}</p>
+                        <p class="mt-2 text-base leading-[1.65] text-slate-600">{{ $item['description'] }}</p>
                     </article>
                 @endforeach
             </div>
@@ -384,7 +384,7 @@
         <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
             <p class="about-kicker font-bold uppercase tracking-[0.16em]">Tim</p>
             <h2 id="about-team-heading" class="mt-2 font-display text-3xl font-bold text-brand-navy sm:text-4xl">Penggerak Edulaw Project</h2>
-            <p class="mt-2 w-full text-base leading-7 text-slate-600">Orang-orang yang membangun arah institusi, mengembangkan program, serta menjaga kualitas pengetahuan hukum Edulaw.</p>
+            <p class="mt-2 w-full text-base leading-[1.65] text-slate-600">Orang-orang yang membangun arah institusi, mengembangkan program, serta menjaga kualitas pengetahuan hukum Edulaw.</p>
 
             @if ($directors->isNotEmpty() || $managers->isNotEmpty())
                 <div @class(['about-leadership-grid mt-8 grid gap-4', 'lg:grid-cols-3' => $directors->isNotEmpty() && $managers->isNotEmpty()])>

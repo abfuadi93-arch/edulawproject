@@ -75,8 +75,8 @@
                         'border-l' => $loop->iteration % 2 === 0,
                         'border-t' => $loop->iteration > 2,
                     ])>
-                        <dt class="text-[10px] font-bold uppercase leading-4 tracking-[0.1em] text-white/70">{{ $row['label'] }}</dt>
-                        <dd class="mt-1  text-sm font-bold leading-snug text-brand-amber">{{ $row['value'] }}</dd>
+                        <dt class="text-[11px] font-bold uppercase leading-4 tracking-[0.1em] text-white/70">{{ $row['label'] }}</dt>
+                        <dd class="mt-1  text-sm font-bold leading-snug text-brand-gold-light">{{ $row['value'] }}</dd>
                     </div>
                 @endforeach
             </dl>
@@ -119,7 +119,7 @@
                 <section class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8" aria-labelledby="opportunity-summary-heading">
                     <p class="text-xs font-black uppercase tracking-[0.24em] text-brand-teal">Ringkasan Peluang</p>
                     <h2 id="opportunity-summary-heading" class="mt-3 text-2xl font-black tracking-tight text-brand-navy sm:text-3xl">Informasi singkat</h2>
-                    <p class="mt-5 max-w-3xl text-base leading-8 text-slate-700">{{ $excerpt }}</p>
+                    <p class="mt-5 max-w-[65ch] text-base leading-[1.65] text-slate-700">{{ $excerpt }}</p>
                 </section>
             @endif
 
@@ -146,7 +146,7 @@
                                 <h2 class="mt-3 text-xl font-black text-brand-navy">{{ $heading }}</h2>
                                 <ul class="mt-5 space-y-3">
                                     @foreach ($items as $item)
-                                        <li class="flex gap-3 text-sm font-semibold leading-7 text-slate-600"><span class="mt-1 grid size-6 shrink-0 place-items-center rounded-lg bg-brand-teal-soft text-brand-teal">✓</span><span>{{ $item }}</span></li>
+                                        <li class="flex gap-3 text-sm font-semibold leading-normal text-slate-600"><span class="mt-1 grid size-6 shrink-0 place-items-center rounded-lg bg-brand-teal-soft text-brand-teal">✓</span><span class="max-w-[65ch]">{{ $item }}</span></li>
                                     @endforeach
                                 </ul>
                             </article>
@@ -162,7 +162,7 @@
                     <div class="mt-6 grid gap-4 md:grid-cols-3">
                         @foreach ($relatedOpportunities as $related)
                             <a href="{{ route('opportunities.show', $related->slug) }}" class="rounded-2xl border border-slate-200 bg-slate-50 p-5 transition hover:border-brand-amber">
-                                <span class="text-[10px] font-black uppercase tracking-[0.16em] text-brand-teal">{{ $related->display_type }}</span>
+                                <span class="text-[11px] font-black uppercase tracking-[0.16em] text-brand-teal">{{ $related->display_type }}</span>
                                 <span class="mt-3 block  text-base font-black leading-snug text-brand-navy">{{ $related->title }}</span>
                                 <span class="mt-3 block text-xs font-semibold text-slate-500">{{ $related->deadline_display }}</span>
                             </a>
@@ -181,7 +181,7 @@
                         {{-- Empat baris pertama sudah tampil di kepala halaman, jadi tidak diulang di ponsel. --}}
                         <div @class(['flex items-start justify-between gap-4 py-3 last:pb-0 lg:first:pt-0', 'max-lg:hidden' => $loop->index < 4])>
                             <dt class="text-sm font-semibold text-slate-500">{{ $row['label'] }}</dt>
-                            <dd class="max-w-[11rem] text-right text-sm font-black leading-6 text-brand-navy">{{ $row['value'] }}</dd>
+                            <dd class="max-w-[11rem] text-right text-sm font-black leading-normal text-brand-navy">{{ $row['value'] }}</dd>
                         </div>
                     @endforeach
                 </dl>
