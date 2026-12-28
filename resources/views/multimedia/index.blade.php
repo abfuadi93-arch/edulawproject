@@ -53,29 +53,16 @@
 <div class="overflow-x-clip bg-transparent text-brand-ink">
     <x-shared.primary-hero
         title="Multimedia Literasi Hukum Edulaw"
-        eyebrow="Kanal Multimedia"
         description="Video, Shorts/Reels, dan dokumentasi kegiatan Edulaw dari kanal resmi kami."
-        :background-image="asset('images/hero/channels/multimedia-1600.webp')"
-        background-alt="Kegiatan produksi konten dan diskusi Edulaw"
         :breadcrumbs="[
             ['label' => 'Beranda', 'url' => route('home')],
             ['label' => 'Multimedia'],
         ]"
         panel-label="Kanal multimedia"
-        uniform-height
     >
-        <div class="grid gap-1.5 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
-            @foreach (array_filter([
-                ['label' => 'Video', 'meta' => 'YouTube Edulaw', 'href' => '#video', 'icon' => 'M8 5v14l11-7L8 5Z'],
-                $shortItems->isNotEmpty() ? ['label' => 'Shorts & Reels', 'meta' => 'Instagram', 'href' => '#shorts-reels', 'icon' => 'M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm0 3v12h8V5H8Z'] : null,
-                $albumItems->isNotEmpty() ? ['label' => 'Dokumentasi', 'meta' => 'Google Photos', 'href' => '#album-foto', 'icon' => 'M4 4h7v7H4V4Zm9 0h7v7h-7V4ZM4 13h7v7H4v-7Zm9 0h7v7h-7v-7Z'] : null,
-            ]) as $channel)
-                <a href="{{ $channel['href'] }}" class="flex min-h-14 min-w-0 items-center gap-2.5 rounded-xl px-2.5 py-2 text-white transition hover:bg-white/10 sm:min-w-32">
-                    <span class="grid size-9 shrink-0 place-items-center rounded-xl bg-white text-sm font-bold text-brand-navy"><svg class="size-4" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="{{ $channel['icon'] }}"/></svg></span>
-                    <span class="min-w-0"><strong class="block text-xs font-bold">{{ $channel['label'] }}</strong><span class="mt-0.5 block  text-xs font-bold text-white/70">{{ $channel['meta'] }}</span></span>
-                </a>
-            @endforeach
-        </div>
+        @if ($shortItems->isNotEmpty() || $albumItems->isNotEmpty())<a href="#video" class="channel-head-action">Video</a>@endif
+        @if ($shortItems->isNotEmpty())<a href="#shorts-reels" class="channel-head-action">Shorts &amp; Reels</a>@endif
+        @if ($albumItems->isNotEmpty())<a href="#album-foto" class="channel-head-action">Dokumentasi</a>@endif
     </x-shared.primary-hero>
 
     <section id="video" class="channel-section scroll-mt-24">

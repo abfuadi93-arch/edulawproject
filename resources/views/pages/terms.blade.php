@@ -111,13 +111,10 @@
 
 <x-legal.document-page
     title="Syarat & Ketentuan"
-    eyebrow="Ketentuan Layanan"
     description="Ketentuan penggunaan website Edulaw Project, termasuk akses konten, penggunaan informasi, tautan eksternal, dan kanal komunikasi."
     :updated-at="$updatedAt"
     :summary-items="$summaryItems"
     :sections="$sections"
-    background-image="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1800&q=85"
-    background-alt="Syarat dan ketentuan penggunaan website Edulaw Project"
     aside-eyebrow="Catatan Penggunaan"
     aside-title="Gunakan informasi secara bijak."
     aside-body="Konten Edulaw Project disusun untuk literasi hukum umum dan tidak menggantikan konsultasi profesional untuk kasus konkret."

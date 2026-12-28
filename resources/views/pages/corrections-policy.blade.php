@@ -55,13 +55,10 @@
 
 <x-legal.document-page
     title="Kebijakan Koreksi"
-    eyebrow="Akurasi Publikasi"
     description="Cara Edulaw Project menerima, meninjau, dan menerapkan perbaikan untuk menjaga akurasi serta konteks publikasi."
     updated-at="27 Agustus 2026"
     :summary-items="$summaryItems"
     :sections="$sections"
-    :background-image="asset('images/hero/hero-edulaw.jpg')"
-    background-alt="Peninjauan dan koreksi naskah Edulaw Project"
     aside-eyebrow="Laporkan"
     aside-title="Sampaikan temuan secara jelas."
     aside-body="Sertakan URL, bagian yang perlu ditinjau, dan sumber pendukung melalui halaman Kontak."

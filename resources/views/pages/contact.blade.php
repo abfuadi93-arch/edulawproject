@@ -56,34 +56,15 @@
     {{-- Hero --}}
     <x-shared.primary-hero
         title="Terhubung dengan Edulaw Project"
-        eyebrow="Kontak"
         description="Sampaikan pertanyaan, kebutuhan informasi, usulan kerja sama, atau komunikasi lainnya melalui kanal resmi Edulaw Project."
-        background-image="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1800&q=85"
-        background-alt="Kanal komunikasi Edulaw Project"
         :breadcrumbs="[
             ['label' => 'Beranda', 'url' => '/'],
             ['label' => 'Kontak'],
         ]"
         panel-label="Aksi kontak"
     >
-        <div class="grid gap-2 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
-            <a
-                href="#form-kontak"
-                class="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-brand-amber px-5 py-3 text-sm font-bold text-brand-navy transition hover:bg-[#ffd670]"
-            >
-                Kirim Pesan
-                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-            </a>
-
-            <a
-                href="{{ url('/kolaborasi') }}"
-                class="inline-flex min-h-11 items-center justify-center rounded-lg border border-white/20 bg-white/10 px-5 py-3 text-sm font-bold text-white backdrop-blur transition hover:bg-white/15"
-            >
-                Ajukan Kolaborasi
-            </a>
-        </div>
+        <a href="#form-kontak" class="channel-head-action channel-head-action-primary">Kirim Pesan</a>
+        <a href="{{ url('/kolaborasi') }}" class="channel-head-action">Ajukan Kolaborasi</a>
     </x-shared.primary-hero>
 
     {{-- Contact Channels --}}

@@ -10,7 +10,6 @@
     $pageDescription = $definition['seo_description'].($currentPage > 1 ? " Halaman {$currentPage}." : '');
     $categoryArticleCount = (int) ($category?->published_insights_count ?? 0);
     $indexReady = $isIndexable ?? $insights->total() > 0;
-    $categoryHeroImage = asset('images/hero/insight-category-pattern.webp');
     $itemListSchemaItems = collect($insights->items())
         ->filter(fn ($item): bool => \App\Support\PublicContentQuality::insight($item))
         ->map(fn ($item): array => [
@@ -45,35 +44,19 @@
 
 @section('content')
 <div class="bg-transparent">
-    <x-shared.page-header
+    <x-shared.primary-hero
         :title="$definition['title']"
         :description="$definition['seo_description']"
-        :compact="true"
-        :channel-header="true"
-        :break-title-after-colon="true"
-        eyebrow="Kanal Editorial"
-        :background-image="$categoryHeroImage"
-        :background-alt="'Pola latar kategori '.$definition['name']"
-        grid-class="gap-5 px-4 py-7 sm:w-full sm:px-6 lg:min-h-[240px] lg:grid-cols-2 lg:items-center lg:px-8 lg:py-6"
-        title-class="text-3xl sm:text-4xl lg:text-[2.45rem]"
-        :overlay-opacity="0.48"
+        :stats="[
+            ['value' => number_format($categoryArticleCount, 0, ',', '.'), 'label' => 'Artikel terbit'],
+        ]"
+        panel-label="Statistik kanal"
         :breadcrumbs="[
             ['label' => 'Beranda', 'url' => route('home')],
             ['label' => 'Editorial', 'url' => route('insights.index')],
             ['label' => $definition['name']],
         ]"
-    >
-        <div class="flex w-full flex-wrap gap-2.5 lg:justify-end">
-            <span class="inline-flex min-h-10 items-center rounded-full border border-white/25 bg-white/10 px-4 text-xs font-bold text-white backdrop-blur">
-                {{ number_format($categoryArticleCount, 0, ',', '.') }} artikel terbit
-            </span>
-            @if ($currentPage > 1)
-                <span class="inline-flex min-h-10 items-center rounded-full border border-brand-amber/40 bg-brand-amber/10 px-4 text-xs font-bold text-brand-amber backdrop-blur">
-                    Halaman {{ $currentPage }} dari {{ $insights->lastPage() }}
-                </span>
-            @endif
-        </div>
-    </x-shared.page-header>
+    />
 
     <section id="insight-archive" aria-labelledby="category-articles-heading" class="mx-auto max-w-7xl px-5 py-12 sm:px-6 lg:px-8 lg:py-16">
         <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">

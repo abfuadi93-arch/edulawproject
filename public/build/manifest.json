@@ -12,27 +12,27 @@
     "src": "_lato-700-normal-D0hIvJyG.woff2"
   },
   "resources/css/app.css": {
-    "file": "assets/app-DZ4Cx-dz.css",
+    "file": "assets/app-DxlVa9iY.css",
     "name": "app",
     "names": [
       "app.css"
     ],
     "src": "resources/css/app.css",
-    "isEntry": true
-  },
-  "resources/css/article.css": {
-    "file": "assets/article-qAWNnKxa.css",
-    "name": "article",
-    "names": [
-      "article.css"
-    ],
-    "src": "resources/css/article.css",
     "isEntry": true,
     "assets": [
       "assets/latin-normal-BZVtb5wv.woff2",
       "assets/latin-italic-DNTjZKKh.woff2",
       "assets/latin-ext-normal-DHlyzmUY.woff2"
     ]
+  },
+  "resources/css/article.css": {
+    "file": "assets/article-BG3Flqjg.css",
+    "name": "article",
+    "names": [
+      "article.css"
+    ],
+    "src": "resources/css/article.css",
+    "isEntry": true
   },
   "resources/css/filament/admin/theme.css": {
     "file": "assets/theme-BEL15Cf3.css",
@@ -44,18 +44,13 @@
     "isEntry": true
   },
   "resources/css/home.css": {
-    "file": "assets/home-B9BCou59.css",
+    "file": "assets/home-DXEHOyBY.css",
     "name": "home",
     "names": [
       "home.css"
     ],
     "src": "resources/css/home.css",
-    "isEntry": true,
-    "assets": [
-      "assets/latin-normal-BZVtb5wv.woff2",
-      "assets/latin-italic-DNTjZKKh.woff2",
-      "assets/latin-ext-normal-DHlyzmUY.woff2"
-    ]
+    "isEntry": true
   },
   "resources/fonts/source-serif/latin-ext-normal.woff2": {
     "file": "assets/latin-ext-normal-DHlyzmUY.woff2",

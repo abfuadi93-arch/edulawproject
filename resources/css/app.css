@@ -10,6 +10,8 @@
 @import './typography.css';
 @import './navigation.css';
 @import './design-system.css';
+@import './serif.css';
+@import './channel.css';
 
 /* Keep all public page copy left-aligned, including rich editor content. */
 #main-content,

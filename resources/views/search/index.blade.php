@@ -19,54 +19,19 @@
 
 <div class="bg-transparent">
     {{-- Header --}}
-    <x-shared.page-header
+    <x-shared.primary-hero
         title="Temukan Konten Edulaw"
-        eyebrow="Pencarian"
         description="Cari editorial, riset dan publikasi, program, multimedia, peluang, atau topik hukum yang tersedia di Edulaw Project."
-        background-image="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1800&q=85"
-        background-alt="Pencarian konten hukum Edulaw Project"
         :breadcrumbs="[
             ['label' => 'Beranda', 'url' => '/'],
             ['label' => 'Pencarian'],
         ]"
     >
-        {{-- Search form --}}
-        <form
-            method="GET"
-            action="{{ url('/search') }}"
-            class="max-w-2xl rounded-4xl border border-white/15 bg-white p-4 shadow-xl shadow-slate-950/15 sm:p-5"
-        >
-                <div class="grid gap-3 sm:grid-cols-[1fr_auto]">
-                    <div class="relative">
-                        <span class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">
-                            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                                <path d="m21 21-4.3-4.3M10.8 18a7.2 7.2 0 1 1 0-14.4 7.2 7.2 0 0 1 0 14.4Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-                            </svg>
-                        </span>
-
-                        <input
-                            type="search"
-                            name="q"
-                            aria-label="Kata kunci pencarian"
-                            maxlength="150"
-                            value="{{ $query }}"
-                            placeholder="Cari topik, artikel, publikasi, program..."
-                            class="block w-full rounded-2xl border border-slate-200 bg-slate-50 py-3.5 pl-12 pr-4 text-sm text-brand-ink outline-none transition placeholder:text-slate-400 focus:border-brand-blue focus:bg-white focus:ring-4 focus:ring-brand-mist"
-                        >
-                    </div>
-
-                    <button
-                        type="submit"
-                        class="inline-flex items-center justify-center gap-2 rounded-2xl bg-brand-black px-6 py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-brand-navy hover:text-white"
-                    >
-                        Cari
-                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                            <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                    </button>
-                </div>
-            </form>
-    </x-shared.page-header>
+        <form method="GET" action="{{ url('/search') }}" class="channel-search" role="search">
+            <input type="search" name="q" aria-label="Kata kunci pencarian" maxlength="150" value="{{ $query }}" placeholder="Cari topik, artikel, publikasi, program...">
+            <button type="submit">Cari</button>
+        </form>
+    </x-shared.primary-hero>
 
     {{-- Content --}}
     <section class="py-14 lg:py-20">

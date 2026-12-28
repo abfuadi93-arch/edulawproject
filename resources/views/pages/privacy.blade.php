@@ -104,13 +104,10 @@
 
 <x-legal.document-page
     title="Kebijakan Privasi"
-    eyebrow="Kebijakan"
     description="Cara Edulaw Project mengelola, menggunakan, dan melindungi informasi yang diberikan melalui website dan kanal komunikasi resmi."
     :updated-at="$updatedAt"
     :summary-items="$summaryItems"
     :sections="$sections"
-    background-image="https://images.unsplash.com/photo-1563986768494-4dee2763ff3f?auto=format&fit=crop&w=1800&q=85"
-    background-alt="Kebijakan privasi dan perlindungan informasi Edulaw Project"
     aside-eyebrow="Pertanyaan Privasi"
     aside-title="Butuh penjelasan mengenai data Anda?"
     aside-body="Hubungi kami untuk klarifikasi, pembaruan, atau permintaan terkait informasi pribadi yang pernah dikirimkan."

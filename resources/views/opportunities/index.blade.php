@@ -73,10 +73,7 @@
 <div class="overflow-x-clip bg-[#f7f8fa] text-brand-ink">
     <x-shared.primary-hero
         title="Peluang"
-        eyebrow="Kanal Peluang"
         description="Temukan beasiswa, magang, fellowship, kompetisi, call for papers, dan peluang pengembangan di bidang hukum."
-        :background-image="asset('images/hero/channels/opportunities-1600.webp')"
-        background-alt="Kolaborasi dan pengembangan kapasitas melalui Peluang Edulaw"
         :breadcrumbs="[
             ['label' => 'Beranda', 'url' => route('home')],
             ['label' => 'Peluang'],
@@ -87,7 +84,6 @@
             $statistics['nearest_deadline'] ? ['value' => $statistics['nearest_deadline'], 'label' => 'Deadline Terdekat'] : null,
         ])->filter()->values()->all()"
         panel-label="Statistik Peluang"
-        uniform-height
     />
 
     @if ($featuredOpportunity)

@@ -1,12 +1,9 @@
 @props([
     'title',
-    'eyebrow',
     'description',
     'updatedAt',
     'summaryItems' => [],
     'sections' => [],
-    'backgroundImage' => null,
-    'backgroundAlt' => '',
     'asideEyebrow' => 'Pertanyaan?',
     'asideTitle' => 'Hubungi Edulaw Project.',
     'asideBody' => 'Sampaikan pertanyaan melalui kanal resmi Edulaw Project.',
@@ -15,20 +12,14 @@
 <div class="overflow-x-clip bg-[#f7f8fa] text-brand-ink">
     <x-shared.primary-hero
         :title="$title"
-        :eyebrow="$eyebrow"
         :description="$description"
-        :background-image="$backgroundImage"
-        :background-alt="$backgroundAlt"
         :breadcrumbs="[
             ['label' => 'Beranda', 'url' => route('home')],
             ['label' => $title],
         ]"
         panel-label="Informasi dokumen"
     >
-        <div class="flex min-h-28 flex-col justify-center rounded-lg px-4 py-3">
-            <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-white/65">Terakhir diperbarui</p>
-            <p class="mt-2 font-display text-2xl font-bold text-brand-amber">{{ $updatedAt }}</p>
-        </div>
+        <p class="channel-head-note">Terakhir diperbarui {{ $updatedAt }}</p>
     </x-shared.primary-hero>
 
     <section class="bg-white py-8 sm:py-9 lg:py-10" aria-label="Ringkasan {{ $title }}">

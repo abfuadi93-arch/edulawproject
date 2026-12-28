@@ -5,11 +5,7 @@
 
 <x-shared.primary-hero
     title="Gagasan Hukum untuk Ruang Publik"
-    eyebrow="Kanal Editorial"
     description="Editorial Edulaw menghadirkan analisis hukum, regulasi, dan kebijakan publik yang jernih untuk memperluas pemahaman bersama."
-    background-image="https://images.unsplash.com/photo-1589578527966-fdac0f44566c?auto=format&fit=crop&w=1800&q=85"
-    background-alt="Patung Lady Justice sebagai simbol hukum"
-    background-position="center 38%"
     :breadcrumbs="[
         ['label' => 'Beranda', 'url' => route('home')],
         ['label' => 'Editorial'],
@@ -19,5 +15,4 @@
         ['value' => number_format((int) $categoryCount, 0, ',', '.'), 'label' => 'Bidang Hukum'],
     ]"
     panel-label="Statistik Editorial"
-    uniform-height
 />

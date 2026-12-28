@@ -146,10 +146,7 @@
 <div data-publication-page class="overflow-x-clip bg-[#f7f8fa] text-brand-ink">
     <x-shared.primary-hero
         title="Riset & Publikasi"
-        eyebrow="Kanal Riset & Publikasi"
         description="Kumpulan artikel jurnal karya tim Edulaw Project tentang hukum dan ketatanegaraan."
-        :background-image="asset('images/hero/channels/publications-1600.webp')"
-        background-alt="Riset dan publikasi hukum Edulaw Project"
         :breadcrumbs="[
             ['label' => 'Beranda', 'url' => route('home')],
             ['label' => 'Riset & Publikasi'],
@@ -159,7 +156,6 @@
             ['value' => number_format($typeCollection->count(), 0, ',', '.'), 'label' => 'Jenis Publikasi'],
         ]"
         panel-label="Statistik riset dan publikasi"
-        uniform-height
     />
 
     @if ($featured)

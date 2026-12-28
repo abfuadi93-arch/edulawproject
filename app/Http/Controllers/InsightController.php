@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Enums\ArticleType;
-use App\Models\Author;
 use App\Models\Insight;
 use App\Models\InsightCategory;
 use App\Models\LegalField;
@@ -97,14 +96,6 @@ class InsightController extends Controller
             ->when($featuredOnly, fn ($query) => $query->featured())
             ->when($search !== '', fn ($query) => $query->search($search));
 
-        $latestInsights = Insight::query()
-            ->with(['categoryRelation', 'authors.user'])
-            ->published()
-            ->orderByDesc('published_at')
-            ->latest('id')
-            ->take(40)
-            ->get();
-
         $featuredMain = Insight::query()
             ->with(['categoryRelation', 'authors.user'])
             ->published()
@@ -112,42 +103,12 @@ class InsightController extends Controller
             ->where('published_at', '>=', now()->subDays(self::FEATURED_DAYS))
             ->orderByDesc('published_at')
             ->latest('id')
-            ->first() ?: $latestInsights->first();
-
-        $featuredEditorials = collect([$featuredMain])
-            ->filter()
-            ->concat($latestInsights->whereNotIn('id', [$featuredMain?->id])->take(2))
-            ->unique('id')
-            ->take(3)
-            ->values();
-
-        $shownIds = $featuredEditorials->pluck('id')->filter()->values();
-        $editorialPicks = $this->editorialPicks($shownIds->all());
-
-        $insightChannels = $legalFields->map(fn (LegalField $field): array => [
-            'label' => $field->name,
-            'field' => $field,
-            'category' => null,
-            'article_count' => (int) $field->published_insights_count,
-            'url' => route('insights.index', ['bidang' => $field->slug]),
-        ]);
-        $categorySections = $legalFields->map(fn (LegalField $field): array => [
-            'title' => $field->name,
-            'description' => null,
-            'article_count' => (int) $field->published_insights_count,
-            'items' => $field->insights()->published()->latest('published_at')->latest('id')->take(1)->get(),
-            'url' => route('insights.index', ['bidang' => $field->slug]).'#insight-archive',
-        ]);
-
-        $latestEditorials = $latestInsights
-            ->whereNotIn('id', [$featuredMain?->id])
-            ->take(4)
-            ->values();
-
-        $popularPeriod = in_array($request->query('popular_period'), ['today', 'week', 'month', 'all'], true)
-            ? $request->query('popular_period')
-            : 'all';
-        $popularInsights = PopularInsights::get($popularPeriod);
+            ->first() ?: Insight::query()
+            ->with(['categoryRelation', 'authors.user'])
+            ->published()
+            ->orderByDesc('published_at')
+            ->latest('id')
+            ->first();
 
         $query = $query->when($search !== '', fn ($query) => $query->orderBySearchRelevance($search));
 
@@ -157,30 +118,23 @@ class InsightController extends Controller
             default => $query->orderByDesc('published_at')->latest('id'),
         };
 
+        // Tulisan utama sudah tampil di atas arsip, jadi tidak diulang selama arsip belum disaring.
+        $isFiltered = $search !== '' || filled($category) || filled($author) || filled($tag) || $selectedField || $selectedType || $featuredOnly || $sort !== 'latest';
+
         $insights = $query
+            ->when(! $isFiltered && $featuredMain, fn ($query) => $query->whereKeyNot($featuredMain->getKey()))
             ->paginate(self::ITEMS_PER_PAGE)
             ->withQueryString();
 
         abort_if($insights->currentPage() > $insights->lastPage(), 404);
 
         return view('insights.index', [
-            'latestInsights' => $latestInsights,
-            'featuredEditorials' => $featuredEditorials,
-            'editorialPicks' => $editorialPicks,
-            'categorySections' => $categorySections,
-            'latestEditorials' => $latestEditorials,
-            'popularEditorials' => $popularInsights->take(5)->values(),
-            'popularPeriod' => $popularPeriod,
-            'popularHasViews' => $popularInsights->isNotEmpty(),
-            'insightChannels' => $insightChannels,
-            'popularInsights' => $popularInsights,
-            'popularTags' => $this->popularTags(),
-            'editorialContributors' => $this->editorialContributors(),
+            'lead' => ! $isFiltered && $insights->currentPage() === 1 ? $featuredMain : null,
+            'popularInsights' => ! $isFiltered && $insights->currentPage() === 1 ? PopularInsights::except([$featuredMain?->id]) : collect(),
             'insights' => $insights,
             'publishedEditorialCount' => Insight::query()->published()->count(),
             'editorialCategoryCount' => $legalFields->count(),
             'selectedCategory' => $category,
-            'selectedAuthor' => $author,
             'selectedTag' => $tag,
             'selectedField' => $selectedField,
             'selectedType' => $selectedType,
@@ -189,7 +143,7 @@ class InsightController extends Controller
             'search' => $search,
             'featuredOnly' => $featuredOnly,
             'selectedSort' => $sort,
-            'showFilteredArchive' => $search !== '' || filled($category) || filled($author) || filled($tag) || $selectedField || $selectedType || $featuredOnly || $request->filled('archive') || (int) $request->query('page', 1) > 1,
+            'isFiltered' => $isFiltered,
         ]);
     }
 
@@ -274,71 +228,6 @@ class InsightController extends Controller
             'isIndexable' => PublicContentQuality::insight($insight),
             'showAds' => InsightAdsEligibility::allows($insight, $request),
         ]);
-    }
-
-    private function editorialPicks(array $excludedIds = []): Collection
-    {
-        $excludedIds = collect($excludedIds)
-            ->filter()
-            ->unique()
-            ->values()
-            ->all();
-
-        return Insight::query()
-            ->with(['categoryRelation', 'authors.user'])
-            ->published()
-            ->editorPick()
-            ->whereNotIn('id', $excludedIds)
-            ->orderBy('sort_order')
-            ->orderByDesc('published_at')
-            ->latest('id')
-            ->take(4)
-            ->get();
-    }
-
-    private function popularTags(): Collection
-    {
-        return Tag::query()
-            ->select('tags.*')
-            ->selectSub(function ($query) {
-                $query
-                    ->from('insight_tag')
-                    ->join('insights', 'insights.id', '=', 'insight_tag.insight_id')
-                    ->whereColumn('insight_tag.tag_id', 'tags.id')
-                    ->where('insights.status', 'published')
-                    ->whereNotNull('insights.published_at')
-                    ->where('insights.published_at', '<=', now())
-                    ->selectRaw('count(*)');
-            }, 'published_insights_count')
-            ->whereExists(function ($query) {
-                $query
-                    ->from('insight_tag')
-                    ->join('insights', 'insights.id', '=', 'insight_tag.insight_id')
-                    ->whereColumn('insight_tag.tag_id', 'tags.id')
-                    ->where('insights.status', 'published')
-                    ->whereNotNull('insights.published_at')
-                    ->where('insights.published_at', '<=', now());
-            })
-            ->orderByDesc('published_insights_count')
-            ->orderBy('name')
-            ->take(12)
-            ->get();
-    }
-
-    private function editorialContributors(): Collection
-    {
-        return Author::query()
-            ->visibleInContributorSection()
-            ->whereNotNull('slug')
-            ->withCount([
-                'insights as published_insights_count' => fn ($query) => $query->published(),
-            ])
-            ->orderByDesc('published_insights_count')
-            ->orderByRaw('CASE WHEN sort_order IS NULL THEN 1 ELSE 0 END')
-            ->orderBy('sort_order')
-            ->orderBy('name')
-            ->take(10)
-            ->get();
     }
 
     private function resolveInsightCategory(Collection $categories, array $aliases): ?InsightCategory

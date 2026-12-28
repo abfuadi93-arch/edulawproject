@@ -49,34 +49,15 @@
     {{-- Hero --}}
     <x-shared.primary-hero
         title="Bangun Literasi Hukum Bersama Edulaw Project"
-        eyebrow="Kolaborasi"
         description="Edulaw Project membuka ruang kerja sama dengan kampus, komunitas, lembaga, organisasi mahasiswa, pusat studi, dan mitra strategis untuk mengembangkan edukasi hukum yang inklusif, relevan, dan berdampak."
-        :background-image="asset('images/hero/hero-edulaw.jpg')"
-        background-alt="Diskusi kolaborasi literasi hukum Edulaw Project"
         :breadcrumbs="[
             ['label' => 'Beranda', 'url' => '/'],
             ['label' => 'Kolaborasi'],
         ]"
         panel-label="Aksi kolaborasi"
     >
-        <div class="grid gap-2 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
-            <a
-                href="#form-kolaborasi"
-                class="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-brand-amber px-5 py-3 text-sm font-bold text-brand-navy transition hover:bg-[#ffd670]"
-            >
-                Ajukan Kolaborasi
-                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-            </a>
-
-            <a
-                href="{{ url('/program') }}"
-                class="inline-flex min-h-11 items-center justify-center rounded-lg border border-white/20 bg-white/10 px-5 py-3 text-sm font-bold text-white backdrop-blur transition hover:bg-white/15"
-            >
-                Lihat Program
-            </a>
-        </div>
+        <a href="#form-kolaborasi" class="channel-head-action channel-head-action-primary">Ajukan Kolaborasi</a>
+        <a href="{{ url('/program') }}" class="channel-head-action">Lihat Program</a>
     </x-shared.primary-hero>
 
     {{-- Scope --}}

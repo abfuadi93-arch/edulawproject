@@ -36,7 +36,7 @@ class HomeController extends Controller
         // Daftar samping melewati tulisan yang sudah tampil; tanpa data kunjungan, tulisan berikutnya dipakai.
         $companionInsights = collect([$featuredInsight])->concat($latestInsights)->filter()->take(3)->values();
         $shownInsightIds = $companionInsights->pluck('id')->push($leadInsight?->id)->all();
-        $popularInsights = PopularInsights::forHome($shownInsightIds);
+        $popularInsights = PopularInsights::except($shownInsightIds);
         $hasPopularInsights = $popularInsights->isNotEmpty();
 
         if (! $hasPopularInsights) {

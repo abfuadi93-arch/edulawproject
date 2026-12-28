@@ -61,7 +61,7 @@ test('filter parameters are noindex and canonicalize to the clean index URL', fu
 });
 
 test('valid pagination is indexable and canonicalizes to itself', function () {
-    foreach (range(1, 13) as $index) {
+    foreach (range(1, 14) as $index) {
         Insight::query()->create([
             'title' => "Editorial Pagination {$index}",
             'slug' => "editorial-pagination-{$index}",
@@ -164,7 +164,7 @@ test('robots file protects internal routes while allowing meta robots and pagina
 });
 
 test('presentation and tracking variants use indexable canonical pagination', function () {
-    foreach (range(1, 37) as $index) {
+    foreach (range(1, 38) as $index) {
         Insight::query()->create([
             'title' => "Editorial Tracking {$index}",
             'slug' => "editorial-tracking-{$index}",

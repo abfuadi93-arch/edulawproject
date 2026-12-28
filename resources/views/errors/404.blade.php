@@ -31,20 +31,14 @@
 @endphp
 
 <div class="overflow-x-clip bg-[#f7f8fa] text-brand-ink">
-    <x-shared.page-header
+    <x-shared.primary-hero
         title="Halaman tidak ditemukan"
-        :compact="true"
-        eyebrow="Error 404"
-        :channel-header="true"
-        grid-class="gap-5 px-5 py-7 sm:w-full sm:px-6 sm:py-8 lg:min-h-[240px] lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:px-8 lg:py-8"
         description="Alamat yang Anda buka tidak tersedia, telah dipindahkan, atau mungkin belum tepat."
         :breadcrumbs="[
             ['label' => 'Beranda', 'url' => route('home')],
-            ['label' => '404'],
+            ['label' => 'Galat 404'],
         ]"
-    >
-        <p class="font-display text-7xl font-bold leading-none tracking-[-0.06em] text-brand-amber sm:text-8xl" aria-hidden="true">404</p>
-    </x-shared.page-header>
+    />
 
     <section class="py-9 sm:py-10 lg:py-11">
         <div class="section-shell grid gap-5 lg:grid-cols-[0.42fr_0.58fr] lg:items-stretch">

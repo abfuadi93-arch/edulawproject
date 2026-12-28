@@ -35,7 +35,7 @@ test('core editorial categories have permanent indexable landing pages', functio
         ->assertSee('Kanal Terkait')
         ->assertDontSee('Tentang '.$name)
         ->assertDontSee('Jelajahi Insight')
-        ->assertSee(asset('images/hero/insight-category-pattern.webp'), false)
+        ->assertDontSee('images/hero/insight-category-pattern.webp', false)
         ->assertSee('application/ld+json', false)
         ->assertViewHas('definition', function (array $definition) use ($name): bool {
             $wordCount = str_word_count($definition['introduction']);
@@ -121,7 +121,8 @@ test('editorial index does not use legacy categories as theme navigation', funct
 
     $this->get(route('insights.index'))
         ->assertOk()
-        ->assertViewHas('insightChannels', fn ($channels): bool => $channels->isEmpty())
+        ->assertViewHas('legalFields', fn ($fields): bool => $fields->isEmpty())
+        ->assertDontSee('Hukum Keluarga')
         ->assertDontSee('Kategori Tersembunyi')
         ->assertDontSee('Kategori Nonaktif');
 });

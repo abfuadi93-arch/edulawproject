@@ -24,16 +24,12 @@
     $programUrl = \Illuminate\Support\Facades\Route::has('programs.index') ? route('programs.index') : url('/program');
     $archiveUrl = \Illuminate\Support\Facades\Route::has('programs.archive') ? route('programs.archive') : url('/program/archive');
     $items = $archivePrograms instanceof \Illuminate\Pagination\AbstractPaginator ? $archivePrograms->getCollection() : collect($archivePrograms);
-    $heroImage = 'https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=1800&q=85';
 @endphp
 
 <div class="bg-transparent text-brand-ink">
-    <x-shared.page-header
+    <x-shared.primary-hero
         title="Arsip Program Edulaw"
-        eyebrow="Program Arsip"
         description="Dokumentasi seluruh program yang telah selesai."
-        :background-image="$heroImage"
-        background-alt="Arsip program Edulaw Project"
         :breadcrumbs="[
             ['label' => 'Beranda', 'url' => '/'],
             ['label' => 'Program', 'url' => '/program'],
@@ -46,12 +42,12 @@
             <div class="rounded-[24px] border border-slate-200 bg-white p-4 shadow-[0_18px_45px_rgba(15,23,42,0.06)] sm:p-5">
                 <form action="{{ $archiveUrl }}" method="GET" class="grid gap-3 lg:grid-cols-[minmax(260px,1fr)_220px_180px]">
                     <label class="relative block">
-                        <span class="sr-only">Search Arsip</span>
+                        <span class="sr-only">Cari arsip</span>
                         <input
                             type="search"
                             name="archive_q"
                             value="{{ $archiveSearch }}"
-                            placeholder="Search Arsip"
+                            placeholder="Cari arsip"
                             oninput="clearTimeout(this._programArchiveTimer); this._programArchiveTimer = setTimeout(() => this.form.requestSubmit(), 450)"
                             class="h-11 w-full rounded-xl border border-slate-200 bg-white pl-4 pr-10 text-sm font-bold text-brand-ink shadow-sm outline-none transition placeholder:text-slate-400 focus:border-brand-navy focus:ring-4 focus:ring-brand-navy/10"
                         >
@@ -61,7 +57,7 @@
                     </label>
 
                     <label>
-                        <span class="sr-only">Dropdown kategori</span>
+                        <span class="sr-only">Kategori</span>
                         <select
                             name="archive_category"
                             onchange="this.form.requestSubmit()"

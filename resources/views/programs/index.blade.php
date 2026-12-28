@@ -26,7 +26,6 @@
 
 @section('content')
 @php
-    $heroImage = asset('images/hero/channels/programs-1600.webp');
 
     $collaborationUrl = \Illuminate\Support\Facades\Route::has('collaboration.index')
         ? route('collaboration.index')
@@ -40,7 +39,6 @@
 <div class="bg-transparent text-brand-ink">
     <x-program.hero
         :stats="$stats"
-        :background-image="$heroImage"
     />
 
     <x-program.featured :program="$featuredProgram" />

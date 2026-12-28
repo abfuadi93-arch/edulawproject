@@ -264,17 +264,13 @@
 <div class="about-page overflow-x-clip bg-[#f7f8fa] text-brand-ink">
     <x-shared.primary-hero
         :title="$aboutHero?->title ?? 'Edulaw Project'"
-        :eyebrow="$aboutHero?->eyebrow ?? 'Tentang Kami'"
         :description="$heroDescription"
-        :background-image="$aboutHero?->image_url ?? 'https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&fit=crop&w=1800&q=85'"
-        :background-alt="$aboutHero?->image_alt ?? 'Perpustakaan hukum Edulaw Project'"
         :breadcrumbs="[
             ['label' => 'Beranda', 'url' => route('home')],
             ['label' => 'Tentang'],
         ]"
         :stats="$heroStats"
         panel-label="Dampak Edulaw Project"
-        uniform-height
     />
 
     <section class="channel-section bg-white" aria-labelledby="why-edulaw-heading">

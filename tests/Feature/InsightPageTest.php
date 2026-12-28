@@ -1,12 +1,9 @@
 <?php
 
-use App\Models\Author;
 use App\Models\Insight;
 use App\Models\InsightCategory;
-use App\Models\LegalField;
 use App\Models\PageVisit;
 use App\Models\Tag;
-use Illuminate\Support\Carbon;
 
 test('article topics link to an exact tag filter and exclude unpublished articles', function () {
     $tag = Tag::query()->create(['name' => 'Mahkamah Konstitusi', 'slug' => 'mahkamah-konstitusi']);
@@ -44,7 +41,7 @@ test('article topics link to an exact tag filter and exclude unpublished article
         $this->get(route('insights.index', $filters))
             ->assertOk()
             ->assertViewHas('insights', fn ($insights) => $insights->pluck('id')->all() === [$matching->id])
-            ->assertSee('Topik: Mahkamah Konstitusi')
+            ->assertSee('1 tulisan · Mahkamah Konstitusi')
             ->assertSee('name="tag" value="mahkamah-konstitusi"', false)
             ->assertSee('Atur ulang');
     }
@@ -54,7 +51,7 @@ test('article topics link to an exact tag filter and exclude unpublished article
         ->assertViewHas('insights', fn ($insights) => $insights->isEmpty());
 });
 
-test('tag archive preserves its filter when paginating or switching view', function () {
+test('tag archive preserves its filter when paginating', function () {
     $tag = Tag::query()->create(['name' => 'Konstitusi', 'slug' => 'konstitusi']);
     foreach (range(1, 13) as $number) {
         $article = Insight::query()->create([
@@ -70,7 +67,7 @@ test('tag archive preserves its filter when paginating or switching view', funct
     $this->get(route('insights.index', ['tag' => $tag->slug]))
         ->assertOk()
         ->assertViewHas('insights', fn ($insights) => $insights->total() === 13 && str_contains($insights->nextPageUrl(), 'tag=konstitusi'))
-        ->assertSee(e(route('insights.index', ['archive' => 'latest', 'tag' => $tag->slug, 'view' => 'list']).'#insight-archive'), false);
+        ->assertSee('name="tag" value="konstitusi"', false);
 
     $this->get(route('insights.index', ['tag' => $tag->slug, 'page' => 2, 'view' => 'list']))
         ->assertOk()
@@ -106,7 +103,7 @@ test('published insight index and detail pages render', function () {
         ->assertDontSee('Jelajahi Arsip')
         ->assertDontSee('Baca Editorial Terbaru')
         ->assertSee('Editorial Edulaw')
-        ->assertSee('Baca Editorial');
+        ->assertSee('Semua tulisan');
 
     $html = $this->get(route('insights.show', $insight->slug))
         ->assertOk()
@@ -261,109 +258,6 @@ test('legacy insight slug redirects permanently to canonical slug', function () 
         ->assertRedirect(route('insights.show', $insight->slug));
 });
 
-test('latest featured insight is excluded from editorial picks once it is already used', function () {
-    $category = InsightCategory::query()->create([
-        'name' => 'Edulaw Insight',
-        'slug' => 'edulaw-insight',
-        'is_active' => true,
-    ]);
-
-    $featuredInsight = Insight::query()->create([
-        'insight_category_id' => $category->id,
-        'title' => 'Editorial Pilihan Redaksi',
-        'slug' => 'editorial-pilihan-redaksi',
-        'content' => '<p>Editorial unggulan.</p>',
-        'status' => 'published',
-        'published_at' => now(),
-        'featured' => true,
-        'editor_pick' => true,
-    ]);
-
-    foreach (range(1, 5) as $position) {
-        Insight::query()->create([
-            'insight_category_id' => $category->id,
-            'title' => "Editorial Terbaru {$position}",
-            'slug' => "editorial-terbaru-{$position}",
-            'content' => '<p>Editorial terbaru.</p>',
-            'status' => 'published',
-            'published_at' => now()->subMinutes($position),
-        ]);
-    }
-
-    $olderFeaturedInsight = Insight::query()->create([
-        'insight_category_id' => $category->id,
-        'title' => 'Editorial Pilihan Berikutnya',
-        'slug' => 'editorial-pilihan-berikutnya',
-        'content' => '<p>Editorial pilihan berikutnya.</p>',
-        'status' => 'published',
-        'published_at' => now()->subDays(10),
-        'editor_pick' => true,
-        'sort_order' => 1,
-    ]);
-
-    $this->get(route('insights.index'))
-        ->assertOk()
-        ->assertViewHas('editorialPicks', function ($picks) use ($featuredInsight, $olderFeaturedInsight): bool {
-            return ! $picks->contains('id', $featuredInsight->id)
-                && $picks->contains('id', $olderFeaturedInsight->id);
-        });
-});
-
-test('editorial picks do not fallback to ordinary latest articles', function () {
-    $category = InsightCategory::query()->create([
-        'name' => 'Edulaw Insight',
-        'slug' => 'edulaw-insight',
-        'is_active' => true,
-    ]);
-
-    Insight::query()->create([
-        'insight_category_id' => $category->id,
-        'title' => 'Editorial Featured Sudah Dipakai',
-        'slug' => 'editorial-featured-sudah-dipakai',
-        'content' => '<p>Editorial featured yang tampil sebagai pembuka.</p>',
-        'status' => 'published',
-        'published_at' => now(),
-        'featured' => true,
-    ]);
-
-    foreach (range(1, 6) as $position) {
-        Insight::query()->create([
-            'insight_category_id' => $category->id,
-            'title' => "Editorial Biasa {$position}",
-            'slug' => "editorial-biasa-{$position}",
-            'content' => '<p>Editorial biasa tanpa kurasi redaksi.</p>',
-            'status' => 'published',
-            'published_at' => now()->subMinutes($position),
-            'featured' => false,
-        ]);
-    }
-
-    $this->get(route('insights.index'))
-        ->assertOk()
-        ->assertDontSee('Pilihan Editor')
-        ->assertViewHas('editorialPicks', fn ($picks): bool => $picks->isEmpty());
-});
-
-test('editorial theme section displays all active fields with published articles', function () {
-    $fields = LegalField::query()->orderBy('sort_order')->take(5)->get();
-    foreach ($fields as $index => $field) {
-        $field->update(['is_active' => true]);
-        foreach (range(1, 5) as $round) {
-            $article = Insight::query()->create([
-                'title' => "{$field->name} Artikel {$round}",
-                'slug' => "{$field->slug}-artikel-{$round}",
-                'status' => 'published', 'published_at' => now()->subHours($index + $round),
-            ]);
-            $article->legalFields()->attach($field);
-        }
-    }
-    $html = $this->get(route('insights.index'))->assertOk()
-        ->assertSee('Jelajahi Berdasarkan Tema')->assertSee('Semua Bidang')
-        ->assertSee('5 artikel')->getContent();
-    expect(substr_count($html, 'data-editorial-category-block='))->toBe(5)
-        ->and(substr_count($html, 'data-category-featured='))->toBe(5);
-});
-
 test('most read insights are ordered by page visits from the last 30 days', function () {
     $category = InsightCategory::query()->create([
         'name' => 'Opini Publik',
@@ -427,8 +321,7 @@ test('most read insights are ordered by page visits from the last 30 days', func
 
     $response = $this->get(route('insights.index'))
         ->assertOk()
-        ->assertSee('Paling Banyak Dibaca')
-        ->assertSee('4 kali dibaca');
+        ->assertSee('Paling banyak dibaca');
 
     $html = $response->getContent();
 
@@ -512,31 +405,6 @@ test('most read section renders five visited insights', function () {
     expect(substr_count($response->getContent(), 'data-most-read-item'))->toBe(5);
 });
 
-test('most read section keeps period navigation available without visit data', function () {
-    $category = InsightCategory::query()->create([
-        'name' => 'Opini Publik',
-        'slug' => 'opini-publik',
-        'is_active' => true,
-    ]);
-
-    foreach (range(1, 8) as $position) {
-        Insight::query()->create([
-            'insight_category_id' => $category->id,
-            'title' => "Editorial Tanpa Data Kunjungan {$position}",
-            'slug' => "editorial-tanpa-data-kunjungan-{$position}",
-            'content' => '<p>Editorial ini belum memiliki data kunjungan.</p>',
-            'status' => 'published',
-            'published_at' => now()->subMinutes($position),
-        ]);
-    }
-
-    $this->get(route('insights.index'))
-        ->assertOk()
-        ->assertSee('Paling Banyak Dibaca')
-        ->assertSee('Belum ada artikel yang dibaca pada periode ini.')
-        ->assertViewHas('popularInsights', fn ($insights): bool => $insights->isEmpty());
-});
-
 test('published insight without publish date remains hidden', function () {
     $category = InsightCategory::query()->create([
         'name' => 'Edulaw Insight',
@@ -613,7 +481,7 @@ test('editorial archive pagination remains available', function () {
         'is_active' => true,
     ]);
 
-    foreach (range(1, 13) as $position) {
+    foreach (range(1, 14) as $position) {
         Insight::query()->create([
             'insight_category_id' => $category->id,
             'title' => "Editorial Arsip {$position}",
@@ -635,7 +503,7 @@ test('editorial archive pagination remains available', function () {
             && $insights->count() === 1);
 });
 
-test('editorial archive supports publication sorting and list presentation', function () {
+test('editorial archive supports publication sorting', function () {
     $category = InsightCategory::query()->create([
         'name' => 'Edulaw Insight',
         'slug' => 'edulaw-insight',
@@ -662,267 +530,70 @@ test('editorial archive supports publication sorting and list presentation', fun
     $response = $this->get(route('insights.index', [
         'archive' => 'latest',
         'sort' => 'oldest',
-        'view' => 'list',
     ]))->assertOk()
-        ->assertSee('Tampilan daftar')
-        ->assertSee('sm:grid-cols-[190px_minmax(0,1fr)]', false);
+        ->assertDontSee('data-featured-editorial', false);
 
     $response->assertViewHas('insights', fn ($insights): bool => $insights->pluck('id')->all() === [$oldest->id, $newest->id]);
 });
 
-test('active editorial contributor links to public profile with published count', function () {
-    $category = InsightCategory::query()->create([
-        'name' => 'Edulaw Insight',
-        'slug' => 'edulaw-insight',
-        'is_active' => true,
-    ]);
-    $insight = Insight::query()->create([
-        'insight_category_id' => $category->id,
-        'title' => 'Tulisan Kontributor Aktif',
-        'slug' => 'tulisan-kontributor-aktif',
-        'content' => '<p>Konten kontributor.</p>',
+test('the lead article is not repeated in the archive or the ranking', function () {
+    $articles = collect(range(1, 3))->map(fn (int $position) => Insight::query()->create([
+        'title' => "Tulisan Uji {$position}",
+        'slug' => "tulisan-uji-{$position}",
+        'content' => '<p>Konten.</p>',
         'status' => 'published',
-        'published_at' => now(),
-    ]);
-    $author = Author::query()->create([
-        'name' => 'Nadia Peneliti',
-        'slug' => 'nadia-peneliti',
-        'position' => 'Peneliti Hukum',
-        'photo' => 'authors/foto-yang-tidak-tersedia.jpg',
-        'is_active' => true,
-        'show_in_contributor_section' => true,
-    ]);
-    $author->insights()->attach($insight->id, ['author_order' => 1, 'role' => 'Penulis']);
+        'published_at' => now()->subMinutes($position),
+    ]));
+
+    $this->get(route('insights.index'))->assertOk()->assertDontSee('Paling banyak dibaca');
+
+    foreach ($articles as $article) {
+        PageVisit::query()->create([
+            'visitor_id' => 'pembaca', 'method' => 'GET', 'path' => 'insight/'.$article->slug,
+            'full_url' => route('insights.show', $article->slug), 'route_name' => 'insights.show',
+            'status_code' => 200, 'visited_at' => now(),
+        ]);
+    }
+    cache()->flush();
+    $others = [$articles[1]->id, $articles[2]->id];
 
     $this->get(route('insights.index'))
         ->assertOk()
-        ->assertSee('Kontributor Editorial')
-        ->assertSee('1 tulisan terbit')
-        ->assertSee('Lihat Semua Kontributor')
-        ->assertSee('onerror="this.remove()"', false)
-        ->assertSee('aria-hidden="true">NP</span>', false)
-        ->assertSee(route('profiles.show', $author->slug), false);
-});
+        ->assertSee('data-featured-editorial="'.$articles[0]->id.'"', false)
+        ->assertSee('3 tulisan')
+        ->assertViewHas('insights', fn ($insights): bool => $insights->pluck('id')->all() === $others)
+        ->assertViewHas('popularInsights', fn ($insights): bool => $insights->pluck('id')->all() === $others);
 
-test('productive author panel omits internal and secondary role labels', function () {
-    $category = InsightCategory::query()->create([
-        'name' => 'Edulaw Insight',
-        'slug' => 'edulaw-insight',
-        'is_active' => true,
-    ]);
-
-    $authors = collect([
-        ['name' => 'Nora Publik', 'slug' => 'nora-publik', 'title' => 'admin', 'expected' => 'Kontributor Editorial'],
-        ['name' => 'Redaksi Publik', 'slug' => 'redaksi-publik', 'position' => 'Redaksi Edulaw', 'expected' => 'Tim Editorial'],
-        ['name' => 'Riset Publik', 'slug' => 'riset-publik', 'position' => 'Tim Riset', 'expected' => 'Tim Riset Edulaw'],
-        ['name' => 'Kontributor Publik', 'slug' => 'kontributor-publik', 'position' => 'Kontributoe', 'expected' => 'Kontributor Editorial'],
-    ])->map(function (array $authorData, int $index) use ($category): Author {
-        $insight = Insight::query()->create([
-            'insight_category_id' => $category->id,
-            'title' => "Tulisan Kontributor Publik {$index}",
-            'slug' => "tulisan-kontributor-publik-{$index}",
-            'content' => '<p>Konten kontributor publik.</p>',
-            'status' => 'published',
-            'published_at' => now()->subMinutes($index),
-        ]);
-
-        $author = Author::query()->create([
-            'name' => $authorData['name'],
-            'slug' => $authorData['slug'],
-            'title' => $authorData['title'] ?? null,
-            'position' => $authorData['position'] ?? null,
-            'is_active' => true,
-            'show_in_contributor_section' => true,
-        ]);
-
-        $author->insights()->attach($insight->id, ['author_order' => 1, 'role' => 'admin']);
-
-        return $author;
-    });
-
-    $response = $this->get(route('insights.index'))->assertOk();
-    $html = $response->getContent();
-
-    expect($html)
-        ->not->toContain('>admin<')
-        ->not->toContain('>Kontributoe<')
-        ->not->toContain('>Redaksi Edulaw<')
-        ->not->toContain('>Tim Riset<');
-
-    $authors->each(fn (Author $author) => $response->assertSee(route('profiles.show', $author->slug), false));
-});
-
-test('editorial contributors prioritize published writing count before optional display order', function () {
-    $category = InsightCategory::query()->create([
-        'name' => 'Urutan Kontributor',
-        'slug' => 'urutan-kontributor',
-        'is_active' => true,
-    ]);
-
-    $popular = Author::query()->create([
-        'name' => 'Kontributor Terproduktif',
-        'slug' => 'kontributor-terproduktif',
-        'sort_order' => 99,
-        'is_active' => true,
-        'show_in_contributor_section' => true,
-    ]);
-    $manualFirst = Author::query()->create([
-        'name' => 'Kontributor Urutan Satu',
-        'slug' => 'kontributor-urutan-satu',
-        'sort_order' => 1,
-        'is_active' => true,
-        'show_in_contributor_section' => true,
-    ]);
-    $manualSecond = Author::query()->create([
-        'name' => 'Kontributor Urutan Dua',
-        'slug' => 'kontributor-urutan-dua',
-        'sort_order' => 20,
-        'is_active' => true,
-        'show_in_contributor_section' => true,
-    ]);
-
-    foreach ([
-        [$popular, 'Tulisan Populer 1', 'published'],
-        [$popular, 'Tulisan Populer 2', 'published'],
-        [$manualFirst, 'Tulisan Urutan Satu', 'published'],
-        [$manualFirst, 'Draf Urutan Satu', 'draft'],
-        [$manualSecond, 'Tulisan Urutan Dua', 'published'],
-    ] as $index => [$author, $title, $status]) {
-        $insight = Insight::query()->create([
-            'insight_category_id' => $category->id,
-            'title' => $title,
-            'slug' => 'urutan-kontributor-'.$index,
-            'content' => '<p>Konten.</p>',
-            'status' => $status,
-            'published_at' => $status === 'published' ? now()->subMinutes($index) : null,
-        ]);
-        $author->insights()->attach($insight->id, ['author_order' => 1, 'role' => 'Penulis']);
-    }
-
-    $html = $this->get(route('insights.index'))
+    $this->get(route('insights.index', ['q' => 'Tulisan Uji']))
         ->assertOk()
-        ->getContent();
-
-    expect(strpos($html, 'data-editorial-contributor="'.$popular->id.'"'))
-        ->toBeLessThan(strpos($html, 'data-editorial-contributor="'.$manualFirst->id.'"'))
-        ->and(strpos($html, 'data-editorial-contributor="'.$manualFirst->id.'"'))
-        ->toBeLessThan(strpos($html, 'data-editorial-contributor="'.$manualSecond->id.'"'));
+        ->assertDontSee('data-featured-editorial', false)
+        ->assertViewHas('insights', fn ($insights): bool => $insights->total() === 3);
 });
 
-test('productive author panel provides up to eight profiles for adaptive display', function () {
-    $category = InsightCategory::query()->create([
-        'name' => 'Edulaw Insight',
-        'slug' => 'edulaw-insight',
-        'is_active' => true,
-    ]);
-
-    $insight = Insight::query()->create([
-        'insight_category_id' => $category->id,
-        'title' => 'Tulisan Bersama Kontributor',
-        'slug' => 'tulisan-bersama-kontributor',
-        'content' => '<p>Konten editorial bersama.</p>',
-        'status' => 'published',
-        'published_at' => now(),
-    ]);
-
-    $authors = collect();
-
-    foreach (range(1, 11) as $position) {
-        $author = Author::query()->create([
-            'name' => "Kontributor {$position}",
-            'slug' => "kontributor-{$position}",
-            'position' => 'Penulis Hukum',
-            'sort_order' => $position,
-            'is_active' => true,
-            'show_in_contributor_section' => true,
-        ]);
-
-        $author->insights()->attach($insight->id, ['author_order' => $position, 'role' => 'Penulis']);
-        $authors->push($author);
-    }
-
-    $html = $this->get(route('insights.index'))
-        ->assertOk()
-        ->getContent();
-
-    expect($html)
-        ->toContain('Penulis Terproduktif')
-        ->and(substr_count($html, 'data-editorial-contributor='))
-        ->toBe(8)
-        ->and($html)
-        ->toContain('data-editorial-contributor="'.$authors[7]->id.'"')
-        ->not->toContain('data-editorial-contributor="'.$authors[8]->id.'"')
-        ->and(substr_count($html, 'data-editorial-contributor-extra'))
-        ->toBe(3);
-});
-
-test('empty optional editorial sections stay hidden and featured article is not repeated in latest list', function () {
-    $category = InsightCategory::query()->create([
-        'name' => 'Edulaw Insight',
-        'slug' => 'edulaw-insight',
-        'is_active' => true,
-    ]);
-    $featured = Insight::query()->create([
-        'insight_category_id' => $category->id,
-        'title' => 'Editorial Utama Tunggal',
-        'slug' => 'editorial-utama-tunggal',
-        'content' => '<p>Konten editorial utama.</p>',
-        'status' => 'published',
-        'published_at' => now(),
-    ]);
-
-    $response = $this->get(route('insights.index'))
-        ->assertOk()
-        ->assertSee('Paling Banyak Dibaca')
-        ->assertSee('Belum ada artikel yang dibaca pada periode ini.')
-        ->assertDontSee('Kontributor Editorial');
-
-    expect($response->getContent())
-        ->toContain('data-featured-editorial="'.$featured->id.'"')
-        ->not->toContain('data-latest-editorial="'.$featured->id.'"');
-});
-
-test('popular periods rank successful visits within calendar boundaries and keep five published articles', function () {
-    $this->travelTo(Carbon::parse('2026-09-26 12:00:00', config('app.timezone')));
-    $articles = collect(range(1, 6))->map(fn ($i) => Insight::query()->create([
-        'title' => "Period Article {$i}", 'slug' => "period-article-{$i}",
-        'content' => '<p>Period test</p>', 'status' => 'published',
-        'published_at' => now()->subYear(),
+test('ranking counts only successful past visits and keeps five published articles', function () {
+    $articles = collect(range(1, 7))->map(fn (int $i) => Insight::query()->create([
+        'title' => "Ranking Article {$i}", 'slug' => "ranking-article-{$i}",
+        'content' => '<p>Ranking test</p>', 'status' => 'published',
+        'published_at' => now()->subYear()->subMinutes($i),
     ]));
-    $visit = function ($article, $time, $status = 200) {
-        PageVisit::query()->create([
-            'visitor_id' => 'period-reader', 'method' => 'GET',
-            'path' => 'insight/'.$article->slug, 'full_url' => route('insights.show', $article->slug),
-            'route_name' => 'insights.show', 'status_code' => $status, 'visited_at' => $time,
-        ]);
-    };
-    foreach ($articles as $article) {
-        $visit($article, now());
-    }
-    $visit($articles[0], now()->startOfDay());
-    $visit($articles[1], now()->startOfDay()->subSecond());
-    $visit($articles[1], now()->startOfWeek());
-    foreach (range(1, 4) as $i) {
-        $visit($articles[2], now()->startOfWeek()->subSecond());
-    }
-    $visit($articles[2], now()->startOfMonth());
+    $visit = fn ($article, $time, int $status = 200) => PageVisit::query()->create([
+        'visitor_id' => 'ranking-reader', 'method' => 'GET', 'path' => 'insight/'.$article->slug,
+        'full_url' => route('insights.show', $article->slug), 'route_name' => 'insights.show',
+        'status_code' => $status, 'visited_at' => $time,
+    ]);
+    $articles->each(fn ($article) => $visit($article, now()));
     foreach (range(1, 7) as $i) {
-        $visit($articles[3], now()->startOfMonth()->subSecond());
+        $visit($articles[3], now()->subMonths(2));
     }
     foreach (range(1, 10) as $i) {
         $visit($articles[4], now()->addDay());
         $visit($articles[5], now(), 404);
     }
-    foreach (['today' => [0, 2], 'week' => [1, 3], 'month' => [2, 6], 'all' => [3, 8]] as $period => [$index, $count]) {
-        $response = $this->get(route('insights.index', ['popular_period' => $period]))->assertOk();
-        $response->assertViewHas('popularInsights', fn ($items) => $items->count() === 5
-            && $items->first()->id === $articles[$index]->id
-            && $items->first()->visit_count === $count);
-        expect(substr_count($response->getContent(), 'data-most-read-item'))->toBe(5);
-        foreach (['Hari Ini', 'Minggu Ini', 'Bulan Ini', 'Semua'] as $label) {
-            $response->assertSee($label);
-        }
-    }
-    $this->get(route('insights.index', ['popular_period' => 'invalid']))->assertOk()->assertViewHas('popularPeriod', 'all');
-    $this->travelBack();
+
+    $response = $this->get(route('insights.index'))->assertOk()
+        ->assertViewHas('popularInsights', fn ($items): bool => $items->count() === 5
+            && $items->first()->id === $articles[3]->id
+            && $items->first()->visit_count === 8
+            && $items->skip(1)->every(fn ($item): bool => $item->visit_count === 1));
+    expect(substr_count($response->getContent(), 'data-most-read-item'))->toBe(5);
 });

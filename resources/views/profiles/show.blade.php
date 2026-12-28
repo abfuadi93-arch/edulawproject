@@ -85,224 +85,6 @@
         width: 100%;
     }
 
-    .profile-hero {
-        background-color: var(--profile-navy-deep);
-        background-image: url("{{ \Illuminate\Support\Str::before(\App\Support\ResponsiveImage::srcset(asset('images/hero/hero-edulaw.jpg'), [1280]) ?? asset('images/hero/hero-edulaw.jpg'), ' ') }}");
-        background-position: center;
-        background-repeat: no-repeat;
-        background-size: cover;
-        color: var(--profile-white);
-        overflow: hidden;
-        position: relative;
-    }
-
-    .profile-hero::before {
-        background:
-            radial-gradient(circle at 78% 22%, rgba(217, 154, 37, .2), transparent 26rem),
-            linear-gradient(90deg, rgba(8, 27, 51, .98) 0%, rgba(8, 27, 51, .93) 46%, rgba(16, 42, 76, .78) 100%);
-        content: "";
-        inset: 0;
-        pointer-events: none;
-        position: absolute;
-    }
-
-    .profile-hero::after {
-        background:
-            linear-gradient(90deg, rgba(255, 255, 255, .045) 1px, transparent 1px),
-            linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px);
-        background-size: 72px 72px;
-        content: "";
-        inset: 0;
-        mask-image: linear-gradient(90deg, transparent 10%, #000 72%, transparent);
-        opacity: .65;
-        pointer-events: none;
-        position: absolute;
-    }
-
-    .profile-hero__inner {
-        align-items: center;
-        display: grid;
-        gap: clamp(3rem, 8vw, 7rem);
-        grid-template-columns: minmax(0, 1fr) minmax(300px, 380px);
-        padding-block: clamp(3.5rem, 6vw, 5.25rem) clamp(4.25rem, 7vw, 6.5rem);
-        position: relative;
-        z-index: 1;
-    }
-
-    .profile-hero__content {
-        min-width: 0;
-        padding-bottom: 1rem;
-    }
-
-    .profile-breadcrumb {
-        align-items: center;
-        color: rgba(255, 255, 255, .68);
-        display: flex;
-        flex-wrap: wrap;
-        font-size: .75rem;
-        font-weight: 700;
-        gap: .55rem;
-        letter-spacing: .02em;
-    }
-
-    .profile-breadcrumb a {
-        transition: color .2s ease;
-    }
-
-    .profile-breadcrumb a:hover {
-        color: var(--profile-white);
-    }
-
-    .profile-hero__intro {
-        border-left: 2px solid rgba(217, 154, 37, .78);
-        margin-top: clamp(2.5rem, 5vw, 4.5rem);
-        padding-left: clamp(1.25rem, 3vw, 2.15rem);
-    }
-
-    .profile-badge {
-        align-items: center;
-        background: rgba(217, 154, 37, .09);
-        border: 1px solid rgba(217, 154, 37, .5);
-        border-radius: 999px;
-        color: rgba(255, 255, 255, .9);
-        display: inline-flex;
-        font-size: .75rem;
-        font-weight: 900;
-        gap: .45rem;
-        letter-spacing: .14em;
-        padding: .52rem .85rem;
-        text-transform: uppercase;
-        width: max-content;
-    }
-
-    .profile-badge::before {
-        background: var(--profile-gold);
-        border-radius: 999px;
-        content: "";
-        height: .45rem;
-        width: .45rem;
-    }
-
-    .profile-hero__title {
-        color: var(--profile-white);
-        font-size: clamp(3rem, 5.8vw, 5.25rem);
-        font-weight: 900;
-        letter-spacing: -.04em;
-        line-height: .96;
-        margin-top: 1.35rem;
-        max-width: 760px;
-        text-shadow: 0 14px 34px rgba(0, 0, 0, .2);
-        text-wrap: balance;
-    }
-
-    .profile-hero__meta {
-        align-items: center;
-        color: rgba(255, 255, 255, .9);
-        display: flex;
-        flex-wrap: wrap;
-        font-size: 1rem;
-        font-weight: 700;
-        gap: .6rem .75rem;
-        line-height: 1.5;
-        margin-top: 1.5rem;
-    }
-
-    .profile-hero__position {
-        color: var(--profile-gold);
-    }
-
-    .profile-hero__meta-divider {
-        background: rgba(255, 255, 255, .32);
-        border-radius: 999px;
-        height: 1rem;
-        width: 1px;
-    }
-
-    .profile-photo-panel {
-        align-self: center;
-        margin-left: auto;
-        max-width: 380px;
-        position: relative;
-        width: 100%;
-    }
-
-    .profile-photo-panel::before {
-        border: 1px solid rgba(217, 154, 37, .55);
-        border-radius: 1.5rem;
-        content: "";
-        inset: 1.25rem 1.25rem -1rem -1rem;
-        pointer-events: none;
-        position: absolute;
-    }
-
-    .profile-photo-frame {
-        aspect-ratio: 4 / 5;
-        background: rgba(255, 255, 255, .08);
-        border: 1px solid rgba(255, 255, 255, .22);
-        border-radius: 1.35rem;
-        box-shadow: 0 30px 70px rgba(0, 0, 0, .32);
-        overflow: hidden;
-        position: relative;
-    }
-
-    .profile-photo-frame img,
-    .profile-photo-initials {
-        display: block;
-        height: 100%;
-        object-fit: cover;
-        object-position: center top;
-        width: 100%;
-    }
-
-    .profile-photo-initials {
-        align-items: center;
-        color: var(--profile-white);
-        display: flex;
-        font-size: 4rem;
-        font-weight: 900;
-        justify-content: center;
-    }
-
-    .profile-stats {
-        background: rgba(255, 255, 255, .97);
-        border: 1px solid rgba(255, 255, 255, .7);
-        border-radius: 1rem;
-        box-shadow: 0 16px 36px rgba(0, 0, 0, .2);
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        margin: -2.15rem .85rem 0;
-        overflow: hidden;
-        position: relative;
-    }
-
-    .profile-stat {
-        min-width: 0;
-        padding: 1rem .65rem;
-        text-align: center;
-    }
-
-    .profile-stat + .profile-stat {
-        border-left: 1px solid rgba(16, 42, 76, .1);
-    }
-
-    .profile-stat strong {
-        color: var(--profile-navy);
-        display: block;
-        font-size: 1.125rem;
-        font-weight: 900;
-        line-height: 1;
-    }
-
-    .profile-stat span {
-        color: var(--profile-muted);
-        display: block;
-        font-size: .75rem;
-        font-weight: 900;
-        line-height: 1.25;
-        margin-top: .4rem;
-        text-transform: uppercase;
-    }
-
     .profile-section {
         padding-block: 3rem 4.25rem;
     }
@@ -616,24 +398,8 @@
     }
 
     @media (max-width: 900px) {
-        .profile-hero__inner,
         .profile-layout {
             grid-template-columns: 1fr;
-        }
-
-        .profile-hero__inner {
-            gap: 3.5rem;
-            padding-block: 3rem 4.5rem;
-        }
-
-        .profile-hero__content {
-            max-width: 720px;
-            padding-bottom: 0;
-        }
-
-        .profile-photo-panel {
-            margin-inline: auto;
-            max-width: 360px;
         }
 
         .profile-sidebar {
@@ -642,61 +408,6 @@
     }
 
     @media (max-width: 720px) {
-        .profile-hero {
-            background-position: 58% center;
-        }
-
-        .profile-hero::before {
-            background: linear-gradient(180deg, rgba(8, 27, 51, .96), rgba(16, 42, 76, .86));
-        }
-
-        .profile-hero__inner {
-            gap: 2.75rem;
-            padding-block: 2rem 3.5rem;
-        }
-
-        .profile-hero__intro {
-            margin-top: 2.25rem;
-            padding-left: 1rem;
-        }
-
-        .profile-hero__title {
-            font-size: clamp(2.6rem, 13vw, 4rem);
-            line-height: .98;
-            margin-top: 1.1rem;
-        }
-
-        .profile-hero__meta {
-            align-items: flex-start;
-            flex-direction: column;
-            gap: .3rem;
-            margin-top: 1.15rem;
-        }
-
-        .profile-hero__meta-divider {
-            display: none;
-        }
-
-        .profile-photo-panel {
-            max-width: min(330px, calc(100% - 1.25rem));
-        }
-
-        .profile-photo-panel::before {
-            inset: .85rem .85rem -.65rem -.65rem;
-        }
-
-        .profile-stats {
-            margin: -1.75rem .55rem 0;
-        }
-
-        .profile-stat {
-            padding: .85rem .45rem;
-        }
-
-        .profile-stat strong {
-            font-size: 1.125rem;
-        }
-
         .profile-section {
             padding-block: 2.1rem 3rem;
         }
@@ -820,58 +531,35 @@
 @endphp
 
 <div class="profile-page">
-    <section class="profile-hero">
-        <div class="profile-shell profile-hero__inner">
-            <div class="profile-hero__content">
-                <nav class="profile-breadcrumb" aria-label="Breadcrumb">
-                    <a href="{{ route('home') }}">Beranda</a>
-                    <span aria-hidden="true">/</span>
-                    <span>Profil</span>
-                    <span aria-hidden="true">/</span>
-                    <span aria-current="page">{{ $author->name }}</span>
-                </nav>
+    <header class="channel-head profile-head" data-channel-head>
+        <div class="profile-shell">
+            <nav class="channel-head-crumbs" aria-label="Breadcrumb">
+                <a href="{{ route('home') }}">Beranda</a>
+                <span aria-hidden="true">/</span>
+                <a href="{{ route('about') }}#tim">Tim</a>
+                <span aria-hidden="true">/</span>
+                <span aria-current="page">{{ $author->name }}</span>
+            </nav>
 
-                <div class="profile-hero__intro">
-                    <span class="profile-badge">{{ $heroBadge }}</span>
-                    <h1 class="profile-hero__title">{{ $author->name }}</h1>
-                    <div class="profile-hero__meta">
-                        @if ($author->title)
-                            <span>{{ $author->title }}</span>
-                            <span class="profile-hero__meta-divider" aria-hidden="true"></span>
-                        @endif
-                        <span class="profile-hero__position">{{ $publicPosition }}</span>
-                        <span class="profile-hero__meta-divider" aria-hidden="true"></span>
-                        <span>{{ $publicInstitution }}</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="profile-photo-panel">
-                <div class="profile-photo-frame">
+            <div class="channel-head-row">
+                <div class="profile-head-photo">
                     @if ($photoUrl)
-                        <x-responsive-image :src="$photoUrl" :alt="'Foto profil '.$author->name" loading="eager" fetchpriority="high" :widths="[320, 480, 640]" sizes="360px" />
+                        <x-responsive-image :src="$photoUrl" :alt="'Foto profil '.$author->name" loading="eager" fetchpriority="high" :widths="[160, 240, 320]" sizes="112px" />
                     @else
-                        <div class="profile-photo-initials">{{ $initials }}</div>
+                        <span aria-hidden="true">{{ $initials }}</span>
                     @endif
                 </div>
-
-                <div class="profile-stats" aria-label="Statistik profil">
-                    <div class="profile-stat">
-                        <strong>{{ $totalInsights }}</strong>
-                        <span>Tulisan</span>
-                    </div>
-                    <div class="profile-stat">
-                        <strong>{{ $totalPublications }}</strong>
-                        <span>Publikasi</span>
-                    </div>
-                    <div class="profile-stat">
-                        <strong>{{ $author->is_active ? 'Aktif' : '-' }}</strong>
-                        <span>{{ $publicRole }}</span>
-                    </div>
+                <div class="min-w-0">
+                    <h1>{{ $author->name }}</h1>
+                    <p class="channel-head-text">{{ collect([$author->title, $publicPosition, $publicInstitution])->filter()->unique()->join(' · ') }}</p>
                 </div>
+                <dl class="channel-head-stats" aria-label="Statistik profil">
+                    <div><dt>Tulisan</dt><dd>{{ $totalInsights }}</dd></div>
+                    <div><dt>Publikasi</dt><dd>{{ $totalPublications }}</dd></div>
+                </dl>
             </div>
         </div>
-    </section>
+    </header>
 
     <section class="profile-section">
         <div class="profile-shell profile-layout">

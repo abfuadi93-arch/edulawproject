@@ -29,7 +29,7 @@ it('lists only active fields that have published articles and filters the archiv
     $this->get(route('home'))->assertViewHas('homeTopics', fn ($topics): bool => $topics->pluck('count', 'name')->all() === ['Pemilu' => 1, 'Teknologi dan Data' => 1]);
     $this->get(route('insights.index', ['bidang' => 'pemilu']))
         ->assertOk()
-        ->assertSee('Bidang: Pemilu')
+        ->assertSee('1 tulisan · Pemilu')
         ->assertViewHas('insights', fn ($insights): bool => $insights->pluck('slug')->all() === ['ai-dalam-pemilu']);
     $this->get('/insight/kategori/edulaw-insight')->assertOk();
 });

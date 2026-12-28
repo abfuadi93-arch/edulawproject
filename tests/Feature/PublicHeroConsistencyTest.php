@@ -1,75 +1,38 @@
 <?php
 
-test('hero halaman kanal utama memakai tinggi seragam di layar lebar dan ringkas di ponsel', function () {
+use App\Models\Author;
+
+test('kepala halaman publik seragam, terang, dan tanpa gambar latar', function () {
+    $author = Author::query()->create(['name' => 'Penulis Uji', 'slug' => 'penulis-uji', 'position' => 'Peneliti', 'is_active' => true]);
     $pages = [
-        [route('programs.index'), 'Program', 'Kanal Program', 'Program Edulaw Project dirancang sebagai ruang belajar'],
-        [route('insights.index'), 'Editorial', 'Kanal Editorial', 'Editorial Edulaw menghadirkan analisis hukum'],
-        [route('publications.index'), 'Riset & Publikasi', 'Kanal Riset & Publikasi', 'Kumpulan artikel jurnal karya tim Edulaw Project'],
-        [route('opportunities.index'), 'Peluang', 'Kanal Peluang', 'Temukan beasiswa, magang, fellowship'],
-        [route('multimedia.index'), 'Multimedia', 'Kanal Multimedia', 'Video, Shorts/Reels, dan dokumentasi kegiatan'],
-        [route('about'), 'Tentang', 'Tentang Kami', 'Edulaw Project adalah ruang belajar'],
+        [route('programs.index'), 'Program', 'Program Edulaw Project dirancang sebagai ruang belajar'],
+        [route('programs.archive'), 'Arsip Program', 'Dokumentasi seluruh program'],
+        [route('insights.index'), 'Editorial', 'Editorial Edulaw menghadirkan analisis hukum'],
+        [route('insights.categories.show', 'legal-101'), 'Legal 101', 'Panduan dasar hukum'],
+        [route('publications.index'), 'Riset & Publikasi', 'Kumpulan artikel jurnal karya tim Edulaw Project'],
+        [route('opportunities.index'), 'Peluang', 'Temukan beasiswa, magang, fellowship'],
+        [route('multimedia.index'), 'Multimedia', 'Video, Shorts/Reels, dan dokumentasi kegiatan'],
+        [route('about'), 'Tentang', 'Edulaw Project adalah ruang belajar'],
+        [route('collaboration.index'), 'Kolaborasi', 'Edulaw Project membuka ruang kerja sama'],
+        [route('contact.index'), 'Kontak', 'Sampaikan pertanyaan, kebutuhan informasi'],
+        [route('terms'), 'Syarat & Ketentuan', 'Ketentuan penggunaan website Edulaw Project'],
+        [route('privacy'), 'Kebijakan Privasi', 'Cara Edulaw Project mengelola'],
+        [route('search.index'), 'Pencarian', 'Cari editorial, riset dan publikasi'],
+        [route('profiles.show', $author->slug), 'Penulis Uji', 'Peneliti'],
     ];
 
-    foreach ($pages as [$url, $breadcrumb, $channelLabel, $descriptionExcerpt]) {
-        $html = $this->get($url)->assertOk()->getContent();
+    foreach ($pages as [$url, $breadcrumb, $descriptionExcerpt]) {
         $document = new DOMDocument;
-        @$document->loadHTML($html);
-        $hero = $document->getElementsByTagName('h1')->item(0)?->parentNode;
+        @$document->loadHTML($this->get($url)->assertOk()->getContent());
+        $xpath = new DOMXPath($document);
+        $heads = $xpath->query('//header[@data-channel-head]');
 
-        while ($hero instanceof DOMElement && $hero->tagName !== 'section') {
-            $hero = $hero->parentNode;
-        }
-
-        $heroMarkup = $document->saveHTML($hero);
-        $heroText = html_entity_decode($hero->textContent, ENT_QUOTES | ENT_HTML5);
-        $leftColumnText = html_entity_decode($document->getElementsByTagName('h1')->item(0)->parentNode->textContent, ENT_QUOTES | ENT_HTML5);
-
-        expect($hero)->toBeInstanceOf(DOMElement::class)
-            ->and($heroMarkup)
-            ->toContain('data-uniform-channel-hero')
-            ->not->toContain('h-[440px]')
-            ->toContain('lg:h-[240px]')
-            ->toContain('lg:grid-cols-[minmax(0,3fr)_minmax(300px,2fr)]')
-            ->not->toContain('divide-white/15')
-            ->and($heroText)
-            ->toContain('Beranda')
-            ->toContain($breadcrumb)
-            ->toContain($channelLabel)
-            ->and($leftColumnText)->toContain($descriptionExcerpt);
-    }
-});
-
-test('hero halaman informasi publik lainnya tetap memakai pola utama', function () {
-    $pages = [
-        [route('collaboration.index'), 'Kolaborasi', 'Kolaborasi', 'Edulaw Project membuka ruang kerja sama'],
-        [route('contact.index'), 'Kontak', 'Kontak', 'Sampaikan pertanyaan, kebutuhan informasi'],
-        [route('terms'), 'Syarat & Ketentuan', 'Ketentuan Layanan', 'Ketentuan penggunaan website Edulaw Project'],
-        [route('privacy'), 'Kebijakan Privasi', 'Kebijakan', 'Cara Edulaw Project mengelola'],
-    ];
-
-    foreach ($pages as [$url, $breadcrumb, $eyebrow, $descriptionExcerpt]) {
-        $html = $this->get($url)->assertOk()->getContent();
-        $document = new DOMDocument;
-        @$document->loadHTML($html);
-        $hero = $document->getElementsByTagName('h1')->item(0)?->parentNode;
-
-        while ($hero instanceof DOMElement && $hero->tagName !== 'section') {
-            $hero = $hero->parentNode;
-        }
-
-        $heroMarkup = $document->saveHTML($hero);
-        $heroText = html_entity_decode($hero->textContent, ENT_QUOTES | ENT_HTML5);
-
-        expect($hero)->toBeInstanceOf(DOMElement::class)
-            ->and($heroMarkup)
-            ->toContain('lg:min-h-[240px]')
-            ->toContain('lg:grid-cols-[minmax(0,3fr)_minmax(300px,2fr)]')
-            ->not->toContain('divide-white/15')
-            ->and($heroText)
-            ->toContain('Beranda')
-            ->toContain($breadcrumb)
-            ->toContain($eyebrow)
-            ->toContain($descriptionExcerpt);
+        expect($heads->length)->toBe(1, $url)
+            ->and($xpath->query('.//h1', $heads->item(0))->length)->toBe(1, $url)
+            ->and($document->getElementsByTagName('h1')->length)->toBe(1, $url)
+            ->and($xpath->query('.//img', $heads->item(0))->length)->toBe(0, $url)
+            ->and($xpath->query('.//nav[@aria-label="Breadcrumb"]', $heads->item(0))->item(0)->textContent)->toContain('Beranda')->toContain($breadcrumb)
+            ->and($heads->item(0)->textContent)->toContain($descriptionExcerpt);
     }
 });
 
@@ -101,7 +64,6 @@ test('halaman kanal memakai lebar dan padding horizontal body yang seragam', fun
 test('section utama halaman kanal memakai ritme tinggi vertikal yang seragam', function () {
     $pages = [
         [route('programs.index'), 2],
-        [route('insights.index'), 2],
         [route('publications.index'), 1],
         [route('opportunities.index'), 2],
         [route('multimedia.index'), 3],
@@ -120,41 +82,3 @@ test('section utama halaman kanal memakai ritme tinggi vertikal yang seragam', f
         expect($uniformSections->length)->toBeGreaterThanOrEqual($minimumSections);
     }
 });
-
-test('hero kategori Editorial mengikuti struktur dan tinggi hero kanal', function (string $category, string $name) {
-    $html = $this->get(route('insights.categories.show', $category))->assertOk()->getContent();
-    $document = new DOMDocument;
-    @$document->loadHTML($html);
-    $heading = $document->getElementsByTagName('h1')->item(0);
-    $hero = $heading?->parentNode;
-
-    while ($hero instanceof DOMElement && $hero->tagName !== 'section') {
-        $hero = $hero->parentNode;
-    }
-
-    $heroMarkup = $document->saveHTML($hero);
-    $heroText = html_entity_decode($hero->textContent, ENT_QUOTES | ENT_HTML5);
-    $leftColumnText = html_entity_decode($heading->parentNode->textContent, ENT_QUOTES | ENT_HTML5);
-    $titleLines = collect($heading->childNodes)
-        ->filter(fn ($node): bool => $node instanceof DOMElement && $node->tagName === 'span')
-        ->map(fn (DOMElement $node): string => trim($node->textContent))
-        ->values();
-
-    expect($hero)->toBeInstanceOf(DOMElement::class)
-        ->and($heroMarkup)->toContain('lg:min-h-[240px]')
-        ->and($heroText)
-        ->toContain('Beranda')
-        ->toContain('Editorial')
-        ->toContain($name)
-        ->toContain('Kanal Editorial')
-        ->toContain('artikel terbit')
-        ->and($leftColumnText)->toContain($name)
-        ->and($titleLines)->toHaveCount(2)
-        ->and($titleLines->first())->toEndWith(':')
-        ->and($titleLines->last())->not->toBeEmpty();
-})->with([
-    'law and governance' => ['law-governance', 'Law & Governance'],
-    'legal 101' => ['legal-101', 'Legal 101'],
-    'regulatory update' => ['regulatory-update', 'Regulatory Update'],
-    'edulaw insight' => ['edulaw-insight', 'Edulaw Insight'],
-]);

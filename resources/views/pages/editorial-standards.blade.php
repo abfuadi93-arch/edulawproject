@@ -59,13 +59,10 @@
 
 <x-legal.document-page
     title="Standar Editorial"
-    eyebrow="Editorial Edulaw"
     description="Prinsip dan praktik yang memandu Edulaw Project dalam menulis, memeriksa, menyunting, menerbitkan, dan memperbarui konten hukum."
     updated-at="27 Agustus 2026"
     :summary-items="$summaryItems"
     :sections="$sections"
-    :background-image="asset('images/hero/hero-edulaw.jpg')"
-    background-alt="Proses penulisan dan penyuntingan publikasi Edulaw Project"
     aside-eyebrow="Koreksi"
     aside-title="Menemukan kekeliruan pada konten?"
     aside-body="Sampaikan temuan melalui kanal kontak agar redaksi dapat meninjau sumber dan konteksnya."

@@ -333,7 +333,7 @@ test('public layout adapts a single nullable video without repeated placeholders
         ->assertDontSee('Pagination video YouTube')
         ->assertDontSee('Konten pendek segera hadir')
         ->assertDontSee('Dokumentasi kegiatan akan segera tersedia')
-        ->assertSee('href="#video"', false)
+        ->assertDontSee('href="#video"', false)
         ->assertDontSee('href="#shorts-reels"', false)
         ->assertDontSee('href="#album-foto"', false)
         ->assertSee('Ajukan Kolaborasi');

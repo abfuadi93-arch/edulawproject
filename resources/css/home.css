@@ -1,5 +1,3 @@
-@import './serif.css';
-
 /* Beranda: susunan majalah. Judul berhuruf serif, garis tipis sebagai pemisah, satu bidang navy.
  * Skala serif: 40 judul utama, 28 judul bagian, 20 judul tulisan, 18 ringkasan dan daftar terpopuler. */
 :is(.home-opening, .home-band, .home-listings, .home-closing) { --home-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif; --home-rule: #cfd8e3; --home-muted: #526175; }
