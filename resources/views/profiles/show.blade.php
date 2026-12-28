@@ -899,18 +899,10 @@
                     </dl>
                 </div>
 
-                @if ($profileLinks->isNotEmpty() || $author->email)
+                @if ($profileLinks->isNotEmpty())
                     <div class="profile-card profile-card__pad">
-                        <p class="profile-kicker">Kontak & Tautan</p>
+                        <p class="profile-kicker">Tautan</p>
                         <dl class="profile-info-list">
-                            @if ($author->email)
-                                <div>
-                                    <dt>Email</dt>
-                                    <!--email_off-->
-                                    <dd><a href="mailto:{{ $author->email }}">{{ $author->email }}</a></dd>
-                                    <!--/email_off-->
-                                </div>
-                            @endif
                             @foreach ($profileLinks as $label => $url)
                                 <div>
                                     <dt>{{ $label }}</dt>

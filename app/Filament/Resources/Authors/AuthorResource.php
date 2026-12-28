@@ -245,7 +245,8 @@ class AuthorResource extends Resource
                                         TextInput::make('email')
                                             ->label('Email Kontak')
                                             ->email()
-                                            ->maxLength(255),
+                                            ->maxLength(255)
+                                            ->helperText('Hanya untuk keperluan internal. Tidak ditampilkan di situs.'),
 
                                     ])
                                     ->columns(1)

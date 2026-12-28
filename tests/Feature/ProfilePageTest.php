@@ -245,6 +245,7 @@ test('about page team cards link to active public profiles', function () {
     $teamProfile = Author::query()->create([
         'name' => 'Fadlah Nur',
         'slug' => 'fadlah-nur',
+        'position' => 'Junior Researcher',
         'profile_type' => 'team',
         'organization_group' => 'research_team',
         'sort_order' => 30,
@@ -254,6 +255,7 @@ test('about page team cards link to active public profiles', function () {
     $seniorResearcherProfile = Author::query()->create([
         'name' => 'Lalu Rizqi Ramdani Alfaen',
         'slug' => 'lalu-rizqi-ramdani-alfaen',
+        'position' => 'Senior Researcher',
         'profile_type' => 'team',
         'organization_group' => 'research_team',
         'sort_order' => 99,
@@ -421,4 +423,28 @@ test('about page team cards link to active public profiles', function () {
         ->assertOk()
         ->assertSee('Kontributor Publik')
         ->assertSee('Profil publik yang tidak masuk struktur organisasi.');
+});
+
+test('about page shows the position stored on each profile', function () {
+    $profile = Author::query()->create([
+        'name' => 'Amirudin Nur Wahid', 'slug' => 'amirudin-nur-wahid', 'position' => 'Senior Researcher',
+        'profile_type' => 'team', 'organization_group' => 'research_team', 'is_active' => true,
+    ]);
+
+    $this->get(route('about'))->assertOk()->assertSeeInOrder(['Amirudin Nur Wahid', 'Senior Researcher'])->assertDontSee('Junior Researcher');
+
+    $profile->update(['position' => 'Editorial Lead']);
+    $this->get(route('about'))->assertOk()->assertSeeInOrder(['Amirudin Nur Wahid', 'Editorial Lead']);
+});
+
+test('public profile never exposes the contact email', function () {
+    $author = Author::query()->create([
+        'name' => 'Penulis Privat', 'slug' => 'penulis-privat', 'email' => 'pribadi@example.test', 'is_active' => true,
+    ]);
+
+    $this->get(route('profiles.show', $author->slug))->assertOk()->assertDontSee('pribadi@example.test')->assertDontSee('Tautan</p>', false);
+
+    $author->update(['social_links' => ['linkedin' => 'https://linkedin.com/in/penulis-privat']]);
+    $this->get(route('profiles.show', $author->slug))->assertOk()
+        ->assertSee('https://linkedin.com/in/penulis-privat', false)->assertDontSee('pribadi@example.test');
 });

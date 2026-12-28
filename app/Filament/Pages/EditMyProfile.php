@@ -212,10 +212,10 @@ class EditMyProfile extends Page
                                             ->placeholder('Jakarta, Indonesia'),
 
                                         TextInput::make('email')
-                                            ->label('Email Publik')
+                                            ->label('Email Kontak')
                                             ->email()
                                             ->maxLength(255)
-                                            ->helperText('Tidak mengubah email login akun.'),
+                                            ->helperText('Hanya untuk keperluan internal, tidak ditampilkan di situs. Tidak mengubah email login akun.'),
 
                                         Checkbox::make('show_in_organization')
                                             ->label('Tampilkan di halaman Tentang')

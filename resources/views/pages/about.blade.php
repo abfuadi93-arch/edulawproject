@@ -100,30 +100,8 @@
             'profile' => $profile,
         ];
     };
-    $organizationPositions = [
-        'azmi fathu rohman' => 'Executive Director',
-        'faraz almira arelia' => 'Director of Research',
-        'umi zakia azzahro' => 'Director of Operations',
-        'm riziq maulana' => 'Editorial Manager',
-        'muhamad riziq maulana' => 'Editorial Manager',
-        'festy nur fajruroh' => 'Communications Manager',
-        'siti zahra' => 'Program & Administration Manager',
-        'sizil azzahra sa d illah' => 'Program & Finance Manager',
-        'siti mahmuda' => 'Senior Researcher',
-        'annisa zahra nur umar' => 'Senior Researcher',
-        'naufal rizqiyanto' => 'Senior Researcher',
-        'lalu rizqi ramdani alfaen' => 'Senior Researcher',
-        'fadila sharfina' => 'Senior Researcher',
-        'laila andayani' => 'Senior Researcher',
-        'rahmatika monati' => 'Senior Researcher',
-        'amirudin nur wahid' => 'Junior Researcher',
-        'mely noviyanti' => 'Junior Researcher',
-        'putri yuliani' => 'Junior Researcher',
-        'fadlah nur' => 'Junior Researcher',
-    ];
     $withPosition = fn (array $person, string $fallback): array => array_merge($person, [
-        'organization_position' => $organizationPositions[$lookupKey($person['name'] ?? null)]
-            ?? ($person['job_title'] ?: $fallback),
+        'organization_position' => $person['job_title'] ?: $fallback,
     ]);
     $profileFor = fn (array $person) => $person['profile'] ?? $profileMap->get($lookupKey($person['name'] ?? null));
 
