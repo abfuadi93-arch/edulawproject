@@ -308,12 +308,11 @@
                                     <div class="flex gap-4">
                                         <div class="h-16 w-16 shrink-0 overflow-hidden rounded-2xl bg-brand-navy text-lg font-bold text-white">
                                             @if ($speaker['image'])
-                                                <img
-                                                    src="{{ $speaker['image'] }}"
-                                                    alt="{{ $speaker['name'] }}"
+                                                <x-responsive-image
+                                                    :src="$speaker['image']"
+                                                    :alt="$speaker['name']"
                                                     class="h-full w-full object-cover"
-                                                    loading="lazy"
-                                                >
+                                                    loading="lazy" :widths="[96, 160, 240]" sizes="96px" />
                                             @else
                                                 <div class="flex h-full w-full items-center justify-center">
                                                     {{ $initials($speaker['name']) }}
@@ -412,7 +411,7 @@
                     <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
                         @foreach ($program->gallery_images as $galleryImage)
                             <a href="{{ edulaw_file_url($galleryImage) }}" target="_blank" rel="noopener" class="overflow-hidden rounded-xl bg-slate-100">
-                                <img src="{{ edulaw_file_url($galleryImage) }}" alt="{{ $programTitle }} — foto {{ $loop->iteration }}" class="aspect-[4/3] w-full object-cover" loading="lazy">
+                                <x-responsive-image :src="edulaw_file_url($galleryImage)" :alt="$programTitle.' — foto '.$loop->iteration" class="aspect-[4/3] w-full object-cover" loading="lazy" :widths="[320, 480, 640]" sizes="(min-width: 1024px) 33vw, 50vw" />
                             </a>
                         @endforeach
                     </div>
@@ -445,12 +444,11 @@
                 <div class="p-4">
                     @if ($programPoster)
                         <a href="{{ $programPoster }}" target="_blank" rel="noopener" class="group block overflow-hidden rounded-2xl bg-slate-100">
-                            <img
-                                src="{{ $programPoster }}"
-                                alt="Poster {{ $programTitle }}"
+                            <x-responsive-image
+                                :src="$programPoster"
+                                :alt="'Poster '.$programTitle"
                                 class="aspect-[4/5] w-full object-cover transition duration-500 group-hover:scale-105"
-                                loading="lazy"
-                            >
+                                loading="lazy" :widths="[320, 480, 640]" sizes="(min-width: 1024px) 360px, 100vw" />
                         </a>
 
                         <a
@@ -601,12 +599,11 @@
                     <article class="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-200/70">
                         @if ($relatedImage)
                             <a href="{{ route('programs.show', $related->slug) }}" class="block aspect-[16/9] overflow-hidden bg-slate-100">
-                                <img
-                                    src="{{ $relatedImage }}"
-                                    alt="{{ $related->display_title }}"
+                                <x-responsive-image
+                                    :src="$relatedImage"
+                                    :alt="$related->display_title"
                                     class="h-full w-full object-cover transition duration-500 hover:scale-105"
-                                    loading="lazy"
-                                >
+                                    loading="lazy" :widths="[320, 480, 640]" sizes="(min-width: 1024px) 400px, 100vw" />
                             </a>
                         @endif
 

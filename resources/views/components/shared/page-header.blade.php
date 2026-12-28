@@ -60,11 +60,10 @@
 
 <section class="relative isolate overflow-hidden text-white" style="background-color: #06132a;">
     @if ($hasBackground)
-        <img
-            src="{{ $backgroundImage }}"
-            alt="{{ $backgroundAlt ?: $title }}"
-            class="absolute inset-0 z-0 h-full w-full object-cover object-center"
-        >
+        <x-responsive-image
+            :src="$backgroundImage"
+            :alt="($backgroundAlt ?: $title)"
+            class="absolute inset-0 z-0 h-full w-full object-cover object-center" loading="eager" :widths="[640, 960, 1280, 1600]" sizes="100vw" />
         <div class="absolute inset-0 z-0" style="background-color: rgba(6, 19, 42, {{ $overlayOpacity }});"></div>
     @endif
     <div class="absolute bottom-0 left-0 right-0 z-0 h-px bg-white/12"></div>

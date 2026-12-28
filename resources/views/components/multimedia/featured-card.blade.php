@@ -80,7 +80,7 @@
             <div class="flex min-w-0 flex-col justify-center channel-feature-content">
                 <div class="flex flex-wrap items-center gap-2">
                     <span class="channel-feature-badge bg-[#EAF2FF] text-brand-navy">YouTube</span>
-                    <span class="channel-feature-badge bg-[#DFF7EF] text-[#087B65]">Featured</span>
+                    <span class="channel-feature-badge bg-[#DFF7EF] text-[#087B65]">Pilihan</span>
                 </div>
                 <h2 class="type-role-feature channel-feature-title">{{ $item->title }}</h2>
                 @if ($summary !== '')

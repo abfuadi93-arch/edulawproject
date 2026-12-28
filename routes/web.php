@@ -25,7 +25,10 @@ Route::get('/robots.txt', fn () => response(
     ['Content-Type' => 'text/plain; charset=UTF-8'],
 ))->name('robots');
 
+// Tanpa grup web: sesi tersimpan di basis data, sehingga tiap gambar akan membuka koneksi MySQL
+// dan membawa cookie yang menghalangi penyimpanan di Cloudflare.
 Route::get('/media/image/{token}/{width}.webp', ImageVariantController::class)
+    ->withoutMiddleware('web')
     ->where('token', '[A-Za-z0-9_-]+')
     ->whereNumber('width')
     ->name('media.variant');

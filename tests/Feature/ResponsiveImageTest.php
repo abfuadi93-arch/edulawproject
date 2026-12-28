@@ -3,6 +3,7 @@
 use App\Models\Insight;
 use App\Support\ResponsiveImage;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 
 it('serves cached webp variants for local CMS images', function () {
@@ -70,4 +71,15 @@ it('adds responsive candidates to local homepage images', function () {
         ->assertSee('/media/image/', false)
         ->assertSee('fetchpriority="high"', false)
         ->assertSee('64vw, 100vw"', false);
+});
+
+it('serves image variants without a session, cookie, or database query', function () {
+    config(['session.driver' => 'database']);
+    DB::enableQueryLog();
+
+    preg_match('/([^,\s]+) 320w/', (string) ResponsiveImage::srcset(asset('images/hero/hero-edulaw.jpg'), [320]), $matches);
+    $response = $this->get($matches[1])->assertOk();
+
+    expect(DB::getQueryLog())->toBe([])
+        ->and($response->headers->getCookies())->toBe([]);
 });

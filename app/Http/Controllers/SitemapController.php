@@ -6,6 +6,7 @@ use App\Models\Author;
 use App\Models\Insight;
 use App\Models\InsightCategory;
 use App\Models\Multimedia;
+use App\Models\Opportunity;
 use App\Models\Program;
 use App\Models\Publication;
 use App\Support\PublicContentIndexability;
@@ -58,6 +59,12 @@ class SitemapController extends Controller
                 'lastmod' => null,
                 'changefreq' => 'weekly',
                 'priority' => '0.8',
+            ],
+            [
+                'url' => route('programs.archive'),
+                'lastmod' => null,
+                'changefreq' => 'monthly',
+                'priority' => '0.5',
             ],
             [
                 'url' => route('opportunities.index'),
@@ -190,10 +197,25 @@ class SitemapController extends Controller
                 'priority' => '0.7',
             ]);
 
+        // Hanya peluang yang masih dibuka; yang lewat tenggat keluar sendiri dari peta situs.
+        $opportunities = Opportunity::query()
+            ->active()
+            ->whereNotNull('slug')
+            ->where('slug', '!=', '')
+            ->latest('updated_at')
+            ->get()
+            ->map(fn (Opportunity $opportunity): array => [
+                'url' => route('opportunities.show', $opportunity->slug),
+                'lastmod' => $opportunity->updated_at,
+                'changefreq' => 'weekly',
+                'priority' => '0.6',
+            ]);
+
         $urls = $staticPages
             ->concat($insights)
             ->concat($publications)
             ->concat($programs)
+            ->concat($opportunities)
             ->concat($authors)
             ->concat($videos)
             ->unique('url')

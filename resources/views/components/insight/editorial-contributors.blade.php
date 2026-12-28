@@ -51,7 +51,7 @@
                         <span class="relative grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-full bg-brand-navy text-base font-bold text-white ring-1 ring-slate-200">
                             <span aria-hidden="true">{{ $author->initials }}</span>
                             @if ($author->photo_url)
-                                <img src="{{ $author->photo_url }}" alt="Foto profil {{ $author->name }}" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()">
+                                <x-responsive-image :src="$author->photo_url" :alt="'Foto profil '.$author->name" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" :widths="[64, 96, 160]" sizes="64px" />
                             @endif
                         </span>
                         <span class="min-w-0">

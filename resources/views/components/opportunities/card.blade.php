@@ -24,7 +24,7 @@
         <div class="grid min-h-[250px] place-items-center border-b border-slate-100 bg-[#edf1f5] p-4 sm:min-h-0 sm:border-b-0 sm:border-r">
             <div class="relative aspect-[4/5] w-full max-w-36 overflow-hidden rounded-lg bg-white">
                 @if ($opportunity->poster_url)
-                    <img src="{{ $opportunity->poster_url }}" alt="Poster {{ $opportunity->title }}" class="size-full object-contain" width="640" height="800" loading="lazy" decoding="async">
+                    <x-responsive-image :src="$opportunity->poster_url" :alt="'Poster '.$opportunity->title" class="size-full object-contain" width="640" height="800" loading="lazy" decoding="async" :widths="[240, 480, 640]" sizes="(min-width: 640px) 240px, 116px" />
                 @else
                     <div class="grid size-full place-items-center bg-linear-to-br from-[#e8eef4] to-[#d8e3ec] text-2xl font-bold text-brand-navy/55">{{ mb_substr($opportunity->display_type, 0, 1) }}</div>
                 @endif
@@ -66,7 +66,7 @@
         <div class="grid min-h-0 min-w-0 place-items-center overflow-hidden bg-white">
             <div class="relative aspect-[4/5] w-full max-h-full overflow-hidden">
                 @if ($opportunity->poster_url)
-                    <img src="{{ $opportunity->poster_url }}" alt="Poster {{ $opportunity->title }}" class="absolute inset-0 size-full object-contain object-center" width="640" height="800" loading="lazy" decoding="async">
+                    <x-responsive-image :src="$opportunity->poster_url" :alt="'Poster '.$opportunity->title" class="absolute inset-0 size-full object-contain object-center" width="640" height="800" loading="lazy" decoding="async" :widths="[240, 480, 640]" sizes="(min-width: 640px) 240px, 116px" />
                 @else
                     <div class="grid size-full place-items-center bg-linear-to-br from-[#e8eef4] to-[#d8e3ec] text-2xl font-bold text-brand-navy/55">{{ mb_substr($opportunity->display_type, 0, 1) }}</div>
                 @endif

@@ -28,12 +28,11 @@
     <article class="group flex h-full min-w-0 flex-col overflow-hidden rounded-xl border border-[#e1e7e6] bg-white transition duration-200 hover:border-brand-navy/25">
         <a href="{{ $detailUrl }}" class="relative block aspect-[4/5] max-h-[420px] w-full shrink-0 overflow-hidden bg-slate-100">
             @if ($image)
-                <img
-                    src="{{ $image }}"
-                    alt="{{ $title }}"
+                <x-responsive-image
+                    :src="$image"
+                    :alt="$title"
                     class="h-full w-full object-contain"
-                    loading="lazy"
-                >
+                    loading="lazy" :widths="[320, 480, 640]" sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" />
             @else
                 <div class="h-full w-full bg-linear-to-br from-brand-navy via-[#224C7D] to-brand-teal"></div>
             @endif

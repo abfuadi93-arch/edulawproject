@@ -87,7 +87,7 @@
 
     .profile-hero {
         background-color: var(--profile-navy-deep);
-        background-image: url("{{ asset('images/hero/hero-edulaw.jpg') }}");
+        background-image: url("{{ \Illuminate\Support\Str::before(\App\Support\ResponsiveImage::srcset(asset('images/hero/hero-edulaw.jpg'), [1280]) ?? asset('images/hero/hero-edulaw.jpg'), ' ') }}");
         background-position: center;
         background-repeat: no-repeat;
         background-size: cover;
@@ -849,7 +849,7 @@
             <div class="profile-photo-panel">
                 <div class="profile-photo-frame">
                     @if ($photoUrl)
-                        <img src="{{ $photoUrl }}" alt="Foto profil {{ $author->name }}" fetchpriority="high">
+                        <x-responsive-image :src="$photoUrl" :alt="'Foto profil '.$author->name" loading="eager" fetchpriority="high" :widths="[320, 480, 640]" sizes="360px" />
                     @else
                         <div class="profile-photo-initials">{{ $initials }}</div>
                     @endif
@@ -969,7 +969,7 @@
                         <a href="{{ route('insights.show', $featuredInsight->slug) }}" class="profile-featured-article">
                             <div class="profile-article-media">
                                 @if ($featuredInsight->cover_image_url)
-                                    <img src="{{ $featuredInsight->cover_image_url }}" alt="Sampul {{ $featuredInsight->title }}">
+                                    <x-responsive-image :src="$featuredInsight->cover_image_url" :alt="'Sampul '.$featuredInsight->title" :widths="[480, 640, 960]" sizes="(min-width: 1024px) 500px, 100vw" />
                                 @endif
                             </div>
                             <div class="profile-featured-body">
@@ -993,7 +993,7 @@
                                     <a href="{{ route('insights.show', $insight->slug) }}" class="profile-compact-row">
                                         <div class="profile-article-media profile-compact-thumb">
                                             @if ($insight->cover_image_url)
-                                                <img src="{{ $insight->cover_image_url }}" alt="Sampul {{ $insight->title }}">
+                                                <x-responsive-image :src="$insight->cover_image_url" :alt="'Sampul '.$insight->title" :widths="[240, 320, 480]" sizes="240px" />
                                             @endif
                                         </div>
                                         <div class="min-w-0">

@@ -41,7 +41,7 @@
                         <div class="home-photo home-page">
                             <x-home.media-fallback kind="publication" />
                             @if ($publication->cover_image_url)
-                                <x-responsive-image :src="$publication->cover_image_url" alt="Sampul {{ $publication->title }}" :widths="[96, 160, 240]" sizes="84px" width="160" height="226" onerror="this.remove()" />
+                                <x-responsive-image :src="$publication->cover_image_url" :alt="'Sampul '.$publication->title" :widths="[96, 160, 240]" sizes="84px" width="160" height="226" onerror="this.remove()" />
                             @endif
                         </div>
                         <div class="min-w-0">

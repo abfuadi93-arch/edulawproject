@@ -14,13 +14,12 @@
     <a href="{{ $url }}" class="group/article grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-slate-100 py-3 first:border-t-0 first:pt-0">
         <div class="relative aspect-4/3 overflow-hidden rounded-xl bg-linear-to-br from-[#061A3D] via-[#1E3763] to-[#476D8A]">
             @if ($image)
-                <img
-                    src="{{ $image }}"
-                    alt="{{ $article->title }}"
+                <x-responsive-image
+                    :src="$image"
+                    :alt="$article->title"
                     loading="lazy"
                     class="absolute inset-0 h-full w-full object-cover transition duration-[250ms] ease-out group-hover/article:scale-[1.05]"
-                    onerror="this.remove()"
-                >
+                    onerror="this.remove()" :widths="[96, 160, 240]" sizes="68px" />
             @endif
         </div>
 

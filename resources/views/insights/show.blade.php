@@ -231,7 +231,7 @@
                         @forelse ($publicAuthors as $author)
                             <div class="article-writer">
                                 @if ($author->photo_url)
-                                    <img src="{{ $author->photo_url }}" alt="Foto profil {{ $author->name }}" loading="lazy">
+                                    <x-responsive-image :src="$author->photo_url" :alt="'Foto profil '.$author->name" loading="lazy" :widths="[96, 160, 240]" sizes="80px" />
                                 @else
                                     <span class="article-initials" aria-hidden="true">{{ \Illuminate\Support\Str::of($author->name)->explode(' ')->filter()->map(fn ($part) => mb_substr($part, 0, 1))->take(2)->implode('') }}</span>
                                 @endif

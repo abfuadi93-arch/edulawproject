@@ -13,7 +13,7 @@
             <article class="channel-feature-card grid overflow-hidden rounded-[14px] bg-[#f7f8fa] lg:grid-cols-[minmax(0,40fr)_minmax(0,60fr)]" data-featured-editorial="{{ $primary->id }}" data-channel-feature-card>
                 <a href="{{ route('insights.show', $primary->slug) }}" class="group relative block min-h-[240px] overflow-hidden bg-brand-navy focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-brand-amber sm:min-h-[330px] lg:h-full lg:min-h-0">
                     @if ($hasImage)
-                        <img src="{{ $primary->cover_image_url }}" alt="{{ $primary->title }}" class="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-[1.02] motion-reduce:transition-none" fetchpriority="high">
+                        <x-responsive-image :src="$primary->cover_image_url" :alt="$primary->title" class="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-[1.02] motion-reduce:transition-none" loading="eager" fetchpriority="high" :widths="[480, 640, 960]" sizes="(min-width: 1024px) 500px, 100vw" />
                     @else
                         <div class="absolute inset-0 bg-linear-to-br from-brand-navy via-[#234a70] to-[#0f766e]"></div>
                         <div class="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(255,255,255,0.14),transparent_30%)]"></div>

@@ -13,7 +13,7 @@
         <div>
     @endif
         <div class="relative aspect-square overflow-hidden rounded-[13px] bg-brand-mist">
-            <img src="{{ $person['photo'] }}" alt="{{ $person['name'] }}" loading="lazy" class="absolute inset-0 size-full object-cover object-top transition duration-500 group-hover:scale-[1.025]" onerror="this.onerror=null;this.src='{{ $fallbackImage }}'">
+            <x-responsive-image :src="$person['photo']" :alt="$person['name']" loading="lazy" class="absolute inset-0 size-full object-cover object-top transition duration-500 group-hover:scale-[1.025]" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='{{ $fallbackImage }}'" :widths="[160, 240, 320]" sizes="(min-width: 1024px) 150px, 33vw" />
         </div>
         <h4 class="type-role-compact mt-3  text-sm font-bold leading-snug text-brand-navy">{{ $person['name'] }}</h4>
         <p class="mt-1  type-role-meta font-normal leading-5 text-slate-500">{{ $role }}</p>

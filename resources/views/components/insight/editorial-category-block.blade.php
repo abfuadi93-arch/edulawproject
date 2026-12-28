@@ -10,7 +10,7 @@
         <a href="{{ $block['url'] }}" class="block focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-brand-amber">
             <div class="relative aspect-[16/10] overflow-hidden rounded-[13px] bg-brand-navy" data-category-featured="{{ $featured->id }}">
                 @if ($hasImage)
-                    <img src="{{ $featured->cover_image_url }}" alt="{{ $block['title'] }}" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.025] motion-reduce:transition-none">
+                    <x-responsive-image :src="$featured->cover_image_url" :alt="$block['title']" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.025] motion-reduce:transition-none" :widths="[320, 480, 640]" sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" />
                 @else
                     <div class="absolute inset-0 bg-linear-to-br from-brand-navy via-[#244972] to-[#0f766e]"></div>
                 @endif

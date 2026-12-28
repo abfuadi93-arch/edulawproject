@@ -35,11 +35,10 @@
             <article class="channel-feature-card grid overflow-hidden rounded-2xl border border-[#dce5e3] bg-white lg:grid-cols-[minmax(0,40fr)_minmax(0,60fr)]" data-channel-feature-card>
                 <a href="{{ $detailUrl }}" class="group relative min-h-[300px] overflow-hidden bg-[#102B4B] sm:min-h-[360px] lg:h-full lg:min-h-0">
                     @if ($image)
-                        <img
-                            src="{{ $image }}"
-                            alt="{{ $title }}"
-                            class="absolute inset-0 h-full w-full object-contain"
-                        >
+                        <x-responsive-image
+                            :src="$image"
+                            :alt="$title"
+                            class="absolute inset-0 h-full w-full object-contain" loading="eager" :widths="[480, 640, 960]" sizes="(min-width: 1024px) 500px, 100vw" />
                     @else
                         <div class="absolute inset-0 bg-linear-to-br from-brand-navy via-[#123D68] to-brand-teal"></div>
                     @endif

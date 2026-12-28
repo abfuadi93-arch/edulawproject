@@ -54,7 +54,7 @@
                         <div class="mt-4 grid gap-4 sm:grid-cols-[minmax(0,1.15fr)_minmax(240px,0.85fr)]">
                             <a href="{{ route('insights.show', $leadPopular->slug) }}" class="group relative flex min-h-[250px] overflow-hidden rounded-xl bg-brand-navy focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-brand-amber" data-most-read-item>
                                 @if ($hasImage($leadPopular))
-                                    <img src="{{ $leadPopular->cover_image_url }}" alt="{{ $leadPopular->title }}" loading="lazy" class="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-[1.025] motion-reduce:transition-none">
+                                    <x-responsive-image :src="$leadPopular->cover_image_url" :alt="$leadPopular->title" loading="lazy" class="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-[1.025] motion-reduce:transition-none" :widths="[480, 640, 960]" sizes="(min-width: 1024px) 440px, 100vw" />
                                 @else
                                     <div class="absolute inset-0 bg-linear-to-br from-brand-navy via-[#244972] to-[#0f766e]"></div>
                                 @endif
@@ -101,7 +101,7 @@
                             <span class="relative grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-full bg-brand-navy text-sm font-bold text-white">
                                 <span aria-hidden="true">{{ $leadContributor->initials }}</span>
                                 @if ($leadContributor->photo_url)
-                                    <img src="{{ $leadContributor->photo_url }}" alt="Foto profil {{ $leadContributor->name }}" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()">
+                                    <x-responsive-image :src="$leadContributor->photo_url" :alt="'Foto profil '.$leadContributor->name" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" :widths="[64, 96, 160, 240]" sizes="80px" />
                                 @endif
                             </span>
                             <span class="min-w-0">
@@ -119,7 +119,7 @@
                                         <span class="relative grid h-8 w-8 place-items-center overflow-hidden rounded-full bg-brand-navy text-xs font-bold text-white">
                                             <span aria-hidden="true">{{ $author->initials }}</span>
                                             @if ($author->photo_url)
-                                                <img src="{{ $author->photo_url }}" alt="Foto profil {{ $author->name }}" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()">
+                                                <x-responsive-image :src="$author->photo_url" :alt="'Foto profil '.$author->name" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" :widths="[64, 96]" sizes="32px" />
                                             @endif
                                         </span>
                                         <span class="min-w-0">

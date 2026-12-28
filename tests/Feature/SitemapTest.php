@@ -7,7 +7,7 @@ use App\Models\Opportunity;
 use App\Models\Program;
 use App\Models\Publication;
 
-test('sitemap contains substantive indexes but excludes opportunity detail routes', function () {
+test('sitemap contains substantive indexes and only the opportunities that are still open', function () {
     foreach (['law-governance', 'legal-101', 'regulatory-update', 'edulaw-insight'] as $categorySlug) {
         $category = InsightCategory::query()->create([
             'name' => str($categorySlug)->headline()->toString(),
@@ -33,6 +33,15 @@ test('sitemap contains substantive indexes but excludes opportunity detail route
         'application_link' => 'https://example.test/daftar',
     ]);
 
+    $expired = Opportunity::query()->create([
+        'title' => 'Fellowship Lewat',
+        'slug' => 'fellowship-lewat',
+        'type' => 'fellowship',
+        'status' => 'open',
+        'deadline' => now()->subWeek()->toDateString(),
+        'application_link' => 'https://example.test/lewat',
+    ]);
+
     $this->get(route('sitemap'))
         ->assertOk()
         ->assertHeader('content-type', 'application/xml; charset=UTF-8')
@@ -43,7 +52,9 @@ test('sitemap contains substantive indexes but excludes opportunity detail route
         ->assertSee(route('insights.categories.show', 'edulaw-insight'), false)
         ->assertSee(route('editorial-standards'), false)
         ->assertSee(route('corrections-policy'), false)
-        ->assertDontSee(route('opportunities.show', $opportunity->slug), false);
+        ->assertSee(route('programs.archive'), false)
+        ->assertSee(route('opportunities.show', $opportunity->slug), false)
+        ->assertDontSee(route('opportunities.show', $expired->slug), false);
 });
 
 test('sitemap contains only public content and contributing public authors', function () {

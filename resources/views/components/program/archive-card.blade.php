@@ -15,7 +15,7 @@
         <a href="{{ $detailUrl }}" class="block h-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-amber">
             <div class="relative aspect-[4/5] overflow-hidden bg-slate-100">
                 @if ($image)
-                    <img src="{{ $image }}" alt="Poster {{ $title }}" width="480" height="600" class="h-full w-full object-contain" loading="lazy" decoding="async" onerror="this.remove()">
+                    <x-responsive-image :src="$image" :alt="'Poster '.$title" width="480" height="600" class="h-full w-full object-contain" loading="lazy" decoding="async" onerror="this.remove()" :widths="[160, 320, 480]" sizes="(min-width: 1024px) 230px, 50vw" />
                 @else
                     <div class="h-full w-full bg-linear-to-br from-brand-navy via-[#224C7D] to-brand-teal"></div>
                 @endif

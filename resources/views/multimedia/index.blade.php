@@ -66,12 +66,12 @@
     >
         <div class="grid gap-1.5 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
             @foreach (array_filter([
-                ['label' => 'Video', 'meta' => 'YouTube Edulaw', 'href' => '#video', 'icon' => '▶'],
-                $shortItems->isNotEmpty() ? ['label' => 'Shorts & Reels', 'meta' => 'Instagram', 'href' => '#shorts-reels', 'icon' => '▯'] : null,
-                $albumItems->isNotEmpty() ? ['label' => 'Dokumentasi', 'meta' => 'Google Photos', 'href' => '#album-foto', 'icon' => '▦'] : null,
+                ['label' => 'Video', 'meta' => 'YouTube Edulaw', 'href' => '#video', 'icon' => 'M8 5v14l11-7L8 5Z'],
+                $shortItems->isNotEmpty() ? ['label' => 'Shorts & Reels', 'meta' => 'Instagram', 'href' => '#shorts-reels', 'icon' => 'M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm0 3v12h8V5H8Z'] : null,
+                $albumItems->isNotEmpty() ? ['label' => 'Dokumentasi', 'meta' => 'Google Photos', 'href' => '#album-foto', 'icon' => 'M4 4h7v7H4V4Zm9 0h7v7h-7V4ZM4 13h7v7H4v-7Zm9 0h7v7h-7v-7Z'] : null,
             ]) as $channel)
                 <a href="{{ $channel['href'] }}" class="flex min-h-14 min-w-0 items-center gap-2.5 rounded-xl px-2.5 py-2 text-white transition hover:bg-white/10 sm:min-w-32">
-                    <span class="grid size-9 shrink-0 place-items-center rounded-xl bg-white text-sm font-bold text-brand-navy">{{ $channel['icon'] }}</span>
+                    <span class="grid size-9 shrink-0 place-items-center rounded-xl bg-white text-sm font-bold text-brand-navy"><svg class="size-4" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="{{ $channel['icon'] }}"/></svg></span>
                     <span class="min-w-0"><strong class="block text-xs font-bold">{{ $channel['label'] }}</strong><span class="mt-0.5 block  text-xs font-bold text-white/70">{{ $channel['meta'] }}</span></span>
                 </a>
             @endforeach
@@ -140,7 +140,7 @@
                             <a href="{{ $item->media_url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $platform === 'youtube' ? 'Tonton' : 'Lihat' }} {{ $item->title }} di {{ $platform === 'youtube' ? 'YouTube' : 'Instagram' }} (membuka tab baru)" class="block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy">
                                 <div class="relative aspect-[4/5] overflow-hidden bg-linear-to-br from-brand-navy via-[#7b2948] to-brand-coral">
                                     @if ($item->thumbnail_url)
-                                        <img src="{{ $item->thumbnail_url }}" alt="{{ $item->title }}" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]">
+                                        <x-responsive-image :src="$item->thumbnail_url" :alt="$item->title" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]" :widths="[320, 480, 640]" sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw" />
                                     @endif
                                     <div class="absolute inset-x-0 bottom-0 h-2/3 bg-linear-to-t from-[#07111f]/92 via-[#07111f]/30 to-transparent"></div>
                                     <x-multimedia.platform-badge :platform="$platform" :label="$platform === 'youtube' ? 'YouTube Shorts' : 'Instagram'" :dark="true" class="absolute left-3 top-3" />
@@ -171,7 +171,7 @@
                             <a href="{{ $item->media_url }}" target="_blank" rel="noopener noreferrer" aria-label="Buka album {{ $item->title }} di Google Photos (membuka tab baru)" class="flex h-full flex-col focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy">
                                 <div class="relative aspect-[4/3] overflow-hidden bg-linear-to-br from-brand-navy via-slate-700 to-brand-amber">
                                     @if ($item->thumbnail_url)
-                                        <img src="{{ $item->thumbnail_url }}" alt="{{ $item->title }}" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]">
+                                        <x-responsive-image :src="$item->thumbnail_url" :alt="$item->title" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]" :widths="[320, 480, 640]" sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw" />
                                     @endif
                                     <x-multimedia.platform-badge platform="google_photos" :dark="true" class="absolute left-3 top-3" />
                                 </div>

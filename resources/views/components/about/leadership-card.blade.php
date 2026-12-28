@@ -19,7 +19,7 @@
     @endif
 
         <div class="relative overflow-hidden bg-brand-mist {{ $mini ? 'aspect-square' : ($stacked ? 'aspect-[4/3]' : 'min-h-52 sm:min-h-64') }}">
-            <img src="{{ $person['photo'] }}" alt="{{ $person['name'] }}" loading="lazy" class="absolute inset-0 size-full object-cover object-top transition duration-500 group-hover:scale-[1.02]" onerror="this.onerror=null;this.src='{{ $fallbackImage }}'">
+            <x-responsive-image :src="$person['photo']" :alt="$person['name']" loading="lazy" class="absolute inset-0 size-full object-cover object-top transition duration-500 group-hover:scale-[1.02]" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='{{ $fallbackImage }}'" :widths="[160, 240, 320, 480]" sizes="(min-width: 1024px) 160px, 40vw" />
         </div>
         <div class="flex min-w-0 {{ $stacked || $mini ? 'flex-1' : '' }} flex-col {{ $mini ? 'p-2' : 'justify-center p-5 sm:p-6' }}">
             <span class="w-fit rounded-full bg-brand-amber-soft font-bold uppercase text-brand-navy {{ $mini ? 'px-2 py-0.5 text-[11px] tracking-[0.05em]' : 'px-3 py-1 text-[11px] tracking-[0.09em]' }}">{{ $role }}</span>

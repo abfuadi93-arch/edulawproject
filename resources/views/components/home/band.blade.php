@@ -7,7 +7,7 @@
                 <a href="{{ $video->public_url }}" @if ($video->opens_externally) target="_blank" rel="noopener noreferrer" @endif aria-label="Tonton {{ $video->title }}{{ $video->opens_externally ? ' di YouTube (membuka tab baru)' : '' }}">
                     <div class="home-photo">
                         @if ($video->thumbnail_url)
-                            <x-responsive-image :src="$video->thumbnail_url" alt="{{ $video->title }}" :widths="[480, 640, 960]" sizes="(min-width: 1024px) 56vw, 100vw" width="960" height="540" data-fallback="{{ $video->youtube_thumbnail_fallback_url }}" onerror="if (this.dataset.fallback) { this.src = this.dataset.fallback; this.dataset.fallback = ''; } else { this.remove(); }" />
+                            <x-responsive-image :src="$video->thumbnail_url" :alt="$video->title" :widths="[480, 640, 960]" sizes="(min-width: 1024px) 56vw, 100vw" width="960" height="540" data-fallback="{{ $video->youtube_thumbnail_fallback_url }}" onerror="if (this.dataset.fallback) { this.src = this.dataset.fallback; this.dataset.fallback = ''; } else { this.remove(); }" />
                         @endif
                         <span class="home-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7L8 5Z"/></svg></span>
                     </div>

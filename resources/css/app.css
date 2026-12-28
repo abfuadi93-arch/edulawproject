@@ -1015,6 +1015,13 @@ article[data-channel-feature-card] .channel-feature-actions {
     [data-featured-media] :is(.channel-feature-summary, .channel-feature-meta, .channel-feature-actions) {
         margin-top: 8px;
     }
+    /* Judul panjang boleh menambah tinggi kartu agar tombolnya tidak terpotong. */
+    [data-publication-page] article[data-channel-feature-card] {
+        height: auto;
+    }
+    [data-publication-page] article[data-channel-feature-card] > div {
+        min-height: 390px;
+    }
     [data-publication-page] .publication-feature-media-shell,
     [data-publication-page] .publication-feature-media {
         height: 100%;

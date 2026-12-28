@@ -14,6 +14,6 @@ final class ChannelHero
             }
         }
 
-        return null;
+        return ResponsiveImage::srcset($source, [640, 960, 1280, 1600]);
     }
 }

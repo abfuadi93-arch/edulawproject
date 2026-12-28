@@ -176,7 +176,7 @@
                         <div class="publication-feature-media-shell min-w-0">
                             <a href="{{ route('publications.show', $featured->slug) }}" class="publication-feature-media relative block w-full bg-slate-100 overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-brand-navy" aria-label="Baca {{ $featured->title }}">
                                 @if ($featuredCover)
-                                    <img src="{{ $featuredCover }}" alt="Sampul {{ $featured->title }}" class="publication-feature-cover object-cover object-center" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.hidden=false">
+                                    <x-responsive-image :src="$featuredCover" :alt="'Sampul '.$featured->title" class="publication-feature-cover object-cover object-center" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.hidden=false" :widths="[320, 480, 640]" sizes="(min-width: 1024px) 280px, 240px" />
                                 @endif
                                 <x-publications.generic-cover :hidden="(bool) $featuredCover" class="publication-feature-fallback" />
                             </a>
@@ -288,7 +288,7 @@
                     <article data-repository-card class="group flex min-w-0 items-start overflow-hidden rounded-xl border border-slate-200 bg-white transition duration-200 hover:-translate-y-px hover:border-slate-300 hover:shadow-sm">
                         <a href="{{ route('publications.show', $publication->slug) }}" aria-label="Baca {{ $publication->title }}" class="repository-cover relative block w-[90px] shrink-0 self-start overflow-hidden bg-slate-100 sm:w-[120px]">
                             @if ($coverImage)
-                                <img src="{{ $coverImage }}" alt="Sampul {{ $publication->title }}" loading="lazy" class="absolute inset-0 h-full w-full object-cover object-top" onerror="this.style.display='none';this.nextElementSibling.hidden=false">
+                                <x-responsive-image :src="$coverImage" :alt="'Sampul '.$publication->title" loading="lazy" class="absolute inset-0 h-full w-full object-cover object-top" onerror="this.style.display='none';this.nextElementSibling.hidden=false" :widths="[160, 240, 320]" sizes="120px" />
                             @endif
                             <x-publications.generic-cover :hidden="(bool) $coverImage" />
                         </a>
@@ -307,7 +307,7 @@
                             <div class="flex items-center gap-2 text-xs font-bold text-slate-600">
                                 @php $primaryAuthor = $authorProfiles->first(); @endphp
                                 @if ($primaryAuthor?->photo_url)
-                                    <img src="{{ $primaryAuthor->photo_url }}" alt="" width="24" height="24" class="size-6 shrink-0 rounded-full object-cover" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.hidden=false">
+                                    <x-responsive-image :src="$primaryAuthor->photo_url" alt="" width="24" height="24" class="size-6 shrink-0 rounded-full object-cover" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.hidden=false" :widths="[64, 96]" sizes="24px" />
                                     <span hidden class="publication-avatar-fallback size-6 shrink-0 rounded-full bg-slate-100 text-center text-xs leading-6 text-brand-navy">{{ $authorInitials($publicationAuthors($publication)) }}</span>
                                 @else
                                     <span class="grid size-6 shrink-0 place-items-center rounded-full bg-slate-100 text-xs font-bold text-brand-navy" aria-hidden="true">{{ $authorInitials($publicationAuthors($publication)) }}</span>

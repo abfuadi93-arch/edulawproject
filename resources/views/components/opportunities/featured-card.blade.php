@@ -19,16 +19,15 @@
                     <span class="mt-4 text-xs font-bold uppercase tracking-[0.16em] text-brand-navy/55">Peluang Edulaw</span>
                 </div>
                 @if ($opportunity->poster_url)
-                    <img
-                        src="{{ $opportunity->poster_url }}"
-                        alt="Poster {{ $opportunity->title }}"
+                    <x-responsive-image
+                        :src="$opportunity->poster_url"
+                        :alt="'Poster '.$opportunity->title"
                         class="absolute inset-0 z-10 size-full object-contain"
                         width="640"
                         height="800"
                         decoding="async"
                         loading="lazy"
-                        onerror="this.remove()"
-                    >
+                        onerror="this.remove()" :widths="[320, 480, 640]" sizes="(min-width: 1024px) 480px, 100vw" />
                 @endif
             </div>
         </div>

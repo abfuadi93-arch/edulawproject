@@ -94,7 +94,7 @@
                     <a href="{{ route('insights.show', $article->slug) }}" class="block rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-amber">
                         <div class="relative aspect-[16/10] overflow-hidden rounded-2xl bg-brand-navy shadow-sm ring-1 ring-black/5">
                             @if (filled($article->cover_image) && edulaw_file_exists($article->cover_image))
-                                <img src="{{ $article->cover_image_url }}" alt="{{ $article->title }}" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03] motion-reduce:transition-none">
+                                <x-responsive-image :src="$article->cover_image_url" :alt="$article->title" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03] motion-reduce:transition-none" :widths="[320, 480, 640]" sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" />
                             @else
                                 <div class="absolute inset-0 bg-linear-to-br from-brand-navy via-[#244972] to-[#0f766e]"></div>
                                 <div class="absolute inset-0 grid place-items-center text-4xl font-bold text-white/15">{{ Str::upper(Str::substr($definition['name'], 0, 1)) }}</div>

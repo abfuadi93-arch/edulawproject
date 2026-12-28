@@ -90,7 +90,7 @@
                     <div class="relative bg-slate-100">
                         @foreach ($posterImages as $index => $image)
                             <figure data-poster-slide @if ($index !== 0) hidden @endif class="relative lg:h-[min(64vh,560px)]" aria-label="Poster {{ $index + 1 }} dari {{ $posterImages->count() }}">
-                                <img src="{{ $image }}" alt="Poster {{ $index + 1 }} — {{ $opportunity->title }}" class="mx-auto max-h-[70vh] w-full object-contain lg:h-full lg:max-h-none" @if ($index === 0) fetchpriority="high" @else loading="lazy" @endif decoding="async">
+                                <x-responsive-image :src="$image" :alt="'Poster '.($index + 1).' — '.$opportunity->title" class="mx-auto max-h-[70vh] w-full object-contain lg:h-full lg:max-h-none" :fetchpriority="$index === 0 ? 'high' : null" :loading="$index === 0 ? 'eager' : 'lazy'" decoding="async" :widths="[480, 640, 960, 1280]" sizes="(min-width: 1024px) 560px, 100vw" />
                             </figure>
                         @endforeach
 

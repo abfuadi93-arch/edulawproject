@@ -24,7 +24,7 @@
                     <article class="home-cover" data-home-lead>
                         <a href="{{ route('insights.show', $lead->slug) }}">
                             @if ($lead->cover_image_url)
-                                <x-responsive-image :src="$lead->cover_image_url" alt="Sampul {{ $lead->title }}" :widths="[480, 768, 960, 1280]" sizes="(min-width: 1280px) 800px, (min-width: 1024px) 64vw, 100vw" width="960" height="540" fetchpriority="high" loading="eager" onerror="this.remove()" />
+                                <x-responsive-image :src="$lead->cover_image_url" :alt="'Sampul '.$lead->title" :widths="[480, 768, 960, 1280]" sizes="(min-width: 1280px) 800px, (min-width: 1024px) 64vw, 100vw" width="960" height="540" fetchpriority="high" loading="eager" onerror="this.remove()" />
                             @endif
                             <div class="home-cover-body">
                                 <p class="home-kicker uppercase">Tulisan Terbaru</p>
@@ -43,7 +43,7 @@
                                         <div class="home-photo">
                                             <x-home.media-fallback kind="editorial" />
                                             @if ($insight->cover_image_url)
-                                                <x-responsive-image :src="$insight->cover_image_url" alt="Sampul {{ $insight->title }}" :widths="[240, 480, 640]" sizes="(min-width: 1024px) 260px, (min-width: 640px) 30vw, 116px" width="480" height="320" onerror="this.remove()" />
+                                                <x-responsive-image :src="$insight->cover_image_url" :alt="'Sampul '.$insight->title" :widths="[240, 480, 640]" sizes="(min-width: 1024px) 260px, (min-width: 640px) 30vw, 116px" width="480" height="320" onerror="this.remove()" />
                                             @endif
                                         </div>
                                         <div class="min-w-0">
