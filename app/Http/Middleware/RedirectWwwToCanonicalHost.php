@@ -117,6 +117,10 @@ class RedirectWwwToCanonicalHost
             return '/insight/work-life-balance-di-era-hustle-culture-menakar-perlindungan-hukum-terhadap-hak-atas-kesehatan-mental';
         }
 
+        if ($path === '/profil/fadila-sharfina-2') {
+            return '/profil/fadila-sharfina';
+        }
+
         return $path === '/peluang' ? '/opportunities' : null;
     }
 }

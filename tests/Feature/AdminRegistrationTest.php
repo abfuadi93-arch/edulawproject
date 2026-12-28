@@ -4,15 +4,17 @@ use App\Filament\Auth\Pages\Register;
 use App\Models\User;
 use Filament\Facades\Filament;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Route;
 use Livewire\Livewire;
 
-test('admin registration page is available to guests', function () {
-    $this->get('/admin/register')
-        ->assertOk();
+test('admin registration is closed by default', function () {
+    $this->get('/admin/register')->assertNotFound();
+    $this->get('/admin/login')->assertOk()->assertDontSee('/admin/register');
 });
 
 test('admin registration creates inactive account pending approval', function () {
-    Filament::setCurrentPanel(Filament::getPanel('admin'));
+    Filament::setCurrentPanel(Filament::getPanel('admin')->registration(Register::class));
+    Route::get('/admin/register', Register::class)->name('filament.admin.auth.register');
 
     Livewire::test(Register::class)
         ->set('data.name', 'Pending Admin')

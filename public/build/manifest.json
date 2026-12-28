@@ -12,7 +12,7 @@
     "src": "_lato-700-normal-D0hIvJyG.woff2"
   },
   "resources/css/app.css": {
-    "file": "assets/app-BSMTk-pt.css",
+    "file": "assets/app-B1irnTNZ.css",
     "name": "app",
     "names": [
       "app.css"
@@ -21,7 +21,7 @@
     "isEntry": true
   },
   "resources/css/filament/admin/theme.css": {
-    "file": "assets/theme-BZmxGHoP.css",
+    "file": "assets/theme-BEL15Cf3.css",
     "name": "theme",
     "names": [
       "theme.css"
@@ -39,7 +39,7 @@
     "isEntry": true
   },
   "resources/js/app.js": {
-    "file": "assets/app-CwQ6ZsXR.js",
+    "file": "assets/app-DdvgueRI.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true
@@ -51,7 +51,7 @@
     "isEntry": true
   },
   "resources/js/filament/tinymce-editor.js": {
-    "file": "assets/tinymce-editor-CSKBv7hn.js",
+    "file": "assets/tinymce-editor-C0BG-39G.js",
     "name": "tinymce-editor",
     "src": "resources/js/filament/tinymce-editor.js",
     "isEntry": true

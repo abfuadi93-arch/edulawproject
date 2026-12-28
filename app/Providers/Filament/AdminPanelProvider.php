@@ -36,7 +36,7 @@ class AdminPanelProvider extends PanelProvider
             ->login()
             ->passwordReset()
             ->profile()
-            ->registration(Register::class)
+            ->registration(config('edulaw.admin_registration.enabled') ? Register::class : null)
             ->brandName('Edulaw Project')
             ->brandLogo(function (): HtmlString {
                 $logoUrl = EdulawSite::assetUrl(

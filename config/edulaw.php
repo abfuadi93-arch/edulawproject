@@ -25,6 +25,11 @@ return [
         'address_country' => 'ID',
     ],
 
+    // Akun baru dibuat super admin di menu Pengguna. Buka lagi hanya bila diperlukan.
+    'admin_registration' => [
+        'enabled' => (bool) env('ADMIN_REGISTRATION_ENABLED', false),
+    ],
+
     'notifications' => [
         // Penerima pemberitahuan formulir Kontak dan Kolaborasi.
         'inbox' => env('EDULAW_INBOX_EMAIL', 'hello@edulawproject.id'),
