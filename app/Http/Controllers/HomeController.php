@@ -17,29 +17,20 @@ class HomeController extends Controller
 {
     public function index(): View
     {
-        $featuredInsight = Insight::with(['categoryRelation', 'authors.user', 'tags'])
+        // Tulisan terbaru tampil di layar pertama; Pilihan Editor dan daftar di bawahnya tidak mengulangnya.
+        $insights = fn () => Insight::with(['categoryRelation', 'authors.user', 'tags'])
             ->published()
-            ->featured()
             ->orderByDesc('published_at')
-            ->orderByDesc('id')
-            ->first();
+            ->orderByDesc('id');
 
-        $latestInsights = Insight::with(['categoryRelation', 'authors.user', 'tags'])
-            ->published()
-            ->when($featuredInsight, fn ($query) => $query->whereKeyNot($featuredInsight->id))
-            ->orderByDesc('published_at')
-            ->orderByDesc('id')
+        $leadInsight = $insights()->first();
+        $featuredInsight = $insights()->featured()->whereKeyNot($leadInsight?->id)->first();
+        $latestInsights = $insights()
+            ->whereKeyNot(array_filter([$leadInsight?->id, $featuredInsight?->id]))
             ->limit($featuredInsight ? 5 : 6)
             ->get();
 
-        $featuredInsight ??= $latestInsights->first();
-
-        if ($featuredInsight) {
-            $latestInsights = $latestInsights
-                ->where('id', '!=', $featuredInsight->id)
-                ->take(5)
-                ->values();
-        }
+        $featuredInsight ??= $latestInsights->shift();
 
         $homeTopics = LegalField::query()->publiclyListed()->get()->map(fn (LegalField $field): array => [
             'name' => $field->name,
@@ -175,6 +166,7 @@ class HomeController extends Controller
         $sharedCta = EdulawSite::block('shared.cta');
 
         return view('home', compact(
+            'leadInsight',
             'featuredInsight',
             'latestInsights',
             'homeTopics',

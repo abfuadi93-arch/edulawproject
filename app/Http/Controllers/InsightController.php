@@ -23,6 +23,9 @@ class InsightController extends Controller
 {
     private const ITEMS_PER_PAGE = 12;
 
+    /** Editorial Utama kembali ke tulisan terbaru setelah masa ini agar halaman tidak tampak basi. */
+    private const FEATURED_DAYS = 30;
+
     private const CATEGORY_PAGES = [
         'law-governance' => [
             'name' => 'Law & Governance',
@@ -107,6 +110,7 @@ class InsightController extends Controller
             ->with(['categoryRelation', 'authors.user'])
             ->published()
             ->featured()
+            ->where('published_at', '>=', now()->subDays(self::FEATURED_DAYS))
             ->orderByDesc('published_at')
             ->latest('id')
             ->first() ?: $latestInsights->first();

@@ -42,6 +42,7 @@
         ['label' => 'Kebijakan Koreksi', 'route' => 'corrections-policy'],
         ['label' => 'Kebijakan Privasi', 'route' => 'privacy'],
         ['label' => 'Syarat & Ketentuan', 'route' => 'terms'],
+        ['label' => 'RSS', 'route' => 'feed'],
     ])->filter(fn (array $link): bool => Route::has($link['route']));
 @endphp
 

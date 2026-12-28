@@ -9,10 +9,7 @@
 @endpush
 
 @section('content')
-    <div class="home-hero-impact" style="--impact-mobile-rows: {{ (int) ceil(collect($credibilityStats)->count() / 2) }}">
-        <x-home.hero :hero="$homeHero" :values="$homeValues" />
-        <x-home.impact :stats="$credibilityStats" />
-    </div>
+    <x-home.hero :hero="$homeHero" :lead="$leadInsight" />
     <x-home.latest-insights :insight="$featuredInsight" :insights="$latestInsights" />
     <x-home.opportunities :opportunities="$latestOpportunities" />
     <x-home.topics :topics="$homeTopics" />
@@ -24,6 +21,7 @@
     </div>
     <x-home.publications :publications="$latestPublications" />
     <x-home.multimedia :featured="$homepageFeaturedMultimedia" :items="$homepageSecondaryMultimedia" />
+    <x-home.impact :stats="$credibilityStats" />
     <x-home.about />
     <x-home.cta :block="$sharedCta" />
 @endsection

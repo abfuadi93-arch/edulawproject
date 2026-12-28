@@ -1,37 +1,53 @@
 /* Homepage-only polish; shared component styling stays unchanged elsewhere. */
 
-/* Reserve space for the entire statistics panel inside the hero. */
-.home-hero-impact {
-    position: relative;
-    display: flow-root;
+/* Hero: identitas di kiri, tulisan terbaru di kanan agar langsung terlihat. */
+.home-hero-grid {
+    display: grid;
+    gap: 20px;
+    padding-block: 32px;
 }
-
-.home-hero-impact > [data-home-impact] {
-    position: absolute;
-    inset-inline: 0;
-    bottom: 20px;
-    margin: 0;
+#main-content [data-home-hero] .home-hero-copy h1 {
+    margin-top: 12px;
+    font-size: clamp(1.875rem, 1.35rem + 2.3vw, 3.25rem);
+    line-height: 1.1;
 }
-
-.home-hero-impact [data-home-impact] dl {
-    grid-auto-rows: 92px;
+.home-hero-description { margin-top: 14px; max-width: 40rem; line-height: 1.65; }
+.home-hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.home-lead { overflow: hidden; border-radius: 14px; background: #fff; }
+.home-lead-link { display: grid; grid-template-columns: 116px minmax(0, 1fr); }
+.home-lead-link:focus-visible { outline: 3px solid var(--color-brand-amber); outline-offset: -3px; }
+.home-lead-media { position: relative; min-height: 116px; overflow: hidden; }
+.home-lead-body { padding: 14px 16px; }
+#main-content .home-lead .home-lead-title {
+    margin-top: 6px;
+    color: var(--color-brand-navy);
+    font-size: 1.0625rem;
+    font-weight: 700;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
 }
-
-.home-hero-impact:has([data-home-impact]) [data-home-hero] .section-shell {
-    padding-bottom: 332px;
+.home-lead:hover .home-lead-title { text-decoration: underline; text-underline-offset: 3px; }
+#main-content [data-home-hero] .home-lead .home-lead-meta { margin-top: 8px; color: #475569; font-size: 13px; line-height: 1.5; }
+@media (max-width: 1023px) {
+    .home-hero-description { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
 }
-
-@media (min-width: 640px) {
-    .home-hero-impact:has([data-home-impact]) [data-home-hero] .section-shell {
-        padding-bottom: 240px;
-    }
+@media (min-width: 640px) and (max-width: 1023px) {
+    .home-lead-link { grid-template-columns: 240px minmax(0, 1fr); }
+    .home-lead-body { align-self: center; padding: 20px 24px; }
 }
-
 @media (min-width: 1024px) {
-    .home-hero-impact:has([data-home-impact]) [data-home-hero] .section-shell {
-        padding-bottom: 148px;
-    }
+    .home-hero-grid { align-content: center; min-height: 500px; padding-block: 44px; }
+    .home-hero-grid-lead { grid-template-columns: minmax(0, 1fr) minmax(0, 460px); grid-template-rows: auto auto; column-gap: 56px; }
+    .home-hero-copy { align-self: end; }
+    .home-hero-actions { align-self: start; margin-top: 8px; }
+    .home-lead { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+    .home-lead-link { grid-template-columns: minmax(0, 1fr); }
+    .home-lead-media { aspect-ratio: 16 / 9; }
+    .home-lead-body { padding: 20px 24px 24px; }
+    #main-content .home-lead .home-lead-title { font-size: 1.375rem; line-height: 1.28; }
 }
+
+#main-content [data-home-impact] { padding-block: 24px 0; }
 
 #main-content > section:not([data-home-hero]):not(.shared-cta-section):not(:has([data-home-impact-stat])) {
     padding-block: 24px;
@@ -116,10 +132,6 @@
 #main-content #program-edulaw {
     background: var(--section-surface, var(--color-brand-ice));
     padding-top: 24px;
-}
-
-.home-hero-impact {
-    background: var(--section-surface, var(--color-brand-ice));
 }
 
 #main-content #editorial-pilihan {
@@ -342,9 +354,6 @@ section[aria-labelledby="home-collaboration-title"] a {
     #program-edulaw .section-shell > div:has(> [data-home-program]:nth-child(3)) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
 }
-    [data-home-hero] .section-shell {
-    padding-inline: 40px;
-}
     #main-content > section:not([data-home-hero]):not(.shared-cta-section):not(:has([data-home-impact-stat])) {
     padding-block: 24px;
 }
@@ -409,9 +418,6 @@ section[aria-labelledby="home-collaboration-title"] a {
 }
 
 @media (max-width: 639px) {
-    [data-home-hero] .section-shell {
-    padding-inline: 24px;
-}
     [data-home-impact-stat] {
     padding: 14px 12px;
     gap: 8px;
@@ -497,12 +503,8 @@ section[aria-labelledby="home-collaboration-title"] a {
 
 /* Beranda ringkas di ponsel: tata letak dipadatkan, ukuran teks tetap. */
 @media (max-width: 639px) {
-    .home-hero-impact [data-home-impact] dl { grid-auto-rows: 72px; }
-    .home-hero-impact [data-home-impact-stat] { min-height: 72px; padding-block: 10px; }
-    .home-hero-impact:has([data-home-impact]) [data-home-hero] .section-shell {
-        padding-top: 40px;
-        padding-bottom: calc(var(--impact-mobile-rows, 3) * 72px + 44px);
-    }
+    #main-content [data-home-impact] dl { grid-auto-rows: 72px; }
+    #main-content [data-home-impact-stat] { min-height: 72px; padding-block: 10px; }
     #topik-editorial .group { padding: 12px; gap: 10px; }
     [data-home-opportunity-featured] > a > div:first-child { padding-inline: 0; }
     [data-home-multimedia-featured] > a > div { width: 100%; height: 260px; min-height: 0; aspect-ratio: auto; }

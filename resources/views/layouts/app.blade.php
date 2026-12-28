@@ -116,6 +116,8 @@
 
     <meta name="theme-color" content="#1f3c69">
 
+    <link rel="alternate" type="application/rss+xml" title="Editorial Edulaw Project" href="{{ route('feed') }}">
+
     {{-- Edulaw favicon --}}
     <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64" href="{{ asset('favicon.ico') }}?v={{ filemtime(public_path('favicon.ico')) }}">
 

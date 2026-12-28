@@ -245,7 +245,8 @@ class InsightResource extends Resource
                             ]),
                         Section::make('Penempatan')
                             ->schema([
-                                Toggle::make('featured')->label('Artikel Unggulan'),
+                                Toggle::make('featured')->label('Artikel Unggulan')
+                                    ->helperText('Menjadi Editorial Utama selama 30 hari sejak terbit, lalu diganti tulisan terbaru.'),
                                 Toggle::make('editor_pick')->label('Pilihan Editor'),
                                 TextInput::make('sort_order')->label('Urutan')->numeric()->minValue(0)->default(0),
                             ])

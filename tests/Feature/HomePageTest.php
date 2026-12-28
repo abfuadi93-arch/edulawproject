@@ -283,8 +283,10 @@ it('combines one editor pick with five latest editorial items without duplicates
         ->and($editorialSection)->toContain($featured->title)
         ->and($latestEditorials)->not->toContain($featured->title)
         ->and($latestEditorials)->not->toContain($latest[0]->excerpt)
-        ->and($latestEditorials)->not->toContain($latest[5]->title)
-        ->and(strpos($latestEditorials, $latest[0]->title))->toBeLessThan(strpos($latestEditorials, $latest[1]->title))
+        ->and(Str::betweenFirst($html, 'data-home-lead', '</article>'))->toContain($latest[0]->title)
+        ->and($latestEditorials)->not->toContain($latest[0]->title)
+        ->and($latestEditorials)->toContain($latest[5]->title)
+        ->and($latestEditorials)->not->toContain($latest[6]->title)
         ->and(strpos($latestEditorials, $latest[1]->title))->toBeLessThan(strpos($latestEditorials, $latest[2]->title));
 });
 
@@ -303,10 +305,11 @@ it('keeps the latest editorial items distinct when the editor pick uses the newe
     expect(substr_count($latestEditorials, '<article data-home-insight '))->toBe(5)
         ->and(substr_count($editorialSection, 'data-home-insight-featured'))->toBe(1)
         ->and($latestEditorials)->not->toContain($insights[0]->title)
-        ->and($latestEditorials)->toContain($insights[1]->title)
+        ->and(Str::betweenFirst($html, 'data-home-lead', '</article>'))->toContain($insights[0]->title)
+        ->and($editorialSection)->toContain($insights[1]->title)
+        ->and($latestEditorials)->not->toContain($insights[1]->title)
         ->and($latestEditorials)->toContain($insights[2]->title)
-        ->and($latestEditorials)->toContain($insights[3]->title)
-        ->and($latestEditorials)->not->toContain($insights[6]->title);
+        ->and($latestEditorials)->toContain($insights[6]->title);
 });
 
 it('limits publications to two published records and excludes non-published records', function () {
@@ -609,7 +612,7 @@ it('does not fail when optional site identity and contact settings are null', fu
         ->assertDontSee('wa.me', false);
 });
 
-it('moves the dynamic impact statistics below the hero', function () {
+it('shows the dynamic impact statistics just above the about section', function () {
     $response = $this->get(route('home'));
     $html = $response->getContent();
 
@@ -618,7 +621,8 @@ it('moves the dynamic impact statistics below the hero', function () {
     expect(substr_count($html, 'data-home-pillar'))->toBe(0)
         ->and(substr_count($html, 'data-home-impact-stat='))->toBe(5)
         ->and(strpos($html, 'data-home-hero'))->toBeLessThan(strpos($html, 'data-home-impact-stat='))
-        ->and(strpos($html, 'data-home-impact-stat='))->toBeLessThan(strpos($html, 'id="editorial-pilihan"'));
+        ->and(strpos($html, 'id="editorial-pilihan"'))->toBeLessThan(strpos($html, 'data-home-impact-stat='))
+        ->and(strpos($html, 'data-home-impact-stat='))->toBeLessThan(strpos($html, 'id="tentang-edulaw"'));
 });
 
 it('shows at most four active opportunities ordered by nearest deadline in a one plus three hierarchy', function () {

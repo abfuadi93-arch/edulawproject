@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\CollaborationController;
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\FeedController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ImageVariantController;
 use App\Http\Controllers\InsightController;
@@ -77,6 +78,7 @@ Route::middleware(TrackPageVisit::class)->group(function (): void {
     Route::get('/multimedia/{slug}', [MultimediaController::class, 'show'])->name('multimedia.show');
     Route::get('/search', [SearchController::class, 'index'])->name('search.index');
 
+    Route::get('/feed.xml', FeedController::class)->name('feed');
     Route::get('/sitemap.xml', [SitemapController::class, 'index'])
         ->name('sitemap');
 });
