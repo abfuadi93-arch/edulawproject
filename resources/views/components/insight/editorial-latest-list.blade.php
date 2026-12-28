@@ -58,7 +58,7 @@
                                 @else
                                     <div class="absolute inset-0 bg-linear-to-br from-brand-navy via-[#244972] to-[#0f766e]"></div>
                                 @endif
-                                <div class="absolute inset-0 bg-linear-to-t from-black/90 via-black/25 to-transparent"></div>
+                                <div class="absolute inset-0 bg-linear-to-t from-brand-charcoal from-35% via-brand-charcoal/80 via-65% to-transparent"></div>
                                 <span class="absolute left-3 top-3 grid h-9 w-9 place-items-center rounded-lg bg-brand-amber text-sm font-bold text-brand-navy">01</span>
                                 <span class="relative mt-auto p-4 text-white sm:p-5">
                                     <span class="text-[11px] font-bold uppercase tracking-[0.1em] text-brand-amber">{{ $categoryName($leadPopular) }}</span>
@@ -69,8 +69,8 @@
 
                             <ol class="divide-y divide-slate-200">
                                 @foreach ($popularArticles->skip(1)->values() as $index => $article)
-                                    <li data-most-read-item>
-                                        <a href="{{ route('insights.show', $article->slug) }}" class="group grid grid-cols-[34px_minmax(0,1fr)] gap-3 py-3 first:pt-0 last:pb-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-amber">
+                                    <li class="py-3 first:pt-0 last:pb-0" data-most-read-item>
+                                        <a href="{{ route('insights.show', $article->slug) }}" class="group grid grid-cols-[34px_minmax(0,1fr)] gap-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-amber">
                                             <span class="font-display text-xl font-bold tabular-nums text-brand-navy/25">{{ str_pad((string) ($index + 2), 2, '0', STR_PAD_LEFT) }}</span>
                                             <span class="min-w-0">
                                                 <span class="block text-[11px] font-bold uppercase tracking-[0.09em] text-brand-brick">{{ $categoryName($article) }}</span>
