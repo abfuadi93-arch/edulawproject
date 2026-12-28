@@ -121,6 +121,10 @@ class ArticleContent
                 continue;
             }
 
+            if (! self::isNaturalBreak(substr($html, 0, $offset), substr($html, $offset))) {
+                continue;
+            }
+
             // Jeda sebelum subjudul lebih wajar daripada di tengah pembahasan.
             $score = abs($position - .5) + (preg_match('~^\s*<h[2-3]\b~i', substr($html, $offset)) ? 0 : 1);
 
@@ -130,5 +134,18 @@ class ArticleContent
         }
 
         return $best === null || $depth !== 0 ? null : [substr($html, 0, $best[1]), substr($html, $best[1])];
+    }
+
+    /** Jangan memisahkan "yaitu:" dari daftarnya, atau subjudul tebal dari paragrafnya. */
+    private static function isNaturalBreak(string $before, string $after): bool
+    {
+        if (! preg_match('~^\s*<(p|h[2-4])\b~i', $after)) {
+            return false;
+        }
+
+        $paragraph = substr($before, (int) strripos($before, '<p'));
+        $text = trim(html_entity_decode(strip_tags($paragraph), ENT_QUOTES | ENT_HTML5, 'UTF-8'), " \t\n\r\0\x0B\u{A0}");
+
+        return mb_strlen($text) >= 60 && ! preg_match('~[:;,]\s*(\[?\d+\]?)?$~u', $text);
     }
 }

@@ -16,8 +16,9 @@
     background-color: var(--section-surface, #edf3fa);
 }
 
-/* Homepage: white pages separated by rules and one navy band. */
+/* Homepage: white sections, with the legal-field band and the closing tinted. */
 #main-content #artikel-terbaru { --section-surface: #ffffff; }
+#main-content #topik-editorial { --section-surface: #edf3fa; }
 #main-content #peluang-riset { --section-surface: #ffffff; }
 #main-content #tentang-edulaw { --section-surface: #edf3fa; }
 

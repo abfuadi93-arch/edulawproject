@@ -1,97 +1,63 @@
-/* Beranda: susunan majalah. Judul berhuruf serif, garis tipis sebagai pemisah, satu bidang navy.
- * Skala serif: 40 judul utama, 28 judul bagian, 20 judul tulisan, 18 ringkasan dan daftar terpopuler. */
-:is(.home-opening, .home-band, .home-listings, .home-closing) { --home-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif; --home-rule: #cfd8e3; --home-muted: #526175; }
-#main-content :is(.home-opening, .home-band, .home-listings, .home-closing) :is(h2, h3) { font-family: var(--home-serif); font-weight: 600; letter-spacing: -.01em; overflow-wrap: anywhere; }
-#main-content :is(.home-ranking, .home-band, .home-listings, .home-closing) h2 { font-size: clamp(25px, 2.2vw, 28px); line-height: 1.25; letter-spacing: -.015em; }
-#main-content :is(.home-companions, .home-band-video, .home-band-list, .home-listings) h3 { font-size: 20px; line-height: 1.3; }
-#main-content :is(.home-opening, .home-listings) :is(h2, h3) { color: var(--color-brand-navy); }
-
-.home-kicker { color: var(--color-brand-brick); font-size: 12px; line-height: 1.5; letter-spacing: .1em; }
+/* Beranda: susunan jurnal. Judul berhuruf serif, garis navy di bawah judul bagian, garis tipis di antara tulisan.
+ * Skala serif: 32 tulisan utama, 26 judul bagian, 22 tulisan terbaru, 18 dan 20 daftar. */
+:is(.home-opening, .home-fields, .home-channels, .home-closing) { --home-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif; --home-rule: #cfd8e3; --home-muted: #526175; }
+#main-content :is(.home-opening, .home-fields, .home-channels, .home-closing) :is(h2, h3) { color: var(--color-brand-navy); font-family: var(--home-serif); font-weight: 600; letter-spacing: -.01em; overflow-wrap: anywhere; }
+#main-content .home-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 16px; margin-bottom: 24px; padding-bottom: 10px; border-bottom: 2px solid var(--color-brand-navy); font-size: clamp(24px, 2.1vw, 26px); line-height: 1.3; }
+#main-content .home-heading a { color: var(--color-brand-navy); font-family: var(--font-sans); font-size: 14px; font-weight: 700; letter-spacing: 0; line-height: 24px; }
+.home-heading a:hover, .home-more:hover { text-decoration: underline; text-underline-offset: 4px; }
 .home-byline { margin-top: 8px; color: var(--home-muted); font-size: 14px; line-height: 1.5; }
+.home-byline strong { color: var(--color-brand-navy); font-weight: 700; }
 .home-more { display: inline-flex; min-height: 44px; align-items: center; color: var(--color-brand-navy); font-size: 14px; font-weight: 700; }
-.home-more:hover { text-decoration: underline; text-underline-offset: 4px; }
 .home-photo { position: relative; overflow: hidden; border-radius: 10px; background: #e8eef4; }
 .home-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-:is(.home-front, .home-band, .home-listings) :is(article, li) a { display: block; border-radius: 6px; }
-:is(.home-front, .home-band, .home-listings) :is(article, li) a:hover :is(h2, h3) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
-:is(.home-opening, .home-band, .home-listings, .home-closing) a:focus-visible { outline: 2px solid var(--color-brand-amber); outline-offset: 4px; }
+:is(.home-front, .home-fields, .home-channels) article a { display: block; border-radius: 6px; }
+:is(.home-front, .home-fields, .home-channels) article a:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+:is(.home-opening, .home-fields, .home-channels, .home-closing) a:focus-visible { outline: 2px solid var(--color-brand-amber); outline-offset: 4px; }
 
 /* Pembuka */
 .home-strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 32px; padding-block: 10px; border-bottom: 1px solid var(--home-rule); color: var(--home-muted); font-size: 14px; line-height: 1.6; }
 #main-content .home-strip h1 { color: inherit; font-family: var(--font-sans); font-size: 14px; font-weight: 400; line-height: 1.6; letter-spacing: 0; }
 .home-front { display: grid; gap: 36px; padding-block: 24px 36px; }
+.home-lead .home-photo { aspect-ratio: 3 / 2; }
+#main-content .home-lead h3 { margin-top: 20px; font-size: clamp(26px, 2.6vw, 32px); line-height: 1.2; letter-spacing: -.02em; text-wrap: balance; }
+.home-lead-text { margin-top: 12px; color: #334155; font-family: var(--home-serif); font-size: 18px; line-height: 1.55; }
+.home-lead .home-byline { margin-top: 12px; }
+.home-item { margin-bottom: 18px; padding-bottom: 18px; border-bottom: 1px solid var(--home-rule); }
+.home-item:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
+#main-content .home-item h3 { font-size: clamp(19px, 1.8vw, 22px); line-height: 1.3; }
+.home-item .home-byline { margin-top: 6px; }
+.home-item-text { display: none; margin-top: 8px; color: #475569; font-size: 16px; line-height: 1.6; }
 
-.home-cover { position: relative; overflow: hidden; border-radius: 12px; background: #0c2443; }
-#main-content .home-front .home-cover a { position: relative; display: flex; min-height: 440px; border-radius: 12px; }
-#main-content .home-front .home-cover a:focus-visible { outline-offset: -5px; }
-.home-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-/* Sampul Edulaw kerap memuat tulisan; lapisan pekat menjaga judul tetap terbaca. */
-.home-cover a::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, #0c2443 22%, rgb(12 36 67 / .9) 44%, rgb(12 36 67 / .5) 60%, rgb(12 36 67 / 0) 82%); }
-.home-cover-body { position: relative; z-index: 1; margin-top: auto; padding: 24px; }
-.home-cover .home-kicker { color: #f7d57e; }
-#main-content .home-cover h2 { max-width: 20em; margin-top: 8px; color: #fff; font-size: clamp(27px, 3.1vw, 40px); line-height: 1.16; letter-spacing: -.02em; text-wrap: balance; }
-.home-cover-text { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; max-width: 62ch; margin-top: 12px; color: #e3eaf3; font-family: var(--home-serif); font-size: 18px; line-height: 1.5; }
-.home-cover .home-byline { margin-top: 14px; color: #c5d2e2; }
+/* Bidang hukum */
+.home-fields { padding-bottom: 36px; }
+.home-tabs { display: flex; gap: 0 28px; overflow-x: auto; margin-bottom: 24px; border-bottom: 1px solid var(--home-rule); scrollbar-width: none; }
+.home-tabs::-webkit-scrollbar { display: none; }
+.home-tabs a { flex: none; padding: 17px 0 14px; border-bottom: 3px solid transparent; color: var(--color-brand-navy); font-size: 14px; font-weight: 700; line-height: 1.5; }
+.home-tabs a:hover { border-color: #a9b8ca; }
+.home-tabs a.is-active { border-color: var(--color-brand-amber); }
+#main-content .home-tabs a:focus-visible { outline-offset: -3px; }
+.home-panel { display: grid; gap: 24px; }
+.home-panel[hidden] { display: none; }
+#main-content .home-panel h3 { font-size: 20px; line-height: 1.32; }
 
-.home-companions { display: grid; gap: 24px; margin-top: 24px; }
-.home-front .home-companions article a { display: grid; grid-template-columns: 116px minmax(0, 1fr); align-items: start; gap: 16px; }
-.home-companions .home-photo { aspect-ratio: 1; }
-#main-content .home-companions h3 { margin-top: 6px; }
-
-.home-ranking { display: flex; min-width: 0; flex-direction: column; }
-.home-ranking ol { display: flex; flex: 1; flex-direction: column; }
-#main-content .home-ranking h2 { padding-bottom: 14px; border-bottom: 2px solid var(--color-brand-navy); }
-.home-ranking li { display: flex; flex: 1 0 auto; align-items: center; border-bottom: 1px solid var(--home-rule); }
-.home-ranking li a { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 12px; padding-block: 14px; }
-.home-ranking-plain li a { grid-template-columns: minmax(0, 1fr); }
-.home-rank { color: var(--color-brand-gold-deep); font-family: var(--home-serif); font-size: 28px; font-style: italic; line-height: 1; }
-#main-content .home-ranking h3 { font-size: 18px; font-weight: 500; line-height: 1.35; letter-spacing: 0; text-wrap: wrap; }
-.home-ranking .home-byline { margin-top: 4px; }
-.home-ranking > .home-more { margin-top: 8px; }
-
-.home-topics { display: flex; flex-wrap: wrap; gap: 0 24px; padding-block: 16px; border-top: 1px solid var(--home-rule); font-size: 14px; line-height: 36px; }
-.home-topics > span { color: var(--home-muted); }
-.home-topics ul { display: flex; flex: 1; flex-wrap: wrap; gap: 0 24px; }
-.home-topics a { display: inline-block; color: var(--color-brand-navy); font-weight: 700; }
-.home-topics a:hover { text-decoration: underline; text-underline-offset: 4px; }
-
-/* Program dan diskusi */
-.home-band { padding-block: 48px; }
-#main-content > .home-band { background: #0c2443; color: #fff; }
-.home-band-grid { display: grid; gap: 40px; }
-.home-band-video { min-width: 0; }
-.home-band .home-photo { aspect-ratio: 16 / 9; margin-bottom: 18px; background: #1f3c69; }
-.home-band .home-kicker { color: #f7d57e; }
-.home-band .home-byline { color: #c5d2e2; }
-#main-content .home-band h2 { color: #fff; }
-#main-content .home-band :is(.home-band-video, .home-band-list) h3 { margin-top: 6px; color: #fff; }
-.home-band-list { margin-top: 18px; border-top: 1px solid rgb(255 255 255 / .24); }
-.home-band-list article { padding-block: 16px; border-bottom: 1px solid rgb(255 255 255 / .24); }
-#main-content .home-band .home-band-list h3 { margin-top: 0; }
-.home-band-links { display: flex; flex-wrap: wrap; gap: 0 28px; margin-top: 12px; }
-.home-band .home-more { color: #fff; }
-.home-play { position: absolute; inset: 0; display: grid; place-items: center; width: 60px; height: 60px; margin: auto; border-radius: 999px; background: rgb(255 255 255 / .94); color: var(--color-brand-navy); }
-.home-play svg { width: 26px; height: 26px; margin-left: 3px; }
-
-/* Peluang dan riset */
-.home-listings { padding-block: 48px; }
-.home-listings-grid { display: grid; gap: 48px; }
-#main-content .home-ruled { display: flex; align-items: center; gap: 20px; }
-.home-ruled::after { content: ''; flex: 1; height: 1px; background: var(--color-brand-navy); }
-.home-listings article { border-bottom: 1px solid var(--home-rule); }
-.home-listings article a { display: grid; grid-template-columns: 84px minmax(0, 1fr); align-items: start; gap: 20px; padding-block: 20px; }
-.home-listings .home-kicker { color: var(--home-muted); }
-#main-content .home-listings h3 { margin-top: 4px; }
-.home-listings .home-byline { margin-top: 6px; }
-.home-listings .home-more { margin-top: 12px; }
-.home-day { color: var(--color-brand-gold-deep); font-family: var(--home-serif); font-size: 40px; line-height: 1; letter-spacing: -.02em; }
-.home-month { margin-top: 4px; color: var(--color-brand-gold-deep); font-size: 12px; line-height: 1.4; }
+/* Riset, program, dan peluang */
+.home-channels { padding-block: 44px; }
+.home-channels-grid { display: grid; gap: 44px; }
+.home-row { margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--home-rule); }
+.home-row:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
+#main-content .home-row h3 { font-size: 18px; line-height: 1.35; }
+.home-row .home-byline { margin-top: 5px; }
+.home-deadline { margin-top: 2px; color: var(--color-brand-gold-deep); font-size: 14px; font-weight: 700; line-height: 1.5; }
+#main-content .home-row-cover a { display: grid; grid-template-columns: 72px minmax(0, 1fr); align-items: start; gap: 18px; }
 .home-page { aspect-ratio: 210 / 297; border: 1px solid var(--home-rule); border-radius: 6px; }
+.home-video { aspect-ratio: 16 / 9; margin-bottom: 14px; }
+.home-play { position: absolute; inset: 0; display: grid; place-items: center; width: 52px; height: 52px; margin: auto; border-radius: 999px; background: rgb(255 255 255 / .94); color: var(--color-brand-navy); }
+.home-play svg { width: 24px; height: 24px; margin-left: 3px; }
 
 /* Penutup */
 .home-closing { padding-block: 48px; }
 .home-closing-grid { display: grid; gap: 36px; align-items: center; }
-#main-content .home-closing h2 { max-width: 32ch; color: var(--color-brand-navy); text-wrap: balance; }
+#main-content .home-closing h2 { font-size: clamp(25px, 2.2vw, 28px); line-height: 1.25; max-width: 32ch; color: var(--color-brand-navy); text-wrap: balance; }
 .home-closing p { margin-top: 12px; max-width: 56ch; color: #475569; }
 .home-closing-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 .home-closing-actions a { display: inline-flex; min-height: 48px; align-items: center; border-radius: 8px; padding: 0 24px; font-size: 14px; font-weight: 700; }
@@ -105,17 +71,16 @@
 #main-content .home-closing dt { margin-top: 6px; color: #475569; font-size: 14px; font-weight: 400; }
 
 @media (min-width: 640px) {
-    .home-companions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .home-front .home-companions article a { display: block; }
-    .home-companions .home-photo { aspect-ratio: 3 / 2; margin-bottom: 14px; }
+    .home-item-text { display: block; }
+}
+@media (min-width: 768px) {
+    .home-panel { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px; }
 }
 @media (min-width: 1024px) {
-    .home-front { grid-template-columns: minmax(0, 2.15fr) minmax(0, 1fr); gap: 48px; }
-    #main-content .home-front .home-cover a { min-height: 500px; }
-    .home-cover-body { padding: 36px; }
-    :is(.home-band, .home-listings) { padding-block: 56px; }
-    .home-band-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: 64px; }
-    .home-listings-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 72px; }
+    .home-front { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 56px; padding-block: 28px 44px; }
+    .home-item { margin-bottom: 22px; padding-bottom: 22px; }
+    .home-channels { padding-block: 52px; }
+    .home-channels-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; }
     .home-closing { padding-block: 56px; }
     .home-closing-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 64px; }
 }

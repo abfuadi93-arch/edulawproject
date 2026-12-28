@@ -57,3 +57,13 @@ it('shows one read-also link that is not repeated among related articles', funct
 
     $this->get(route('insights.show', 'terkait-1'))->assertOk()->assertDontSee('data-read-also', false);
 });
+
+it('keeps an introduction with its list and a bold subheading with its paragraph', function () use ($paragraph) {
+    $intro = '<p>Undang-undang menentukan bahwa hak tersebut hanya dapat dibatasi dengan syarat, yaitu:<sup>[6]</sup></p>';
+    $html = $paragraph.$paragraph.$intro.'<ol><li>Syarat pertama</li></ol>'.'<p><strong>Subjudul Tebal</strong></p>'.$paragraph.$paragraph;
+    $parts = ArticleContent::splitForReadAlso($html);
+
+    expect($parts[0].$parts[1])->toBe($html)
+        ->and($parts[0])->not->toEndWith($intro)
+        ->and($parts[0])->not->toEndWith('</strong></p>');
+});

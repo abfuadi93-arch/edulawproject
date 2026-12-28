@@ -9,16 +9,17 @@
 @endpush
 
 @section('content')
-    <x-home.opening
-        :hero="$homeHero"
-        :lead="$leadInsight"
-        :companions="$companionInsights"
-        :popular="$popularInsights"
-        :has-popular="$hasPopularInsights"
-        :topics="$homeTopics"
+    <x-home.opening :hero="$homeHero" :lead="$leadInsight" :is-pick="$leadIsPick" :latest="$latestInsights" />
+    @if ($homeFields->isNotEmpty())
+        <x-home.fields :fields="$homeFields" />
+    @endif
+    <x-home.channels
+        :publications="$latestPublications"
+        :programs="$latestPrograms"
+        :has-active="$hasActivePrograms"
+        :video="$homepageFeaturedMultimedia"
+        :opportunities="$latestOpportunities"
     />
-    <x-home.band :programs="$latestPrograms" :has-active="$hasActivePrograms" :video="$homepageFeaturedMultimedia" />
-    <x-home.listings :opportunities="$latestOpportunities" :publications="$latestPublications" />
     <x-home.closing :stats="$credibilityStats" :block="$sharedCta" />
 @endsection
 

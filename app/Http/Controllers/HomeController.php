@@ -11,50 +11,37 @@ use App\Models\Program;
 use App\Models\Publication;
 use App\Models\SiteMetric;
 use App\Support\EdulawSite;
-use App\Support\PopularInsights;
+use Illuminate\Support\Collection;
 use Illuminate\View\View;
 
 class HomeController extends Controller
 {
+    private const FEATURED_DAYS = 30;
+
+    private const LATEST_COUNT = 3;
+
+    private const FIELD_ARTICLES = 3;
+
     public function index(): View
     {
-        // Tulisan terbaru tampil di layar pertama; Pilihan Editor dan daftar di bawahnya tidak mengulangnya.
-        $insights = fn () => Insight::with(['categoryRelation', 'authors.user', 'tags'])
+        $insights = fn () => Insight::with(['categoryRelation', 'authors.user'])
             ->published()
             ->orderByDesc('published_at')
             ->orderByDesc('id');
 
-        $leadInsight = $insights()->first();
-        $featuredInsight = $insights()->featured()->whereKeyNot($leadInsight?->id)->first();
-        $latestInsights = $insights()
-            ->whereKeyNot(array_filter([$leadInsight?->id, $featuredInsight?->id]))
-            ->limit($featuredInsight ? 7 : 8)
-            ->get();
-
-        $featuredInsight ??= $latestInsights->shift();
-
-        // Daftar samping melewati tulisan yang sudah tampil; tanpa data kunjungan, tulisan berikutnya dipakai.
-        $companionInsights = collect([$featuredInsight])->concat($latestInsights)->filter()->take(3)->values();
-        $shownInsightIds = $companionInsights->pluck('id')->push($leadInsight?->id)->all();
-        $popularInsights = PopularInsights::except($shownInsightIds);
-        $hasPopularInsights = $popularInsights->isNotEmpty();
-
-        if (! $hasPopularInsights) {
-            $popularInsights = $latestInsights->whereNotIn('id', $shownInsightIds)->take(5)->values();
-        }
-
-        $homeTopics = LegalField::query()->publiclyListed()->get()->map(fn (LegalField $field): array => [
-            'name' => $field->name,
-            'url' => route('insights.index', ['archive' => 'latest', 'bidang' => $field->slug]).'#insight-archive',
-            'count' => (int) $field->published_insights_count,
-        ]);
+        // Pilihan Editor yang sudah lama diganti tulisan terbaru agar pembuka beranda tidak tampak basi.
+        $featuredInsight = $insights()->featured()->where('published_at', '>=', now()->subDays(self::FEATURED_DAYS))->first();
+        $leadInsight = $featuredInsight ?? $insights()->first();
+        $leadIsPick = $featuredInsight !== null;
+        $latestInsights = $insights()->whereKeyNot($leadInsight?->id)->limit(self::LATEST_COUNT)->get();
+        $homeFields = $this->fields($latestInsights->pluck('id')->push($leadInsight?->id)->filter()->all());
 
         $latestPublications = Publication::with(['type', 'authors.user', 'tags'])
             ->published()
             ->orderByDesc('featured')
             ->orderByDesc('published_at')
             ->orderByDesc('id')
-            ->limit(2)
+            ->limit(3)
             ->get();
 
         $today = now()->toDateString();
@@ -133,12 +120,9 @@ class HomeController extends Controller
 
         return view('home', compact(
             'leadInsight',
-            'featuredInsight',
+            'leadIsPick',
             'latestInsights',
-            'companionInsights',
-            'popularInsights',
-            'hasPopularInsights',
-            'homeTopics',
+            'homeFields',
             'latestPublications',
             'latestPrograms',
             'hasActivePrograms',
@@ -148,5 +132,34 @@ class HomeController extends Controller
             'homeHero',
             'sharedCta',
         ));
+    }
+
+    /**
+     * Tiga tulisan terbaru tiap bidang hukum, diambil sekali untuk semua bidang.
+     *
+     * @param  array<int, int>  $shownIds
+     * @return Collection<int, array{name: string, slug: string, url: string, items: Collection<int, Insight>}>
+     */
+    private function fields(array $shownIds): Collection
+    {
+        $insights = Insight::query()
+            ->select(['id', 'title', 'slug', 'published_at'])
+            ->with(['authors.user', 'legalFields:id'])
+            ->published()
+            ->whereNotIn('id', $shownIds)
+            ->whereHas('legalFields')
+            ->orderByDesc('published_at')
+            ->orderByDesc('id')
+            ->get();
+
+        return LegalField::query()->publiclyListed()->get()
+            ->map(fn (LegalField $field): array => [
+                'name' => $field->name,
+                'slug' => $field->slug,
+                'url' => route('insights.index', ['bidang' => $field->slug]).'#insight-archive',
+                'items' => $insights->filter(fn (Insight $insight): bool => $insight->legalFields->contains($field->id))->take(self::FIELD_ARTICLES)->values(),
+            ])
+            ->filter(fn (array $field): bool => $field['items']->isNotEmpty())
+            ->values();
     }
 }

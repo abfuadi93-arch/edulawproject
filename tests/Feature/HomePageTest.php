@@ -2,9 +2,9 @@
 
 use App\Models\Author;
 use App\Models\Insight;
+use App\Models\LegalField;
 use App\Models\Multimedia;
 use App\Models\Opportunity;
-use App\Models\PageVisit;
 use App\Models\Program;
 use App\Models\Publication;
 use Illuminate\Support\Facades\Route;
@@ -232,20 +232,14 @@ it('falls back to the nearest archived programs when no active program exists', 
     expect(substr_count($html, 'data-home-program'))->toBe(2);
 });
 
-it('leads with the newest article, then the editor pick and latest items without duplicates', function () {
-    $featured = Insight::query()->create([
-        'title' => 'Insight Utama Beranda',
-        'slug' => 'insight-utama-beranda',
-        'status' => 'published',
-        'published_at' => now()->subMonth(),
-        'featured' => true,
+it('opens with a recent editor pick beside the three newest articles, without duplicates', function () {
+    $pick = Insight::query()->create([
+        'title' => 'Insight Utama Beranda', 'slug' => 'insight-utama-beranda',
+        'status' => 'published', 'published_at' => now()->subDays(20), 'featured' => true,
     ]);
-
-    $latest = collect(range(1, 9))->map(fn (int $position) => Insight::query()->create([
-        'title' => "Insight Published {$position}",
-        'slug' => "insight-published-{$position}",
-        'status' => 'published',
-        'published_at' => now()->subDays($position),
+    $latest = collect(range(1, 5))->map(fn (int $position) => Insight::query()->create([
+        'title' => "Insight Published {$position}", 'slug' => "insight-published-{$position}", 'excerpt' => "Ringkasan {$position}.",
+        'status' => 'published', 'published_at' => now()->subDays($position),
     ]));
 
     foreach (['draft', 'reviewed'] as $status) {
@@ -254,50 +248,43 @@ it('leads with the newest article, then the editor pick and latest items without
         ]);
     }
 
-    $response = $this->get(route('home'))->assertOk()
+    $html = $this->get(route('home'))->assertOk()
         ->assertDontSee('Insight Status draft')
         ->assertDontSee('Insight Status reviewed')
-        ->assertDontSee('Paling banyak dibaca')
-        ->assertSee('Tulisan lainnya')
-        ->assertSeeInOrder(['data-home-lead', $latest[0]->title, 'Pilihan Editor', $featured->title, $latest[1]->title, $latest[2]->title, 'data-home-popular', $latest[3]->title, $latest[7]->title], false)
-        ->assertDontSee($latest[8]->title);
-    $html = $response->getContent();
+        ->assertSeeInOrder(['Pilihan Editor', 'data-home-lead', $pick->title, 'Terbaru', $latest[0]->title, 'Ringkasan 1.', $latest[1]->title, $latest[2]->title], false)
+        ->assertDontSee($latest[3]->title)
+        ->getContent();
 
-    expect(substr_count($html, 'data-home-insight'))->toBe(3)
-        ->and(substr_count($html, 'data-home-popular'))->toBe(5);
-
-    foreach ([$featured, ...$latest->take(8)] as $insight) {
+    expect(substr_count($html, 'data-home-insight'))->toBe(3);
+    foreach ([$pick, ...$latest->take(3)] as $insight) {
         expect(substr_count($html, 'href="'.route('insights.show', $insight->slug).'"'))->toBe(1);
     }
 });
 
-it('ranks the most read articles and skips the ones already shown beside them', function () {
-    $insights = collect(range(1, 7))->map(fn (int $position) => Insight::query()->create([
-        'title' => "Insight Ranking {$position}",
-        'slug' => "insight-ranking-{$position}",
-        'status' => 'published',
-        'published_at' => now()->subDays($position),
-    ]));
+it('replaces an editor pick older than thirty days with the newest article', function () {
+    Insight::query()->create(['title' => 'Pilihan Lama', 'slug' => 'pilihan-lama', 'status' => 'published', 'published_at' => now()->subDays(31), 'featured' => true]);
+    $newest = Insight::query()->create(['title' => 'Tulisan Baru', 'slug' => 'tulisan-baru', 'status' => 'published', 'published_at' => now()->subDay()]);
 
-    foreach ([0 => 9, 1 => 8, 5 => 2, 6 => 4] as $index => $visits) {
-        foreach (range(1, $visits) as $visit) {
-            PageVisit::query()->create([
-                'visitor_id' => "visitor-{$index}-{$visit}",
-                'path' => '/insight/'.$insights[$index]->slug,
-                'full_url' => route('insights.show', $insights[$index]->slug),
-                'route_name' => 'insights.show',
-                'method' => 'GET',
-                'status_code' => 200,
-                'visited_at' => now()->subHour(),
-            ]);
-        }
-    }
+    $this->get(route('home'))->assertOk()
+        ->assertViewHas('leadInsight', fn ($lead): bool => $lead->is($newest))
+        ->assertSee('Tulisan utama')
+        ->assertDontSee('Pilihan Editor');
+});
 
-    $response = $this->get(route('home'))->assertOk()
-        ->assertSeeInOrder(['Paling banyak dibaca', $insights[6]->title, $insights[5]->title])
-        ->assertDontSee('Tulisan lainnya');
+it('groups older articles by legal field and links each tab to its archive', function () {
+    LegalField::query()->update(['is_active' => true]);
+    $ids = LegalField::query()->pluck('id', 'slug');
+    $articles = collect(range(1, 8))->map(function (int $position) use ($ids) {
+        $insight = Insight::query()->create(['title' => "Tulisan Bidang {$position}", 'slug' => "tulisan-bidang-{$position}", 'status' => 'published', 'published_at' => now()->subDays($position)]);
+        $insight->legalFields()->attach($ids['pemilu']);
 
-    expect($response->viewData('popularInsights')->pluck('id')->all())->toBe([$insights[6]->id, $insights[5]->id]);
+        return $insight;
+    });
+
+    $this->get(route('home'))->assertOk()
+        ->assertSee('href="'.route('insights.index', ['bidang' => 'pemilu']).'#insight-archive"', false)
+        ->assertViewHas('homeFields', fn ($fields): bool => $fields->pluck('slug')->all() === ['pemilu']
+            && $fields[0]['items']->pluck('id')->all() === $articles->slice(4, 3)->pluck('id')->all());
 });
 
 it('does not label the newest fallback as an editor pick', function () {
@@ -313,7 +300,7 @@ it('does not label the newest fallback as an editor pick', function () {
         ->assertDontSee('Pilihan Editor');
 });
 
-it('limits publications to two published records and excludes non-published records', function () {
+it('limits publications to three published records and excludes non-published records', function () {
     $published = collect(range(1, 5))->map(fn (int $position) => Publication::query()->create([
         'title' => "Publikasi Published {$position}",
         'slug' => "publikasi-published-{$position}",
@@ -343,7 +330,7 @@ it('limits publications to two published records and excludes non-published reco
         ->assertOk()
         ->assertSee($published[0]->title)
         ->assertSee($published[1]->title)
-        ->assertDontSee($published[2]->title)
+        ->assertSee($published[2]->title)
         ->assertDontSee($published[3]->title)
         ->assertDontSee($published[4]->title)
         ->assertDontSee($draft->title)
@@ -351,21 +338,21 @@ it('limits publications to two published records and excludes non-published reco
         ->assertSee(route('publications.index'), false)
         ->assertSee(route('publications.show', $published[0]->slug), false);
 
-    expect($xpath->query('//article[@data-home-publication]')->length)->toBe(2)
-        ->and($xpath->query('//article[@data-home-publication]//h3')->length)->toBe(2)
-        ->and($xpath->query('//article[@data-home-publication]/a')->length)->toBe(2)
+    expect($xpath->query('//article[@data-home-publication]')->length)->toBe(3)
+        ->and($xpath->query('//article[@data-home-publication]//h3')->length)->toBe(3)
+        ->and($xpath->query('//article[@data-home-publication]/a')->length)->toBe(3)
         ->and($xpath->query('//article[@data-home-publication]//a//a')->length)->toBe(0);
 });
 
-it('keeps the homepage to four sections and closes with one collaboration invitation', function () {
+it('keeps the homepage compact and closes with one collaboration invitation', function () {
     $response = $this->get(route('home'))
         ->assertOk()
-        ->assertSeeInOrder(['id="artikel-terbaru"', 'id="program-edulaw"', 'id="opportunities"', 'id="riset-publikasi"', 'id="tentang-edulaw"'], false)
+        ->assertSeeInOrder(['id="artikel-terbaru"', 'id="riset-publikasi"', 'id="program-edulaw"', 'id="opportunities"', 'id="tentang-edulaw"'], false)
         ->assertSee('Ruang belajar dan riset hukum untuk kepentingan publik.')
         ->assertDontSee('Open Submission');
     $main = Str::betweenFirst($response->getContent(), 'id="main-content"', '</main>');
 
-    expect(substr_count($main, '<section'))->toBe(4)
+    expect(substr_count($main, '<section'))->toBe(3)
         ->and(substr_count($main, 'href="'.route('about').'"'))->toBe(1)
         ->and(substr_count($main, 'href="'.route('collaboration.index').'"'))->toBe(1);
 });

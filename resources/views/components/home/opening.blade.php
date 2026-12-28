@@ -1,11 +1,4 @@
-@props([
-    'hero' => null,
-    'lead' => null,
-    'companions' => collect(),
-    'popular' => collect(),
-    'hasPopular' => false,
-    'topics' => collect(),
-])
+@props(['hero' => null, 'lead' => null, 'isPick' => false, 'latest' => collect()])
 
 @php
     $slogan = trim((string) ($hero?->title ?? 'Hukum yang Mencerahkan, Pengetahuan yang Berdampak.'));
@@ -21,61 +14,33 @@
         @if ($lead)
             <div class="home-front">
                 <div class="min-w-0">
-                    <article class="home-cover" data-home-lead>
+                    <h2 class="home-heading">{{ $isPick ? 'Pilihan Editor' : 'Tulisan utama' }}</h2>
+                    <article class="home-lead" data-home-lead>
                         <a href="{{ route('insights.show', $lead->slug) }}">
-                            @if ($lead->cover_image_url)
-                                <x-responsive-image :src="$lead->cover_image_url" :alt="'Sampul '.$lead->title" :widths="[480, 768, 960, 1280]" sizes="(min-width: 1280px) 800px, (min-width: 1024px) 64vw, 100vw" width="960" height="540" fetchpriority="high" loading="eager" onerror="this.remove()" />
-                            @endif
-                            <div class="home-cover-body">
-                                <p class="home-kicker uppercase">Tulisan Terbaru</p>
-                                <h2>{{ $lead->title }}</h2>
-                                @if ($lead->excerpt)<p class="home-cover-text">{{ $lead->excerpt }}</p>@endif
-                                <p class="home-byline">{{ $lead->display_author }}@if ($lead->published_at) · {{ $lead->published_at->locale('id')->translatedFormat('d F Y') }}@endif{{ $lead->article_format ? ' · '.$lead->article_format->label() : '' }}{{ $lead->reading_time ? ' · '.$lead->reading_time.' menit baca' : '' }}</p>
+                            <div class="home-photo">
+                                <x-home.media-fallback kind="editorial" />
+                                @if ($lead->cover_image_url)
+                                    <x-responsive-image :src="$lead->cover_image_url" :alt="'Sampul '.$lead->title" :widths="[480, 640, 960, 1280]" sizes="(min-width: 1280px) 560px, (min-width: 1024px) 46vw, 100vw" width="960" height="640" fetchpriority="high" loading="eager" onerror="this.remove()" />
+                                @endif
                             </div>
+                            <h3>{{ $lead->title }}</h3>
+                            @if ($lead->excerpt)<p class="home-lead-text">{{ $lead->excerpt }}</p>@endif
+                            <p class="home-byline"><strong>{{ $lead->display_author }}</strong>@if ($lead->published_at) · {{ $lead->published_at->locale('id')->translatedFormat('d F Y') }}@endif{{ $lead->article_format ? ' · '.$lead->article_format->label() : '' }}{{ $lead->reading_time ? ' · '.$lead->reading_time.' menit baca' : '' }}</p>
                         </a>
                     </article>
-
-                    @if ($companions->isNotEmpty())
-                        <div class="home-companions">
-                            @foreach ($companions as $insight)
-                                <article data-home-insight>
-                                    <a href="{{ route('insights.show', $insight->slug) }}">
-                                        <div class="home-photo">
-                                            <x-home.media-fallback kind="editorial" />
-                                            @if ($insight->cover_image_url)
-                                                <x-responsive-image :src="$insight->cover_image_url" :alt="'Sampul '.$insight->title" :widths="[240, 480, 640]" sizes="(min-width: 1024px) 260px, (min-width: 640px) 30vw, 116px" width="480" height="320" onerror="this.remove()" />
-                                            @endif
-                                        </div>
-                                        <div class="min-w-0">
-                                            <p class="home-kicker uppercase">{{ $insight->featured && $loop->first ? 'Pilihan Editor' : $insight->display_type }}</p>
-                                            <h3>{{ $insight->title }}</h3>
-                                            <p class="home-byline">{{ $insight->display_author }}</p>
-                                        </div>
-                                    </a>
-                                </article>
-                            @endforeach
-                        </div>
-                    @endif
                 </div>
 
-                <div class="home-ranking">
-                    @if ($popular->isNotEmpty())
-                        <h2>{{ $hasPopular ? 'Paling banyak dibaca' : 'Tulisan lainnya' }}</h2>
-                        <ol @class(['home-ranking-plain' => ! $hasPopular])>
-                            @foreach ($popular as $insight)
-                                <li data-home-popular>
-                                    <a href="{{ route('insights.show', $insight->slug) }}">
-                                        @if ($hasPopular)<span class="home-rank" aria-hidden="true">{{ $loop->iteration }}</span>@endif
-                                        <div class="min-w-0">
-                                            <h3>{{ $insight->title }}</h3>
-                                            <p class="home-byline">{{ $insight->display_author }}</p>
-                                        </div>
-                                    </a>
-                                </li>
-                            @endforeach
-                        </ol>
-                    @endif
-                    <a href="{{ route('insights.index') }}" class="home-more">Semua Editorial →</a>
+                <div class="min-w-0">
+                    <h2 class="home-heading">Terbaru <a href="{{ route('insights.index') }}">Semua Editorial →</a></h2>
+                    @foreach ($latest as $insight)
+                        <article class="home-item" data-home-insight>
+                            <a href="{{ route('insights.show', $insight->slug) }}">
+                                <h3>{{ $insight->title }}</h3>
+                                <p class="home-byline"><strong>{{ $insight->display_author }}</strong>@if ($insight->published_at) · {{ $insight->published_at->locale('id')->translatedFormat('d F Y') }}@endif</p>
+                                @if ($insight->excerpt)<p class="home-item-text">{{ $insight->excerpt }}</p>@endif
+                            </a>
+                        </article>
+                    @endforeach
                 </div>
             </div>
         @else
@@ -83,17 +48,6 @@
                 <p class="text-sm leading-normal text-slate-600">Editorial terbaru sedang disiapkan.</p>
                 <a href="{{ route('insights.index') }}" class="home-more">Semua Editorial →</a>
             </div>
-        @endif
-
-        @if ($topics->isNotEmpty())
-            <nav id="topik-editorial" class="home-topics" aria-label="Topik editorial">
-                <span>Topik</span>
-                <ul>
-                    @foreach ($topics as $topic)
-                        <li><a href="{{ $topic['url'] }}">{{ $topic['name'] }}</a></li>
-                    @endforeach
-                </ul>
-            </nav>
         @endif
     </div>
 </section>

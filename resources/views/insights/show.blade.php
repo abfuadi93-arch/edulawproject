@@ -60,6 +60,13 @@
     })();
 
     (() => {
+        const button = document.querySelector('[data-print]');
+        if (! button) return;
+        button.hidden = false;
+        button.addEventListener('click', () => print());
+    })();
+
+    (() => {
         const bar = document.querySelector('[data-reading-progress]');
         const body = document.querySelector('.insight-article-body');
         if (! bar || ! body) return;
@@ -182,7 +189,7 @@
 
                 <p class="article-dates"><span>{{ $publishedDate }}</span> · <span>{{ $readingTime($insight) }}</span></p>
 
-                <div class="article-share" role="group" aria-label="Bagikan tulisan">
+                <div class="article-share" role="group" aria-label="Bagikan atau cetak tulisan">
                     <a href="https://wa.me/?text={{ rawurlencode($insight->title.' '.$shareUrl) }}" target="_blank" rel="noopener noreferrer">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.6a8 8 0 0 1-11.8 7L4 20l1.4-4.1A8 8 0 1 1 20 11.6Z"/></svg>
                         WhatsApp
@@ -190,6 +197,10 @@
                     <button type="button" data-copy-link="{{ $shareUrl }}" hidden>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>
                         <span role="status">Salin tautan</span>
+                    </button>
+                    <button type="button" data-print hidden>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V4h10v5M7 17H4v-7h16v7h-3M7 14h10v6H7z"/></svg>
+                        Cetak / PDF
                     </button>
                 </div>
             </header>

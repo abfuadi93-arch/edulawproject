@@ -70,7 +70,7 @@ it('adds responsive candidates to local homepage images', function () {
         ->assertSee('srcset="', false)
         ->assertSee('/media/image/', false)
         ->assertSee('fetchpriority="high"', false)
-        ->assertSee('64vw, 100vw"', false);
+        ->assertSee('46vw, 100vw"', false);
 });
 
 it('serves image variants without a session, cookie, or database query', function () {

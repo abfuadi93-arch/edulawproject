@@ -17,7 +17,7 @@ function legalInsight(string $slug, string $status = 'published'): Insight
 it('hides unactivated fields without showing legacy categories', function () {
     legalInsight('pemilu-serentak')->legalFields()->attach(LegalField::query()->where('slug', 'pemilu')->value('id'));
 
-    $this->get(route('home'))->assertViewHas('homeTopics', fn ($topics): bool => $topics->isEmpty());
+    $this->get(route('home'))->assertViewHas('homeFields', fn ($fields): bool => $fields->isEmpty());
     $this->get(route('insights.index', ['bidang' => 'pemilu']))->assertNotFound();
 });
 
@@ -28,7 +28,11 @@ it('lists only active fields that have published articles and filters the archiv
     legalInsight('draf-pidana', 'draft')->legalFields()->attach($ids['pidana']);
     legalInsight('tanpa-bidang');
 
-    $this->get(route('home'))->assertViewHas('homeTopics', fn ($topics): bool => $topics->pluck('count', 'name')->all() === ['Pemilu' => 1, 'Teknologi dan Data' => 1]);
+    foreach (range(1, 4) as $i) {
+        legalInsight('pembuka-'.$i)->update(['published_at' => now()->subHours($i)]);
+    }
+
+    $this->get(route('home'))->assertViewHas('homeFields', fn ($fields): bool => $fields->pluck('name')->all() === ['Pemilu', 'Teknologi dan Data']);
     $this->get(route('insights.index', ['bidang' => 'pemilu']))
         ->assertOk()
         ->assertSee('1 tulisan · Pemilu')
