@@ -69,7 +69,7 @@
                                             <p class="mt-2  type-role-meta font-normal text-slate-500">{{ $opportunity->organizer }}</p>
                                         @endif
                                         <div class="mt-auto pt-3">
-                                            <p class="text-xs font-bold text-[#a45e08]">Batas akhir {{ $opportunity->deadline_display }}</p>
+                                            <p class="text-xs font-bold text-[#a45e08]">Batas akhir {{ $opportunity->deadline_varies ? 'sesuai program studi' : $opportunity->deadline_display }}</p>
                                         </div>
                                     </div>
                                 </a>

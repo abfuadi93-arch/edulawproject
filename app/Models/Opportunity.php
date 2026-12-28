@@ -26,6 +26,7 @@ class Opportunity extends Model
         'poster',
         'posters',
         'deadline',
+        'deadline_varies',
         'application_link',
         'additional_link_label',
         'additional_link_url',
@@ -46,6 +47,7 @@ class Opportunity extends Model
 
     protected $casts = [
         'deadline' => 'date',
+        'deadline_varies' => 'boolean',
         'posters' => 'array',
         'eligibility' => 'array',
         'benefits' => 'array',
@@ -208,13 +210,25 @@ class Opportunity extends Model
         };
     }
 
+    /**
+     * Bila tenggat berbeda per program studi, tanggal di kolom deadline hanya
+     * menjadi hari terakhir peluang ditampilkan, bukan tenggat yang diumumkan.
+     */
     public function getDeadlineDisplayAttribute(): string
     {
+        if ($this->deadline_varies) {
+            return 'Sesuai program studi';
+        }
+
         return $this->deadline?->locale('id')->translatedFormat('d F Y') ?? 'Tenggat fleksibel';
     }
 
     public function getDeadlineRelativeLabelAttribute(): string
     {
+        if ($this->deadline_varies && ($this->deadline === null || OpportunityDeadline::daysRemaining($this->deadline) >= 0)) {
+            return 'Cek laman resmi';
+        }
+
         if (! $this->deadline) {
             return 'Tanpa batas waktu';
         }

@@ -111,6 +111,7 @@ class OpportunityController extends Controller
             'open' => (clone $openOpportunities)->count(),
             'nearest_deadline' => ($nearestDeadline = (clone $openOpportunities)
                 ->whereNotNull('deadline')
+                ->where('deadline_varies', false)
                 ->min('deadline'))
                     ? Carbon::parse($nearestDeadline)->locale('id')->translatedFormat('d F')
                     : null,

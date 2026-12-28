@@ -2,6 +2,7 @@
 
 use App\Filament\Resources\Opportunities\OpportunityResource;
 use App\Filament\Resources\Opportunities\Pages\CreateOpportunity;
+use App\Filament\Resources\Opportunities\Pages\EditOpportunity;
 use App\Models\Opportunity;
 use App\Models\User;
 use Filament\Facades\Filament;
@@ -228,4 +229,47 @@ test('ampersands in page metadata are escaped once and markup is removed', funct
         ->assertSee('content="Lowongan di Leks&amp;Co', false)
         ->assertDontSee('&amp;amp;', false)
         ->assertDontSee('<script>alert(1)', false);
+});
+
+test('deadlines that vary by programme hide the closing date but still close the opportunity', function () {
+    $this->travelTo('2026-12-28 09:00:00');
+    $opportunity = Opportunity::query()->create([
+        'title' => 'Beasiswa Oxford', 'slug' => 'beasiswa-oxford', 'type' => 'scholarship', 'status' => 'open',
+        'excerpt' => 'Ringkasan.', 'deadline' => '2027-01-27', 'deadline_varies' => true, 'featured' => true,
+        'application_link' => 'https://example.test/oxford',
+    ]);
+
+    foreach ([route('opportunities.show', $opportunity->slug), route('opportunities.index'), route('home'), '/search?q=Oxford'] as $url) {
+        $this->get($url)->assertOk()->assertSee('Beasiswa Oxford')
+            ->assertSeeText('esuai program studi')->assertDontSeeText('27 Januari');
+    }
+
+    $this->travelTo('2027-01-28 09:00:00');
+    expect($opportunity->fresh()->is_open_for_applications)->toBeFalse()
+        ->and($opportunity->fresh()->deadline_relative_label)->toBe('Deadline berakhir')
+        ->and(Opportunity::query()->active()->count())->toBe(0);
+});
+
+test('admins can mark a deadline as varying by programme', function () {
+    $opportunity = Opportunity::query()->create([
+        'title' => 'Beasiswa Oxford', 'slug' => 'beasiswa-oxford', 'type' => 'scholarship', 'status' => 'open',
+        'deadline' => '2027-01-27', 'application_link' => 'https://example.test/oxford',
+    ]);
+    expect($opportunity->fresh()->deadline_varies)->toBeFalse();
+
+    Filament::setCurrentPanel(Filament::getPanel('admin'));
+
+    $user = User::query()->create([
+        'name' => 'Opportunity Editor',
+        'email' => 'opportunity-editor@example.test',
+        'password' => 'secret-password',
+        'is_active' => true,
+    ]);
+    $user->assignRole(Role::findOrCreate('super_admin'));
+    $this->actingAs($user);
+    Livewire::test(EditOpportunity::class, ['record' => $opportunity->getRouteKey()])
+        ->fillForm(['deadline_varies' => true])->call('save')->assertHasNoFormErrors();
+
+    expect($opportunity->fresh()->deadline_varies)->toBeTrue()
+        ->and($opportunity->fresh()->deadline->toDateString())->toBe('2027-01-27');
 });

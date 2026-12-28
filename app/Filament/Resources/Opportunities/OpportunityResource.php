@@ -272,9 +272,18 @@ class OpportunityResource extends Resource
                                             ->native(false)
                                             ->displayFormat('d M Y')
                                             ->live()
-                                            ->helperText(fn ($state): string => filled($state)
-                                                ? static::deadlineRelativeLabel(Carbon::parse($state))
-                                                : 'Tanpa batas waktu'),
+                                            ->helperText(fn ($state, $get): string => match (true) {
+                                                (bool) $get('deadline_varies') && filled($state) => 'Hari terakhir peluang ditampilkan sebagai terbuka. Tanggal ini tidak tampil di situs.',
+                                                (bool) $get('deadline_varies') => 'Isi tanggal paling akhir agar peluang tertutup otomatis.',
+                                                filled($state) => static::deadlineRelativeLabel(Carbon::parse($state)),
+                                                default => 'Tanpa batas waktu',
+                                            }),
+
+                                        Toggle::make('deadline_varies')
+                                            ->label('Sesuai program studi')
+                                            ->live()
+                                            ->default(false)
+                                            ->helperText('Aktifkan bila tenggat berbeda per program. Situs menampilkan "Sesuai program studi" sebagai ganti tanggal.'),
                                     ]),
 
                                 Section::make('Poster')
@@ -510,7 +519,7 @@ class OpportunityResource extends Resource
                 TextColumn::make('deadline')
                     ->label('Tenggat')
                     ->formatStateUsing(fn ($state): string => $state?->locale('id')->translatedFormat('d M Y') ?? '—')
-                    ->description(fn (Opportunity $record): ?string => static::deadlineRelativeLabel($record->deadline))
+                    ->description(fn (Opportunity $record): ?string => $record->deadline_varies ? 'Sesuai program studi' : static::deadlineRelativeLabel($record->deadline))
                     ->color(fn ($state): string => static::deadlineColor($state))
                     ->sortable()
                     ->placeholder('—')

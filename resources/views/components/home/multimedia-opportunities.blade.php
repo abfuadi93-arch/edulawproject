@@ -245,7 +245,7 @@
                                         </p>
 
                                         <p class="mt-1 text-[15px] font-bold text-brand-ink">
-                                            {{ $opportunity->deadline?->locale('id')?->translatedFormat('d F Y') ?: 'Tidak dibatasi' }}
+                                            {{ $opportunity->deadline || $opportunity->deadline_varies ? $opportunity->deadline_display : 'Tidak dibatasi' }}
                                         </p>
                                     </div>
 

@@ -30,7 +30,7 @@
                         <p class="home-card-kicker text-slate-400">Peluang Terbuka</p>
                         <h3 class="home-card-title ">{{ $opportunity?->title ?? 'Peluang terbaru sedang disiapkan' }}</h3>
                         @if ($opportunity)
-                            <p class="mt-2 type-role-meta font-normal text-slate-500">{{ $opportunity->deadline ? 'Batas akhir '.$opportunity->deadline->locale('id')->translatedFormat('d F Y') : 'Tenggat fleksibel' }}</p>
+                            <p class="mt-2 type-role-meta font-normal text-slate-500">{{ $opportunity->deadline_varies ? 'Batas akhir sesuai program studi' : ($opportunity->deadline ? 'Batas akhir '.$opportunity->deadline_display : 'Tenggat fleksibel') }}</p>
                             <a href="{{ $opportunity->external_url }}" target="_blank" rel="noopener noreferrer" class="home-card-action mt-4">Informasi Resmi ↗</a>
                         @endif
                     </div>

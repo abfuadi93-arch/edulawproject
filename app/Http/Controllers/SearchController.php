@@ -95,7 +95,7 @@ class SearchController extends Controller
                     'type' => 'Peluang',
                     'title' => $item->title,
                     'excerpt' => $item->card_summary,
-                    'date' => $item->deadline?->locale('id')?->translatedFormat('d F Y'),
+                    'date' => $item->deadline_varies ? $item->deadline_display : $item->deadline?->locale('id')?->translatedFormat('d F Y'),
                     'url' => $item->application_link,
                     'meta' => ucfirst(str_replace('_', ' ', (string) $item->type)),
                     'external' => true,
