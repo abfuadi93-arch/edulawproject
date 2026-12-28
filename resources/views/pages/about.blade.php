@@ -25,17 +25,17 @@
     $stats = collect([
         ['value' => number_format($programCount, 0, ',', '.'), 'label' => 'Program & Aktivitas', 'icon' => 'calendar'],
         ['value' => $participantCount, 'label' => 'Peserta', 'icon' => 'users'],
-        ['value' => '23', 'label' => 'Kolaborator', 'icon' => 'handshake'],
-        ['value' => '10+', 'label' => 'Komunitas & Jejaring', 'icon' => 'network'],
+        ['value' => number_format($insightCount, 0, ',', '.'), 'label' => 'Tulisan Terbit', 'icon' => 'book'],
+        ['value' => number_format($multimediaCount, 0, ',', '.'), 'label' => 'Konten Multimedia', 'icon' => 'video'],
     ])->whereNotNull('value');
     $heroStats = $stats->take(4)->values();
 
-    $vision = 'Menjadi wadah edukasi hukum yang berorientasi pada kesetaraan, kemanusiaan, dan kemajuan guna mewujudkan insan yuris yang siap mengabdi kepada kepentingan bangsa dan negara.';
+    $vision = 'Menjadi wadah pengetahuan hukum yang menjunjung kesetaraan, kemanusiaan, dan kemajuan, agar setiap warga dapat memahami dan memperjuangkan haknya.';
     $missions = [
         'Menyediakan pendidikan hukum yang kontekstual, inklusif, dan mudah diakses.',
-        'Mengembangkan riset hukum yang menjawab persoalan publik secara aktual.',
+        'Mengembangkan dan menerbitkan riset serta analisis hukum yang menjawab persoalan publik.',
         'Mendorong kolaborasi lintas sektor untuk memperkuat literasi hukum publik.',
-        'Mengadvokasi pengetahuan hukum yang mendukung keadilan dan demokrasi.',
+        'Memperluas akses publik terhadap pengetahuan hukum yang mendukung keadilan dan demokrasi.',
     ];
 
     $focusAreas = collect($aboutFocusAreas ?? [])->map(fn ($block): array => [
@@ -59,12 +59,12 @@
     ]);
     if ($timeline->isEmpty()) {
         $timeline = collect([
-            ['year' => '2021', 'title' => 'Gagasan Awal', 'description' => 'Forum kecil dibangun sebagai ruang membaca dan berdiskusi bersama.'],
-            ['year' => '2022', 'title' => 'Pengembangan Komunitas', 'description' => 'Pembelajaran hukum kolaboratif mulai berkembang dan tertata.'],
-            ['year' => '2023', 'title' => 'Edulaw Project Didirikan', 'description' => 'Edulaw resmi hadir sebagai platform edukasi hukum independen.'],
-            ['year' => '2024', 'title' => 'Beragam Program', 'description' => 'Program literasi, editorial, dan kolaborasi publik diperluas.'],
-            ['year' => '2025', 'title' => 'Transformasi Digital', 'description' => 'Ekosistem publikasi digital dikembangkan untuk memperluas akses.'],
-            ['year' => '2026+', 'title' => 'Penguatan Dampak', 'description' => 'Memperkuat riset, jejaring, dan manfaat pengetahuan hukum bagi publik.'],
+            ['year' => '2021', 'title' => '1 Hari 1 Tulisan', 'description' => 'Berawal dari komunitas membaca. Artikel pilihan yang dikurasi Abdul Basid Fuadi dibaca bersama, lalu didiskusikan sebulan sekali.'],
+            ['year' => '2022', 'title' => 'Mengenal Hukum dan Ilmu Hukum', 'description' => 'Kebiasaan membaca berkembang menjadi forum diskusi tentang dasar-dasar pemikiran hukum.'],
+            ['year' => '2023', 'title' => 'Edulaw Project Berdiri', 'description' => 'Edulaw Project berdiri pada 23 Juni 2023, lalu diluncurkan pada 5 Agustus melalui Inspiring Lecture tentang perubahan konstitusi bersama Pan Mohamad Faiz.'],
+            ['year' => '2024', 'title' => 'Diskusi Literasi Konstitusi', 'description' => 'Seri pertama DIKSI digelar pada 23 Juli 2024 dan berlanjut hingga empat seri sampai Oktober.'],
+            ['year' => '2025', 'title' => 'DIKSI Menjadi Agenda Rutin', 'description' => 'Enam seri terselenggara antara Mei dan November, dari demokrasi ekonomi hingga hukum pidana baru.'],
+            ['year' => '2026', 'title' => 'Dari Diskusi ke Pelatihan', 'description' => 'Edulaw memulai Pelatihan Debat dan Sidang Semu Konstitusi bersama Komunitas Pemerhati Konstitusi.'],
         ]);
     }
 

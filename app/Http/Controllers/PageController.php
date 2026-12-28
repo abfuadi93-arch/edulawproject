@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Author;
+use App\Models\Insight;
+use App\Models\Multimedia;
 use App\Models\Program;
 use App\Models\SiteMetric;
 use App\Support\EdulawSite;
@@ -61,7 +63,9 @@ class PageController extends Controller
 
         return view('pages.about', [
             'aboutHero' => EdulawSite::block('about.hero'),
+            'insightCount' => Insight::query()->published()->count(),
             'programCount' => Program::publicCount(),
+            'multimediaCount' => Multimedia::query()->published()->count(),
             'participantCount' => SiteMetric::publicValue(SiteMetric::PARTICIPANTS),
             'aboutWhy' => EdulawSite::block('about.why'),
             'aboutFocusIntro' => EdulawSite::block('about.focus_intro'),

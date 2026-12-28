@@ -2,6 +2,7 @@
 
 use App\Filament\Resources\SiteMetrics\Pages\EditSiteMetric;
 use App\Filament\Resources\SiteMetrics\SiteMetricResource;
+use App\Models\Insight;
 use App\Models\Program;
 use App\Models\SiteMetric;
 use App\Models\User;
@@ -67,4 +68,17 @@ it('limits the statistics admin to super admins', function () {
         ->and(SiteMetricResource::canCreate())->toBeFalse();
 
     $this->actingAs(siteMetricAdmin())->get(SiteMetricResource::getUrl('index'))->assertOk();
+});
+
+it('shows only countable figures on the about page', function () {
+    foreach (['published' => 3, 'draft' => 2] as $status => $total) {
+        foreach (range(1, $total) as $n) {
+            Insight::query()->create(['title' => "Tulisan {$status} {$n}", 'slug' => "tulisan-{$status}-{$n}", 'content' => '<p>Isi.</p>', 'status' => $status, 'published_at' => now()->subDay()]);
+        }
+    }
+
+    $this->get(route('about'))->assertOk()
+        ->assertViewHas('insightCount', 3)
+        ->assertSee('Tulisan Terbit')->assertSee('Konten Multimedia')
+        ->assertDontSee('Kolaborator')->assertDontSee('Jejaring');
 });
