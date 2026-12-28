@@ -22,7 +22,7 @@ class SiteContentSeeder extends Seeder
             ['group' => 'Identitas', 'key' => 'site.meta_description', 'label' => 'Meta Description Default', 'type' => 'textarea', 'value' => 'Temukan edukasi, riset, publikasi, program, dan analisis hukum yang membantu masyarakat memahami isu hukum secara jernih dan tepercaya.', 'sort_order' => 3],
             ['group' => 'Identitas', 'key' => 'site.short_description', 'label' => 'Deskripsi Singkat', 'type' => 'textarea', 'value' => 'Platform literasi hukum di ruang digital yang menghadirkan edukasi, riset, program, multimedia, dan kanal pengembangan hukum.', 'sort_order' => 4],
             ['group' => 'Identitas', 'key' => 'site.tagline', 'label' => 'Tagline', 'value' => '#TemanBelajarHukumTerbaikmu', 'sort_order' => 5],
-            ['group' => 'Identitas', 'key' => 'site.nav_subtitle', 'label' => 'Subtitle Navbar', 'value' => 'Legal Education · Research · Policy', 'sort_order' => 6],
+            ['group' => 'Identitas', 'key' => 'site.nav_subtitle', 'label' => 'Subtitle Navbar', 'value' => 'Edukasi · Riset · Kebijakan Hukum', 'sort_order' => 6],
             ['group' => 'Aset', 'key' => 'site.logo', 'label' => 'Logo Navbar', 'type' => 'image', 'value' => 'images/logo/edulaw-icon.png', 'sort_order' => 10],
             ['group' => 'Aset', 'key' => 'site.footer_logo', 'label' => 'Logo Footer', 'type' => 'image', 'value' => 'images/logo/edulaw-logo.png', 'sort_order' => 11],
             ['group' => 'Kontak', 'key' => 'contact.email', 'label' => 'Email', 'type' => 'email', 'value' => 'projectedulaw@gmail.com', 'sort_order' => 20],

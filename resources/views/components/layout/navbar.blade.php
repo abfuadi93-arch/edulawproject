@@ -7,7 +7,7 @@
     $navSubtitle = $navSubtitle
         ?? ($settings['site.nav_subtitle'] ?? null)
         ?? ($settings['site.tagline'] ?? null)
-        ?? 'Legal Education · Research · Policy';
+        ?? 'Edukasi · Riset · Kebijakan Hukum';
 
     $isHome = $isHome ?? request()->routeIs('home') || request()->is('/');
 
