@@ -46,6 +46,7 @@ export default defineConfig({
             input: [
                 'resources/css/app.css',
                 'resources/css/home.css',
+                'resources/css/article.css',
                 'resources/css/filament/admin/theme.css',
                 'resources/js/app.js',
                 'resources/js/filament/rich-editor-footnote.js',

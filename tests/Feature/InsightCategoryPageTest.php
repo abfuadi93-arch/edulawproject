@@ -47,7 +47,7 @@ test('core editorial categories have permanent indexable landing pages', functio
 
     $this->get(route('insights.show', $insight->slug))
         ->assertOk()
-        ->assertSee('Jenis tulisan:')
+        ->assertSee('Jenis tulisan')
         ->assertDontSee('href="'.route('insights.index', ['category' => $slug]).'"', false);
 
     $html = $response->getContent();

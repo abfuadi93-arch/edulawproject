@@ -52,20 +52,20 @@ test('insight editorial metadata uses existing records and never invents an edit
     $insight->update(['featured' => true]);
     $this->get(route('insights.show', $insight->slug))
         ->assertOk()
-        ->assertDontSee('Terakhir diperbarui')
+        ->assertDontSee('<dt>Diperbarui</dt>', false)
         ->assertDontSee('dateModified');
 
     $insight->update(['content' => '<p>Isi analisis hukum yang diperbarui.</p>']);
 
     $this->get(route('insights.show', $insight->slug))
         ->assertOk()
-        ->assertSee('Metadata Editorial')
+        ->assertSee('Tentang Artikel')
         ->assertSee('Penulis')
         ->assertSee('Penulis Terverifikasi')
         ->assertSee('Disunting oleh')
         ->assertSee('Editor Terverifikasi')
-        ->assertSee('Tanggal terbit')
-        ->assertSee('Terakhir diperbarui')
+        ->assertSee('<dt>Terbit</dt>', false)
+        ->assertSee('<dt>Diperbarui</dt>', false)
         ->assertSee('dateModified');
 });
 

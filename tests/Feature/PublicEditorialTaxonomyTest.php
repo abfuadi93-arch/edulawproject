@@ -27,7 +27,7 @@ it('shows fields and types and combines their archive filters', function () {
         ->assertOk()->assertViewHas('insights', fn ($items) => $items->total() === 0);
     $this->get('/insight?jenis=tidak-valid')->assertNotFound();
     $this->get('/insight/'.$article->slug)->assertOk()
-        ->assertSee('Jenis tulisan:')->assertSee('Analisis')->assertSee('Bidang hukum:')
+        ->assertSee('Jenis tulisan')->assertSee('Analisis')->assertSee('Bidang hukum')
         ->assertSee('13 Agustus 2026')->assertDontSee('13 August 2026');
     $this->get('/')->assertOk()->assertSee('bidang=pidana', false);
 });

@@ -17,11 +17,6 @@
     text-align: left !important;
 }
 
-#main-content .insight-detail-hero,
-#main-content .insight-detail-hero :where(*) {
-    text-align: center !important;
-}
-
 /* Shared public theme; typography roles live in typography.css. */
 @theme {
     --font-sans: var(--font-brand);
@@ -666,20 +661,6 @@
 |--------------------------------------------------------------------------
 */
 
-.article-lead {
-    max-width: 100%;
-    margin: 0 0 2rem;
-    padding: 1.15rem 1.25rem;
-    border-left: 4px solid #e78b72;
-    border-radius: 0 1rem 1rem 0;
-    background: #ffe3dd;
-    color: var(--color-brand-navy);
-    font-size: clamp(1.05rem, 1rem + 0.2vw, 1.18rem);
-    font-weight: 700;
-    line-height: 1.75;
-    text-align: left;
-    box-shadow: 0 10px 30px rgba(190, 85, 65, 0.08);
-}
 
 .insight-article-body {
     max-width: 68ch;
@@ -965,11 +946,6 @@
 }
 
 @media (max-width: 640px) {
-    .article-lead {
-        margin-bottom: 1.75rem;
-        padding: 1rem;
-    }
-
     .insight-article-body > p:first-of-type::first-letter {
         font-size: 3.2rem;
     }

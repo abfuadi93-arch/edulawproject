@@ -1,0 +1,100 @@
+/* Halaman artikel: judul di latar terang, huruf berkait untuk membaca, garis tipis sebagai pemisah. */
+@font-face { font-family: 'Source Serif 4'; src: url('../fonts/source-serif/latin-normal.woff2') format('woff2'); font-weight: 200 900; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Source Serif 4'; src: url('../fonts/source-serif/latin-italic.woff2') format('woff2'); font-weight: 200 900; font-style: italic; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Source Serif 4'; src: url('../fonts/source-serif/latin-ext-normal.woff2') format('woff2'); font-weight: 200 900; font-style: normal; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+.article-page {
+    --article-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+    --article-navy: #1f3c69;
+    --article-text: #27364a;
+    --article-muted: #475569;
+    --article-rule: #dbe2ea;
+    padding-block: 28px 56px;
+}
+#main-content > .article-page, #main-content .article-page { background: #fff; }
+.article-shell { max-width: 1120px; margin-inline: auto; padding-inline: 20px; }
+
+/* Kepala artikel */
+.article-crumbs { display: flex; flex-wrap: wrap; gap: 4px 8px; color: var(--article-muted); font-size: 13px; }
+.article-crumbs a:hover { color: var(--article-navy); text-decoration: underline; }
+#main-content .article-page h1 {
+    max-width: min(100%, 860px);
+    margin-top: 14px;
+    color: var(--article-navy);
+    font-family: var(--article-serif);
+    font-size: clamp(1.875rem, 1.45rem + 1.9vw, 3rem);
+    font-weight: 650;
+    line-height: 1.16;
+    letter-spacing: -.015em;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+}
+.article-dek { max-width: 760px; margin-top: 16px; color: var(--article-muted); font-family: var(--article-serif); font-size: clamp(1.125rem, 1.05rem + .35vw, 1.3125rem); line-height: 1.55; }
+.article-byline { display: flex; flex-wrap: wrap; gap: 2px .4em; margin-top: 22px; color: var(--article-muted); font-size: 1rem; line-height: 1.6; }
+.article-byline :is(a, strong) { color: var(--article-navy); font-weight: 700; }
+.article-byline a { text-decoration: underline; text-decoration-color: #e5b128; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.article-dates { margin-top: 4px; color: var(--article-muted); font-size: 14px; }
+
+.article-grid { display: grid; gap: 40px; margin-top: 22px; }
+.article-cover { position: relative; aspect-ratio: 2 / 1; margin-bottom: 26px; overflow: hidden; border-radius: 10px; background: #edf3fa; }
+
+/* Isi tulisan */
+#main-content .article-page .article-content { max-width: 68ch; color: var(--article-text); font-family: var(--article-serif); font-size: 1.1875rem; line-height: 1.75; }
+#main-content .article-page .article-content p { margin-block: 0 1.35em; }
+#main-content .article-page .article-content li { color: inherit; line-height: 1.7; }
+#main-content .article-page .article-content :is(h1, h2, h3, h4) { padding-left: 0; border: 0; color: var(--article-navy); font-family: var(--article-serif); font-weight: 650; }
+#main-content .article-page .article-content h2 { margin-block: 1.7em .6em; font-size: clamp(1.4375rem, 1.35rem + .4vw, 1.6875rem); line-height: 1.28; }
+#main-content .article-page .article-content h3 { margin-block: 1.5em .5em; font-size: 1.3125rem; line-height: 1.35; }
+#main-content .article-page .article-content h4 { font-size: 1.1875rem; }
+#main-content .article-page .article-content a { color: var(--article-navy); font-weight: inherit; }
+#main-content .article-page .article-content blockquote { padding: 2px 0 2px 22px; border-left: 3px solid #e5b128; border-radius: 0; background: none; color: var(--article-navy); font-weight: 400; font-style: italic; }
+#main-content .article-page .insight-article-body > p:first-of-type::first-letter { font-family: var(--article-serif); font-weight: 650; }
+#main-content .article-page .article-content img { border-radius: 8px; box-shadow: none; }
+#main-content .article-page .article-content :is(table, figcaption, .edulaw-footnote-ref) { font-family: var(--font-sans); }
+
+#main-content .article-page .article-content blockquote p:last-child { margin-bottom: 0; }
+#main-content .article-page .article-content > :last-child { margin-bottom: 0; }
+
+#main-content .article-page :is(.article-content ol > li, .insight-footnotes li)::marker { color: var(--article-navy); }
+
+/* Bagian pelengkap dipisah garis, tanpa kotak */
+.article-points, .article-note { max-width: 720px; }
+.article-points { margin-bottom: 32px; padding-block: 20px; border-block: 1px solid var(--article-rule); }
+.article-points ul { margin-top: 10px; padding-left: 20px; list-style: disc; color: var(--article-text); line-height: 1.7; }
+.article-points li + li { margin-top: 6px; }
+.article-note { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--article-rule); color: var(--article-muted); }
+#main-content .article-page :is(.article-points, .article-note, .insight-footnotes, .article-aside) h2 { color: var(--article-navy); font-family: var(--font-sans); font-size: 1rem; font-weight: 700; letter-spacing: 0; line-height: 1.4; }
+.article-note p { margin-top: 8px; font-size: .9375rem; line-height: 1.7; overflow-wrap: anywhere; }
+#main-content .article-page .insight-footnotes { max-width: 720px; margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--article-rule); }
+.article-copy { min-height: 44px; margin-top: 12px; padding: 0 16px; border: 1px solid #cbd5e1; border-radius: 8px; color: var(--article-navy); font-size: .9rem; font-weight: 700; }
+.article-copy:hover { background: #edf3fa; }
+
+/* Kolom samping */
+.article-aside { color: var(--article-muted); font-size: 14px; line-height: 1.6; }
+.article-aside > * + * { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--article-rule); }
+.article-aside a { color: var(--article-navy); font-weight: 700; }
+.article-aside a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.article-writers { display: grid; gap: 14px; margin-top: 14px; }
+.article-writer { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; align-items: center; }
+.article-writer :is(img, .article-initials) { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+.article-initials { display: grid; place-items: center; background: var(--article-navy); color: #fff; font-weight: 700; }
+.article-writer strong { display: block; color: var(--article-navy); line-height: 1.35; }
+.article-writer div > span { display: block; font-size: 13px; line-height: 1.45; }
+.article-facts { display: grid; gap: 8px; margin-top: 18px; }
+.article-facts > div { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 10px; }
+.article-facts dd { color: var(--article-navy); font-weight: 700; }
+.article-facts dd a + a::before { content: ', '; }
+.article-page .article-toc { max-height: none; }
+.article-toc ol { margin-top: 10px; }
+.article-toc li a { display: block; padding-block: 6px; color: var(--article-muted); font-weight: 400; line-height: 1.45; }
+.article-toc li a:hover { color: var(--article-navy); }
+
+@media (max-width: 1023px) { .article-aside .article-toc { display: none; } .article-aside .article-toc + section { margin-top: 0; } .article-grid { gap: 32px; } }
+@media (max-width: 639px) { #main-content .article-page .article-content { font-size: 1.125rem; line-height: 1.7; } .article-cover { margin-inline: -20px; border-radius: 0; } }
+@media (min-width: 1024px) {
+    .article-page { padding-block: 28px 72px; }
+    .article-cover { aspect-ratio: 21 / 9; }
+    .article-shell { padding-inline: 32px; }
+    .article-grid { grid-template-columns: minmax(0, 720px) 272px; justify-content: space-between; align-items: start; margin-top: 26px; }
+    .article-aside { position: sticky; top: 104px; max-height: calc(100vh - 128px); overflow-y: auto; scrollbar-width: thin; }
+}

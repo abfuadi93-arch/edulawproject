@@ -31,3 +31,4 @@ Thumbs.db
 /bootstrap/cache/*.php
 
 __MACOSX
+/public/fonts-manifest.dev.json

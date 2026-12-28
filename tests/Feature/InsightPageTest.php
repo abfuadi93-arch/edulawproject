@@ -113,12 +113,11 @@ test('published insight index and detail pages render', function () {
         ->assertSee('Membaca Hukum Secara Publik')
         ->assertSee('Tentang Artikel')
         ->assertDontSee('Bagikan Artikel')
-        ->assertSee('insight-sidebar grid w-full grid-cols-1 gap-5 self-start', false)
+        ->assertSee('insight-sidebar article-aside', false)
         ->assertDontSee('md:grid-cols-2 lg:sticky', false)
         ->assertDontSee('lg:max-h-[calc(100vh-7rem)]', false)
         ->assertDontSee('lg:overflow-y-auto', false)
         ->assertDontSee('lg:overscroll-contain', false)
-        ->assertSee('lg:sticky lg:top-24', false)
         ->assertDontSee('data-edulaw-share-group', false)
         ->assertSee(asset('images/hero/hero-edulaw.jpg'), false)
         ->assertSee('article-content edulaw-readable insight-article-body prose prose-slate max-w-none', false)
@@ -175,8 +174,8 @@ test('insight detail normalizes body headings and renders a useful article outli
         ->toBe(1)
         ->and($html)
         ->not->toContain('<h1 id="dasar-hierarki">')
-        ->and(strpos($html, 'Tentang Artikel'))
-        ->toBeLessThan(strpos($html, 'Daftar Isi'));
+        ->and(strpos($html, 'Daftar Isi'))
+        ->toBeLessThan(strpos($html, 'Tentang Artikel'));
 });
 
 test('insight detail hides the table of contents when the body has no h2', function () {

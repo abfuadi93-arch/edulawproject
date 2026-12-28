@@ -22,18 +22,7 @@
 @endpush
 
 @push('styles')
-<style>
-    .article-byline { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 .4em; margin-top: 24px; color: rgb(255 255 255 / .85); font-size: 1rem; line-height: 1.6; }
-    .article-byline :is(a, strong) { color: #fff; font-weight: 700; }
-    .article-byline a { text-decoration: underline; text-decoration-color: rgb(255 255 255 / .45); text-underline-offset: 4px; }
-    .article-byline a:hover { text-decoration-color: currentColor; }
-    .article-note { margin-top: 2rem; padding: 1.25rem 1.5rem; border: 1px solid #dbe2ea; border-radius: 12px; background: #fff; color: #475569; }
-    #main-content .article-note h2 { color: #0f2a4a; font-size: 1.05rem; font-weight: 700; }
-    .article-note p { margin-top: .6rem; font-size: .95rem; line-height: 1.7; overflow-wrap: anywhere; }
-    .article-copy { min-height: 44px; margin-top: .9rem; padding: 0 1rem; border: 1px solid #cbd5e1; border-radius: 10px; color: #253b66; font-size: .9rem; font-weight: 700; }
-    .article-copy:hover { background: #f1f5f9; }
-    .article-copy:focus-visible, .article-byline a:focus-visible { outline: 2px solid #d9a441; outline-offset: 3px; }
-</style>
+    @vite('resources/css/article.css')
 @endpush
 
 @push('scripts')
@@ -117,84 +106,63 @@
 @endphp
 
 <div class="bg-transparent">
-    <section class="relative isolate overflow-hidden bg-brand-navy text-white">
-        @if ($coverImage)
-            <x-responsive-image
-                :src="$coverImage"
-                :alt="$insight->title"
-                :widths="[480, 768, 960, 1280, 1600]"
-                sizes="100vw"
-                loading="eager"
-                fetchpriority="high"
-                class="absolute inset-0 z-0 h-full w-full object-cover"
-                onerror="this.onerror=null;this.src='{{ asset('images/hero/hero-edulaw.jpg') }}';"
-            />
-        @else
-            <div class="absolute inset-0 z-0 bg-linear-to-br from-brand-navy via-slate-900 to-brand-navy"></div>
-        @endif
+    <section class="article-page">
+        <div class="article-shell">
+            <header>
+                <nav class="article-crumbs" aria-label="Breadcrumb">
+                    <a href="{{ route('home') }}">Beranda</a>
+                    <span aria-hidden="true">/</span>
+                    <a href="{{ route('insights.index') }}">Editorial</a>
+                    <span aria-hidden="true">/</span>
+                    <span>{{ $categoryName }}</span>
+                </nav>
 
-        <div class="absolute inset-0 z-0 bg-brand-navy/60"></div>
-        <div class="absolute inset-0 z-0 bg-linear-to-b from-brand-navy/42 via-brand-navy/60 to-brand-navy/72"></div>
-        <div class="absolute inset-0 z-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.10),transparent_48%)]"></div>
-        <div class="absolute bottom-0 left-0 right-0 z-0 h-px bg-white/12"></div>
+                <h1>{{ $insight->title }}</h1>
 
-        <div class="insight-detail-hero relative z-10 mx-auto flex min-h-[360px] max-w-7xl flex-col items-center justify-center px-6 py-16 text-center sm:min-h-[400px] lg:min-h-[520px] lg:px-8 lg:py-24">
-            <nav class="mb-7 flex flex-wrap items-center justify-center gap-2 text-xs font-bold text-white/70" aria-label="Breadcrumb">
-                <a href="{{ route('home') }}" class="transition hover:text-white">
-                    Beranda
-                </a>
-                <span class="text-white/36">/</span>
-                <a href="{{ route('insights.index') }}" class="transition hover:text-white">
-                    Editorial
-                </a>
-                <span class="text-white/36">/</span>
-                <span class="text-white">
-                    {{ $categoryName }}
-                </span>
-            </nav>
-
-            <h1 class="max-w-6xl break-words text-balance text-3xl font-bold leading-[1.08] tracking-tight text-white sm:text-4xl md:text-5xl lg:text-6xl lg:leading-[1.04]">
-                {{ $insight->title }}
-            </h1>
-
-            @if ($publicAuthors->isNotEmpty())
-                <p class="article-byline" data-article-byline>
-                    <span>Oleh</span>
-                    @foreach ($publicAuthors as $author)
-                        @php($separator = $loop->last ? '' : ($loop->remaining === 1 ? ($loop->count > 2 ? ', dan' : ' dan') : ','))
-                        <span>
-                            @if (in_array($author->id, $publicProfileIds, true))
-                                <a href="{{ route('profiles.show', $author->slug) }}">{{ $author->name }}</a>{{ $separator }}
-                            @else
-                                <strong>{{ $author->name }}</strong>{{ $separator }}
-                            @endif
-                        </span>
-                    @endforeach
-                </p>
-            @endif
-
-            <div class="mt-7 flex flex-wrap items-center justify-center gap-x-4 gap-y-3 text-sm font-bold text-white/80">
-                <span>{{ $publishedDate }}</span>
-
-                <span class="hidden h-1 w-1 rounded-full bg-white/40 sm:block"></span>
-                <span>{{ $readingTime($insight) }}</span>
-            </div>
-        </div>
-    </section>
-
-    <section class="border-b border-slate-200 bg-brand-paper/40 py-10 lg:py-16">
-        <div class="mx-auto grid max-w-7xl gap-10 px-5 sm:px-6 lg:grid-cols-[minmax(0,780px)_minmax(280px,320px)] lg:items-start lg:justify-center lg:gap-10 lg:px-8 xl:gap-12">
-            <article class="min-w-0 overflow-hidden">
                 @if ($insight->excerpt)
-                    <p class="article-lead">
-                        {{ $insight->excerpt }}
+                    <p class="article-dek">{{ $insight->excerpt }}</p>
+                @endif
+
+                @if ($publicAuthors->isNotEmpty())
+                    <p class="article-byline" data-article-byline>
+                        <span>Oleh</span>
+                        @foreach ($publicAuthors as $author)
+                            @php($separator = $loop->last ? '' : ($loop->remaining === 1 ? ($loop->count > 2 ? ', dan' : ' dan') : ','))
+                            <span>
+                                @if (in_array($author->id, $publicProfileIds, true))
+                                    <a href="{{ route('profiles.show', $author->slug) }}">{{ $author->name }}</a>{{ $separator }}
+                                @else
+                                    <strong>{{ $author->name }}</strong>{{ $separator }}
+                                @endif
+                            </span>
+                        @endforeach
                     </p>
                 @endif
 
+                <p class="article-dates"><span>{{ $publishedDate }}</span> · <span>{{ $readingTime($insight) }}</span></p>
+            </header>
+
+            <div class="article-grid">
+            <article class="min-w-0">
+                @if ($coverImage)
+                    <div class="article-cover">
+                        <x-responsive-image
+                            :src="$coverImage"
+                            :alt="$insight->title"
+                            :widths="[480, 768, 960, 1280]"
+                            sizes="(min-width: 1024px) 720px, 100vw"
+                            loading="eager"
+                            fetchpriority="high"
+                            class="absolute inset-0 h-full w-full object-cover"
+                            onerror="this.onerror=null;this.src='{{ asset('images/hero/hero-edulaw.jpg') }}';"
+                        />
+                    </div>
+                @endif
+
                 @if ($insight->public_key_points !== [])
-                    <section data-key-points class="mb-8 rounded-xl border border-slate-200 border-l-4 border-l-brand-amber bg-white p-5 sm:p-6" aria-labelledby="key-points-heading">
-                        <h2 id="key-points-heading" class="text-lg font-bold text-brand-navy">Pokok Gagasan</h2>
-                        <ul class="mt-3 list-disc space-y-2 pl-5 text-base leading-7 text-slate-700">
+                    <section data-key-points class="article-points" aria-labelledby="key-points-heading">
+                        <h2 id="key-points-heading">Pokok Gagasan</h2>
+                        <ul>
                             @foreach ($insight->public_key_points as $point)
                                 <li>{{ $point }}</li>
                             @endforeach
@@ -202,11 +170,7 @@
                     </section>
                 @endif
 
-                <div class="article-content edulaw-readable insight-article-body prose prose-slate max-w-none
-                    prose-headings:text-[#0f2a4a]
-                    prose-h2:mt-10 prose-h2:mb-4 prose-h2:border-l-4 prose-h2:border-[#d99a21] prose-h2:pl-4 prose-h2:text-2xl prose-h2:font-bold
-                    prose-h3:mt-8 prose-h3:mb-3 prose-h3:text-xl prose-h3:font-bold
-                    prose-strong:text-[#0f2a4a]">
+                <div class="article-content edulaw-readable insight-article-body prose prose-slate max-w-none">
                     @if ($preparedArticle['html'])
                         {!! $preparedArticle['html'] !!}
                     @else
@@ -248,135 +212,75 @@
                 </section>
             </article>
 
-            <aside class="insight-sidebar grid w-full grid-cols-1 gap-5 self-start lg:sticky lg:top-24 lg:block lg:space-y-5" aria-label="Informasi artikel">
-                <section class="w-full rounded-2xl border border-slate-200 bg-white p-6 shadow-sm" aria-labelledby="article-about-heading">
-                    <h2 id="article-about-heading" class="type-role-label text-xs font-bold uppercase tracking-[0.22em] text-brand-teal">Tentang Artikel</h2>
-
-                    <p class="mt-4 text-sm">
-                        <span class="font-bold text-slate-500">Jenis tulisan:</span>
-                        <a href="{{ route('insights.index', ['jenis' => $insight->article_type?->value]) }}#insight-archive" class="font-bold text-brand-navy hover:underline">{{ $insight->display_type }}</a>
-                    </p>
-                    @if ($insight->legalFields->where('is_active', true)->isNotEmpty())
-                        <div class="mt-3 text-sm">
-                            <p class="font-bold text-slate-500">Bidang hukum:</p>
-                            <div class="mt-1 flex flex-wrap gap-2">
-                                @foreach ($insight->legalFields->where('is_active', true) as $field)
-                                    <a href="{{ route('insights.index', ['bidang' => $field->slug]) }}#insight-archive" class="font-bold text-brand-navy hover:underline">{{ $field->name }}</a>
-                                @endforeach
-                            </div>
-                        </div>
-                    @endif
-                    <div class="mt-2 border-t border-slate-100 pt-2">
-                        <p class="text-sm font-bold text-slate-500">Penulis</p>
-
-                        <div class="mt-3 flex items-center gap-3">
-                            @if ($authorPhoto)
-                                <img
-                                    src="{{ $authorPhoto }}"
-                                    alt="Foto profil {{ $authorName }}"
-                                    class="h-12 w-12 shrink-0 rounded-xl object-cover ring-1 ring-slate-200"
-                                    loading="lazy"
-                                >
-                            @else
-                                <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-navy text-sm font-bold text-white">
-                                    {{ $authorInitials }}
-                                </div>
-                            @endif
-
-                            <div class="min-w-0 break-words">
-                                <h3 class="type-role-compact text-sm font-bold leading-snug text-brand-navy">
-                                    @if ($authorProfileUrl)
-                                        <a href="{{ $authorProfileUrl }}" class="underline-offset-4 hover:underline">
-                                            {{ $authorName }}
-                                        </a>
-                                    @else
-                                        {{ $authorName }}
-                                    @endif
-                                </h3>
-                                <p class="mt-1 type-role-meta leading-5 text-slate-500">
-                                    {{ $authorInstitution }}
-                                </p>
-
-                                @if ($additionalAuthorsCount > 0)
-                                    <p class="mt-1 type-role-meta font-normal text-slate-400">
-                                        dan {{ $additionalAuthorsCount }} penulis lainnya
-                                    </p>
-                                @endif
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <section class="w-full rounded-2xl border border-slate-200 bg-white p-6 shadow-sm" aria-labelledby="insight-editorial-metadata-heading">
-                    <h2 id="insight-editorial-metadata-heading" class="type-role-label text-xs font-bold uppercase tracking-[0.22em] text-brand-teal">Metadata Editorial</h2>
-                    <dl class="mt-4 grid gap-4 text-sm">
-                        @if ($editorName)
-                            <div>
-                                <dt class="font-bold text-slate-500">Disunting oleh</dt>
-                                <dd class="mt-1 font-bold text-brand-navy">{{ $editorName }}</dd>
-                            </div>
-                        @endif
-                        @if ($insight->published_at)
-                            <div>
-                                <dt class="font-bold text-slate-500">Tanggal terbit</dt>
-                                <dd class="mt-1 font-bold text-brand-navy">{{ $publishedDate }}</dd>
-                            </div>
-                        @endif
-                        @if ($updatedDate)
-                            <div>
-                                <dt class="font-bold text-slate-500">Terakhir diperbarui</dt>
-                                <dd class="mt-1 font-bold text-brand-navy">{{ $updatedDate }}</dd>
-                            </div>
-                        @endif
-                    </dl>
-
-                    @if ($insight->tags->isNotEmpty())
-                        <div class="mt-5 border-t border-slate-100 pt-5">
-                            <p class="text-[10px] font-bold uppercase tracking-[0.24em] text-brand-navy/60">
-                                Topik
-                            </p>
-
-                            <div class="mt-4 flex flex-wrap gap-2">
-                                @foreach ($insight->tags as $tag)
-                                    <a href="{{ route('insights.index', ['tag' => $tag->slug]) }}#insight-archive" rel="tag" class="edulaw-badge edulaw-badge-lg edulaw-badge-muted normal-case tracking-normal transition hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-teal">
-                                        {{ $tag->name }}
-                                    </a>
-                                @endforeach
-                            </div>
-                        </div>
-                    @endif
-                </section>
-
+            <aside class="insight-sidebar article-aside" aria-label="Informasi artikel">
                 @if ($articleHeadings->isNotEmpty())
-                    <nav class="article-toc hidden w-full rounded-2xl border border-brand-amber/40 bg-[#f8f5ee] p-6 shadow-sm lg:block" aria-labelledby="article-toc-heading">
-                        <div class="flex items-center gap-3">
-                            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-amber/20 text-brand-navy" aria-hidden="true">
-                                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none">
-                                    <path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                                </svg>
-                            </span>
-                            <div>
-                                <p class="text-[10px] font-bold uppercase tracking-[0.22em] text-[#a8660a]">Navigasi</p>
-                                <h2 id="article-toc-heading" class="type-role-subheading mt-1 text-lg font-bold text-brand-navy">Daftar Isi</h2>
-                            </div>
-                        </div>
-
-                        <ol class="mt-5 space-y-1 border-l border-brand-amber/50">
+                    <nav class="article-toc" aria-labelledby="article-toc-heading">
+                        <h2 id="article-toc-heading">Daftar Isi</h2>
+                        <ol>
                             @foreach ($articleHeadings as $heading)
-                                <li class="pl-4">
-                                    <a
-                                        href="#{{ $heading['id'] }}"
-                                        class="block rounded-r-lg py-2 pr-2 text-sm font-bold leading-5 text-slate-600 transition hover:bg-white/80 hover:text-brand-navy"
-                                    >
-                                        {{ $heading['title'] }}
-                                    </a>
-                                </li>
+                                <li><a href="#{{ $heading['id'] }}">{{ $heading['title'] }}</a></li>
                             @endforeach
                         </ol>
                     </nav>
                 @endif
 
+                <section aria-labelledby="article-about-heading">
+                    <h2 id="article-about-heading">Tentang Artikel</h2>
+
+                    <div class="article-writers">
+                        @forelse ($publicAuthors as $author)
+                            <div class="article-writer">
+                                @if ($author->photo_url)
+                                    <img src="{{ $author->photo_url }}" alt="Foto profil {{ $author->name }}" loading="lazy">
+                                @else
+                                    <span class="article-initials" aria-hidden="true">{{ \Illuminate\Support\Str::of($author->name)->explode(' ')->filter()->map(fn ($part) => mb_substr($part, 0, 1))->take(2)->implode('') }}</span>
+                                @endif
+                                <div>
+                                    <strong>
+                                        @if (in_array($author->id, $publicProfileIds, true))
+                                            <a href="{{ route('profiles.show', $author->slug) }}">{{ $author->name }}</a>
+                                        @else
+                                            {{ $author->name }}
+                                        @endif
+                                    </strong>
+                                    <span>{{ collect([$author->position, $author->institution])->filter()->join(' · ') ?: 'Edulaw Project' }}</span>
+                                </div>
+                            </div>
+                        @empty
+                            <p>Penulis tidak tercantum</p>
+                        @endforelse
+                    </div>
+
+                    <dl class="article-facts">
+                        <div>
+                            <dt>Jenis tulisan</dt>
+                            <dd><a href="{{ route('insights.index', ['jenis' => $insight->article_type?->value]) }}#insight-archive">{{ $insight->display_type }}</a></dd>
+                        </div>
+                        @if ($insight->legalFields->where('is_active', true)->isNotEmpty())
+                            <div>
+                                <dt>Bidang hukum</dt>
+                                <dd>@foreach ($insight->legalFields->where('is_active', true) as $field)<a href="{{ route('insights.index', ['bidang' => $field->slug]) }}#insight-archive">{{ $field->name }}</a>@endforeach</dd>
+                            </div>
+                        @endif
+                        @if ($editorName)
+                            <div><dt>Disunting oleh</dt><dd>{{ $editorName }}</dd></div>
+                        @endif
+                        @if ($insight->published_at)
+                            <div><dt>Terbit</dt><dd>{{ $publishedDate }}</dd></div>
+                        @endif
+                        @if ($updatedDate)
+                            <div><dt>Diperbarui</dt><dd>{{ $updatedDate }}</dd></div>
+                        @endif
+                        @if ($insight->tags->isNotEmpty())
+                            <div>
+                                <dt>Topik</dt>
+                                <dd>@foreach ($insight->tags as $tag)<a href="{{ route('insights.index', ['tag' => $tag->slug]) }}#insight-archive" rel="tag">{{ $tag->name }}</a>@endforeach</dd>
+                            </div>
+                        @endif
+                    </dl>
+                </section>
             </aside>
+            </div>
         </div>
     </section>
 
