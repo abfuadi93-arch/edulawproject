@@ -42,8 +42,8 @@
     <div class="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(5,19,43,0.98)_0%,rgba(8,35,69,0.91)_58%,rgba(13,74,84,0.82)_100%)]"></div>
 
     <div @class([
-        'mx-auto grid max-w-7xl content-center gap-6 px-5 py-7 sm:px-6 sm:py-8 lg:grid-cols-[minmax(0,3fr)_minmax(300px,2fr)] lg:items-center lg:gap-10 lg:px-8 lg:py-4',
-        'h-[440px] sm:h-[400px] lg:h-[240px]' => $uniformHeight,
+        'mx-auto grid max-w-7xl content-center gap-5 px-5 py-5 sm:px-6 sm:py-7 lg:grid-cols-[minmax(0,3fr)_minmax(300px,2fr)] lg:items-center lg:gap-10 lg:px-8 lg:py-4',
+        'lg:h-[240px]' => $uniformHeight,
         'lg:min-h-[240px]' => ! $uniformHeight,
     ])>
         <div class="min-w-0">
@@ -87,7 +87,11 @@
         </div>
 
         @if ($statItems->isNotEmpty())
-            <dl class="grid grid-cols-2 overflow-hidden rounded-[14px] border border-white/15 bg-white/10 backdrop-blur-sm" @if ($panelLabel) aria-label="{{ $panelLabel }}" @endif>
+            <dl @class([
+                'grid overflow-hidden rounded-[14px] border border-white/15 bg-white/10 backdrop-blur-sm',
+                'grid-cols-2' => $statItems->count() > 1,
+                'w-fit min-w-44 lg:justify-self-end' => $statItems->count() === 1,
+            ]) @if ($panelLabel) aria-label="{{ $panelLabel }}" @endif>
                 @foreach ($statItems as $stat)
                     <div @class([
                         'min-w-0 border-white/15 p-3',

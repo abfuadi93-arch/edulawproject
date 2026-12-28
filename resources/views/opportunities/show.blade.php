@@ -49,12 +49,12 @@
 <div class="bg-[#f7f8fa] text-brand-ink">
     <section class="relative isolate overflow-hidden bg-brand-navy py-3 text-white">
         <div class="absolute inset-0 bg-[radial-gradient(circle_at_80%_15%,rgba(60,181,165,.28),transparent_34%),linear-gradient(135deg,#07162d_0%,#173b67_62%,#205f73_100%)]"></div>
-        <div class="relative mx-auto grid h-[440px] max-w-7xl content-center gap-6 px-5 py-7 sm:h-[400px] sm:px-6 sm:py-8 lg:h-[240px] lg:grid-cols-[minmax(0,3fr)_minmax(300px,2fr)] lg:items-center lg:gap-10 lg:px-8 lg:py-4">
+        <div class="relative mx-auto grid max-w-7xl content-center gap-5 px-5 py-5 sm:px-6 sm:py-7 lg:h-[240px] lg:grid-cols-[minmax(0,3fr)_minmax(300px,2fr)] lg:items-center lg:gap-10 lg:px-8 lg:py-4">
             <div class="min-w-0">
                 <nav class="flex flex-wrap items-center gap-1.5 text-xs font-medium text-white/60" aria-label="Breadcrumb">
                     <a href="{{ route('home') }}" class="transition hover:text-white">Beranda</a>
                     <span aria-hidden="true">/</span>
-                    <a href="{{ route('opportunities.index') }}" class="transition hover:text-white">Opportunities</a>
+                    <a href="{{ route('opportunities.index') }}" class="transition hover:text-white">Peluang</a>
                     <span aria-hidden="true">/</span>
                     <span class="text-white">Detail Peluang</span>
                 </nav>
@@ -84,13 +84,13 @@
     </section>
 
     <div class="mx-auto grid max-w-7xl gap-8 px-5 py-10 sm:px-6 lg:grid-cols-[minmax(0,1fr)_340px] lg:px-8 lg:py-14">
-        <div class="min-w-0 space-y-7">
+        <div class="order-2 min-w-0 space-y-7 lg:order-none">
             @if ($posterImages->isNotEmpty())
                 <section class="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm" aria-label="Poster {{ $opportunity->title }}" aria-roledescription="carousel" tabindex="0" data-opportunity-poster-slider>
                     <div class="relative bg-slate-100">
                         @foreach ($posterImages as $index => $image)
-                            <figure data-poster-slide @if ($index !== 0) hidden @endif class="relative h-[min(76vh,800px)] min-h-[360px]" aria-label="Poster {{ $index + 1 }} dari {{ $posterImages->count() }}">
-                                <img src="{{ $image }}" alt="Poster {{ $index + 1 }} — {{ $opportunity->title }}" class="h-full w-full object-contain" @if ($index === 0) fetchpriority="high" @else loading="lazy" @endif decoding="async">
+                            <figure data-poster-slide @if ($index !== 0) hidden @endif class="relative lg:h-[min(64vh,560px)]" aria-label="Poster {{ $index + 1 }} dari {{ $posterImages->count() }}">
+                                <img src="{{ $image }}" alt="Poster {{ $index + 1 }} — {{ $opportunity->title }}" class="mx-auto max-h-[70vh] w-full object-contain lg:h-full lg:max-h-none" @if ($index === 0) fetchpriority="high" @else loading="lazy" @endif decoding="async">
                             </figure>
                         @endforeach
 
@@ -138,7 +138,7 @@
             @endif
 
             @if ($eligibilityItems->isNotEmpty() || $benefitItems->isNotEmpty())
-                <section class="grid gap-5 md:grid-cols-2">
+                <section @class(['grid gap-5', 'md:grid-cols-2' => $eligibilityItems->isNotEmpty() && $benefitItems->isNotEmpty()])>
                     @foreach ([['Syarat', 'Kriteria peserta', $eligibilityItems], ['Manfaat', 'Yang diperoleh', $benefitItems]] as [$eyebrow, $heading, $items])
                         @if ($items->isNotEmpty())
                             <article class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
@@ -172,12 +172,14 @@
             @endif
         </div>
 
-        <aside class="space-y-5 lg:sticky lg:top-24 lg:self-start" aria-label="Detail dan tautan peluang">
-            <section class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+        {{-- Di ponsel, detail dan tombol daftar tampil sebelum poster; tombol bagikan paling akhir. --}}
+        <aside class="max-lg:contents lg:sticky lg:top-24 lg:space-y-5 lg:self-start" aria-label="Detail dan tautan peluang">
+            <section class="order-1 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
                 <p class="text-xs font-black uppercase tracking-[0.24em] text-brand-teal">Detail Peluang</p>
                 <dl class="mt-5 divide-y divide-slate-200">
                     @foreach ($detailRows as $row)
-                        <div class="flex items-start justify-between gap-4 py-3 first:pt-0 last:pb-0">
+                        {{-- Empat baris pertama sudah tampil di kepala halaman, jadi tidak diulang di ponsel. --}}
+                        <div @class(['flex items-start justify-between gap-4 py-3 last:pb-0 lg:first:pt-0', 'max-lg:hidden' => $loop->index < 4])>
                             <dt class="text-sm font-semibold text-slate-500">{{ $row['label'] }}</dt>
                             <dd class="max-w-[11rem] text-right text-sm font-black leading-6 text-brand-navy">{{ $row['value'] }}</dd>
                         </div>
@@ -192,7 +194,7 @@
                 @endforeach
             </section>
 
-            <section class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+            <section class="order-3 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
                 <h2 class="text-base font-black text-brand-navy">Bagikan Peluang</h2>
                 <x-share-buttons :title="$opportunity->title" :url="$detailUrl" :description="$summary" label="" class="mt-4 justify-start" />
             </section>

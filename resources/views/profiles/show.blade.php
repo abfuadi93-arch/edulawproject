@@ -1023,6 +1023,7 @@
                     @endif
                 </section>
 
+                @if ($publications->isNotEmpty())
                 <section id="publikasi" class="profile-card profile-card__pad">
                     <div class="profile-section-head">
                         <div>
@@ -1035,7 +1036,6 @@
                         @endif
                     </div>
 
-                    @if ($publications->isNotEmpty())
                         <div class="profile-publication-list">
                             @foreach ($publications as $publication)
                                 <article class="profile-publication-card">
@@ -1056,19 +1056,8 @@
                                 </article>
                             @endforeach
                         </div>
-                    @else
-                        <div class="profile-empty">
-                            <span class="profile-empty__icon" aria-hidden="true">
-                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-                                    <path d="M7 4h7l3 3v13H7V4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
-                                    <path d="M14 4v4h4M9.5 12h5M9.5 15.5h3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-                                </svg>
-                            </span>
-                            <strong>Belum ada publikasi terkait</strong>
-                            <p>Policy brief, kajian, atau publikasi yang melibatkan {{ $author->name }} akan tampil di sini.</p>
-                        </div>
-                    @endif
                 </section>
+                @endif
             </div>
         </div>
     </section>

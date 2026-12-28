@@ -138,7 +138,7 @@
         <div class="absolute inset-0 z-0 bg-linear-to-r from-[#06132a]/96 via-[#06132a]/78 to-[#06132a]/42"></div>
         <div class="absolute inset-0 z-0 bg-linear-to-t from-[#06132a]/82 via-transparent to-[#06132a]/18"></div>
 
-        <div class="relative z-10 mx-auto flex min-h-[440px] max-w-7xl flex-col justify-center px-5 py-7 sm:min-h-[400px] sm:px-6 sm:py-8 lg:min-h-[240px] lg:px-8 lg:py-4">
+        <div class="relative z-10 mx-auto flex max-w-7xl flex-col justify-center px-5 py-7 sm:px-6 sm:py-8 lg:min-h-[240px] lg:px-8 lg:py-4">
             <nav class="flex flex-wrap items-center gap-2 text-xs font-bold text-white/72 sm:text-sm" aria-label="Breadcrumb">
                 <a href="{{ route('home') }}" class="transition hover:text-white">Beranda</a>
                 <span class="text-white/42">/</span>

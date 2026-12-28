@@ -1,6 +1,6 @@
 <?php
 
-test('hero halaman kanal utama memakai tinggi responsif yang seragam', function () {
+test('hero halaman kanal utama memakai tinggi seragam di layar lebar dan ringkas di ponsel', function () {
     $pages = [
         [route('programs.index'), 'Program', 'Kanal Program', 'Program Edulaw Project dirancang sebagai ruang belajar'],
         [route('insights.index'), 'Editorial', 'Kanal Editorial', 'Editorial Edulaw menghadirkan analisis hukum'],
@@ -27,8 +27,7 @@ test('hero halaman kanal utama memakai tinggi responsif yang seragam', function 
         expect($hero)->toBeInstanceOf(DOMElement::class)
             ->and($heroMarkup)
             ->toContain('data-uniform-channel-hero')
-            ->toContain('h-[440px]')
-            ->toContain('sm:h-[400px]')
+            ->not->toContain('h-[440px]')
             ->toContain('lg:h-[240px]')
             ->toContain('lg:grid-cols-[minmax(0,3fr)_minmax(300px,2fr)]')
             ->not->toContain('divide-white/15')

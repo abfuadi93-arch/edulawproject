@@ -79,13 +79,18 @@ test('opportunity directory links directly to the official source', function () 
         ->assertSee('Penyelenggara Resmi')
         ->assertSee('Mahasiswa hukum')
         ->assertSee('Informasi Resmi')
-        ->assertSee('Unduh Guidebook')
-        ->assertSee('Form Pendaftaran')
-        ->assertSee('href="https://example.test/form"', false)
-        ->assertSee('href="'.$opportunity->additional_link_url.'"', false)
+        ->assertDontSee('Unduh Guidebook')
+        ->assertDontSee('Form Pendaftaran')
         ->assertDontSee('Lihat Detail')
         ->assertSee('data-card-detail-link', false)
         ->assertSee('href="'.route('opportunities.show', $opportunity->slug).'"', false);
+
+    // Tautan tambahan tersedia di halaman detail.
+    $this->get(route('opportunities.show', $opportunity->slug))
+        ->assertOk()
+        ->assertSee('Unduh Guidebook')
+        ->assertSee('href="https://example.test/form"', false)
+        ->assertSee('href="'.$opportunity->additional_link_url.'"', false);
 });
 
 test('archived opportunity detail is not public while closed detail remains readable', function () {
@@ -132,7 +137,7 @@ test('legacy singular opportunity path remains unavailable', function () {
     $this->get('/peluang/peluang-lama')->assertNotFound();
 });
 
-test('email application links render on regular and featured opportunity cards', function () {
+test('email application links render on the featured card and the detail page', function () {
     $opportunity = Opportunity::query()->create([
         'title' => 'Junior Researcher',
         'slug' => 'junior-researcher-mailto',
@@ -146,9 +151,10 @@ test('email application links render on regular and featured opportunity cards',
 
     expect($opportunity->additional_url)->toBe('mailto:contact@juristresia.com');
 
-    foreach (['card', 'featured-card'] as $component) {
-        $this->blade('<x-opportunities.'.$component.' :opportunity="$opportunity" />', ['opportunity' => $opportunity])
-            ->assertSee('href="mailto:contact@juristresia.com"', false)
-            ->assertSee('href="mailto:contact@juristresia.com?subject=Pertanyaan"', false);
-    }
+    $assertLinks = fn ($page) => $page
+        ->assertSee('href="mailto:contact@juristresia.com"', false)
+        ->assertSee('href="mailto:contact@juristresia.com?subject=Pertanyaan"', false);
+
+    $assertLinks($this->blade('<x-opportunities.featured-card :opportunity="$opportunity" />', ['opportunity' => $opportunity]));
+    $assertLinks($this->get(route('opportunities.show', $opportunity->slug)));
 });

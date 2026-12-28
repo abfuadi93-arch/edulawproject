@@ -5,7 +5,6 @@
     $isOpen = $opportunity->is_open_for_applications;
     $officialUrl = $opportunity->external_url;
     $detailUrl = route('opportunities.show', $opportunity->slug);
-    $optionalLinks = $opportunity->optional_links;
     $typeBadgeClass = match ($opportunity->type) {
         'scholarship' => 'bg-emerald-50 text-emerald-700',
         'internship' => 'bg-sky-50 text-sky-700',
@@ -49,17 +48,14 @@
                     @if ($opportunity->target_audience)Target: {{ $opportunity->target_audience }}@endif
                 </p>
             @endif
-            <div class="mt-4 grid gap-4 border-t border-slate-100 pt-4 sm:grid-cols-[minmax(0,1fr)_minmax(18rem,auto)] sm:items-end">
+            <div class="mt-4 grid gap-4 border-t border-slate-100 pt-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
                 <div>
                     <p class="text-[11px] font-bold uppercase tracking-[0.11em] text-slate-500">Deadline</p>
                     <p class="mt-1 text-sm font-bold text-brand-ink">{{ $opportunity->deadline_display }}</p>
                     <p class="mt-0.5 type-role-meta font-normal {{ $isOpen ? 'text-[#a56408]' : 'text-slate-500' }}">{{ $isOpen ? $opportunity->deadline_relative_label : 'Pendaftaran ditutup' }}</p>
                 </div>
-                <div class="relative z-20 grid gap-2 {{ match (count($optionalLinks)) { 2 => 'grid-cols-3', 1 => 'grid-cols-2', default => 'grid-cols-1' } }}">
-                    <a href="{{ $officialUrl }}" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-10 items-center justify-center rounded-lg border border-brand-navy/20 px-3 text-center text-xs font-bold text-brand-navy transition hover:border-brand-navy hover:bg-slate-50 sm:text-sm">Informasi Resmi <svg class="ml-1 h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-                    @foreach ($optionalLinks as $optionalLink)
-                        <a href="{{ $optionalLink['url'] }}" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-10 items-center justify-center rounded-lg bg-brand-navy px-3 text-center text-xs font-bold text-white transition hover:bg-brand-ink sm:text-sm">{{ $optionalLink['label'] }} <svg class="ml-1 h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-                    @endforeach
+                <div class="relative z-20">
+                    <a href="{{ $officialUrl }}" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-10 w-full items-center justify-center rounded-lg bg-brand-navy px-5 text-center text-sm font-bold text-white transition hover:bg-brand-ink">Informasi Resmi <svg class="ml-1 h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
                 </div>
             </div>
         </div>
@@ -103,11 +99,8 @@
                     <p class="mt-1 text-sm font-bold text-brand-ink">{{ $opportunity->deadline_display }}</p>
                     <p class="opportunity-relative-date ml-auto mt-0.5 text-right type-role-meta font-normal {{ $isOpen ? 'text-[#a56408]' : 'text-slate-500' }}">{{ $isOpen ? $opportunity->deadline_relative_label : 'Pendaftaran ditutup' }}</p>
                 </div>
-                <div class="relative z-20 mt-2 grid gap-2 {{ match (count($optionalLinks)) { 2 => 'grid-cols-3', 1 => 'grid-cols-2', default => 'grid-cols-1' } }}">
-                    <a href="{{ $officialUrl }}" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-10 items-center justify-center rounded-lg border border-brand-navy/20 px-2 text-center text-xs font-bold text-brand-navy transition hover:border-brand-navy hover:bg-slate-50">Informasi Resmi <svg class="ml-1 h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-                    @foreach ($optionalLinks as $optionalLink)
-                        <a href="{{ $optionalLink['url'] }}" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-10 items-center justify-center rounded-lg bg-brand-navy px-2 text-center text-xs font-bold text-white transition hover:bg-brand-ink">{{ $optionalLink['label'] }} <svg class="ml-1 h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-                    @endforeach
+                <div class="relative z-20 mt-2">
+                    <a href="{{ $officialUrl }}" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-10 w-full items-center justify-center rounded-lg bg-brand-navy px-5 text-center text-xs font-bold text-white transition hover:bg-brand-ink">Informasi Resmi <svg class="ml-1 h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
                 </div>
             </div>
         </div>

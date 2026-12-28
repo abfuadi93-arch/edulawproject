@@ -136,9 +136,10 @@
     };
 
     $featured = $featuredPublication ?? null;
-    if ($featured && blank($search) && blank($selectedType) && (int) request('page', 1) === 1) {
-        $publicationItems = $publicationItems->reject(fn ($item) => $item->id === $featured->id)
-            ->concat($publicationItems->filter(fn ($item) => $item->id === $featured->id));
+    // Publikasi Utama sudah tampil di atas, jadi tidak diulang di daftar tanpa filter.
+    $featuredHiddenFromList = $featured && blank($search) && blank($selectedType) && $publicationItems->contains(fn ($item) => $item->id !== $featured->id);
+    if ($featuredHiddenFromList) {
+        $publicationItems = $publicationItems->reject(fn ($item) => $item->id === $featured->id);
     }
 @endphp
 
@@ -228,7 +229,7 @@
                     <h2 id="publication-catalog-heading" class="mt-1 font-display text-2xl font-bold text-brand-navy sm:text-3xl">Jelajahi Riset & Publikasi</h2>
                     <p class="mt-1.5 max-w-3xl text-base leading-7 text-slate-600">Temukan dokumen berdasarkan judul, topik, dan jenis publikasi yang dibutuhkan.</p>
                 </div>
-                <p class="text-sm font-bold text-slate-500"><strong class="text-brand-navy">{{ number_format($totalPublications, 0, ',', '.') }}</strong> dokumen tersedia</p>
+                <p class="text-sm font-bold text-slate-500"><strong class="text-brand-navy">{{ number_format($totalPublications, 0, ',', '.') }}</strong> dokumen tersedia{{ $featuredHiddenFromList ? ', termasuk Publikasi Utama di atas' : '' }}</p>
             </div>
 
             <form method="GET" action="{{ route('publications.index') }}#publication-catalog" class="publication-toolbar mt-5 grid gap-2 rounded-xl border border-slate-200 bg-white p-3 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_180px_auto_auto]">
