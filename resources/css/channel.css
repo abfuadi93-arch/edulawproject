@@ -56,18 +56,19 @@
 #main-content .editorial-archive h2 { font-size: clamp(25px, 2.2vw, 28px); line-height: 1.25; }
 .editorial-archive-head p { color: var(--channel-muted); font-size: 14px; }
 .editorial-archive-head a { color: var(--color-brand-navy); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
-.editorial-filter button { text-align: center; }
 .editorial-filter { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }
 .editorial-filter :is(input[type=search], select, button) { width: 100%; min-width: 0; height: 44px; border: 1px solid #b9c6d6; border-radius: 8px; background: #fff; padding-inline: 12px; color: var(--color-brand-navy); font-size: 14px; }
 .editorial-filter :is(input, select):focus-visible { border-color: var(--color-brand-navy); outline: 2px solid rgb(31 60 105 / .25); }
 .editorial-filter input[type=search] { grid-column: 1 / -1; }
-.editorial-filter button[type=submit] { border-color: var(--color-brand-navy); background: var(--color-brand-navy); color: #fff; font-weight: 700; }
+.editorial-filter button[type=submit] { display: grid; place-items: center; border-color: var(--color-brand-navy); background: var(--color-brand-navy); color: #fff; font-weight: 700; }
 .editorial-grid { display: grid; margin-top: 12px; }
 .editorial-card { border-bottom: 1px solid var(--channel-rule); }
 .editorial-card a { display: grid; grid-template-columns: 112px minmax(0, 1fr); align-items: start; gap: 16px; padding-block: 18px; }
 .editorial-card .editorial-photo { aspect-ratio: 1; }
 #main-content .editorial-card h3 { margin-top: 4px; font-size: 18px; line-height: 1.32; }
 .editorial-card .editorial-byline { margin-top: 6px; }
+
+.editorial-card-text { display: none; }
 
 @media (min-width: 640px) {
     .editorial-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 28px; margin-top: 28px; }
@@ -89,5 +90,6 @@
     .editorial-filter input[type=search] { grid-column: auto; }
     .editorial-filter button[type=submit] { width: auto; padding-inline: 24px; }
     .editorial-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .editorial-card-text { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; margin-top: 8px; color: #475569; font-size: 16px; line-height: 1.5; }
 }
 @media (max-width: 639px) { .channel-head-stats:has(> :nth-child(4)) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } }

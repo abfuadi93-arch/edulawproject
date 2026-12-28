@@ -42,6 +42,39 @@
             setTimeout(() => { button.textContent = 'Salin sitasi'; status.textContent = ''; }, 2500);
         });
     })();
+
+    (() => {
+        const button = document.querySelector('[data-copy-link]');
+        if (! button || ! navigator.clipboard) return;
+        const label = button.querySelector('span');
+        button.hidden = false;
+        button.addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText(button.dataset.copyLink);
+                label.textContent = 'Tautan tersalin';
+            } catch {
+                label.textContent = 'Gagal menyalin';
+            }
+            setTimeout(() => { label.textContent = 'Salin tautan'; }, 2500);
+        });
+    })();
+
+    (() => {
+        const bar = document.querySelector('[data-reading-progress]');
+        const body = document.querySelector('.insight-article-body');
+        if (! bar || ! body) return;
+        let waiting = false;
+        const draw = () => {
+            waiting = false;
+            const box = body.getBoundingClientRect();
+            const progress = (innerHeight - box.top) / box.height;
+            bar.style.transform = `scaleX(${box.top > 0 && scrollY < 1 ? 0 : Math.min(1, Math.max(0, progress))})`;
+        };
+        const queue = () => { if (! waiting) { waiting = true; requestAnimationFrame(draw); } };
+        addEventListener('scroll', queue, { passive: true });
+        addEventListener('resize', queue);
+        draw();
+    })();
 </script>
 @endpush
 
@@ -101,11 +134,17 @@
     $displayRelatedInsights = $relatedInsights
         ->filter(fn ($item) => filled($item?->title) && filled($item?->slug))
         ->unique('id')
-        ->take(3)
         ->values();
+    $articleParts = $displayRelatedInsights->isNotEmpty()
+        ? \App\Support\ArticleContent::splitForReadAlso((string) $preparedArticle['html'])
+        : null;
+    $readAlso = $articleParts ? $displayRelatedInsights->shift() : null;
+    $displayRelatedInsights = $displayRelatedInsights->take(3)->values();
+    $shareUrl = route('insights.show', $insight->slug);
 @endphp
 
 <div class="bg-transparent">
+    <div class="article-progress" data-reading-progress aria-hidden="true"></div>
     <section class="article-page">
         <div class="section-shell">
             <header>
@@ -113,8 +152,10 @@
                     <a href="{{ route('home') }}">Beranda</a>
                     <span aria-hidden="true">/</span>
                     <a href="{{ route('insights.index') }}">Editorial</a>
-                    <span aria-hidden="true">/</span>
-                    <span>{{ $categoryName }}</span>
+                    @if ($categoryName !== 'Editorial')
+                        <span aria-hidden="true">/</span>
+                        <span>{{ $categoryName }}</span>
+                    @endif
                 </nav>
 
                 <h1>{{ $insight->title }}</h1>
@@ -140,6 +181,17 @@
                 @endif
 
                 <p class="article-dates"><span>{{ $publishedDate }}</span> · <span>{{ $readingTime($insight) }}</span></p>
+
+                <div class="article-share" role="group" aria-label="Bagikan tulisan">
+                    <a href="https://wa.me/?text={{ rawurlencode($insight->title.' '.$shareUrl) }}" target="_blank" rel="noopener noreferrer">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.6a8 8 0 0 1-11.8 7L4 20l1.4-4.1A8 8 0 1 1 20 11.6Z"/></svg>
+                        WhatsApp
+                    </a>
+                    <button type="button" data-copy-link="{{ $shareUrl }}" hidden>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>
+                        <span role="status">Salin tautan</span>
+                    </button>
+                </div>
             </header>
 
             <div class="article-grid">
@@ -171,7 +223,14 @@
                 @endif
 
                 <div class="article-content edulaw-readable insight-article-body prose prose-slate max-w-none">
-                    @if ($preparedArticle['html'])
+                    @if ($readAlso)
+                        {!! $articleParts[0] !!}
+                        <aside class="article-also" aria-label="Baca juga" data-read-also>
+                            <span>Baca juga</span>
+                            <a href="{{ route('insights.show', $readAlso->slug) }}">{{ $readAlso->title }}</a>
+                        </aside>
+                        {!! $articleParts[1] !!}
+                    @elseif ($preparedArticle['html'])
                         {!! $preparedArticle['html'] !!}
                     @else
                         <p>{{ $description }}</p>

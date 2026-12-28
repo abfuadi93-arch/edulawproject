@@ -1,7 +1,9 @@
 <?php
 
 use App\Filament\Resources\LegalFields\Pages\ListLegalFields;
+use App\Models\Author;
 use App\Models\Insight;
+use App\Models\InsightCategory;
 use App\Models\LegalField;
 use App\Models\User;
 use Livewire\Livewire;
@@ -54,4 +56,31 @@ it('shows the legal field admin list', function () {
     $this->actingAs($user);
 
     Livewire::test(ListLegalFields::class)->assertOk()->assertSee('Teknologi dan Data');
+});
+
+it('shows the legal fields of published articles as the focus of a profile, not legacy categories', function () {
+    LegalField::query()->update(['is_active' => true]);
+    $fields = LegalField::query()->pluck('id', 'slug');
+    $category = InsightCategory::query()->create(['name' => 'Kategori Lama Uji', 'slug' => 'kategori-lama-uji', 'is_active' => true]);
+    $author = Author::query()->create(['name' => 'Penulis Bidang', 'slug' => 'penulis-bidang', 'position' => 'Peneliti', 'is_active' => true]);
+
+    foreach ([['a', 'published', 'pemilu'], ['b', 'published', 'pemilu'], ['c', 'published', 'data-teknologi'], ['d', 'draft', 'pidana']] as [$slug, $status, $field]) {
+        $insight = legalInsight('fokus-'.$slug, $status);
+        $insight->update(['insight_category_id' => $category->id]);
+        $insight->legalFields()->attach($fields[$field]);
+        $author->insights()->attach($insight->id, ['author_order' => 1, 'role' => 'Penulis']);
+    }
+
+    $this->get(route('profiles.show', $author->slug))
+        ->assertOk()
+        ->assertViewHas('focusTopics', fn ($topics): bool => $topics->all() === ['Pemilu', 'Teknologi dan Data'])
+        ->assertSee('<span class="profile-chip">Pemilu</span>', false)
+        ->assertDontSee('Kategori Lama Uji');
+
+    $author->update(['interests' => 'Hukum Pemilu']);
+
+    $this->get(route('profiles.show', $author->slug))
+        ->assertOk()
+        ->assertSee('<span class="profile-chip">Hukum Pemilu</span>', false)
+        ->assertDontSee('<span class="profile-chip">Pemilu</span>', false);
 });

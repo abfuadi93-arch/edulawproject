@@ -485,9 +485,9 @@
     };
 
     $focusItems = $parseTopics($author->interests)
-        ->merge($focusTopics ?? collect())
         ->map(fn ($topic) => trim(strip_tags((string) $topic)))
         ->filter()
+        ->whenEmpty(fn () => collect($focusTopics ?? []))
         ->unique(fn ($topic) => Str::lower($topic))
         ->take(8)
         ->values();

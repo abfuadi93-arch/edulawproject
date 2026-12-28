@@ -143,6 +143,7 @@
                             <div class="min-w-0">
                                 <p class="editorial-kicker">{{ $categoryName($article) }}</p>
                                 <h3>{{ $article->title }}</h3>
+                                @if (filled($article->excerpt))<p class="editorial-card-text">{{ $article->excerpt }}</p>@endif
                                 <p class="editorial-byline">{{ $authorName($article) }} · {{ $publishedDate($article) }}</p>
                             </div>
                         </a>

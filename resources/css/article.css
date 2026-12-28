@@ -31,6 +31,13 @@
 .article-byline a { text-decoration: underline; text-decoration-color: #e5b128; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .article-dates { margin-top: 4px; color: var(--article-muted); font-size: 14px; }
 
+.article-progress { position: fixed; inset: 0 0 auto; z-index: 60; height: 3px; background: #e5b128; transform: scaleX(0); transform-origin: left; pointer-events: none; }
+.article-share { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.article-share :is(a, button) { display: inline-flex; min-height: 44px; align-items: center; gap: 8px; border: 1px solid #cbd5e1; border-radius: 8px; padding-inline: 14px; color: var(--article-navy); font-size: 14px; font-weight: 700; }
+.article-share [hidden] { display: none; }
+.article-share :is(a, button):hover { background: #edf3fa; }
+.article-share svg { width: 18px; height: 18px; }
+
 .article-grid { display: grid; gap: 40px; margin-top: 22px; }
 .article-cover { position: relative; aspect-ratio: 2 / 1; margin-bottom: 26px; overflow: hidden; border-radius: 10px; background: #edf3fa; }
 
@@ -52,6 +59,12 @@
 #main-content .article-page .article-content > :last-child { margin-bottom: 0; }
 
 #main-content .article-page :is(.article-content ol > li, .insight-footnotes li)::marker { color: var(--article-navy); }
+
+/* Tautan ke tulisan sebidang di tengah artikel */
+.article-also { margin-block: 32px; padding: 16px 0; border-block: 1px solid var(--article-rule); }
+.article-also span { display: block; color: #b23a2a; font-family: var(--font-sans); font-size: 12px; font-weight: 700; letter-spacing: .1em; line-height: 1.5; text-transform: uppercase; }
+#main-content .article-page .article-content .article-also a { display: block; margin-top: 4px; font-size: 1.125rem; font-weight: 650; line-height: 1.4; text-decoration: none; }
+#main-content .article-page .article-content .article-also a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 /* Bagian pelengkap dipisah garis, tanpa kotak */
 .article-points { margin-bottom: 32px; padding-block: 20px; border-block: 1px solid var(--article-rule); }

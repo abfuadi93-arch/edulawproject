@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Author;
+use App\Models\LegalField;
 use App\Support\PublicContentIndexability;
 use Illuminate\View\View;
 
@@ -40,15 +41,17 @@ class ProfileController extends Controller
             ->take(3)
             ->get();
 
-        $focusTopics = $author->insights()
-            ->with(['categoryRelation'])
-            ->published()
+        $focusTopics = LegalField::query()
+            ->where('is_active', true)
+            ->withCount(['insights as author_insights_count' => fn ($query) => $query
+                ->published()
+                ->whereHas('authors', fn ($authorQuery) => $authorQuery->whereKey($author->getKey()))])
+            ->orderByDesc('author_insights_count')
+            ->orderBy('sort_order')
             ->get()
-            ->pluck('categoryRelation.name')
-            ->filter()
-            ->unique()
+            ->where('author_insights_count', '>', 0)
             ->take(6)
-            ->values();
+            ->pluck('name');
 
         return view('profiles.show', [
             'author' => $author,

@@ -219,7 +219,7 @@ class InsightController extends Controller
             ->where('slug', $slug)
             ->firstOrFail();
 
-        $relatedInsights = $relatedInsightFinder->for($insight);
+        $relatedInsights = $relatedInsightFinder->for($insight, 4);
 
         return view('insights.show', [
             'insight' => $insight,
