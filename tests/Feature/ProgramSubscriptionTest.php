@@ -24,9 +24,9 @@ it('replaces the zero figure with the notification form when no program is activ
 
     $this->get(route('programs.index'))
         ->assertOk()
-        ->assertDontSee('Program Aktif')
-        ->assertDontSee('Featured Program')
-        ->assertSeeInOrder(['Beri tahu saya saat program berikutnya dibuka', 'Program Terdahulu', 'Kelas Lama'])
+        ->assertDontSee('Program aktif')
+        ->assertDontSee('Program utama')
+        ->assertSeeInOrder(['Beri tahu saya saat program berikutnya dibuka', 'Program terdahulu', 'Kelas Lama'])
         ->assertDontSee('checked', false);
 
     $this->get(route('home'))
@@ -39,7 +39,7 @@ it('shows active programs instead of the form when one is scheduled', function (
     makeProgram('Kelas Baru', now()->addWeek());
 
     $this->get(route('programs.index'))
-        ->assertSeeInOrder(['Program Aktif (1)', 'Kelas Baru', 'Program Terdahulu', 'Kelas Lama'])
+        ->assertSeeInOrder(['Program aktif', '1 program', 'Kelas Baru', 'Program terdahulu', 'Kelas Lama'])
         ->assertDontSee('data-program-notify', false);
     $this->get(route('home'))->assertSee('Kelas Baru')->assertDontSee('data-program-notify', false)->assertDontSee('Program terdahulu');
 });
@@ -48,7 +48,7 @@ it('keeps the form closed until email delivery is enabled', function () {
     config(['edulaw.program_notifications.enabled' => false]);
 
     $this->get(route('home'))->assertOk()->assertDontSee('data-program-notify', false);
-    $this->get(route('programs.index'))->assertOk()->assertDontSee('data-program-notify', false)->assertDontSee('Program Aktif');
+    $this->get(route('programs.index'))->assertOk()->assertDontSee('data-program-notify', false)->assertDontSee('Program aktif');
     $this->post(route('program-subscriptions.store'), ['email' => 'a@example.test', 'consent' => '1'])->assertNotFound();
 });
 

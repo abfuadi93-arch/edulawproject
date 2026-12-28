@@ -26,7 +26,7 @@ it('renders saved editorial summaries on the six regular video cards', function 
 
 it('omits empty summaries without a placeholder and escapes summary markup', function () {
     foreach ([null, '', '<p>&nbsp;</p>', '&lt;img src=x onerror=alert(1)&gt;'] as $description) {
-        $html = $this->blade('<x-multimedia.media-card :item="$item" show-summary />', [
+        $html = $this->blade('<x-multimedia.media-card :item="$item" />', [
             'item' => new Multimedia([
                 'title' => 'Video', 'type' => 'video', 'platform' => 'youtube',
                 'media_url' => 'https://youtu.be/abc123XYZ_9', 'description' => $description,

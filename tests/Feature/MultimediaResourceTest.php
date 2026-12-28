@@ -328,7 +328,6 @@ test('public layout adapts a single nullable video without repeated placeholders
 
     $response->assertOk()
         ->assertSee('Video Pilihan Edulaw')
-        ->assertSee('lg:grid-cols-2', false)
         ->assertDontSee('Video Lainnya')
         ->assertDontSee('Pagination video YouTube')
         ->assertDontSee('Konten pendek segera hadir')
@@ -361,8 +360,7 @@ test('shorts and reels use the full grid without the description panel', functio
     $shortSection = Str::between($html, '<section id="shorts-reels"', '</section>');
 
     expect(substr_count($shortSection, 'data-short-media'))->toBe(6)
-        ->and($shortSection)->toContain('grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4')
-        ->not->toContain('Format Cepat')
+        ->and($shortSection)->not->toContain('Format Cepat')
         ->not->toContain('Konten pendek untuk memahami hukum dengan lebih cepat.');
 });
 
@@ -391,7 +389,7 @@ test('youtube grid paginates six videos with video_page and keeps the video anch
 
     expect(substr_count($firstSection, 'data-featured-media'))->toBe(1)
         ->and(substr_count($firstSection, 'data-secondary-media'))->toBe(6)
-        ->and(substr_count($firstSection, 'href="'.$featured->media_url.'"'))->toBe(1)
+        ->and(substr_count($firstSection, 'href="'.$featured->media_url.'"'))->toBe(3)
         ->and($firstSection)->toContain($gridVideos[0]->title)
         ->not->toContain($gridVideos[6]->title)
         ->toContain('video_page=2#video')

@@ -1051,11 +1051,8 @@ article[data-channel-feature-card] .channel-feature-actions {
     grid-template-rows: 1fr auto auto auto 1fr;
     align-content: center;
     column-gap: 16px;
-    height: 100%;
     min-height: var(--leadership-photo-size);
     padding: 0;
-    border-radius: 14px;
-    background: #f7f8fa;
 }
 .about-leadership-list > article > :is(a, div) > div:first-child {
     grid-row: 1 / 6;
@@ -1073,9 +1070,6 @@ article[data-channel-feature-card] .channel-feature-actions {
     padding-top: 12px;
 }
 
-.about-leadership-list > article {
-    height: 100%;
-}
 .about-leadership-list p {
     grid-row: 3;
     margin-top: 4px;
@@ -1096,10 +1090,6 @@ article[data-channel-feature-card] .channel-feature-actions {
 }
 
 /* About: consistent spacing and aligned profile captions. */
-.about-founder-grid h3 {
-    min-height: 2.5em;
-    overflow-wrap: anywhere;
-}
 .about-team-grid > article > :is(a, div) {
     display: grid;
     grid-template-rows: auto auto auto auto;

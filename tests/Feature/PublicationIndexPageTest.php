@@ -15,9 +15,8 @@ test('featured publication uses a compact cover and clamped description', functi
 
     $this->get(route('publications.index'))
         ->assertOk()
-        ->assertSee('publication-feature', false)
-        ->assertSee('publication-feature-cover', false)
-        ->assertSee('channel-feature-summary', false)
+        ->assertSee('data-featured-publication', false)
+        ->assertSee('j-text j-clamp', false)
         ->assertSee('data-repository-card', false);
 });
 

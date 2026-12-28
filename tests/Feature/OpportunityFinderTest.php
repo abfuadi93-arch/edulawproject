@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\Opportunity;
+use App\Support\OpportunityCategory;
 
 function createFinderOpportunity(array $attributes = []): Opportunity
 {
@@ -39,11 +40,9 @@ test('finder separates featured opportunity from the paginated results', functio
     $response
         ->assertViewHas('featuredOpportunity', fn (?Opportunity $item): bool => $item?->is($featured) === true)
         ->assertViewHas('opportunities', fn ($items): bool => $items->total() === 1 && $items->first()->is($regular))
-        ->assertSee('md:grid-cols-[minmax(0,40fr)_minmax(0,60fr)]', false)
-        ->assertSee('sm:min-h-[365px] lg:min-h-0', false)
-        ->assertSee('absolute inset-0 z-10 size-full object-contain', false)
+        ->assertSee('j-photo-contain', false)
         ->assertSee('onerror="this.remove()"', false)
-        ->assertSee('Peluang Edulaw')
+        ->assertSee('Pilihan Edulaw')
         ->assertSee($featured->application_link, false)
         ->assertSee($regular->application_link, false)
         ->assertSee(route('opportunities.show', $featured->slug), false)
@@ -181,7 +180,7 @@ test('finder paginates twelve results and preserves query parameters', function 
         ->assertSee('#opportunity-finder', false)
         ->assertSee('q=Kompetisi', false)
         ->assertSee('sort=deadline', false)
-        ->assertSee('Menampilkan 1–12 dari 13 peluang');
+        ->assertSee('13 kesempatan ditemukan');
 
     $this->get(route('opportunities.index', [
         'q' => 'Kompetisi',
@@ -212,7 +211,7 @@ test('program category includes legacy fellowship and volunteer records', functi
     createFinderOpportunity(['type' => 'open_collaboration', 'title' => 'Open Program']);
     createFinderOpportunity(['type' => 'career', 'title' => 'Excluded Career']);
 
-    expect(\App\Support\OpportunityCategory::options())->toHaveCount(6);
+    expect(OpportunityCategory::options())->toHaveCount(6);
     expect($fellowship->display_type)->toBe('Program & Kolaborasi');
     foreach (['open_collaboration', 'fellowship'] as $type) {
         $this->get(route('opportunities.index', ['type' => $type]))

@@ -34,12 +34,11 @@
     ];
     $formatLabels = ['online' => 'Online', 'offline' => 'Offline', 'hybrid' => 'Hybrid'];
     $sortLabels = [
-        'deadline' => 'Deadline Terdekat',
-        'deadline_desc' => 'Deadline Terjauh',
+        'deadline' => 'Batas Akhir Terdekat',
+        'deadline_desc' => 'Batas Akhir Terjauh',
         'latest' => 'Terbaru',
     ];
     $indexUrl = route('opportunities.index');
-    $selectedView = request('view') === 'list' ? 'list' : 'grid';
     $queryFor = function (array $changes = [], array $remove = []) use ($indexUrl): string {
         $parameters = request()->except(array_merge(['page'], $remove));
 
@@ -70,7 +69,7 @@
         : 'Peluang yang Masih Dibuka';
 @endphp
 
-<div class="overflow-x-clip bg-[#f7f8fa] text-brand-ink">
+<div class="journal overflow-x-clip">
     <x-shared.primary-hero
         title="Peluang"
         description="Temukan beasiswa, magang, fellowship, kompetisi, call for papers, dan peluang pengembangan di bidang hukum."
@@ -81,167 +80,96 @@
         :stats="collect([
             ['value' => number_format($statistics['total']), 'label' => 'Total Peluang'],
             ['value' => number_format($statistics['open']), 'label' => 'Masih Dibuka'],
-            $statistics['nearest_deadline'] ? ['value' => $statistics['nearest_deadline'], 'label' => 'Deadline Terdekat'] : null,
+            $statistics['nearest_deadline'] ? ['value' => $statistics['nearest_deadline'], 'label' => 'Batas Akhir Terdekat'] : null,
         ])->filter()->values()->all()"
         panel-label="Statistik Peluang"
     />
 
     @if ($featuredOpportunity)
-        <section class="channel-section bg-white" aria-labelledby="featured-opportunity-title">
+        <section class="j-section" aria-labelledby="featured-opportunity-title">
             <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-                <p class="channel-feature-label"><span class="text-[#D99A25]" aria-hidden="true">★</span> Pilihan Edulaw</p>
+                <x-shared.ruled-heading>Pilihan Edulaw</x-shared.ruled-heading>
                 <x-opportunities.featured-card :opportunity="$featuredOpportunity" />
             </div>
         </section>
     @endif
 
-    <section id="opportunity-finder" class="channel-section" aria-labelledby="opportunity-results-title" data-opportunity-filters>
+    <section id="opportunity-finder" class="j-section scroll-mt-20" aria-labelledby="opportunity-results-title" data-opportunity-filters>
         <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-            <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-                <div>
-                    <p class="text-[11px] font-bold uppercase tracking-[0.15em] text-brand-navy">Pencari Peluang</p>
-                    <h2 id="opportunity-results-title" class="mt-1 font-display text-2xl font-bold text-brand-navy sm:text-3xl">{{ $resultsTitle }}</h2>
-                    <p class="mt-1.5 max-w-3xl text-base leading-[1.65] text-slate-600">Cari peluang berdasarkan kata kunci, kategori, format, lokasi, dan deadline.</p>
-                </div>
-                <div class="text-sm text-slate-500">
-                    <p class="font-bold"><strong class="text-brand-navy">{{ number_format($opportunities->total()) }}</strong> kesempatan ditemukan</p>
-                    @if ($featuredOpportunity && ! $hasActiveFilters)
-                        <p class="mt-1">Di luar 1 peluang pada Pilihan Edulaw di atas.</p>
-                    @endif
-                </div>
-            </div>
+            <x-shared.ruled-heading id="opportunity-results-title" :note="number_format($opportunities->total()).' kesempatan ditemukan'.($featuredOpportunity && ! $hasActiveFilters ? ', di luar Pilihan Edulaw' : '')">{{ $resultsTitle }}</x-shared.ruled-heading>
 
-            <form method="GET" action="{{ $indexUrl }}#opportunity-finder" class="mt-5 rounded-[14px] bg-white p-3">
-                <input type="hidden" name="view" value="{{ $selectedView }}">
+            <form method="GET" action="{{ $indexUrl }}#opportunity-finder" class="j-filter" style="--filters: 3" role="search">
                 @if ($filters['type'])
                     <input type="hidden" name="type" value="{{ $filters['type'] }}">
                 @endif
+                <input type="search" name="q" value="{{ $filters['q'] }}" placeholder="Cari beasiswa, magang, kompetisi" aria-label="Cari peluang">
+                <select name="format" aria-label="Format peluang">
+                    <option value="">Semua Format</option>
+                    @foreach ($availableFormats as $format)
+                        <option value="{{ $format }}" @selected($filters['format'] === $format)>{{ $formatLabels[$format] ?? Illuminate\Support\Str::headline($format) }}</option>
+                    @endforeach
+                </select>
+                <select name="sort" aria-label="Urutkan peluang">
+                    @foreach ($sortLabels as $value => $label)
+                        <option value="{{ $value }}" @selected($filters['sort'] === $value)>{{ $label }}</option>
+                    @endforeach
+                </select>
+                <button type="button" style="width: 100%" data-opportunity-filters-toggle aria-expanded="{{ $hasAdvancedFilters ? 'true' : 'false' }}" aria-controls="opportunity-advanced-filters">Filter Lanjutan{{ $activeFilterCount > 0 ? ' ('.$activeFilterCount.')' : '' }}</button>
+                <button type="submit">Terapkan</button>
 
-                <div class="grid gap-2 sm:grid-cols-2 lg:grid-cols-[minmax(240px,1fr)_170px_180px_auto_auto_auto]">
-                    <label class="relative block min-w-0 sm:col-span-2 lg:col-span-1">
-                        <span class="sr-only">Cari peluang</span>
-                        <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m21 21-4.3-4.3M10.8 18a7.2 7.2 0 1 1 0-14.4 7.2 7.2 0 0 1 0 14.4Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-                        <input type="search" name="q" value="{{ $filters['q'] }}" placeholder="Cari beasiswa, magang, kompetisi..." class="h-11 w-full rounded-lg border border-slate-200 bg-[#f8fafc] pl-10 pr-3 text-sm font-medium text-brand-ink outline-none placeholder:text-slate-400 focus:border-brand-navy focus:bg-white focus:ring-2 focus:ring-brand-navy/10">
-                    </label>
-
+                <div id="opportunity-advanced-filters" class="j-filter-more" data-opportunity-filters-panel @if (! $hasAdvancedFilters) hidden @endif>
                     <label>
-                        <span class="sr-only">Format peluang</span>
-                        <select name="format" class="h-11 w-full rounded-lg border border-slate-200 bg-[#f8fafc] px-3 text-sm font-bold text-brand-navy outline-none focus:border-brand-navy focus:ring-2 focus:ring-brand-navy/10">
-                            <option value="">Semua Format</option>
-                            @foreach ($availableFormats as $format)
-                                <option value="{{ $format }}" @selected($filters['format'] === $format)>{{ $formatLabels[$format] ?? Illuminate\Support\Str::headline($format) }}</option>
+                        <span>Status</span>
+                        <select name="status">
+                            <option value="open" @selected($filters['status'] === 'open')>Masih Dibuka</option>
+                            <option value="closed" @selected($filters['status'] === 'closed')>Sudah Ditutup</option>
+                        </select>
+                    </label>
+                    <label>
+                        <span>Batas akhir</span>
+                        <select name="deadline">
+                            <option value="">Semua batas akhir</option>
+                            @foreach ($deadlineLabels as $value => $label)
+                                @continue($value === 'all')
+                                <option value="{{ $value }}" @selected($filters['deadline'] === $value)>{{ $label }}</option>
                             @endforeach
                         </select>
                     </label>
-
                     <label>
-                        <span class="sr-only">Urutkan peluang</span>
-                        <select name="sort" class="h-11 w-full rounded-lg border border-slate-200 bg-[#f8fafc] px-3 text-sm font-bold text-brand-navy outline-none focus:border-brand-navy focus:ring-2 focus:ring-brand-navy/10">
-                            @foreach ($sortLabels as $value => $label)
-                                <option value="{{ $value }}" @selected($filters['sort'] === $value)>{{ $label }}</option>
+                        <span>Lokasi</span>
+                        <select name="location">
+                            <option value="">Semua lokasi</option>
+                            @foreach ($availableLocations as $location)
+                                <option value="{{ $location }}" @selected($filters['location'] === $location)>{{ $location }}</option>
                             @endforeach
                         </select>
                     </label>
-
-                    <button type="button" class="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-slate-200 bg-[#f8fafc] px-4 text-sm font-bold text-brand-navy" data-opportunity-filters-toggle aria-expanded="{{ $hasAdvancedFilters ? 'true' : 'false' }}" aria-controls="opportunity-advanced-filters">
-                        Filter Lanjutan
-                        @if ($activeFilterCount > 0)
-                            <span class="grid h-5 min-w-5 place-items-center rounded-full bg-brand-navy px-1 text-xs text-white">{{ $activeFilterCount }}</span>
-                        @endif
-                    </button>
-
-                    <button type="submit" class="inline-flex h-11 items-center justify-center rounded-lg bg-brand-navy px-5 text-sm font-bold text-white transition hover:bg-brand-ink">Terapkan</button>
-
-                    <div class="flex h-11 items-center rounded-lg border border-slate-200 bg-[#f8fafc] p-1" aria-label="Pilihan tampilan peluang">
-                        <a href="{{ $queryFor(['view' => 'grid']) }}#opportunity-finder" aria-label="Tampilan grid" aria-current="{{ $selectedView === 'grid' ? 'true' : 'false' }}" class="grid h-9 w-9 place-items-center rounded-md {{ $selectedView === 'grid' ? 'bg-brand-navy text-white' : 'text-slate-500 hover:text-brand-navy' }}">
-                            <svg viewBox="0 0 20 20" class="h-4 w-4" fill="currentColor" aria-hidden="true"><path d="M2.5 2.5h6v6h-6v-6Zm9 0h6v6h-6v-6Zm-9 9h6v6h-6v-6Zm9 0h6v6h-6v-6Z"/></svg>
-                        </a>
-                        <a href="{{ $queryFor(['view' => 'list']) }}#opportunity-finder" aria-label="Tampilan daftar" aria-current="{{ $selectedView === 'list' ? 'true' : 'false' }}" class="grid h-9 w-9 place-items-center rounded-md {{ $selectedView === 'list' ? 'bg-brand-navy text-white' : 'text-slate-500 hover:text-brand-navy' }}">
-                            <svg viewBox="0 0 20 20" class="h-4 w-4" fill="currentColor" aria-hidden="true"><path d="M2.5 3.5h3v3h-3v-3Zm5 0h10v3h-10v-3Zm-5 5h3v3h-3v-3Zm5 0h10v3h-10v-3Zm-5 5h3v3h-3v-3Zm5 0h10v3h-10v-3Z"/></svg>
-                        </a>
-                    </div>
-                </div>
-
-                <div id="opportunity-advanced-filters" data-opportunity-filters-panel @if (! $hasAdvancedFilters) hidden @endif class="mt-3 border-t border-slate-100 pt-3">
-                    <div class="grid gap-3 sm:grid-cols-3">
-                        <label>
-                            <span class="text-[11px] font-bold uppercase tracking-[0.11em] text-slate-500">Status</span>
-                            <select name="status" class="mt-2 h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm font-bold text-brand-ink outline-none focus:border-brand-navy">
-                                <option value="open" @selected($filters['status'] === 'open')>Masih Dibuka</option>
-                                <option value="closed" @selected($filters['status'] === 'closed')>Sudah Ditutup</option>
-                            </select>
-                        </label>
-                        <label>
-                            <span class="text-[11px] font-bold uppercase tracking-[0.11em] text-slate-500">Deadline</span>
-                            <select name="deadline" class="mt-2 h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm font-bold text-brand-ink outline-none focus:border-brand-navy">
-                                <option value="">Semua deadline</option>
-                                @foreach ($deadlineLabels as $value => $label)
-                                    <option value="{{ $value }}" @selected($filters['deadline'] === $value)>{{ $label }}</option>
-                                @endforeach
-                            </select>
-                        </label>
-                        <label>
-                            <span class="text-[11px] font-bold uppercase tracking-[0.11em] text-slate-500">Lokasi</span>
-                            <select name="location" class="mt-2 h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm font-bold text-brand-ink outline-none focus:border-brand-navy">
-                                <option value="">Semua lokasi</option>
-                                @foreach ($availableLocations as $location)
-                                    <option value="{{ $location }}" @selected($filters['location'] === $location)>{{ ($location) }}</option>
-                                @endforeach
-                            </select>
-                        </label>
-                    </div>
-                    <div class="mt-3 flex justify-end">
-                        <a href="{{ $indexUrl }}#opportunity-finder" class="text-sm font-bold text-brand-navy underline decoration-brand-amber decoration-2 underline-offset-4">Hapus semua filter</a>
-                    </div>
                 </div>
             </form>
 
-            <nav class="mt-2 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label="Jenis peluang">
-                <a href="{{ $queryFor([], ['type']) }}#opportunity-finder" class="inline-flex min-h-8 shrink-0 items-center rounded-full px-3 text-xs font-bold {{ blank($filters['type']) ? 'bg-brand-navy text-white' : 'bg-white text-brand-navy' }}">Semua</a>
+            <nav class="j-tabs" aria-label="Jenis peluang">
+                <a href="{{ $queryFor([], ['type']) }}#opportunity-finder" @if (blank($filters['type'])) aria-current="true" @endif>Semua</a>
                 @foreach ($availableTypes as $type)
-                    <a href="{{ $queryFor(['type' => $type]) }}#opportunity-finder" class="inline-flex min-h-8 shrink-0 items-center rounded-full px-3 text-xs font-bold {{ $filters['type'] === $type ? 'bg-brand-navy text-white' : 'bg-white text-brand-navy' }}">{{ $typeLabels[$type] ?? Illuminate\Support\Str::headline($type) }}</a>
+                    <a href="{{ $queryFor(['type' => $type]) }}#opportunity-finder" @if ($filters['type'] === $type) aria-current="true" @endif>{{ $typeLabels[$type] ?? Illuminate\Support\Str::headline($type) }}</a>
                 @endforeach
             </nav>
-
-            <div class="mt-7 flex flex-wrap items-center justify-between gap-3 text-sm text-slate-500">
-                <p>Diurutkan berdasarkan <strong class="text-brand-navy">{{ Illuminate\Support\Str::lower($sortLabels[$filters['sort']] ?? 'Deadline Terdekat') }}</strong></p>
-                @if ($opportunities->lastPage() > 1)
-                    <p>Halaman {{ $opportunities->currentPage() }} dari {{ $opportunities->lastPage() }}</p>
-                @endif
-            </div>
+            @if ($hasActiveFilters)
+                <a href="{{ $indexUrl }}#opportunity-finder" class="j-link">Hapus semua filter</a>
+            @endif
 
             @if ($opportunities->isNotEmpty())
-                <div class="mt-4 grid grid-cols-1 gap-5 {{ $selectedView === 'grid' ? 'lg:grid-cols-2' : '' }}">
+                <div class="j-rows j-list">
                     @foreach ($opportunities as $opportunity)
-                        <x-opportunities.card :opportunity="$opportunity" :view="$selectedView" />
+                        <x-opportunities.card :opportunity="$opportunity" />
                     @endforeach
-                </div>
-
-                <div class="mt-8 flex flex-col gap-5 border-t border-slate-200 pt-6 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between">
-                    <p class="font-bold">Menampilkan {{ $opportunities->firstItem() }}–{{ $opportunities->lastItem() }} dari {{ $opportunities->total() }} peluang</p>
                 </div>
                 <x-shared.pagination :paginator="$opportunities" fragment="opportunity-finder" label="Navigasi halaman peluang" />
             @else
-                <div class="mt-6 rounded-[14px] border border-dashed border-slate-300 bg-white px-6 py-10 text-center">
-                    <h3 class="font-display text-xl font-bold text-brand-navy">Belum ada peluang yang sesuai</h3>
-                    <p class="mx-auto mt-2 max-w-lg text-base leading-[1.65] text-slate-600">{{ $hasActiveFilters ? 'Coba ubah kata kunci atau filter untuk memperluas hasil pencarian.' : 'Belum ada peluang yang tersedia untuk daftar ini saat ini.' }}</p>
-                    @if ($hasActiveFilters)
-                        <a href="{{ $indexUrl }}#opportunity-finder" class="mt-4 inline-flex min-h-11 items-center rounded-lg bg-brand-navy px-5 text-sm font-bold text-white">Hapus Filter</a>
-                    @endif
+                <div class="j-empty">
+                    <h3>Belum ada peluang yang sesuai</h3>
+                    <p class="j-text">{{ $hasActiveFilters ? 'Coba ubah kata kunci atau filter untuk memperluas hasil pencarian.' : 'Belum ada peluang yang tersedia untuk daftar ini saat ini.' }}</p>
                 </div>
             @endif
-        </div>
-    </section>
-
-    <section class="channel-section bg-white" aria-labelledby="opportunity-curation-heading">
-        <div class="section-shell">
-            <article class="rounded-[14px] bg-[#f7f8fa] p-5 sm:grid sm:grid-cols-[0.42fr_0.58fr] sm:items-center sm:gap-6 sm:p-6">
-                <div>
-                    <p class="text-[11px] font-bold uppercase tracking-[0.15em] text-brand-teal">Kurasi Edulaw</p>
-                    <h2 id="opportunity-curation-heading" class="mt-2 font-display text-2xl font-bold text-brand-navy">Informasi peluang yang lebih mudah dipindai.</h2>
-                </div>
-                <p class="mt-3 text-base leading-[1.65] text-slate-600 sm:mt-0">Setiap peluang diringkas melalui kategori, format, lokasi, dan deadline agar pembaca dapat mengambil keputusan dengan cepat.</p>
-            </article>
         </div>
     </section>
 

@@ -10,18 +10,18 @@ it('renders the program catalogue as a compact editorial flow', function () {
         ->assertOk()
         ->assertDontSee('data-program-filter-bar', false)
         ->assertSee('Belum ada jadwal program berikutnya.')
-        ->assertSee('Lihat Program Arsip')
+        ->assertSee('Lihat Arsip Program')
         ->assertSee('Lihat Peluang')
         ->assertSee(route('programs.archive'), false)
         ->assertSee(route('opportunities.index'), false)
         ->assertSeeInOrder([
             'Belum ada jadwal program berikutnya.',
-            'Program Terdahulu',
-            'Kolaborasi Program',
+            'Program terdahulu',
+            'Bangun program literasi hukum bersama Edulaw Project.',
         ])
         ->assertDontSee('Untuk Siapa?')
         ->assertDontSee('Ajukan Program')
-        ->assertDontSee('Program Aktif');
+        ->assertDontSee('Program aktif');
 });
 
 it('offers program filters when an active program exists', function () {
@@ -41,7 +41,7 @@ it('offers program filters when an active program exists', function () {
     $xpath = new DOMXPath($document);
 
     expect($xpath->query('//*[@data-program-filter-bar]//input[@name="q"]')->length)->toBe(1)
-        ->and($xpath->query('//*[@data-program-filter-bar]//select')->length)->toBe(4)
+        ->and($xpath->query('//*[@data-program-filter-bar]//select')->length)->toBe(5)
         ->and($xpath->query('//main//aside')->length)->toBe(0);
 });
 

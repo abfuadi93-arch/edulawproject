@@ -353,7 +353,6 @@ test('about page team cards link to active public profiles', function () {
     $this->get(route('about'))
         ->assertOk()
         ->assertSee('Penggerak Edulaw Project')
-        ->assertSee('Visi &amp; Misi', false)
         ->assertSee('Menjadi wadah pengetahuan hukum yang menjunjung kesetaraan, kemanusiaan, dan kemajuan, agar setiap warga dapat memahami dan memperjuangkan haknya.')
         ->assertSee('Menyediakan pendidikan hukum yang kontekstual, inklusif, dan mudah diakses.')
         ->assertSee('Memperluas akses publik terhadap pengetahuan hukum yang mendukung keadilan dan demokrasi.')
@@ -368,9 +367,9 @@ test('about page team cards link to active public profiles', function () {
             'Co-Founder',
             'Umi Zakia Azzahro',
             'Co-Founder',
-            'Arah kerja Edulaw Project',
+            'Visi',
+            'Misi',
             'Edukasi, Riset, Publikasi, dan Kolaborasi',
-            'Perjalanan Edulaw',
             '1 Hari 1 Tulisan',
             '23 Juni 2023',
             'Penggerak Edulaw Project',

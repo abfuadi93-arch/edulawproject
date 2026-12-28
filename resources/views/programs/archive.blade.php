@@ -26,7 +26,7 @@
     $items = $archivePrograms instanceof \Illuminate\Pagination\AbstractPaginator ? $archivePrograms->getCollection() : collect($archivePrograms);
 @endphp
 
-<div class="bg-transparent text-brand-ink">
+<div class="journal">
     <x-shared.primary-hero
         title="Arsip Program Edulaw"
         description="Dokumentasi seluruh program yang telah selesai."
@@ -37,70 +37,33 @@
         ]"
     />
 
-    <section class="bg-[#F8FAFC] pt-8 sm:pt-10">
-        <div class="mx-auto max-w-[1320px] px-5 sm:px-6 lg:px-8">
-            <div class="rounded-[24px] border border-slate-200 bg-white p-4 shadow-[0_18px_45px_rgba(15,23,42,0.06)] sm:p-5">
-                <form action="{{ $archiveUrl }}" method="GET" class="grid gap-3 lg:grid-cols-[minmax(260px,1fr)_220px_180px]">
-                    <label class="relative block">
-                        <span class="sr-only">Cari arsip</span>
-                        <input
-                            type="search"
-                            name="archive_q"
-                            value="{{ $archiveSearch }}"
-                            placeholder="Cari arsip"
-                            oninput="clearTimeout(this._programArchiveTimer); this._programArchiveTimer = setTimeout(() => this.form.requestSubmit(), 450)"
-                            class="h-11 w-full rounded-xl border border-slate-200 bg-white pl-4 pr-10 text-sm font-bold text-brand-ink shadow-sm outline-none transition placeholder:text-slate-400 focus:border-brand-navy focus:ring-4 focus:ring-brand-navy/10"
-                        >
-                        <svg class="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-brand-navy" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                            <path d="m21 21-4.35-4.35M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                        </svg>
-                    </label>
+    <section id="program-archive" class="j-section scroll-mt-20" aria-label="Arsip program">
+        <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+            <form action="{{ $archiveUrl }}" method="GET" class="j-filter" role="search">
+                <input type="search" name="archive_q" value="{{ $archiveSearch }}" placeholder="Cari arsip" aria-label="Cari arsip">
+                <select name="archive_category" aria-label="Kategori program">
+                    <option value="">Semua Kategori</option>
+                    @foreach ($programCategories as $category)
+                        <option value="{{ $category->slug }}" @selected($archiveCategory === $category->slug)>{{ $category->name }}</option>
+                    @endforeach
+                </select>
+                <select name="archive_year" aria-label="Tahun">
+                    <option value="">Semua Tahun</option>
+                    @foreach ($archiveYears as $year)
+                        <option value="{{ $year }}" @selected((string) $archiveYear === (string) $year)>{{ $year }}</option>
+                    @endforeach
+                </select>
+                <button type="submit">Terapkan</button>
+            </form>
 
-                    <label>
-                        <span class="sr-only">Kategori</span>
-                        <select
-                            name="archive_category"
-                            onchange="this.form.requestSubmit()"
-                            class="h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm font-bold text-brand-navy shadow-sm outline-none transition focus:border-brand-navy focus:ring-4 focus:ring-brand-navy/10"
-                        >
-                            <option value="">Semua Kategori</option>
-                            @foreach ($programCategories as $category)
-                                <option value="{{ $category->slug }}" @selected($archiveCategory === $category->slug)>{{ $category->name }}</option>
-                            @endforeach
-                        </select>
-                    </label>
-
-                    <label>
-                        <span class="sr-only">Dropdown tahun</span>
-                        <select
-                            name="archive_year"
-                            onchange="this.form.requestSubmit()"
-                            class="h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm font-bold text-brand-navy shadow-sm outline-none transition focus:border-brand-navy focus:ring-4 focus:ring-brand-navy/10"
-                        >
-                            <option value="">Semua Tahun</option>
-                            @foreach ($archiveYears as $year)
-                                <option value="{{ $year }}" @selected((string) $archiveYear === (string) $year)>{{ $year }}</option>
-                            @endforeach
-                        </select>
-                    </label>
-                </form>
-            </div>
-        </div>
-    </section>
-
-    <section id="program-archive" class="scroll-mt-24 py-10 sm:py-12 lg:py-14">
-        <div class="mx-auto max-w-[1320px] px-5 sm:px-6 lg:px-8">
             @if ($items->isNotEmpty())
-                <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                <div class="j-cards j-cards-posters j-cards-4 j-list">
                     @foreach ($items as $program)
                         <x-program.archive-card :program="$program" />
                     @endforeach
                 </div>
             @else
-                <div class="rounded-[24px] border border-dashed border-slate-300 bg-white p-10 text-center shadow-sm">
-                    <p class="text-sm font-bold uppercase tracking-[0.18em] text-brand-navy">Arsip belum ditemukan</p>
-                    <p class="mt-2 text-sm leading-normal text-slate-600">Coba gunakan kata kunci, kategori, atau tahun yang berbeda.</p>
-                </div>
+                <p class="j-empty">Arsip belum ditemukan. Coba gunakan kata kunci, kategori, atau tahun yang berbeda.</p>
             @endif
 
             @if ($archivePrograms instanceof \Illuminate\Pagination\AbstractPaginator && $archivePrograms->hasPages())

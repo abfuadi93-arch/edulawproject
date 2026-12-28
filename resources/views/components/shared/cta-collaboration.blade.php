@@ -7,7 +7,6 @@
     'primaryLabel' => null,
     'secondaryUrl' => null,
     'secondaryLabel' => null,
-    'titleClass' => '',
 ])
 
 @php
@@ -29,5 +28,4 @@
     :primary-label="$resolvedPrimaryLabel"
     :secondary-url="$resolvedSecondaryUrl"
     :secondary-label="$resolvedSecondaryLabel"
-    :title-class="$titleClass"
 />

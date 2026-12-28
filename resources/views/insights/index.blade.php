@@ -88,7 +88,7 @@
     $latestArchiveUrl = route('insights.index', ['archive' => 'latest']).'#insight-archive';
 @endphp
 
-<div class="overflow-x-clip bg-[#f7f8fa] text-brand-ink">
+<div class="journal overflow-x-clip">
     <x-insight.editorial-hero
         :article-count="$publishedEditorialCount ?? 0"
         :category-count="$editorialCategoryCount ?? 0"
@@ -108,9 +108,9 @@
 
     <section id="insight-archive" class="editorial-archive scroll-mt-20">
         <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-            <div class="editorial-archive-head">
-                <h2>{{ $featuredOnly ? 'Pilihan editor' : ($isFiltered ? 'Hasil penelusuran' : 'Semua tulisan') }}</h2>
-                <p>
+            <h2 class="j-heading">
+                <span>{{ $featuredOnly ? 'Pilihan editor' : ($isFiltered ? 'Hasil penelusuran' : 'Semua tulisan') }}</span>
+                <small>
                     {{ $isFiltered ? $insights->total() : ($publishedEditorialCount ?? $insights->total()) }} tulisan{{ collect([
                         filled($search) ? '“'.$search.'”' : null,
                         ($selectedField ?? null)?->name,
@@ -118,8 +118,8 @@
                         filled($selectedTag) ? ($selectedTagName ?? $selectedTag) : null,
                     ])->filter()->map(fn ($label) => ' · '.$label)->join('') }}
                     @if ($isFiltered) · <a href="{{ $latestArchiveUrl }}">Atur ulang</a>@endif
-                </p>
-            </div>
+                </small>
+            </h2>
 
             <x-insight.filter
                 :legal-fields="$legalFields"

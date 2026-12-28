@@ -61,24 +61,14 @@ test('halaman kanal memakai lebar dan padding horizontal body yang seragam', fun
     }
 });
 
-test('section utama halaman kanal memakai ritme tinggi vertikal yang seragam', function () {
-    $pages = [
-        [route('programs.index'), 2],
-        [route('publications.index'), 1],
-        [route('opportunities.index'), 2],
-        [route('multimedia.index'), 3],
-        [route('about'), 5],
-    ];
+test('halaman kanal memakai judul bagian bergaris yang sama', function () {
+    foreach (['programs.index', 'insights.index', 'publications.index', 'opportunities.index', 'multimedia.index', 'about'] as $route) {
+        $html = $this->get(route($route))->assertOk()->getContent();
 
-    foreach ($pages as [$url, $minimumSections]) {
-        $html = $this->get($url)->assertOk()->getContent();
-        $document = new DOMDocument;
-        @$document->loadHTML($html);
-        $xpath = new DOMXPath($document);
-        $uniformSections = $xpath->query(
-            '//*[contains(concat(" ", normalize-space(@class), " "), " channel-section ")]'
-        );
-
-        expect($uniformSections->length)->toBeGreaterThanOrEqual($minimumSections);
+        expect($html)->toContain('class="journal')
+            ->toContain('j-heading')
+            ->toContain('shared-cta-section')
+            ->not->toContain('channel-feature-card')
+            ->not->toContain('shared-cta-panel');
     }
 });

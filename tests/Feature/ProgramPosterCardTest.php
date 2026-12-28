@@ -19,7 +19,7 @@ it('places program labels below the uncropped poster and above the title', funct
     expect($labels)->not->toBeNull()
         ->and($labels->textContent)->toContain($status)
         ->and($xpath->query('following-sibling::h3[contains(., "Kelas Poster")]', $labels)->length)->toBe(1)
-        ->and($xpath->query('ancestor::article//img[contains(@class, "object-contain")]', $labels)->length)->toBe(1)
+        ->and($xpath->query('ancestor::article//*[contains(@class, "j-photo-contain")]//img', $labels)->length)->toBe(1)
         ->and($xpath->query('ancestor::article//img[contains(@class, "object-cover")]', $labels)->length)->toBe(0);
 })->with([
     'kanal program' => ['programs.index', 10, 'Akan Datang'],

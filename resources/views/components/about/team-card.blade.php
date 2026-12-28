@@ -17,9 +17,6 @@
         </div>
         <h4 class="type-role-compact mt-3  text-sm font-bold leading-snug text-brand-navy">{{ $person['name'] }}</h4>
         <p class="mt-1  type-role-meta font-normal leading-5 text-slate-500">{{ $role }}</p>
-        @if ($hasProfile)
-            <span class="mt-2 inline-flex text-xs font-bold text-brand-navy">Lihat Profil <span class="ml-1" aria-hidden="true">→</span></span>
-        @endif
     @if ($hasProfile)
         </a>
     @else

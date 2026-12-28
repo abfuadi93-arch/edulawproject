@@ -50,7 +50,7 @@
     $shortPlatform = fn ($item) => $item?->platform === 'youtube' ? 'youtube' : 'instagram';
 @endphp
 
-<div class="overflow-x-clip bg-transparent text-brand-ink">
+<div class="journal overflow-x-clip">
     <x-shared.primary-hero
         title="Multimedia Literasi Hukum Edulaw"
         description="Video, Shorts/Reels, dan dokumentasi kegiatan Edulaw dari kanal resmi kami."
@@ -65,80 +65,42 @@
         @if ($albumItems->isNotEmpty())<a href="#album-foto" class="channel-head-action">Dokumentasi</a>@endif
     </x-shared.primary-hero>
 
-    <section id="video" class="channel-section scroll-mt-24">
+    <section id="video" class="j-section scroll-mt-20" aria-labelledby="video-list-title">
         <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
             @if ($featuredVideo)
-                <div class="channel-feature-label"><span class="text-[#D99A25]">★</span> Video Utama</div>
+                <x-shared.ruled-heading>Video utama</x-shared.ruled-heading>
                 <x-multimedia.featured-card :item="$featuredVideo" />
             @endif
 
-            <div @class([
-                'flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between',
-                'mt-9' => $featuredVideo,
-            ])>
-                <x-multimedia.section-heading
-                    platform="youtube"
-                    eyebrow="YouTube"
-                    title="Video Pilihan Edulaw"
-                    description="Diskusi, webinar, dan pembahasan hukum dari kanal YouTube Edulaw."
-                />
-
-                @if ($youtubeUrl)
-                    <a href="{{ $youtubeUrl }}" target="_blank" rel="noopener noreferrer" aria-label="Lihat kanal YouTube Edulaw (membuka tab baru)" class="inline-flex items-center gap-2 self-start text-sm font-bold text-brand-navy transition hover:text-brand-brick focus-visible:rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy lg:self-auto">
-                        Lihat Kanal YouTube
-                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    </a>
-                @endif
-            </div>
-
-            @if ($featuredVideo)
-                @if ($youtubeVideos->isNotEmpty())
-                    <div class="mt-6 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-                        @foreach ($youtubeVideos as $item)
-                            <x-multimedia.media-card :item="$item" show-summary />
-                        @endforeach
-                    </div>
-
-                    <x-multimedia.pagination :paginator="$youtubeVideos" />
-                @endif
-            @else
-                <x-multimedia.empty-state platform="youtube" title="Video pilihan segera hadir" description="Diskusi dan pembahasan hukum Edulaw akan ditampilkan dari kanal YouTube resmi kami." :url="$youtubeUrl" link-label="Kunjungi YouTube" class="mt-7" />
+            <x-shared.ruled-heading id="video-list-title" :class="$featuredVideo ? 'mt-12' : ''" :url="$youtubeUrl" link="Kanal YouTube" external>Video Pilihan Edulaw</x-shared.ruled-heading>
+            @if ($youtubeVideos->isNotEmpty())
+                <div class="j-cards">
+                    @foreach ($youtubeVideos as $item)
+                        <x-multimedia.media-card :item="$item" />
+                    @endforeach
+                </div>
+                <x-multimedia.pagination :paginator="$youtubeVideos" />
+            @elseif (! $featuredVideo)
+                <p class="j-empty">Video pilihan segera hadir. Diskusi dan pembahasan hukum Edulaw akan ditampilkan dari kanal YouTube resmi kami.</p>
             @endif
         </div>
     </section>
 
     @if ($shortItems->isNotEmpty())
-        <section id="shorts-reels" class="channel-section scroll-mt-24 bg-white">
+        <section id="shorts-reels" class="j-section j-tint scroll-mt-20" aria-labelledby="shorts-title">
             <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-                <div class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-                    <x-multimedia.section-heading platform="instagram" eyebrow="Instagram" title="Hukum dalam Format Singkat" description="Cuplikan ringkas, fakta hukum, dan dokumentasi pendek dari kanal Edulaw." />
-                    @if ($instagramUrl)
-                        <a href="{{ $instagramUrl }}" target="_blank" rel="noopener noreferrer" aria-label="Lihat Instagram Edulaw (membuka tab baru)" class="inline-flex items-center gap-2 self-start text-sm font-bold text-brand-navy transition hover:text-brand-brick focus-visible:rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy lg:self-auto">
-                            Lihat Instagram
-                            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                        </a>
-                    @endif
-                </div>
-
-                <div class="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                <x-shared.ruled-heading id="shorts-title" :url="$instagramUrl" link="Instagram" external>Shorts &amp; Reels</x-shared.ruled-heading>
+                <div class="j-cards j-cards-posters j-cards-4">
                     @foreach ($shortItems as $item)
-                        @php($platform = $shortPlatform($item))
-                        <article data-short-media class="group min-w-0 overflow-hidden rounded-2xl border border-slate-200 bg-[#07111f] shadow-sm transition duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-slate-900/10">
-                            <a href="{{ $item->media_url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $platform === 'youtube' ? 'Tonton' : 'Lihat' }} {{ $item->title }} di {{ $platform === 'youtube' ? 'YouTube' : 'Instagram' }} (membuka tab baru)" class="block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy">
-                                <div class="relative aspect-[4/5] overflow-hidden bg-linear-to-br from-brand-navy via-[#7b2948] to-brand-coral">
+                        <article class="j-card" data-short-media>
+                            <a href="{{ $item->media_url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $shortPlatform($item) === 'youtube' ? 'Tonton' : 'Lihat' }} {{ $item->title }} di {{ $shortPlatform($item) === 'youtube' ? 'YouTube' : 'Instagram' }} (membuka tab baru)">
+                                <div class="j-photo j-photo-poster">
                                     @if ($item->thumbnail_url)
-                                        <x-responsive-image :src="$item->thumbnail_url" :alt="$item->title" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]" :widths="[320, 480, 640]" sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw" />
+                                        <x-responsive-image :src="$item->thumbnail_url" :alt="$item->title" loading="lazy" :widths="[320, 480, 640]" sizes="(min-width: 1024px) 300px, 50vw" />
                                     @endif
-                                    <div class="absolute inset-x-0 bottom-0 h-2/3 bg-linear-to-t from-[#07111f]/92 via-[#07111f]/30 to-transparent"></div>
-                                    <x-multimedia.platform-badge :platform="$platform" :label="$platform === 'youtube' ? 'YouTube Shorts' : 'Instagram'" :dark="true" class="absolute left-3 top-3" />
-                                    <div class="absolute inset-x-0 bottom-0 p-4">
-                                        <div class="flex items-start justify-between gap-2">
-                                            <h3 class="type-role-compact  text-sm font-bold leading-snug text-white sm:text-base">{{ $item->title }}</h3>
-                                            <svg class="mt-0.5 h-4 w-4 shrink-0 text-brand-amber transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                                        </div>
-                                        <p class="mt-2 text-xs font-bold text-white/65">{{ $dateLabel($item) }}</p>
-                                    </div>
                                 </div>
+                                <h3>{{ $item->title }}</h3>
+                                <p class="j-meta">{{ $shortPlatform($item) === 'youtube' ? 'YouTube Shorts' : 'Instagram' }} · {{ $dateLabel($item) }}</p>
                             </a>
                         </article>
                     @endforeach
@@ -148,29 +110,20 @@
     @endif
 
     @if ($albumItems->isNotEmpty())
-        <section id="album-foto" class="channel-section scroll-mt-24">
+        <section id="album-foto" class="j-section scroll-mt-20" aria-labelledby="album-title">
             <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-                <x-multimedia.section-heading platform="google_photos" eyebrow="Google Photos" title="Dokumentasi Kegiatan" description="Album diskusi, kelas, kolaborasi, dan kegiatan Edulaw." />
-
-                <div class="mt-7 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+                <x-shared.ruled-heading id="album-title" note="Google Photos">Dokumentasi Kegiatan</x-shared.ruled-heading>
+                <div class="j-cards">
                     @foreach ($albumItems as $item)
-                        <article data-album-media class="group min-w-0 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-slate-900/10">
-                            <a href="{{ $item->media_url }}" target="_blank" rel="noopener noreferrer" aria-label="Buka album {{ $item->title }} di Google Photos (membuka tab baru)" class="flex h-full flex-col focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy">
-                                <div class="relative aspect-[4/3] overflow-hidden bg-linear-to-br from-brand-navy via-slate-700 to-brand-amber">
+                        <article class="j-card" data-album-media>
+                            <a href="{{ $item->media_url }}" target="_blank" rel="noopener noreferrer" aria-label="Buka album {{ $item->title }} di Google Photos (membuka tab baru)">
+                                <div class="j-photo j-photo-video">
                                     @if ($item->thumbnail_url)
-                                        <x-responsive-image :src="$item->thumbnail_url" :alt="$item->title" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]" :widths="[320, 480, 640]" sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw" />
+                                        <x-responsive-image :src="$item->thumbnail_url" :alt="$item->title" loading="lazy" :widths="[320, 480, 640]" sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" />
                                     @endif
-                                    <x-multimedia.platform-badge platform="google_photos" :dark="true" class="absolute left-3 top-3" />
                                 </div>
-
-                                <div class="flex flex-1 flex-col p-5">
-                                    <p class="type-role-meta font-normal text-slate-500">{{ $dateLabel($item) }}@if ($item->photo_count) · {{ number_format($item->photo_count, 0, ',', '.') }} foto @endif</p>
-                                    <h3 class="type-role-card  mt-2 text-lg font-bold leading-snug text-brand-ink group-hover:text-brand-navy">{{ $item->title }}</h3>
-                                    <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-brand-navy">
-                                        Buka Album
-                                        <svg class="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                                    </span>
-                                </div>
+                                <h3>{{ $item->title }}</h3>
+                                <p class="j-meta">{{ $dateLabel($item) }}@if ($item->photo_count) · {{ number_format($item->photo_count, 0, ',', '.') }} foto @endif</p>
                             </a>
                         </article>
                     @endforeach

@@ -36,51 +36,52 @@
         : url('/opportunities');
 @endphp
 
-<div class="bg-transparent text-brand-ink">
+<div class="journal">
     <x-program.hero
         :stats="$stats"
     />
 
     <x-program.featured :program="$featuredProgram" />
 
-    <section class="channel-section home-surface-paper">
+    <section class="j-section" aria-labelledby="program-active-title">
         <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-            @if ($hasActivePrograms)
-            <x-program.filters
-                :status-options="$statusOptions"
-                :category-options="$filterCategories"
-                :format-options="$formatOptions"
-                :level-options="$levelOptions"
-                :selected-statuses="$selectedStatuses"
-                :selected-categories="$selectedCategories"
-                :selected-formats="$selectedFormats"
-                :selected-levels="$selectedLevels"
-                :search="$activeSearch"
-                :selected-sort="$selectedSort"
-                :selected-view="$selectedView"
-            />
-
-            @endif
-
-            <div @class(['mt-7' => $hasActivePrograms])>
-                <x-program.active-grid
-                    :programs="$activePrograms"
-                    :total="$activeTotal"
-                    :has-active="$hasActivePrograms"
+            <x-program.active-grid
+                :programs="$activePrograms"
+                :total="$activeTotal"
+                :has-active="$hasActivePrograms"
+                :archive-url="route('programs.archive')"
+                :opportunities-url="$opportunitiesUrl"
+            >
+                <x-program.filters
+                    :status-options="$statusOptions"
+                    :category-options="$filterCategories"
+                    :format-options="$formatOptions"
+                    :level-options="$levelOptions"
+                    :selected-statuses="$selectedStatuses"
+                    :selected-categories="$selectedCategories"
+                    :selected-formats="$selectedFormats"
+                    :selected-levels="$selectedLevels"
                     :search="$activeSearch"
                     :selected-sort="$selectedSort"
-                    :selected-view="$selectedView"
-                    :archive-url="route('programs.archive')"
-                    :opportunities-url="$opportunitiesUrl"
                 />
-            </div>
+            </x-program.active-grid>
         </div>
     </section>
 
-    <x-program.archive-slider
-        :programs="$archivePrograms"
-        :categories="$programCategories"
-    />
+    <section id="program-arsip" class="j-section" aria-labelledby="program-archive-title">
+        <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+            <x-shared.ruled-heading id="program-archive-title" :url="route('programs.archive')" link="Semua Arsip">Program terdahulu</x-shared.ruled-heading>
+            @if ($archivePrograms->isNotEmpty())
+                <div class="j-cards j-cards-posters">
+                    @foreach ($archivePrograms as $program)
+                        <x-program.archive-card :program="$program" />
+                    @endforeach
+                </div>
+            @else
+                <p class="j-empty">Dokumentasi program selesai akan tampil di sini.</p>
+            @endif
+        </div>
+    </section>
 
     <x-shared.cta-section
         eyebrow="Kolaborasi Program"

@@ -24,7 +24,7 @@ it('keeps homepage and finder consistent across midnight without retaining yeste
             $finder = $this->get(route('opportunities.index'))->assertOk()
                 ->assertViewHas('statistics', fn ($stats) => $stats['total'] === 34 && $stats['open'] === $count)
                 ->assertViewHas('opportunities', fn ($items) => $items->total() === $count - 1)
-                ->assertSee('Di luar 1 peluang pada Pilihan Edulaw di atas.');
+                ->assertSee(', di luar Pilihan Edulaw');
 
             foreach ([$home, $finder] as $response) {
                 expect($response->headers->get('Cache-Control'))->toContain('no-store', 'private', 'max-age=0');
@@ -42,7 +42,7 @@ it('keeps homepage and finder consistent across midnight without retaining yeste
         $this->get(route('opportunities.index', ['q' => 'no matching opportunities']))
             ->assertOk()
             ->assertViewHas('opportunities', fn ($items) => $items->total() === 0)
-            ->assertDontSee('Di luar 1 peluang pada Pilihan Edulaw di atas.');
+            ->assertDontSee(', di luar Pilihan Edulaw');
     } finally {
         $this->travelBack();
     }

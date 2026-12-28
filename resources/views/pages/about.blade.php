@@ -5,9 +5,6 @@
 
 @push('styles')
 <style>
-    /* Merah bata: kontras teks di atas latar terang melewati 4,5:1. */
-    .about-kicker { color: #b23a2a; font-size: 12px; line-height: 1.4; }
-    .about-year { color: #b23a2a; }
     .about-team-toggle { display: none; }
     @media (max-width: 639px) {
         .about-team-toggle:not([hidden]) {
@@ -261,7 +258,7 @@
     $ctaSecondaryLabel = $ctaMeta['secondary_label'] ?? 'Lihat Program';
 @endphp
 
-<div class="about-page overflow-x-clip bg-[#f7f8fa] text-brand-ink">
+<div class="journal about-page overflow-x-clip">
     <x-shared.primary-hero
         :title="$aboutHero?->title ?? 'Edulaw Project'"
         :description="$heroDescription"
@@ -273,120 +270,83 @@
         panel-label="Dampak Edulaw Project"
     />
 
-    <section class="channel-section bg-white" aria-labelledby="why-edulaw-heading">
-        <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-            <div class="grid items-start gap-6 lg:grid-cols-2 lg:gap-8">
-                <div>
-                    <p class="about-kicker font-bold uppercase tracking-[0.16em]">{{ $aboutWhy?->eyebrow ?? 'Latar Belakang' }}</p>
-                    <h2 id="why-edulaw-heading" class="type-role-feature channel-feature-title">{{ $aboutWhy?->title ?? 'Mengapa Edulaw Hadir?' }}</h2>
-                    <div class="mt-3 space-y-3 text-sm leading-normal text-slate-600 sm:text-base sm:leading-[1.65]">
-                        @forelse ($whyParagraphs as $paragraph)
-                            <p>{{ $paragraph }}</p>
-                        @empty
-                            <p>Edulaw hadir karena persoalan hukum publik kerap kompleks dan sulit dipahami. Kesenjangan literasi hukum dapat memperlebar ketidakadilan serta melemahkan partisipasi masyarakat. Kami menjembatani kesenjangan tersebut melalui pendidikan, riset berbasis bukti, dan kolaborasi lintas sektor agar pengetahuan hukum berpihak pada kepentingan publik.</p>
-                        @endforelse
-                    </div>
-                    <blockquote class="mt-6 border-l-4 border-brand-amber pl-5 font-display text-xl font-bold leading-snug text-brand-navy">“Pengetahuan hukum seharusnya menjadi milik semua, bukan hanya mereka yang berada di ruang kuasa.”</blockquote>
-                </div>
-                <div class="min-w-0">
-                    <div class="rounded-xl bg-[#f7f8fa] p-4">
-                        <h3 class="type-role-label text-[11px] font-bold uppercase tracking-[0.12em] text-brand-navy">Founder &amp; Co-Founder</h3>
-                        <div class="about-founder-grid mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-                            @foreach ($leaders as $leader)
-                                <x-about.leadership-card :person="$leader" :profile="$profileFor($leader)" :role="$leader['profile_role']" mini />
-                            @endforeach
-                        </div>
-                    </div>
+    <section class="j-section" aria-labelledby="why-edulaw-heading">
+        <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8 j-split">
+            <div class="min-w-0">
+                <x-shared.ruled-heading id="why-edulaw-heading">{{ $aboutWhy?->title ?? 'Mengapa Edulaw Hadir?' }}</x-shared.ruled-heading>
+                @forelse ($whyParagraphs as $paragraph)
+                    <p class="j-text">{{ $paragraph }}</p>
+                @empty
+                    <p class="j-text">Edulaw hadir karena persoalan hukum publik kerap kompleks dan sulit dipahami. Kesenjangan literasi hukum dapat memperlebar ketidakadilan serta melemahkan partisipasi masyarakat. Kami menjembatani kesenjangan tersebut melalui pendidikan, riset berbasis bukti, dan kolaborasi lintas sektor agar pengetahuan hukum berpihak pada kepentingan publik.</p>
+                @endforelse
+                <blockquote class="j-quote mt-6">“Pengetahuan hukum seharusnya menjadi milik semua, bukan hanya mereka yang berada di ruang kuasa.”</blockquote>
+            </div>
+            <div class="min-w-0">
+                <x-shared.ruled-heading>Founder &amp; Co-Founder</x-shared.ruled-heading>
+                <div class="j-people">
+                    @foreach ($leaders as $leader)
+                        <x-about.leadership-card :person="$leader" :profile="$profileFor($leader)" :role="$leader['profile_role']" />
+                    @endforeach
                 </div>
             </div>
         </div>
     </section>
 
-    <section class="channel-section" aria-labelledby="vision-mission-heading">
-        <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-            <p class="about-kicker font-bold uppercase tracking-[0.16em]">Visi &amp; Misi</p>
-            <h2 id="vision-mission-heading" class="mt-2 font-display text-3xl font-bold text-brand-navy sm:text-4xl">Arah kerja Edulaw Project</h2>
-            <div class="mt-6 grid items-stretch gap-6 lg:grid-cols-[minmax(0,9fr)_minmax(0,11fr)]">
-                <article class="relative flex h-full flex-col overflow-hidden rounded-[14px] bg-brand-navy p-5 text-white sm:p-6">
-                    <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-amber">Visi</p>
-                    <img src="{{ asset('images/logo/edulaw-logo-white.png') }}" alt="Edulaw Project" class="absolute right-5 top-5 h-7 w-auto object-contain opacity-90 sm:right-6 sm:top-6 sm:h-8" loading="lazy">
-                    <h3 class="mt-8 text-balance font-display text-xl font-bold leading-snug text-white sm:text-2xl lg:my-auto lg:pt-8">{{ $vision }}</h3>
-                </article>
-                <article class="h-full rounded-[14px] bg-white p-5 sm:p-6">
-                    <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-navy">Misi</p>
-                    <div class="mt-3 divide-y divide-slate-200">
-                        @foreach ($missions as $mission)
-                            <div class="grid grid-cols-[32px_minmax(0,1fr)] gap-3 py-3 first:pt-0 last:pb-0">
-                                <span class="grid size-8 place-items-center rounded-full bg-brand-amber-soft text-xs font-bold text-brand-navy">{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
-                                <p class="self-center text-base font-bold leading-[1.65] text-slate-700">{{ $mission }}</p>
-                            </div>
-                        @endforeach
-                    </div>
-                </article>
+    <section class="j-section j-tint" aria-label="Visi dan misi">
+        <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8 j-split">
+            <div class="min-w-0">
+                <x-shared.ruled-heading>Visi</x-shared.ruled-heading>
+                <p class="j-vision">{{ $vision }}</p>
+            </div>
+            <div class="min-w-0">
+                <x-shared.ruled-heading>Misi</x-shared.ruled-heading>
+                <ol class="j-numbered">
+                    @foreach ($missions as $mission)
+                        <li><span aria-hidden="true">{{ $loop->iteration }}</span><p>{{ $mission }}</p></li>
+                    @endforeach
+                </ol>
             </div>
         </div>
     </section>
 
-    <section class="channel-section bg-white" aria-labelledby="about-pillars-heading">
+    <section class="j-section" aria-labelledby="about-pillars-heading">
         <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-            <p class="about-kicker font-bold uppercase tracking-[0.16em]">{{ $aboutFocusIntro?->eyebrow ?? 'Pilar Edulaw' }}</p>
-            <h2 id="about-pillars-heading" class="mt-2 w-full font-display text-3xl font-bold leading-tight text-brand-navy sm:text-4xl">Edukasi, Riset, Publikasi, dan Kolaborasi</h2>
-            <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <x-shared.ruled-heading id="about-pillars-heading">Edukasi, Riset, Publikasi, dan Kolaborasi</x-shared.ruled-heading>
+            <div class="j-points">
                 @foreach ($focusAreas->take(4) as $item)
-                    <article class="rounded-[14px] border border-slate-200 bg-white p-5">
-                        <div class="flex items-center gap-3">
-                            <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-brand-amber-soft text-brand-navy">
-                                @if ($item['icon'] === 'book')
-                                    <svg class="size-5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5v-16Z" stroke="currentColor" stroke-width="1.8"/></svg>
-                                @elseif ($item['icon'] === 'chart')
-                                    <svg class="size-5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19V5m0 14h16M8 16v-4m5 4V8m5 8v-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-                                @elseif ($item['icon'] === 'pen')
-                                    <svg class="size-5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 20 4-1 11-11a2.8 2.8 0 0 0-4-4L4 15v5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
-                                @else
-                                    <svg class="size-5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M16 11a4 4 0 1 0-8 0M4 21a8 8 0 0 1 16 0" stroke="currentColor" stroke-width="1.8"/></svg>
-                                @endif
-                            </span>
-                            <h3 class="min-w-0 text-lg font-bold leading-tight text-brand-navy">{{ $item['title'] }}</h3>
-                        </div>
-                        <p class="mt-4 text-base leading-[1.65] text-slate-600">{{ $item['description'] }}</p>
+                    <article>
+                        <h3>{{ $item['title'] }}</h3>
+                        <p class="j-text">{{ $item['description'] }}</p>
                     </article>
                 @endforeach
             </div>
         </div>
     </section>
 
-    <section class="channel-section" aria-labelledby="about-timeline-heading">
+    <section class="j-section" aria-labelledby="about-timeline-heading">
         <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-            <p class="about-kicker font-bold uppercase tracking-[0.16em]">{{ $aboutTimelineIntro?->eyebrow ?? 'Perjalanan Edulaw' }}</p>
-            <h2 id="about-timeline-heading" class="mt-2 font-display text-3xl font-bold text-brand-navy sm:text-4xl">{{ $aboutTimelineIntro?->title ?? 'Dari Forum Kecil Menuju Ekosistem Literasi Hukum' }}</h2>
-
-            <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <x-shared.ruled-heading id="about-timeline-heading">{{ $aboutTimelineIntro?->title ?? 'Dari Forum Kecil Menuju Ekosistem Literasi Hukum' }}</x-shared.ruled-heading>
+            <div class="j-points" style="--points: 3">
                 @foreach ($timeline->take(6) as $item)
-                    <article class="relative min-w-0 overflow-hidden rounded-[13px] border border-slate-200 bg-white p-5 pl-6">
-                        <span class="absolute inset-y-0 left-0 w-1 bg-brand-amber"></span>
-                        <div class="flex items-center justify-between gap-4">
-                            <p class="about-year text-base font-bold">{{ $item['year'] }}</p>
-                            <span class="type-role-meta font-normal tabular-nums text-slate-400">{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
-                        </div>
-                        <h3 class="type-role-compact mt-3 text-base font-bold leading-snug text-brand-navy">{{ $item['title'] }}</h3>
-                        <p class="mt-2 text-base leading-[1.65] text-slate-600">{{ $item['description'] }}</p>
+                    <article>
+                        <p class="j-year">{{ $item['year'] }}</p>
+                        <h3>{{ $item['title'] }}</h3>
+                        <p class="j-text">{{ $item['description'] }}</p>
                     </article>
                 @endforeach
             </div>
         </div>
     </section>
 
-    <section id="tim" class="channel-section scroll-mt-20 bg-white" aria-labelledby="about-team-heading">
+    <section id="tim" class="j-section scroll-mt-20" aria-labelledby="about-team-heading">
         <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-            <p class="about-kicker font-bold uppercase tracking-[0.16em]">Tim</p>
-            <h2 id="about-team-heading" class="mt-2 font-display text-3xl font-bold text-brand-navy sm:text-4xl">Penggerak Edulaw Project</h2>
-            <p class="mt-2 w-full text-base leading-[1.65] text-slate-600">Orang-orang yang membangun arah institusi, mengembangkan program, serta menjaga kualitas pengetahuan hukum Edulaw.</p>
+            <x-shared.ruled-heading id="about-team-heading">Penggerak Edulaw Project</x-shared.ruled-heading>
 
             @if ($directors->isNotEmpty() || $managers->isNotEmpty())
-                <div @class(['about-leadership-grid mt-8 grid gap-4', 'lg:grid-cols-3' => $directors->isNotEmpty() && $managers->isNotEmpty()])>
+                <div @class(['about-leadership-grid grid gap-10 lg:gap-8', 'lg:grid-cols-3' => $directors->isNotEmpty() && $managers->isNotEmpty()])>
                     @if ($directors->isNotEmpty())
                         <div class="flex min-w-0 flex-col">
-                            <div class="flex items-center gap-4"><h3 class="type-role-label shrink-0 text-xs font-bold uppercase tracking-[0.18em] text-brand-navy">Director / Leadership</h3><span class="h-px flex-1 bg-slate-200"></span></div>
+                            <h3 class="j-group">Director / Leadership</h3>
                             <div class="about-leadership-list mt-5 grid flex-1 gap-4">
                                 @foreach ($directors as $director)
                                     <x-about.team-card :person="$director" :profile="$profileFor($director)" />
@@ -396,7 +356,7 @@
                     @endif
                     @if ($managers->isNotEmpty())
                         <div @class(['flex min-w-0 flex-col', 'lg:col-span-2' => $directors->isNotEmpty()])>
-                            <div class="flex items-center gap-4"><h3 class="type-role-label shrink-0 text-xs font-bold uppercase tracking-[0.18em] text-brand-navy">Manager</h3><span class="h-px flex-1 bg-slate-200"></span></div>
+                            <h3 class="j-group">Manager</h3>
                             <div class="about-leadership-list mt-5 grid flex-1 gap-4 lg:grid-cols-2 lg:grid-rows-2 lg:grid-flow-col">
                                 @foreach ($managers as $manager)
                                     <x-about.team-card :person="$manager" :profile="$profileFor($manager)" />
@@ -410,13 +370,7 @@
             <div class="about-team-groups">
             @foreach ($teamGroups as $group)
                 <div class="about-team-group" style="--team-span: {{ max(2, min(8, $group['members']->count())) }}">
-                    <div class="flex items-center gap-4">
-                        <h3 class="type-role-label shrink-0 text-xs font-bold uppercase tracking-[0.18em] text-brand-navy">{{ $group['label'] }}</h3>
-                        <span class="h-px flex-1 bg-slate-200"></span>
-                        @if ($group['members']->count() > 2)
-                            <span class="shrink-0 type-role-meta font-normal text-slate-500">{{ $group['members']->count() }} profil</span>
-                        @endif
-                    </div>
+                    <h3 class="j-group">{{ $group['label'] }}@if ($group['members']->count() > 2)<small>{{ $group['members']->count() }} profil</small>@endif</h3>
                     <div id="tim-{{ $group['key'] }}" class="about-team-grid mt-5 grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-8">
                         @foreach ($group['members'] as $member)
                             <x-about.team-card :person="$member" :profile="$profileFor($member)" />
