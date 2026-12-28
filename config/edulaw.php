@@ -17,7 +17,7 @@ return [
     ],
 
     'contact' => [
-        'email' => 'hello@edulawproject.id',
+        'email' => 'projectedulaw@gmail.com',
         'whatsapp_label' => '0815-2992-7677',
         'whatsapp_url' => 'https://wa.me/6281529927677',
         'location' => 'Jakarta, Indonesia',
@@ -32,7 +32,7 @@ return [
 
     'notifications' => [
         // Penerima pemberitahuan formulir Kontak dan Kolaborasi.
-        'inbox' => env('EDULAW_INBOX_EMAIL', 'hello@edulawproject.id'),
+        'inbox' => env('EDULAW_INBOX_EMAIL', 'projectedulaw@gmail.com'),
     ],
 
     'social' => [

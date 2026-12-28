@@ -41,7 +41,7 @@ test('organization is global and homepage exposes website structured data', func
         ->and($organization['name'])->toBe('Edulaw Project')
         ->and($organization['url'])->toBe('https://edulawproject.id')
         ->and($organization['logo']['url'])->toBe('https://edulawproject.id/images/logo/edulaw-logo.png')
-        ->and($organization['email'])->toBe('hello@edulawproject.id')
+        ->and($organization['email'])->toBe('projectedulaw@gmail.com')
         ->and($organization['address']['addressLocality'])->toBe('Jakarta')
         ->and($organization['sameAs'])->toContain(
             config('edulaw.social.instagram_url'),

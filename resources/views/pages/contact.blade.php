@@ -9,8 +9,8 @@
         [
             'title' => 'Email',
             'description' => 'Untuk pertanyaan umum, kerja sama, publikasi, dan komunikasi resmi.',
-            'value' => 'edulawproject@gmail.com',
-            'url' => 'mailto:edulawproject@gmail.com',
+            'value' => config('edulaw.contact.email'),
+            'url' => 'mailto:'.config('edulaw.contact.email'),
             'label' => 'Kirim Email',
             'icon' => 'mail',
         ],

@@ -25,7 +25,7 @@ class SiteContentSeeder extends Seeder
             ['group' => 'Identitas', 'key' => 'site.nav_subtitle', 'label' => 'Subtitle Navbar', 'value' => 'Legal Education · Research · Policy', 'sort_order' => 6],
             ['group' => 'Aset', 'key' => 'site.logo', 'label' => 'Logo Navbar', 'type' => 'image', 'value' => 'images/logo/edulaw-icon.png', 'sort_order' => 10],
             ['group' => 'Aset', 'key' => 'site.footer_logo', 'label' => 'Logo Footer', 'type' => 'image', 'value' => 'images/logo/edulaw-logo.png', 'sort_order' => 11],
-            ['group' => 'Kontak', 'key' => 'contact.email', 'label' => 'Email', 'type' => 'email', 'value' => 'hello@edulawproject.id', 'sort_order' => 20],
+            ['group' => 'Kontak', 'key' => 'contact.email', 'label' => 'Email', 'type' => 'email', 'value' => 'projectedulaw@gmail.com', 'sort_order' => 20],
             ['group' => 'Kontak', 'key' => 'contact.whatsapp_label', 'label' => 'Label WhatsApp', 'value' => '0815-2992-7677', 'sort_order' => 21],
             ['group' => 'Kontak', 'key' => 'contact.whatsapp_url', 'label' => 'URL WhatsApp', 'type' => 'url', 'value' => 'https://wa.me/6281529927677', 'sort_order' => 22],
             ['group' => 'Kontak', 'key' => 'contact.location', 'label' => 'Lokasi', 'value' => 'Jakarta, Indonesia', 'sort_order' => 23],

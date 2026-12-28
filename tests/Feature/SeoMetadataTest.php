@@ -146,7 +146,7 @@ test('public email links opt out of Cloudflare email rewriting', function () {
     $this->get(route('contact.index'))
         ->assertOk()
         ->assertSee('<!--email_off-->', false)
-        ->assertSee('href="mailto:edulawproject@gmail.com"', false)
+        ->assertSee('href="mailto:projectedulaw@gmail.com"', false)
         ->assertSee('<!--/email_off-->', false);
 });
 
