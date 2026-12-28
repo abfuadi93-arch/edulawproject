@@ -13,10 +13,18 @@
         .about-team-toggle:not([hidden]) {
             display: block; width: 100%; min-height: 44px; margin-top: 20px; padding: 10px 16px;
             border: 1px solid #cbd5e1; border-radius: 10px; background: #fff;
-            color: #253b66; font-size: 14px; font-weight: 700; text-align: center;
+            color: #253b66; font-size: 14px; font-weight: 700;
         }
         .about-team-toggle:focus-visible { outline: 2px solid #d9a441; outline-offset: 3px; }
         .about-team-grid[data-collapsed] > article:nth-child(n+5) { display: none; }
+    }
+    .about-team-groups { display: grid; gap: 40px 16px; margin-top: 40px; }
+    .about-team-group { min-width: 0; }
+    @media (min-width: 1024px) {
+        /* Kelompok selebar jumlah anggotanya, sehingga kelompok kecil berbagi baris. */
+        .about-team-groups { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+        .about-team-group { grid-column: span var(--team-span); }
+        .about-team-group .about-team-grid { grid-template-columns: repeat(var(--team-span), minmax(0, 1fr)); }
     }
 </style>
 @endpush
@@ -216,10 +224,10 @@
     $teamGroupDefinitions = collect([
         ['key' => 'research_team', 'label' => 'Research Team'],
         ['key' => 'creative_operations', 'label' => 'Creative & Operations'],
-        ['key' => 'internship_member', 'label' => 'Internship Member'],
         ['key' => 'writer', 'label' => 'Writer'],
         ['key' => 'speaker_moderator', 'label' => 'Speaker & Moderator'],
         ['key' => 'contributor', 'label' => 'Contributor'],
+        ['key' => 'internship_member', 'label' => 'Internship Member'],
     ]);
     $teamGroups = $teamGroupDefinitions
         ->map(fn (array $group): array => array_merge($group, [
@@ -403,12 +411,15 @@
                 </div>
             @endif
 
+            <div class="about-team-groups">
             @foreach ($teamGroups as $group)
-                <div class="mt-10">
+                <div class="about-team-group" style="--team-span: {{ max(2, min(8, $group['members']->count())) }}">
                     <div class="flex items-center gap-4">
                         <h3 class="type-role-label shrink-0 text-xs font-bold uppercase tracking-[0.18em] text-brand-navy">{{ $group['label'] }}</h3>
                         <span class="h-px flex-1 bg-slate-200"></span>
-                        <span class="shrink-0 type-role-meta font-normal text-slate-500">{{ $group['members']->count() }} profil</span>
+                        @if ($group['members']->count() > 2)
+                            <span class="shrink-0 type-role-meta font-normal text-slate-500">{{ $group['members']->count() }} profil</span>
+                        @endif
                     </div>
                     <div id="tim-{{ $group['key'] }}" class="about-team-grid mt-5 grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-8">
                         @foreach ($group['members'] as $member)
@@ -420,6 +431,7 @@
                     @endif
                 </div>
             @endforeach
+            </div>
         </div>
     </section>
 

@@ -396,9 +396,6 @@ test('about page team cards link to active public profiles', function () {
             'Creative & Operations',
             'Tim Opportunity Administrator',
             'Tim Designer Grafis',
-            'Internship Member',
-            'Intern Baru',
-            'Internship Member',
             'Writer',
             'Penulis Baru',
             'Writer',
@@ -407,6 +404,9 @@ test('about page team cards link to active public profiles', function () {
             'Speaker and Moderator',
             'Contributor',
             'Struktur Contributor 12',
+            'Internship Member',
+            'Intern Baru',
+            'Internship Member',
         ])
         ->assertDontSee('Manager lainnya')
         ->assertDontSee('Anggota lainnya')
