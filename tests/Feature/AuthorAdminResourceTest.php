@@ -23,6 +23,7 @@ test('author public roles use three organizational levels and normalize legacy f
     ])
         ->and(Author::ORGANIZATION_GROUPS)->toBe([
             'research_team' => 'Research Team',
+            'creative_operations' => 'Creative & Operations',
             'internship_member' => 'Internship Member',
             'writer' => 'Writer',
             'speaker_moderator' => 'Speaker and Moderator',

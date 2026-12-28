@@ -27,6 +27,7 @@ class Author extends Model
 
     public const ORGANIZATION_GROUPS = [
         'research_team' => 'Research Team',
+        'creative_operations' => 'Creative & Operations',
         'internship_member' => 'Internship Member',
         'writer' => 'Writer',
         'speaker_moderator' => 'Speaker and Moderator',
@@ -197,6 +198,10 @@ class Author extends Model
         if (in_array($nameKey, $knownResearchMembers, true)
             || Str::contains($searchText, ['research', 'riset', 'peneliti'])) {
             return 'research_team';
+        }
+
+        if (Str::contains(Str::lower((string) $position), ['designer', 'desainer', 'kreatif', 'creative', 'administrator'])) {
+            return 'creative_operations';
         }
 
         if (Str::contains($searchText, ['internship', 'intern', 'magang'])) {

@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "style": {
+    "inline": "@font-face {\n  font-family: \"Lato\";\n  font-style: normal;\n  font-weight: 400;\n  font-display: swap;\n  src: url(\"http://[::1]:5173/__laravel_vite_plugin__/fonts/4919b8ba58cb866d.woff2\") format(\"woff2\");\n}\n\n@font-face {\n  font-family: \"Lato\";\n  font-style: normal;\n  font-weight: 700;\n  font-display: swap;\n  src: url(\"http://[::1]:5173/__laravel_vite_plugin__/fonts/8e79c1556e7ffff7.woff2\") format(\"woff2\");\n}\n\n:root {\n  --font-lato: \"Lato\", \"Lato fallback\";\n}\n\n.font-lato {\n  font-family: var(--font-lato);\n}\n",
+    "familyStyles": {
+      "lato": "@font-face {\n  font-family: \"Lato\";\n  font-style: normal;\n  font-weight: 400;\n  font-display: swap;\n  src: url(\"http://[::1]:5173/__laravel_vite_plugin__/fonts/4919b8ba58cb866d.woff2\") format(\"woff2\");\n}\n\n@font-face {\n  font-family: \"Lato\";\n  font-style: normal;\n  font-weight: 700;\n  font-display: swap;\n  src: url(\"http://[::1]:5173/__laravel_vite_plugin__/fonts/8e79c1556e7ffff7.woff2\") format(\"woff2\");\n}\n\n.font-lato {\n  font-family: var(--font-lato);\n}"
+    },
+    "variables": {
+      "lato": "--font-lato: \"Lato\", \"Lato fallback\";"
+    }
+  },
+  "preloads": [],
+  "families": {
+    "lato": {
+      "family": "Lato",
+      "variable": "--font-lato",
+      "fallbackFamily": "Lato fallback",
+      "variants": {
+        "400:normal": {
+          "files": [
+            {
+              "url": "http://[::1]:5173/__laravel_vite_plugin__/fonts/4919b8ba58cb866d.woff2",
+              "format": "woff2"
+            }
+          ]
+        },
+        "700:normal": {
+          "files": [
+            {
+              "url": "http://[::1]:5173/__laravel_vite_plugin__/fonts/8e79c1556e7ffff7.woff2",
+              "format": "woff2"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

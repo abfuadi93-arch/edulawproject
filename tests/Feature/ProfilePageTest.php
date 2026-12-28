@@ -7,6 +7,7 @@ use App\Models\InsightCategory;
 use App\Models\Publication;
 use App\Models\PublicationType;
 use App\Models\User;
+use Illuminate\Support\Str;
 
 test('active public profile page shows biography writings and publications', function () {
     $author = Author::query()->create([
@@ -268,7 +269,7 @@ test('about page team cards link to active public profiles', function () {
             'slug' => 'tim-support-'.$index,
             'position' => $position,
             'profile_type' => 'team',
-            'organization_group' => 'research_team',
+            'organization_group' => 'creative_operations',
             'sort_order' => $index,
             'is_active' => true,
         ]);
@@ -368,7 +369,7 @@ test('about page team cards link to active public profiles', function () {
             'Umi Zakia Azzahro',
             'Co-Founder',
             'Arah kerja Edulaw Project',
-            'Pendidikan, Riset & Kolaborasi untuk Dampak Nyata',
+            'Edukasi, Riset, Publikasi, dan Kolaborasi',
             'Perjalanan Edulaw',
             '1 Hari 1 Tulisan',
             '23 Juni 2023',
@@ -392,8 +393,9 @@ test('about page team cards link to active public profiles', function () {
             'Senior Researcher',
             'Fadlah Nur',
             'Junior Researcher',
-            'Tim Designer Grafis',
+            'Creative & Operations',
             'Tim Opportunity Administrator',
+            'Tim Designer Grafis',
             'Internship Member',
             'Intern Baru',
             'Internship Member',
@@ -449,4 +451,25 @@ test('public profile never exposes the contact email', function () {
     $author->update(['social_links' => ['linkedin' => 'https://linkedin.com/in/penulis-privat']]);
     $this->get(route('profiles.show', $author->slug))->assertOk()
         ->assertSee('https://linkedin.com/in/penulis-privat', false)->assertDontSee('pribadi@example.test');
+});
+
+test('about page collapses long team groups and never repeats a founder role', function () {
+    foreach (range(1, 6) as $index) {
+        Author::query()->create([
+            'name' => "Peneliti {$index}", 'slug' => "peneliti-{$index}", 'position' => 'Senior Researcher',
+            'profile_type' => 'team', 'organization_group' => 'research_team', 'is_active' => true,
+        ]);
+    }
+    Author::query()->create([
+        'name' => 'Umi Zakia Azzahro', 'slug' => 'umi-zakia-azzahro', 'position' => 'Co-Founder',
+        'profile_type' => 'director', 'is_active' => true, 'show_in_organization' => false,
+    ]);
+
+    $html = $this->get(route('about'))->assertOk()
+        ->assertSee('Tampilkan 2 anggota lainnya')
+        ->assertSee('aria-controls="tim-research_team"', false)
+        ->getContent();
+
+    $card = Str::betweenFirst($html, 'aria-label="Lihat profil Umi Zakia Azzahro"', '</article>');
+    expect(substr_count($card, 'Co-Founder'))->toBe(1);
 });

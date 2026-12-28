@@ -3,6 +3,46 @@
 @section('title', 'Tentang Kami dan Tim | Edulaw Project')
 @section('meta_description', 'Kenali visi, perjalanan, dan tim Edulaw Project yang mengembangkan literasi, riset, publikasi, serta edukasi hukum untuk kepentingan publik.')
 
+@push('styles')
+<style>
+    /* Merah bata: kontras teks di atas latar terang melewati 4,5:1. */
+    .about-kicker { color: #b23a2a; font-size: 12px; line-height: 1.4; }
+    .about-year { color: #b23a2a; }
+    .about-team-toggle { display: none; }
+    @media (max-width: 639px) {
+        .about-team-toggle:not([hidden]) {
+            display: block; width: 100%; min-height: 44px; margin-top: 20px; padding: 10px 16px;
+            border: 1px solid #cbd5e1; border-radius: 10px; background: #fff;
+            color: #253b66; font-size: 14px; font-weight: 700; text-align: center;
+        }
+        .about-team-toggle:focus-visible { outline: 2px solid #d9a441; outline-offset: 3px; }
+        .about-team-grid[data-collapsed] > article:nth-child(n+5) { display: none; }
+    }
+</style>
+@endpush
+
+@push('scripts')
+<script>
+    // Tanpa JavaScript, seluruh anggota tetap tampil.
+    document.querySelectorAll('[data-about-team-toggle]').forEach((button) => {
+        const grid = document.getElementById(button.getAttribute('aria-controls'));
+        const moreLabel = button.textContent;
+        const setCollapsed = (collapsed) => {
+            grid.toggleAttribute('data-collapsed', collapsed);
+            button.setAttribute('aria-expanded', String(! collapsed));
+            button.textContent = collapsed ? moreLabel : 'Tampilkan lebih sedikit';
+        };
+        button.hidden = false;
+        setCollapsed(true);
+        button.addEventListener('click', () => {
+            const collapse = ! grid.hasAttribute('data-collapsed');
+            setCollapsed(collapse);
+            if (collapse) button.scrollIntoView({ block: 'center' });
+        });
+    });
+</script>
+@endpush
+
 @section('content')
 @php
     use Illuminate\Support\Str;
@@ -45,9 +85,9 @@
     ]);
     if ($focusAreas->isEmpty()) {
         $focusAreas = collect([
-            ['title' => 'Literasi Hukum', 'description' => 'Pengetahuan hukum yang dapat dipahami dan dimiliki oleh publik.', 'icon' => 'book'],
-            ['title' => 'Riset Kebijakan', 'description' => 'Kajian berbasis data dan evidence untuk kebijakan yang lebih baik.', 'icon' => 'chart'],
-            ['title' => 'Edukasi', 'description' => 'Pembelajaran kontekstual dan inklusif bagi semua kalangan.', 'icon' => 'pen'],
+            ['title' => 'Edukasi & Literasi Hukum', 'description' => 'Pembelajaran hukum yang kontekstual, inklusif, dan mudah dipahami publik.', 'icon' => 'book'],
+            ['title' => 'Riset Kebijakan', 'description' => 'Kajian berbasis data dan bukti untuk kebijakan yang lebih baik.', 'icon' => 'chart'],
+            ['title' => 'Publikasi', 'description' => 'Artikel, kajian, dan konten multimedia hukum yang terbuka bagi publik.', 'icon' => 'pen'],
             ['title' => 'Kolaborasi Publik', 'description' => 'Bekerja bersama berbagai pihak untuk perubahan sosial yang berkelanjutan.', 'icon' => 'users'],
         ]);
     }
@@ -165,6 +205,7 @@
         ])->filter()->join(' '));
 
         return match (true) {
+            Str::contains($roleText, ['designer', 'desainer', 'kreatif', 'creative', 'administrator']) => 'creative_operations',
             Str::contains($roleText, ['research', 'riset', 'peneliti']) => 'research_team',
             Str::contains($roleText, ['internship', 'intern', 'magang']) => 'internship_member',
             Str::contains($roleText, ['writer', 'penulis']) => 'writer',
@@ -174,6 +215,7 @@
     };
     $teamGroupDefinitions = collect([
         ['key' => 'research_team', 'label' => 'Research Team'],
+        ['key' => 'creative_operations', 'label' => 'Creative & Operations'],
         ['key' => 'internship_member', 'label' => 'Internship Member'],
         ['key' => 'writer', 'label' => 'Writer'],
         ['key' => 'speaker_moderator', 'label' => 'Speaker & Moderator'],
@@ -189,9 +231,7 @@
                     return match (true) {
                         Str::contains($position, 'senior') => 0,
                         Str::contains($position, 'junior') => 1,
-                        Str::contains($position, ['designer', 'desainer']) => 2,
-                        Str::contains($position, 'administrator') => 3,
-                        default => 4,
+                        default => 2,
                     };
                 }))
                 ->values(),
@@ -233,7 +273,7 @@
         <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
             <div class="grid items-start gap-6 lg:grid-cols-2 lg:gap-8">
                 <div>
-                    <p class="text-[11px] font-bold uppercase tracking-[0.12em] text-brand-navy">{{ $aboutWhy?->eyebrow ?? 'Mengapa Edulaw Hadir?' }}</p>
+                    <p class="about-kicker font-bold uppercase tracking-[0.16em]">{{ $aboutWhy?->eyebrow ?? 'Latar Belakang' }}</p>
                     <h2 id="why-edulaw-heading" class="type-role-feature channel-feature-title">{{ $aboutWhy?->title ?? 'Mengapa Edulaw Hadir?' }}</h2>
                     <div class="mt-3 space-y-3 text-sm leading-6 text-slate-600 sm:text-base">
                         @forelse ($whyParagraphs as $paragraph)
@@ -260,7 +300,7 @@
 
     <section class="channel-section" aria-labelledby="vision-mission-heading">
         <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-            <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-brand-coral">Visi &amp; Misi</p>
+            <p class="about-kicker font-bold uppercase tracking-[0.16em]">Visi &amp; Misi</p>
             <h2 id="vision-mission-heading" class="mt-2 font-display text-3xl font-bold text-brand-navy sm:text-4xl">Arah kerja Edulaw Project</h2>
             <div class="mt-6 grid items-stretch gap-6 lg:grid-cols-[minmax(0,9fr)_minmax(0,11fr)]">
                 <article class="relative flex h-full flex-col overflow-hidden rounded-[14px] bg-brand-navy p-5 text-white sm:p-6">
@@ -285,8 +325,8 @@
 
     <section class="channel-section bg-white" aria-labelledby="about-pillars-heading">
         <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-            <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-brand-coral">{{ $aboutFocusIntro?->eyebrow ?? 'Pilar Edulaw' }}</p>
-            <h2 id="about-pillars-heading" class="mt-2 w-full font-display text-3xl font-bold leading-tight text-brand-navy sm:text-4xl">Pendidikan, Riset &amp; Kolaborasi untuk Dampak Nyata</h2>
+            <p class="about-kicker font-bold uppercase tracking-[0.16em]">{{ $aboutFocusIntro?->eyebrow ?? 'Pilar Edulaw' }}</p>
+            <h2 id="about-pillars-heading" class="mt-2 w-full font-display text-3xl font-bold leading-tight text-brand-navy sm:text-4xl">Edukasi, Riset, Publikasi, dan Kolaborasi</h2>
             <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 @foreach ($focusAreas->take(4) as $item)
                     <article class="rounded-[14px] border border-slate-200 bg-white p-5">
@@ -313,16 +353,15 @@
 
     <section class="channel-section" aria-labelledby="about-timeline-heading">
         <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-            <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-brand-coral">{{ $aboutTimelineIntro?->eyebrow ?? 'Perjalanan Edulaw' }}</p>
-            <h2 id="about-timeline-heading" class="mt-2 font-display text-3xl font-bold text-brand-navy sm:text-4xl">Perjalanan Edulaw</h2>
-            <p class="mt-2 text-base leading-7 text-slate-600">{{ $aboutTimelineIntro?->title ?? 'Dari Forum Kecil Menuju Ekosistem Literasi Hukum' }}</p>
+            <p class="about-kicker font-bold uppercase tracking-[0.16em]">{{ $aboutTimelineIntro?->eyebrow ?? 'Perjalanan Edulaw' }}</p>
+            <h2 id="about-timeline-heading" class="mt-2 font-display text-3xl font-bold text-brand-navy sm:text-4xl">{{ $aboutTimelineIntro?->title ?? 'Dari Forum Kecil Menuju Ekosistem Literasi Hukum' }}</h2>
 
             <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 @foreach ($timeline->take(6) as $item)
                     <article class="relative min-w-0 overflow-hidden rounded-[13px] border border-slate-200 bg-white p-5 pl-6">
                         <span class="absolute inset-y-0 left-0 w-1 bg-brand-amber"></span>
                         <div class="flex items-center justify-between gap-4">
-                            <p class="text-base font-bold text-brand-coral">{{ $item['year'] }}</p>
+                            <p class="about-year text-base font-bold">{{ $item['year'] }}</p>
                             <span class="type-role-meta font-normal tabular-nums text-slate-400">{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
                         </div>
                         <h3 class="type-role-compact mt-3 text-base font-bold leading-snug text-brand-navy">{{ $item['title'] }}</h3>
@@ -335,7 +374,7 @@
 
     <section id="tim" class="channel-section scroll-mt-20 bg-white" aria-labelledby="about-team-heading">
         <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-            <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-brand-coral">Penggerak</p>
+            <p class="about-kicker font-bold uppercase tracking-[0.16em]">Tim</p>
             <h2 id="about-team-heading" class="mt-2 font-display text-3xl font-bold text-brand-navy sm:text-4xl">Penggerak Edulaw Project</h2>
             <p class="mt-2 w-full text-base leading-7 text-slate-600">Orang-orang yang membangun arah institusi, mengembangkan program, serta menjaga kualitas pengetahuan hukum Edulaw.</p>
 
@@ -371,11 +410,14 @@
                         <span class="h-px flex-1 bg-slate-200"></span>
                         <span class="shrink-0 type-role-meta font-normal text-slate-500">{{ $group['members']->count() }} profil</span>
                     </div>
-                    <div class="about-team-grid mt-5 grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-8">
+                    <div id="tim-{{ $group['key'] }}" class="about-team-grid mt-5 grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-8">
                         @foreach ($group['members'] as $member)
                             <x-about.team-card :person="$member" :profile="$profileFor($member)" />
                         @endforeach
                     </div>
+                    @if ($group['members']->count() > 4)
+                        <button type="button" class="about-team-toggle" aria-controls="tim-{{ $group['key'] }}" aria-expanded="true" data-about-team-toggle hidden>Tampilkan {{ $group['members']->count() - 4 }} anggota lainnya</button>
+                    @endif
                 </div>
             @endforeach
         </div>

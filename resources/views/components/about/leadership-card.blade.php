@@ -27,9 +27,9 @@
             @if (filled($person['organization_position'] ?? null) && $person['organization_position'] !== $role)
                 <p class="mt-1 text-xs font-bold leading-5 text-brand-coral">{{ $person['organization_position'] }}</p>
             @endif
-            @if ($mini)
+            @if ($mini && $description !== $role)
                 <p class="mt-1  text-[11px] leading-4 text-slate-500">{{ $description }}</p>
-            @else
+            @elseif (! $mini)
                 <p class="mt-3  text-sm leading-6 text-slate-600">{{ $description }}</p>
             @endif
             @if ($hasProfile && ! $mini)
