@@ -131,7 +131,7 @@ test('published insight index and detail pages render', function () {
         ->toContain('property="og:url" content="'.route('insights.show', $insight->slug).'"')
         ->toContain('name="twitter:card" content="summary_large_image"')
         ->and(substr_count($html, 'Bagikan Artikel'))->toBe(0)
-        ->and(substr_count($html, now()->locale('id')->translatedFormat('d F Y')))->toBe(2);
+        ->and(substr_count((string) preg_replace('/<p id="article-citation">.*?<\/p>/s', '', $html), now()->locale('id')->translatedFormat('d F Y')))->toBe(2);
 });
 
 test('insight detail normalizes body headings and renders a useful article outline', function () {

@@ -202,7 +202,7 @@
                         Jelajahi Kanal
                     </p>
 
-                    <h3 class="mt-4 text-xl font-bold leading-tight">
+                    <h3 class="mt-4 text-xl font-bold leading-tight text-white">
                         Temukan konten berdasarkan kanal utama.
                     </h3>
 

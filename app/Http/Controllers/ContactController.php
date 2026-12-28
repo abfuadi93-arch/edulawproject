@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\PublicMessageReceived;
 use App\Models\ContactMessage;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -22,9 +23,12 @@ class ContactController extends Controller
             'phone' => ['nullable', 'string', 'max:50'],
             'subject' => ['required', 'string', 'max:255'],
             'message' => ['required', 'string', 'max:5000'],
+            'konfirmasi_robot' => ['prohibited'],
+        ], [
+            'konfirmasi_robot.prohibited' => 'Pesan belum terkirim. Muat ulang halaman, lalu coba lagi.',
         ]);
 
-        ContactMessage::create([
+        $message = ContactMessage::create([
             'name' => $validated['name'],
             'email' => $validated['email'],
             'phone' => $validated['phone'] ?? null,
@@ -32,6 +36,8 @@ class ContactController extends Controller
             'message' => $validated['message'],
             'status' => 'new',
         ]);
+
+        PublicMessageReceived::notifyTeam($message);
 
         return redirect()
             ->route('contact.index')

@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Gate;
 
 class InsightRevisionService
 {
-    public const FIELDS = ['title', 'excerpt', 'content', 'article_format', 'key_points', 'cover_image', 'seo_title', 'seo_description', 'og_image'];
+    public const FIELDS = ['title', 'excerpt', 'content', 'article_format', 'key_points', 'disclosure', 'cover_image', 'seo_title', 'seo_description', 'og_image'];
 
     public function capture(Insight $insight): ?InsightContentRevision
     {

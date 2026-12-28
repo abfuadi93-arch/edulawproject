@@ -4,6 +4,7 @@
     class="rounded-[14px] bg-white p-5 sm:p-7"
 >
     @csrf
+    <x-forms.spam-guard />
 
     <div>
         <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-brand-teal">

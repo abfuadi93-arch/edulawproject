@@ -25,6 +25,11 @@ return [
         'address_country' => 'ID',
     ],
 
+    'notifications' => [
+        // Penerima pemberitahuan formulir Kontak dan Kolaborasi.
+        'inbox' => env('EDULAW_INBOX_EMAIL', 'hello@edulawproject.id'),
+    ],
+
     'social' => [
         'instagram_url' => 'https://www.instagram.com/edulaw.project',
         'youtube_url' => 'https://www.youtube.com/@EdulawProject',

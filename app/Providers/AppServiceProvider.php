@@ -104,6 +104,18 @@ class AppServiceProvider extends ServiceProvider
             Limit::perHour(20)->by('hour:'.$request->ip())->response(fn () => $this->tooManySubscriptions($request)),
         ]);
 
+        RateLimiter::for('public-forms', function (Request $request): array {
+            // Situs berada di belakang Cloudflare; tanpa ini banyak pengunjung bisa berbagi satu alamat.
+            $visitor = $request->header('CF-Connecting-IP') ?: $request->ip();
+            $response = fn () => back()->withInput($request->except(['_token', 'konfirmasi_robot']))
+                ->withErrors(['formulir' => 'Terlalu banyak pengiriman. Silakan coba lagi beberapa saat lagi.']);
+
+            return [
+                Limit::perMinute(3)->by('form-minute:'.$visitor)->response($response),
+                Limit::perHour(15)->by('form-hour:'.$visitor)->response($response),
+            ];
+        });
+
         View::composer('*', function ($view): void {
             static $siteSettings = null;
 

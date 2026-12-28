@@ -16,6 +16,7 @@
     class="rounded-[14px] bg-[#f7f8fa] p-5 sm:p-7"
 >
     @csrf
+    <x-forms.spam-guard />
 
     <div>
         <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-brand-teal">
@@ -97,21 +98,22 @@
             </div>
 
             <div>
-                <label for="whatsapp" class="block text-sm font-bold text-brand-ink">
+                <label for="phone" class="block text-sm font-bold text-brand-ink">
                     Nomor WhatsApp <span class="text-brand-navy">*</span>
                 </label>
 
                 <input
-                    id="whatsapp"
-                    name="whatsapp"
-                    type="text"
-                    value="{{ old('whatsapp') }}"
+                    id="phone"
+                    name="phone"
+                    type="tel"
+                    autocomplete="tel"
+                    value="{{ old('phone') }}"
                     placeholder="08xxxxxxxxxx"
                     required
                     class="mt-2 block min-h-11 w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-brand-ink outline-none transition placeholder:text-slate-400 focus:border-brand-navy focus:ring-2 focus:ring-brand-navy/10"
                 >
 
-                @error('whatsapp')
+                @error('phone')
                     <p class="mt-2 text-xs font-medium text-red-600">{{ $message }}</p>
                 @enderror
             </div>

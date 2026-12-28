@@ -160,6 +160,12 @@ class InsightResource extends Resource
                             ->description('Ringkasan, topik, alamat artikel, dan metadata pencarian.')
                             ->schema([
                                 Textarea::make('excerpt')->label('Excerpt')->rows(4)->maxLength(500)->columnSpanFull(),
+                                Textarea::make('disclosure')
+                                    ->label('Pengungkapan Kepentingan')
+                                    ->rows(3)
+                                    ->maxLength(600)
+                                    ->helperText('Hubungan, jabatan, atau pendanaan penulis yang berkaitan dengan topik. Tampil di akhir artikel; kosongkan bila tidak ada.')
+                                    ->columnSpanFull(),
                                 Select::make('tags')->label('Tag')->relationship('tags', 'name')->multiple()->searchable()->preload()->columnSpanFull(),
                                 TextInput::make('slug')->label('Slug')->disabled(fn (?Insight $record): bool => (bool) ($record?->published_at || $record?->status?->canonical() === InsightStatus::Published))->required()->unique(ignoreRecord: true)->maxLength(255)->columnSpanFull(),
                                 TextInput::make('seo_title')->label('SEO Title')->maxLength(300)->columnSpanFull(),

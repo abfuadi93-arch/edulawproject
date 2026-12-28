@@ -44,9 +44,9 @@ Route::middleware(TrackPageVisit::class)->group(function (): void {
     Route::get('/tentang', [PageController::class, 'about'])->name('about');
     Route::get('/profil/{slug}', [ProfileController::class, 'show'])->name('profiles.show');
     Route::get('/kolaborasi', [CollaborationController::class, 'index'])->name('collaboration.index');
-    Route::post('/kolaborasi', [CollaborationController::class, 'store'])->name('collaboration.store');
+    Route::post('/kolaborasi', [CollaborationController::class, 'store'])->middleware('throttle:public-forms')->name('collaboration.store');
     Route::get('/kontak', [ContactController::class, 'index'])->name('contact.index');
-    Route::post('/kontak', [ContactController::class, 'store'])->name('contact.store');
+    Route::post('/kontak', [ContactController::class, 'store'])->middleware('throttle:public-forms')->name('contact.store');
     Route::view('/kebijakan-privasi', 'pages.privacy')->name('privacy');
     Route::view('/syarat-ketentuan', 'pages.terms')->name('terms');
     Route::view('/standar-editorial', 'pages.editorial-standards')->name('editorial-standards');

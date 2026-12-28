@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\PublicMessageReceived;
 use App\Models\CollaborationSubmission;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -19,33 +20,33 @@ class CollaborationController extends Controller
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255'],
-            'phone' => ['nullable', 'string', 'max:50'],
-            'institution' => ['nullable', 'string', 'max:255'],
+            'phone' => ['required', 'string', 'max:50'],
+            'institution' => ['required', 'string', 'max:255'],
             'position' => ['nullable', 'string', 'max:255'],
             'collaboration_type' => ['required', 'string', 'max:100'],
             'subject' => ['nullable', 'string', 'max:255'],
             'message' => ['required', 'string', 'max:5000'],
-            'attachment' => ['nullable', 'file', 'mimes:pdf,doc,docx,jpg,jpeg,png', 'max:5120'],
+            'konfirmasi_robot' => ['prohibited'],
+        ], [
+            'konfirmasi_robot.prohibited' => 'Pengajuan belum terkirim. Muat ulang halaman, lalu coba lagi.',
+        ], [
+            'phone' => 'nomor WhatsApp',
+            'institution' => 'instansi',
         ]);
 
-        $attachmentPath = null;
-
-        if ($request->hasFile('attachment')) {
-            $attachmentPath = $request->file('attachment')->store('collaboration-attachments', 'public');
-        }
-
-        CollaborationSubmission::create([
+        $submission = CollaborationSubmission::create([
             'name' => $validated['name'],
             'email' => $validated['email'],
-            'phone' => $validated['phone'] ?? null,
-            'institution' => $validated['institution'] ?? null,
+            'phone' => $validated['phone'],
+            'institution' => $validated['institution'],
             'position' => $validated['position'] ?? null,
             'collaboration_type' => $validated['collaboration_type'],
             'subject' => $validated['subject'] ?? null,
             'message' => $validated['message'],
-            'attachment' => $attachmentPath,
             'status' => 'new',
         ]);
+
+        PublicMessageReceived::notifyTeam($submission);
 
         return redirect()
             ->route('collaboration.index')

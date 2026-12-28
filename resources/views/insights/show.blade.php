@@ -21,6 +21,41 @@
     ])" />
 @endpush
 
+@push('styles')
+<style>
+    .article-byline { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 .4em; margin-top: 24px; color: rgb(255 255 255 / .85); font-size: 1rem; line-height: 1.6; }
+    .article-byline :is(a, strong) { color: #fff; font-weight: 700; }
+    .article-byline a { text-decoration: underline; text-decoration-color: rgb(255 255 255 / .45); text-underline-offset: 4px; }
+    .article-byline a:hover { text-decoration-color: currentColor; }
+    .article-note { margin-top: 2rem; padding: 1.25rem 1.5rem; border: 1px solid #dbe2ea; border-radius: 12px; background: #fff; color: #475569; }
+    #main-content .article-note h2 { color: #0f2a4a; font-size: 1.05rem; font-weight: 700; }
+    .article-note p { margin-top: .6rem; font-size: .95rem; line-height: 1.7; overflow-wrap: anywhere; }
+    .article-copy { min-height: 44px; margin-top: .9rem; padding: 0 1rem; border: 1px solid #cbd5e1; border-radius: 10px; color: #253b66; font-size: .9rem; font-weight: 700; }
+    .article-copy:hover { background: #f1f5f9; }
+    .article-copy:focus-visible, .article-byline a:focus-visible { outline: 2px solid #d9a441; outline-offset: 3px; }
+</style>
+@endpush
+
+@push('scripts')
+<script>
+    (() => {
+        const button = document.querySelector('[data-copy-citation]');
+        if (! button || ! navigator.clipboard) return;
+        const status = document.querySelector('[data-copy-status]');
+        button.hidden = false;
+        button.addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText(document.getElementById('article-citation').textContent.trim());
+                button.textContent = status.textContent = 'Sitasi tersalin';
+            } catch {
+                button.textContent = status.textContent = 'Gagal menyalin, pilih teksnya secara manual';
+            }
+            setTimeout(() => { button.textContent = 'Salin sitasi'; status.textContent = ''; }, 2500);
+        });
+    })();
+</script>
+@endpush
+
 @section('content')
 @php
     $readingTime = function ($item) {
@@ -53,6 +88,13 @@
         : null;
     $editorName = $insight->assignedEditor?->name ?: $insight->reviewer?->name;
     $updatedDate = $insight->publicRevisionDate()?->locale('id')->translatedFormat('d F Y');
+    $publicAuthors = $insight->authors
+        ->filter(fn ($author) => $author->is_active !== false && filled($author->name))
+        ->sortBy(fn ($author) => $author->pivot?->author_order ?? 999)
+        ->values();
+    $publicProfileIds = \App\Models\Author::query()->publicProfile()->whereKey($publicAuthors->modelKeys())->pluck('id')->all();
+    $citation = \App\Support\ArticleCitation::make($insight, $publicAuthors->pluck('name'));
+    $disclosure = trim((string) $insight->disclosure);
     $additionalAuthorsCount = max($insight->authors->count() - 1, 0);
     $authorInitials = \Illuminate\Support\Str::of($authorName)
         ->explode(' ')
@@ -115,6 +157,22 @@
                 {{ $insight->title }}
             </h1>
 
+            @if ($publicAuthors->isNotEmpty())
+                <p class="article-byline" data-article-byline>
+                    <span>Oleh</span>
+                    @foreach ($publicAuthors as $author)
+                        @php($separator = $loop->last ? '' : ($loop->remaining === 1 ? ($loop->count > 2 ? ', dan' : ' dan') : ','))
+                        <span>
+                            @if (in_array($author->id, $publicProfileIds, true))
+                                <a href="{{ route('profiles.show', $author->slug) }}">{{ $author->name }}</a>{{ $separator }}
+                            @else
+                                <strong>{{ $author->name }}</strong>{{ $separator }}
+                            @endif
+                        </span>
+                    @endforeach
+                </p>
+            @endif
+
             <div class="mt-7 flex flex-wrap items-center justify-center gap-x-4 gap-y-3 text-sm font-bold text-white/80">
                 <span>{{ $publishedDate }}</span>
 
@@ -174,6 +232,20 @@
                         </ol>
                     </section>
                 @endif
+
+                @if ($disclosure !== '')
+                    <section class="article-note" aria-labelledby="article-disclosure-heading">
+                        <h2 id="article-disclosure-heading">Pengungkapan Kepentingan</h2>
+                        <p>{{ $disclosure }}</p>
+                    </section>
+                @endif
+
+                <section class="article-note" aria-labelledby="article-citation-heading">
+                    <h2 id="article-citation-heading">Cara Mengutip</h2>
+                    <p id="article-citation">{{ $citation }}</p>
+                    <button type="button" class="article-copy" data-copy-citation hidden>Salin sitasi</button>
+                    <span class="sr-only" role="status" data-copy-status></span>
+                </section>
             </article>
 
             <aside class="insight-sidebar grid w-full grid-cols-1 gap-5 self-start lg:sticky lg:top-24 lg:block lg:space-y-5" aria-label="Informasi artikel">

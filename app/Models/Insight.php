@@ -59,6 +59,7 @@ class Insight extends Model
         'article_type',
         'article_format',
         'key_points',
+        'disclosure',
         'featured',
         'editor_pick',
         'sort_order',
