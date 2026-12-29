@@ -43,9 +43,7 @@
         });
     })();
 
-    (() => {
-        const button = document.querySelector('[data-copy-link]');
-        if (! button || ! navigator.clipboard) return;
+    if (navigator.clipboard) document.querySelectorAll('[data-copy-link]').forEach((button) => {
         const label = button.querySelector('span');
         button.hidden = false;
         button.addEventListener('click', async () => {
@@ -57,6 +55,96 @@
             }
             setTimeout(() => { label.textContent = 'Salin tautan'; }, 2500);
         });
+    });
+
+    (() => {
+        const menus = [...document.querySelectorAll('[data-popover]')];
+        const close = (except) => menus.forEach((menu) => { if (menu !== except) menu.open = false; });
+        document.addEventListener('click', (event) => close(event.target.closest('[data-popover]')));
+        document.addEventListener('keydown', (event) => {
+            const open = menus.find((menu) => menu.open);
+            if (event.key !== 'Escape' || ! open) return;
+            close();
+            open.querySelector('summary').focus();
+        });
+    })();
+
+    (() => {
+        const control = document.querySelector('[data-text-size]');
+        const page = document.querySelector('.article-page');
+        if (! control || ! page) return;
+        const buttons = [...control.querySelectorAll('[data-size]')];
+        const apply = (size) => {
+            if (! buttons.some((button) => button.dataset.size === size)) return;
+            page.dataset.size = size;
+            buttons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.size === size)));
+        };
+        control.hidden = false;
+        try { apply(localStorage.getItem('edulaw-ukuran-huruf')); } catch {}
+        buttons.forEach((button) => button.addEventListener('click', () => {
+            apply(button.dataset.size);
+            try { localStorage.setItem('edulaw-ukuran-huruf', button.dataset.size); } catch {}
+        }));
+    })();
+
+    (() => {
+        const button = document.querySelector('[data-listen]');
+        const body = document.querySelector('.insight-article-body');
+        const speech = window.speechSynthesis;
+        if (! button || ! body || ! speech) return;
+        const label = button.querySelector('span');
+        let voice = null, parts = [], position = 0, run = 0, playing = false;
+
+        // Tombol hanya muncul bila perangkat punya suara bahasa Indonesia.
+        const findVoice = () => {
+            voice = speech.getVoices().find((item) => /^(id|in)([-_]|$)/i.test(item.lang)) ?? null;
+            button.hidden = ! voice;
+        };
+        const collect = () => [document.querySelector('.article-page h1'), ...body.querySelectorAll('p, li, h2, h3, h4')]
+            .filter((block) => ! block.querySelector('p, li') && ! block.closest('.article-also'))
+            .flatMap((block) => {
+                const copy = block.cloneNode(true);
+                copy.querySelectorAll('sup').forEach((note) => note.remove());
+                const text = copy.textContent.replace(/\s+/g, ' ').trim();
+                return text.split(/(?<=[.!?]["”’)]?)\s+(?=["“(]?[A-Z])/)
+                    .flatMap((sentence) => sentence.match(/.{1,220}(?:\s|$)/g) ?? [])
+                    .map((words) => ({ block, words: words.trim() }));
+            });
+        const mark = (block) => {
+            document.querySelector('[data-speaking]')?.removeAttribute('data-speaking');
+            block?.setAttribute('data-speaking', '');
+        };
+        const setPlaying = (value) => {
+            playing = value;
+            const text = playing ? 'Jeda' : (position ? 'Lanjutkan' : 'Dengarkan');
+            label.textContent = text;
+            button.setAttribute('aria-label', text);
+            button.classList.toggle('is-active', playing);
+        };
+        const next = (turn) => {
+            if (turn !== run || ! playing) return;
+            if (position >= parts.length) { position = 0; mark(); setPlaying(false); return; }
+            const { block, words } = parts[position];
+            const utterance = new SpeechSynthesisUtterance(words);
+            utterance.voice = voice;
+            utterance.lang = voice.lang;
+            utterance.onend = () => { if (turn === run) { position++; next(turn); } };
+            utterance.onerror = () => { if (turn === run) stop(); };
+            mark(block);
+            speech.speak(utterance);
+        };
+        const stop = () => { run++; speech.cancel(); mark(); setPlaying(false); };
+
+        button.addEventListener('click', () => {
+            if (playing) return stop();
+            if (! parts.length) parts = collect();
+            speech.cancel();
+            setPlaying(true);
+            next(++run);
+        });
+        addEventListener('pagehide', stop);
+        findVoice();
+        speech.addEventListener?.('voiceschanged', findVoice);
     })();
 
     (() => {
@@ -168,6 +256,8 @@
                 <p class="article-dates"><time @if ($insight->published_at) datetime="{{ $insight->published_at->toDateString() }}" @endif>{{ $publishedDate }}</time> · <span>{{ $readingTime($insight) }}</span></p>
 
                 <h1>{{ typo($insight->title) }}</h1>
+
+                <x-insight.tools :title="$insight->title" :url="$shareUrl" />
 
                 @if ($publicAuthors->isNotEmpty())
                     <p class="article-byline" data-article-byline>
@@ -293,62 +383,66 @@
                     <span class="sr-only" role="status" data-copy-status></span>
                 </section>
 
-                <section class="article-about" aria-labelledby="article-about-heading">
-                    <h2 id="article-about-heading">Tentang Artikel</h2>
-                    <dl class="article-facts">
-                        <div>
-                            <dt>Jenis tulisan</dt>
-                            <dd><a href="{{ route('insights.index', ['jenis' => $insight->article_type?->value]) }}#insight-archive">{{ $insight->display_type }}</a></dd>
-                        </div>
-                        @if ($insight->legalFields->where('is_active', true)->isNotEmpty())
-                            <div>
-                                <dt>Bidang hukum</dt>
-                                <dd>@foreach ($insight->legalFields->where('is_active', true) as $field)<a href="{{ route('insights.index', ['bidang' => $field->slug]) }}#insight-archive">{{ $field->name }}</a>@endforeach</dd>
-                            </div>
-                        @endif
-                        @if ($editorName)
-                            <div><dt>Disunting oleh</dt><dd>{{ $editorName }}</dd></div>
-                        @endif
-                        @if ($insight->published_at)
-                            <div><dt>Terbit</dt><dd>{{ $publishedDate }}</dd></div>
-                        @endif
-                        @if ($updatedDate)
-                            <div><dt>Diperbarui</dt><dd>{{ $updatedDate }}</dd></div>
-                        @endif
-                        @if ($insight->tags->isNotEmpty())
-                            <div>
-                                <dt>Topik</dt>
-                                <dd>@foreach ($insight->tags as $tag)<a href="{{ route('insights.index', ['tag' => $tag->slug]) }}#insight-archive" rel="tag">{{ $tag->name }}</a>@endforeach</dd>
-                            </div>
-                        @endif
-                    </dl>
-                </section>
-
-                @if ($publicAuthors->isNotEmpty())
-                    <section class="article-writers" aria-label="Tentang penulis">
-                        @foreach ($publicAuthors as $author)
-                            @php($bio = \Illuminate\Support\Str::limit(\Illuminate\Support\Str::squish(strip_tags((string) $author->bio)), 280, '…', true))
-                            <div class="article-writer">
-                                @if ($author->photo_url)
-                                    <x-responsive-image :src="$author->photo_url" :alt="'Foto profil '.$author->name" loading="lazy" :widths="[96, 160, 240]" sizes="80px" />
-                                @else
-                                    <span class="article-initials" aria-hidden="true">{{ \Illuminate\Support\Str::of($author->name)->explode(' ')->filter()->map(fn ($part) => mb_substr($part, 0, 1))->take(2)->implode('') }}</span>
-                                @endif
-                                <div>
-                                    <h2>
-                                        @if (in_array($author->id, $publicProfileIds, true))
-                                            <a href="{{ route('profiles.show', $author->slug) }}">{{ $author->name }}</a>
+                <div class="article-side">
+                    <div class="article-side-inner">
+                        @if ($publicAuthors->isNotEmpty())
+                            <section class="article-writers" aria-label="Tentang penulis">
+                                @foreach ($publicAuthors as $author)
+                                    @php($bio = \Illuminate\Support\Str::limit(\Illuminate\Support\Str::squish(strip_tags((string) $author->bio)), 280, '…', true))
+                                    <div class="article-writer">
+                                        @if ($author->photo_url)
+                                            <x-responsive-image :src="$author->photo_url" :alt="'Foto profil '.$author->name" loading="lazy" :widths="[96, 160, 240]" sizes="80px" />
                                         @else
-                                            {{ $author->name }}
+                                            <span class="article-initials" aria-hidden="true">{{ \Illuminate\Support\Str::of($author->name)->explode(' ')->filter()->map(fn ($part) => mb_substr($part, 0, 1))->take(2)->implode('') }}</span>
                                         @endif
-                                    </h2>
-                                    <p class="article-writer-role">{{ collect([$author->position, $author->institution])->filter()->join(' · ') ?: 'Edulaw Project' }}</p>
-                                    @if ($bio !== '' && in_array($author->id, $publicProfileIds, true))<p>{{ $bio }}</p>@endif
+                                        <div>
+                                            <h2>
+                                                @if (in_array($author->id, $publicProfileIds, true))
+                                                    <a href="{{ route('profiles.show', $author->slug) }}">{{ $author->name }}</a>
+                                                @else
+                                                    {{ $author->name }}
+                                                @endif
+                                            </h2>
+                                            <p class="article-writer-role">{{ collect([$author->position, $author->institution])->filter()->join(' · ') ?: 'Edulaw Project' }}</p>
+                                            @if ($bio !== '' && in_array($author->id, $publicProfileIds, true))<p>{{ $bio }}</p>@endif
+                                        </div>
+                                    </div>
+                                @endforeach
+                            </section>
+                        @endif
+
+                        <section class="article-about" aria-labelledby="article-about-heading">
+                            <h2 id="article-about-heading">Tentang Artikel</h2>
+                            <dl class="article-facts">
+                                <div>
+                                    <dt>Jenis tulisan</dt>
+                                    <dd><a href="{{ route('insights.index', ['jenis' => $insight->article_type?->value]) }}#insight-archive">{{ $insight->display_type }}</a></dd>
                                 </div>
-                            </div>
-                        @endforeach
-                    </section>
-                @endif
+                                @if ($insight->legalFields->where('is_active', true)->isNotEmpty())
+                                    <div>
+                                        <dt>Bidang hukum</dt>
+                                        <dd>@foreach ($insight->legalFields->where('is_active', true) as $field)<a href="{{ route('insights.index', ['bidang' => $field->slug]) }}#insight-archive">{{ $field->name }}</a>@endforeach</dd>
+                                    </div>
+                                @endif
+                                @if ($editorName)
+                                    <div><dt>Disunting oleh</dt><dd>{{ $editorName }}</dd></div>
+                                @endif
+                                @if ($insight->published_at)
+                                    <div><dt>Terbit</dt><dd>{{ $publishedDate }}</dd></div>
+                                @endif
+                                @if ($updatedDate)
+                                    <div><dt>Diperbarui</dt><dd>{{ $updatedDate }}</dd></div>
+                                @endif
+                                @if ($insight->tags->isNotEmpty())
+                                    <div>
+                                        <dt>Topik</dt>
+                                        <dd>@foreach ($insight->tags as $tag)<a href="{{ route('insights.index', ['tag' => $tag->slug]) }}#insight-archive" rel="tag">{{ $tag->name }}</a>@endforeach</dd>
+                                    </div>
+                                @endif
+                            </dl>
+                        </section>
+                    </div>
+                </div>
             </article>
         </div>
     </section>

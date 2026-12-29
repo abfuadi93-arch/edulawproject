@@ -40,6 +40,27 @@
 .article-main { margin-top: 26px; }
 .article-cover { position: relative; aspect-ratio: 3 / 2; margin-bottom: 28px; overflow: hidden; border-radius: 10px; background: #edf3fa; }
 
+/* Alat baca di bawah judul */
+.article-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 16px; padding-block: 6px; border-block: 1px solid var(--article-rule); color: var(--article-navy); font-size: var(--t-small); line-height: var(--l-small); }
+.article-tools [hidden] { display: none; }
+.article-tools details { position: relative; }
+.article-tools :is(summary, button, a) { display: inline-flex; min-height: 44px; align-items: center; gap: 8px; border-radius: 8px; padding-inline: 10px; font-weight: var(--w-strong); cursor: pointer; }
+.article-tools summary { list-style: none; }
+.article-tools summary::-webkit-details-marker { display: none; }
+.article-tools :is(summary, button, a):hover, .article-tools details[open] > summary, .article-tools .is-active { background: #edf3fa; }
+.article-tools svg { width: 19px; height: 19px; flex: none; }
+.article-tools b { font-size: 17px; font-weight: var(--w-title); }
+.article-tools-menu { position: absolute; top: calc(100% + 6px); left: 0; z-index: 20; display: grid; min-width: 176px; padding: 6px; border: 1px solid var(--article-rule); border-radius: 10px; background: #fff; box-shadow: 0 10px 28px rgb(31 60 105 / .16); }
+.article-tools-menu [aria-pressed=true] { background: #edf3fa; }
+.article-tools-menu [aria-pressed=true]::after { margin-left: auto; content: '✓'; }
+.article-tools-menu [data-size=kecil] { font-size: 13px; }
+.article-tools-menu [data-size=besar] { font-size: 17px; }
+.article-tools-menu [data-size=terbesar] { font-size: 19px; }
+.article-tools > .article-tools-google { margin-left: auto; padding-inline: 14px; border-radius: 22px; background: #edf3fa; }
+.article-tools > .article-tools-google:hover { background: #dde8f4; }
+@media (max-width: 639px) { .article-tools :is(summary, [data-listen]) > span { display: none; } .article-tools :is(summary, [data-listen]) { min-width: 44px; justify-content: center; padding-inline: 4px; } .article-tools { gap: 0; } .article-tools > .article-tools-google { gap: 5px; padding-inline: 9px 10px; } }
+#main-content .article-page [data-speaking] { background: #fdf4d9; box-shadow: 0 0 0 6px #fdf4d9; border-radius: 2px; }
+
 /* Isi tulisan */
 #main-content .article-page .article-content { max-width: none; color: var(--article-text); font-size: var(--t-read); line-height: var(--l-read); }
 #main-content .article-page .article-content p { margin-block: 0 1.35em; line-height: var(--l-read); }
@@ -108,10 +129,37 @@
     #main-content .article-page .article-content { font-size: var(--t-read); line-height: var(--l-read); }
 }
 
+/* Ukuran huruf pilihan pembaca */
+.article-page[data-size=kecil] { --scale: .92; }
+.article-page[data-size=besar] { --scale: 1.15; }
+.article-page[data-size=terbesar] { --scale: 1.3; }
+#main-content .article-page[data-size] .article-content { font-size: calc(var(--t-read) * var(--scale, 1)); }
+#main-content .article-page[data-size] .article-content h2 { font-size: calc(var(--t-section) * var(--scale, 1)); }
+#main-content .article-page[data-size] .article-content :is(h3, h4) { font-size: calc(var(--t-title) * var(--scale, 1)); }
+
+/* Layar lebar: data tulisan dan profil penulis ikut bergulir di kanan naskah */
+@media screen and (min-width: 1024px) {
+    .article-page .section-shell { --side: 220px; --side-gap: 36px; }
+    .article-main { position: relative; }
+    .article-side { position: absolute; inset-block: 0; left: calc(100% + var(--side-gap)); width: var(--side); }
+    .article-side-inner { position: sticky; top: 112px; max-height: calc(100vh - 136px); overflow-y: auto; }
+    .article-side .article-writers { gap: 18px; margin-top: 0; padding-top: 16px; }
+    .article-side .article-about { margin-top: 20px; padding-top: 16px; }
+    .article-side .article-writer { grid-template-columns: 48px minmax(0, 1fr); gap: 12px; font-size: var(--t-small); line-height: var(--l-small); }
+    .article-side .article-writer :is(img, .article-initials) { width: 48px; height: 48px; font-size: 17px; }
+    #main-content .article-page .article-side .article-writer h2 { font-size: var(--t-body); line-height: var(--l-title); }
+    .article-side .article-writer-role ~ p { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 4; }
+    .article-side .article-facts > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}
+@media screen and (min-width: 1024px) and (max-width: 1199px) {
+    .article-page .section-shell > :is(header, .article-main) { margin-inline: max(0px, (100% - 660px - var(--side) - var(--side-gap)) / 2) 0; }
+}
+@media screen and (min-width: 1360px) { .article-page .section-shell { --side: 260px; --side-gap: 48px; } }
+
 /* Cetak dan PDF: hanya tulisan, catatan kaki, dan cara mengutip */
 @media print {
     @page { margin: 20mm 18mm; }
-    body > a, [data-site-header], #main-content ~ footer, .article-progress, .article-crumbs, .article-share, .article-also, .article-toc, .article-writers, .article-about, .article-copy, .insight-footnote-backlink, #main-content .article-page ~ * { display: none !important; }
+    body > a, [data-site-header], #main-content ~ footer, .article-progress, .article-crumbs, .article-tools, .article-share, .article-also, .article-toc, .article-writers, .article-about, .article-copy, .insight-footnote-backlink, #main-content .article-page ~ * { display: none !important; }
     #main-content, #main-content .article-page, body { background: #fff !important; }
     .article-page { padding-block: 0; }
     .article-page .section-shell { max-width: none; padding-inline: 0; }

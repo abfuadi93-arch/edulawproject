@@ -67,3 +67,12 @@ it('keeps an introduction with its list and a bold subheading with its paragraph
         ->and($parts[0])->not->toEndWith($intro)
         ->and($parts[0])->not->toEndWith('</strong></p>');
 });
+
+it('places reading tools after the title and the writer before the article facts', function () use ($paragraph) {
+    $article = readingInsight('alat-baca', $paragraph);
+    $article->authors()->create(['name' => 'Penulis Uji', 'slug' => 'penulis-uji', 'is_active' => true]);
+
+    $this->get(route('insights.show', $article->slug))->assertOk()
+        ->assertSeeInOrder(['</h1>', 'data-article-tools', 'data-article-byline', 'id="article-citation-heading"', 'article-side', 'class="article-writers"', 'id="article-about-heading"'], false)
+        ->assertSee('https://www.google.com/preferences/favorites?q='.parse_url(route('home'), PHP_URL_HOST), false);
+});
