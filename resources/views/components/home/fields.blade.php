@@ -14,16 +14,8 @@
                 @foreach ($field['items'] as $insight)
                     <article>
                         <a href="{{ route('insights.show', $insight->slug) }}">
-                            <div class="home-photo">
-                                <x-home.media-fallback kind="editorial" />
-                                @if ($insight->cover_image_url)
-                                    <x-responsive-image :src="$insight->cover_image_url" alt="" :widths="[240, 320, 480, 640]" sizes="(min-width: 1280px) 380px, (min-width: 768px) 32vw, 104px" width="480" height="360" onerror="this.remove()" />
-                                @endif
-                            </div>
-                            <div class="min-w-0">
-                                <h3>{{ typo($insight->title) }}</h3>
-                                <p class="home-byline">{{ $insight->display_author }}@if ($insight->published_at) · <span class="nobr">{{ $insight->published_at->locale('id')->translatedFormat('j F Y') }}</span>@endif</p>
-                            </div>
+                            <h3>{{ typo($insight->title) }}</h3>
+                            <p class="home-byline">{{ $insight->display_author }}@if ($insight->published_at) · <span class="nobr">{{ $insight->published_at->locale('id')->translatedFormat('j F Y') }}</span>@endif</p>
                         </a>
                     </article>
                 @endforeach

@@ -231,7 +231,7 @@ it('falls back to the nearest archived programs when no active program exists', 
     expect(substr_count($html, 'data-home-program'))->toBe(2);
 });
 
-it('opens with a recent editor pick beside the three newest articles, without duplicates', function () {
+it('opens with a recent editor pick in a three-slide hero above the next three articles, without duplicates', function () {
     $pick = Insight::query()->create([
         'title' => 'Insight Utama Beranda', 'slug' => 'insight-utama-beranda',
         'status' => 'published', 'published_at' => now()->subDays(20), 'featured' => true,
@@ -250,12 +250,12 @@ it('opens with a recent editor pick beside the three newest articles, without du
     $html = $this->get(route('home'))->assertOk()
         ->assertDontSee('Insight Status draft')
         ->assertDontSee('Insight Status reviewed')
-        ->assertSeeInOrder(['Pilihan Editor', 'data-home-lead', $pick->title, 'Terbaru', $latest[0]->title, 'Ringkasan 1.', $latest[1]->title, $latest[2]->title], false)
-        ->assertDontSee($latest[3]->title)
+        ->assertSeeInOrder(['data-home-lead', 'Pilihan Editor', $pick->title, $latest[0]->title, $latest[1]->title, 'id="artikel-terbaru"', $latest[2]->title, 'Ringkasan 3.', $latest[3]->title, $latest[4]->title], false)
         ->getContent();
 
-    expect(substr_count($html, 'data-home-insight'))->toBe(3);
-    foreach ([$pick, ...$latest->take(3)] as $insight) {
+    expect(substr_count($html, 'data-home-insight'))->toBe(3)
+        ->and(substr_count($html, 'data-home-lead>'))->toBe(3);
+    foreach ([$pick, ...$latest] as $insight) {
         expect(substr_count($html, 'href="'.route('insights.show', $insight->slug).'"'))->toBe(1);
     }
 });
@@ -265,7 +265,7 @@ it('replaces an editor pick older than thirty days with the newest article', fun
     $newest = Insight::query()->create(['title' => 'Tulisan Baru', 'slug' => 'tulisan-baru', 'status' => 'published', 'published_at' => now()->subDay()]);
 
     $this->get(route('home'))->assertOk()
-        ->assertViewHas('leadInsight', fn ($lead): bool => $lead->is($newest))
+        ->assertViewHas('heroInsights', fn ($slides): bool => $slides->first()->is($newest))
         ->assertSee('Tulisan utama')
         ->assertDontSee('Pilihan Editor');
 });
@@ -283,7 +283,7 @@ it('groups older articles by legal field and links each tab to its archive', fun
     $this->get(route('home'))->assertOk()
         ->assertSee('href="'.route('insights.index', ['bidang' => 'pemilu']).'#insight-archive"', false)
         ->assertViewHas('homeFields', fn ($fields): bool => $fields->pluck('slug')->all() === ['pemilu']
-            && $fields[0]['items']->pluck('id')->all() === $articles->slice(4, 3)->pluck('id')->all());
+            && $fields[0]['items']->pluck('id')->all() === $articles->slice(6, 3)->pluck('id')->all());
 });
 
 it('does not label the newest fallback as an editor pick', function () {

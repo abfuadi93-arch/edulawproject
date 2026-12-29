@@ -18,6 +18,8 @@ class HomeController extends Controller
 {
     private const FEATURED_DAYS = 30;
 
+    private const HERO_COUNT = 3;
+
     private const LATEST_COUNT = 3;
 
     private const FIELD_ARTICLES = 3;
@@ -30,11 +32,11 @@ class HomeController extends Controller
             ->orderByDesc('id');
 
         // Pilihan Editor yang sudah lama diganti tulisan terbaru agar pembuka beranda tidak tampak basi.
-        $featuredInsight = $insights()->featured()->where('published_at', '>=', now()->subDays(self::FEATURED_DAYS))->first();
-        $leadInsight = $featuredInsight ?? $insights()->first();
-        $leadIsPick = $featuredInsight !== null;
-        $latestInsights = $insights()->whereKeyNot($leadInsight?->id)->limit(self::LATEST_COUNT)->get();
-        $homeFields = $this->fields($latestInsights->pluck('id')->push($leadInsight?->id)->filter()->all());
+        $picks = $insights()->featured()->where('published_at', '>=', now()->subDays(self::FEATURED_DAYS))->limit(self::HERO_COUNT)->get();
+        $heroPickIds = $picks->modelKeys();
+        $heroInsights = $picks->concat($insights()->whereKeyNot($heroPickIds)->limit(self::HERO_COUNT - $picks->count())->get());
+        $latestInsights = $insights()->whereKeyNot($heroInsights->modelKeys())->limit(self::LATEST_COUNT)->get();
+        $homeFields = $this->fields([...$heroInsights->modelKeys(), ...$latestInsights->modelKeys()]);
 
         $latestPublications = Publication::with(['type', 'authors.user', 'tags'])
             ->published()
@@ -120,8 +122,8 @@ class HomeController extends Controller
         $sharedCta = EdulawSite::block('shared.cta');
 
         return view('home', compact(
-            'leadInsight',
-            'leadIsPick',
+            'heroInsights',
+            'heroPickIds',
             'latestInsights',
             'homeFields',
             'latestPublications',

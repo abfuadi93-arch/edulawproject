@@ -1,32 +1,134 @@
-@props(['hero' => null, 'lead' => null, 'isPick' => false, 'latest' => collect()])
+@props(['hero' => null, 'slides' => collect(), 'pickIds' => [], 'latest' => collect()])
 
 @php
     $slogan = trim((string) ($hero?->title ?? 'Hukum yang Mencerahkan, Pengetahuan yang Berdampak.'));
 @endphp
 
-<section class="home-hero{{ $lead?->cover_image_url ? '' : ' home-hero-plain' }}" aria-labelledby="home-slogan">
-    @if ($lead?->cover_image_url)
-        <x-responsive-image :src="$lead->cover_image_url" :alt="'Sampul '.$lead->title" :widths="[640, 960, 1280, 1600]" sizes="100vw" fetchpriority="high" loading="eager" class="home-hero-image" onerror="this.remove()" />
-    @endif
-    <div class="section-shell home-hero-inner">
-        <div class="home-strip">
-            <h1 id="home-slogan">{{ $slogan }}</h1>
-            <p>{{ now('Asia/Jakarta')->locale('id')->translatedFormat('l, j F Y') }}</p>
-        </div>
-
-        @if ($lead)
-            <div class="home-hero-text">
-                <p class="home-hero-label">{{ $isPick ? 'Pilihan Editor' : 'Tulisan utama' }}</p>
-                <article class="home-lead" data-home-lead>
-                    <h2><a href="{{ route('insights.show', $lead->slug) }}">{{ typo($lead->title) }}</a></h2>
-                    @if ($lead->excerpt)<p class="home-lead-text">{{ typo($lead->excerpt) }}</p>@endif
-                    <p class="home-byline"><strong>{{ $lead->display_author }}</strong>@if ($lead->published_at) · <span class="nobr">{{ $lead->published_at->locale('id')->translatedFormat('j F Y') }}</span>@endif{{ $lead->article_format ? ' · '.$lead->article_format->label() : '' }}{{ $lead->reading_time ? ' · '.$lead->reading_time.' menit baca' : '' }}</p>
-                    <span class="home-hero-action" aria-hidden="true">Baca tulisan →</span>
-                </article>
-            </div>
-        @endif
+<section class="home-hero" aria-labelledby="home-slogan">
+    <div class="section-shell home-strip">
+        <h1 id="home-slogan">{{ $slogan }}</h1>
+        <p>{{ now('Asia/Jakarta')->locale('id')->translatedFormat('l, j F Y') }}</p>
     </div>
+
+    @if ($slides->isNotEmpty())
+        <div class="home-slider" role="group" aria-roledescription="carousel" aria-label="Tulisan utama" data-home-slider>
+            <div class="home-slides" data-slides>
+                @foreach ($slides as $slide)
+                    <article @class(['home-slide', 'is-current' => $loop->first]) role="group" aria-roledescription="slide" aria-label="{{ $loop->iteration }} dari {{ $loop->count }}" data-home-lead>
+                        @if ($slide->cover_image_url)
+                            <x-responsive-image :src="$slide->cover_image_url" :alt="'Sampul '.$slide->title" :widths="[480, 640, 960, 1280, 1600]" sizes="(min-width: 768px) 72vw, 88vw" :fetchpriority="$loop->first ? 'high' : 'auto'" :loading="$loop->first ? 'eager' : 'lazy'" onerror="this.remove()" />
+                        @endif
+                        <div class="home-slide-text">
+                            <p class="home-hero-label">{{ in_array($slide->id, $pickIds, true) ? 'Pilihan Editor' : ($loop->first ? 'Tulisan utama' : 'Tulisan terbaru') }}</p>
+                            <h2><a href="{{ route('insights.show', $slide->slug) }}">{{ typo($slide->title) }}</a></h2>
+                            @if ($slide->excerpt)<p class="home-lead-text">{{ typo($slide->excerpt) }}</p>@endif
+                            <p class="home-byline"><strong>{{ $slide->display_author }}</strong>@if ($slide->published_at) · <span class="nobr">{{ $slide->published_at->locale('id')->translatedFormat('j F Y') }}</span>@endif{{ $slide->article_format ? ' · '.$slide->article_format->label() : '' }}{{ $slide->reading_time ? ' · '.$slide->reading_time.' menit baca' : '' }}</p>
+                        </div>
+                    </article>
+                @endforeach
+            </div>
+            @if ($slides->count() > 1)
+                <div class="home-slider-controls" data-slider-controls hidden>
+                    <button type="button" data-prev aria-label="Tulisan sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+                    <div class="home-slider-dots">
+                        @foreach ($slides as $slide)
+                            <button type="button" data-dot aria-label="Tulisan {{ $loop->iteration }}" @if ($loop->first) aria-current="true" @endif></button>
+                        @endforeach
+                    </div>
+                    <button type="button" data-next aria-label="Tulisan berikutnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+                    <button type="button" data-pause aria-label="Hentikan pergantian otomatis"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path data-icon-pause d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path data-icon-play d="M8 5v14l11-7z" hidden/></svg></button>
+                </div>
+            @endif
+        </div>
+    @endif
 </section>
+
+@if ($slides->count() > 1)
+    @push('scripts')
+    <script>
+        (() => {
+            const slider = document.querySelector('[data-home-slider]');
+            const track = slider?.querySelector('[data-slides]');
+            if (! track) return;
+            const real = [...track.children];
+            const count = real.length;
+            const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const dots = [...slider.querySelectorAll('[data-dot]')];
+            const pause = slider.querySelector('[data-pause]');
+
+            // Salinan di kedua ujung membuat slide tetangga selalu terlihat dan geserannya tidak pernah buntu.
+            const copy = (slide) => {
+                const clone = slide.cloneNode(true);
+                clone.classList.remove('is-current');
+                clone.setAttribute('aria-hidden', 'true');
+                clone.removeAttribute('data-home-lead');
+                clone.inert = true;
+                return clone;
+            };
+            track.prepend(...real.slice(-2).map(copy));
+            track.append(...real.slice(0, 2).map(copy));
+            const slides = [...track.children];
+            const lead = Math.min(2, count);
+            let index = lead, timer = 0, stopped = calm;
+
+            const left = (position) => slides[position].offsetLeft - (track.clientWidth - slides[position].offsetWidth) / 2;
+            const paint = () => {
+                const current = ((index - lead) % count + count) % count;
+                slides.forEach((slide, position) => slide.classList.toggle('is-current', ((position - lead) % count + count) % count === current));
+                real.forEach((slide, position) => { slide.inert = position !== current; });
+                dots.forEach((dot, position) => position === current ? dot.setAttribute('aria-current', 'true') : dot.removeAttribute('aria-current'));
+            };
+            const jump = (position) => { track.style.scrollSnapType = 'none'; track.scrollTo({ left: left(position), behavior: 'instant' }); index = position; paint(); requestAnimationFrame(() => { track.style.scrollSnapType = ''; }); };
+            const go = (position) => track.scrollTo({ left: left(position), behavior: calm ? 'instant' : 'smooth' });
+            const settle = () => {
+                const middle = track.scrollLeft + track.clientWidth / 2;
+                const distance = (slide) => Math.abs(slide.offsetLeft + slide.offsetWidth / 2 - middle);
+                index = slides.reduce((best, slide, position) => distance(slide) < distance(slides[best]) ? position : best, 0);
+                if (index < lead) return jump(index + count);
+                if (index >= lead + count) return jump(index - count);
+                paint();
+            };
+            const play = () => {
+                clearInterval(timer);
+                if (! stopped && ! document.hidden) timer = setInterval(() => go(index + 1), 7000);
+            };
+            const setStopped = (value) => {
+                stopped = value;
+                pause.setAttribute('aria-label', stopped ? 'Lanjutkan pergantian otomatis' : 'Hentikan pergantian otomatis');
+                pause.querySelector('[data-icon-pause]').toggleAttribute('hidden', stopped);
+                pause.querySelector('[data-icon-play]').toggleAttribute('hidden', ! stopped);
+                play();
+            };
+
+            let waiting = 0;
+            track.addEventListener('scroll', () => { clearTimeout(waiting); waiting = setTimeout(settle, 120); }, { passive: true });
+            // Slide di tepi digeser ke tengah lebih dulu, bukan langsung dibuka.
+            track.addEventListener('click', (event) => {
+                const bounds = track.getBoundingClientRect();
+                const at = event.clientX - bounds.left;
+                const width = slides[index].offsetWidth;
+                const edge = (bounds.width - width) / 2;
+                if (event.detail === 0 || (at >= edge && at <= edge + width)) return;
+                event.preventDefault();
+                go(index + (at < edge ? -1 : 1));
+                play();
+            });
+            slider.querySelector('[data-prev]').addEventListener('click', () => { go(index - 1); play(); });
+            slider.querySelector('[data-next]').addEventListener('click', () => { go(index + 1); play(); });
+            dots.forEach((dot, position) => dot.addEventListener('click', () => { go(lead + position); play(); }));
+            pause.addEventListener('click', () => setStopped(! stopped));
+            for (const name of ['pointerenter', 'focusin']) slider.addEventListener(name, () => clearInterval(timer));
+            for (const name of ['pointerleave', 'focusout']) slider.addEventListener(name, play);
+            document.addEventListener('visibilitychange', play);
+            new ResizeObserver(() => jump(index)).observe(track);
+            slider.querySelector('[data-slider-controls]').hidden = false;
+            slider.classList.add('is-ready');
+            jump(lead);
+            setStopped(calm);
+        })();
+    </script>
+    @endpush
+@endif
 
 <section id="artikel-terbaru" class="home-opening scroll-mt-20" aria-label="Tulisan terbaru">
     <div class="section-shell">
@@ -51,7 +153,7 @@
                     </article>
                 @endforeach
             </div>
-        @elseif (! $lead)
+        @elseif ($slides->isEmpty())
             <div class="home-empty-state my-8">
                 <p class="text-sm leading-normal text-slate-600">Editorial terbaru sedang disiapkan.</p>
                 <a href="{{ route('insights.index') }}" class="home-more">Semua Editorial →</a>

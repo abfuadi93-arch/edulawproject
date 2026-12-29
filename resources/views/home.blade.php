@@ -9,7 +9,7 @@
 @endpush
 
 @section('content')
-    <x-home.opening :hero="$homeHero" :lead="$leadInsight" :is-pick="$leadIsPick" :latest="$latestInsights" />
+    <x-home.opening :hero="$homeHero" :slides="$heroInsights" :pick-ids="$heroPickIds" :latest="$latestInsights" />
     @if ($homeFields->isNotEmpty())
         <x-home.fields :fields="$homeFields" />
     @endif
