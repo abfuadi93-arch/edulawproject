@@ -43,7 +43,7 @@
             <dt>Penyelenggara</dt>
             <dd>
                 @if ($program->organizer_website)
-                    <a href="{{ $program->organizer_website }}" target="_blank" rel="noopener">{{ $program->organizer }} ↗</a>
+                    <a href="{{ $program->organizer_website }}" target="_blank" rel="noopener">{{ $program->organizer }}&nbsp;↗</a>
                 @else
                     {{ $program->organizer }}
                 @endif

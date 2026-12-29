@@ -10,7 +10,7 @@
         <p class="j-kicker">{{ $opportunity->display_type }}</p>
         <h3 id="featured-opportunity-title"><a href="{{ route('opportunities.show', $opportunity->slug) }}" data-card-detail-link>{{ typo($opportunity->title) }}</a></h3>
         @if (filled($opportunity->excerpt))<p class="j-text j-clamp">{{ typo($opportunity->card_summary) }}</p>@endif
-        <p class="j-meta">{{ collect([$opportunity->organizer, $opportunity->target_audience ? 'Target: '.$opportunity->target_audience : null, $opportunity->display_format, $opportunity->location])->filter()->unique()->join(' · ') }}</p>
+        <p class="j-meta j-meta-short">{{ collect([$opportunity->organizer, $opportunity->display_format, $opportunity->location, $opportunity->target_audience ? 'Target: '.$opportunity->target_audience : null])->filter()->unique()->join(' · ') }}</p>
         <p class="j-due">{{ $opportunity->deadline_display }} <span>· {{ $opportunity->deadline_relative_label }}</span></p>
         <div class="j-actions">
             <a href="{{ $opportunity->external_url }}" target="_blank" rel="noopener noreferrer" class="channel-head-action channel-head-action-primary" aria-label="Lihat informasi resmi {{ $opportunity->title }}">Informasi Resmi ↗</a>

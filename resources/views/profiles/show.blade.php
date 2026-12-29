@@ -143,7 +143,7 @@
         }
     };
 
-    $excerpt = fn ($value): string => Str::limit(Str::squish(strip_tags((string) $value)), 260);
+    $excerpt = fn ($value): string => Str::limit(Str::squish(strip_tags((string) $value)), 260, '…', true);
 @endphp
 
 <div class="journal profile-page overflow-x-clip">
@@ -169,10 +169,12 @@
                     <h1>{{ $author->name }}</h1>
                     <p class="channel-head-text">{{ collect([$author->title, $publicPosition, $publicInstitution])->filter()->unique()->join(' · ') }}</p>
                 </div>
-                <dl class="channel-head-stats" aria-label="Statistik profil">
-                    <div><dt>Tulisan</dt><dd>{{ $totalInsights }}</dd></div>
-                    <div><dt>Publikasi</dt><dd>{{ $totalPublications }}</dd></div>
-                </dl>
+                @if ($totalInsights + $totalPublications > 0)
+                    <dl class="channel-head-stats" aria-label="Statistik profil">
+                        @if ($totalInsights > 0)<div><dt>Tulisan</dt><dd>{{ $totalInsights }}</dd></div>@endif
+                        @if ($totalPublications > 0)<div><dt>Publikasi</dt><dd>{{ $totalPublications }}</dd></div>@endif
+                    </dl>
+                @endif
             </div>
         </div>
     </header>

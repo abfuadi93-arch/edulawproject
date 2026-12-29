@@ -247,7 +247,7 @@
                 </section>
             @endif
 
-            @if ($program->notes)
+            @if ($program->notes && ! Str::contains(Str::squish(html_entity_decode(strip_tags((string) $detailDescription))), Str::squish((string) $program->notes)))
                 <p class="j-note"><strong>Catatan.</strong> {{ $program->notes }}</p>
             @endif
         </div>

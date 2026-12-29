@@ -10,7 +10,7 @@
         .about-team-toggle:not([hidden]) {
             display: block; width: 100%; min-height: 44px; margin-top: 20px; padding: 10px 16px;
             border: 1px solid #cbd5e1; border-radius: 10px; background: #fff;
-            color: #253b66; font-size: var(--t-small); font-weight: var(--w-strong);
+            color: #253b66; font-size: var(--t-small); font-weight: var(--w-strong); text-align: center;
         }
         .about-team-toggle:focus-visible { outline: 2px solid #d9a441; outline-offset: 3px; }
         .about-team-grid[data-collapsed] > article:nth-child(n+5) { display: none; }
@@ -25,7 +25,7 @@
         .about-team-group .about-team-grid { grid-template-columns: repeat(var(--team-span), minmax(0, 1fr)); }
     }
     @media (min-width: 1280px) {
-        .about-team-groups { grid-template-columns: repeat(var(--team-columns), minmax(0, 1fr)); gap: 0 16px; }
+        .about-team-groups { grid-template-columns: repeat(var(--team-columns), minmax(0, 1fr)); gap: 0 16px; margin-bottom: -32px; }
         .about-team-group, .about-team-group .about-team-grid { display: contents; }
         .about-team-groups :is(.j-group, .about-team-rule) { display: flex; grid-column: var(--col) / span var(--span); grid-row: var(--row); margin-bottom: 20px; }
         .about-team-rule { overflow: hidden; align-items: end; padding-bottom: 8px; border-bottom: 1px solid #cfd8e3; color: #526175; font-size: var(--t-small); line-height: 24px; white-space: nowrap; }
@@ -322,7 +322,7 @@
     </section>
 
     <section class="j-section j-tint" aria-label="Visi dan misi">
-        <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8 j-split">
+        <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8 j-split j-split-third">
             <div class="min-w-0">
                 <x-shared.ruled-heading>Visi</x-shared.ruled-heading>
                 <p class="j-vision">{{ $vision }}</p>
@@ -409,7 +409,7 @@
                             <x-about.team-card :person="$member" :profile="$profileFor($member)" style="--col: {{ $place % $teamColumns + 1 }}; --row: {{ intdiv($place, $teamColumns) * 2 + 2 }}" />
                         @endforeach
                     </div>
-                    @if ($group['members']->count() > 4)
+                    @if ($group['members']->count() > 5)
                         <button type="button" class="about-team-toggle" aria-controls="tim-{{ $group['key'] }}" aria-expanded="true" data-about-team-toggle hidden>Tampilkan {{ $group['members']->count() - 4 }} anggota lainnya</button>
                     @endif
                 </div>

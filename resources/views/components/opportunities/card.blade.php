@@ -13,7 +13,7 @@
     <div class="min-w-0">
         <p class="j-kicker">{{ $opportunity->display_type }}</p>
         <h3><a href="{{ route('opportunities.show', $opportunity->slug) }}" data-card-detail-link>{{ typo($opportunity->title) }}</a></h3>
-        <p class="j-meta">{{ collect([$opportunity->organizer, $opportunity->target_audience ? 'Target: '.$opportunity->target_audience : null, $opportunity->display_format, $opportunity->location])->filter()->unique()->join(' · ') }}</p>
+        <p class="j-meta j-meta-short">{{ collect([$opportunity->organizer, $opportunity->display_format, $opportunity->location, $opportunity->target_audience ? 'Target: '.$opportunity->target_audience : null])->filter()->unique()->join(' · ') }}</p>
         @if ($opportunity->card_summary)<p class="j-text j-clamp">{{ typo($opportunity->card_summary) }}</p>@endif
         <p class="j-due">{{ $opportunity->deadline_display }} <span>· {{ $isOpen ? $opportunity->deadline_relative_label : 'Pendaftaran ditutup' }}</span></p>
         @if ($opportunity->external_url)

@@ -132,5 +132,6 @@
 }
 
 @media (min-width: 1280px) {
+    .home-tabs { justify-content: space-between; column-gap: 18px; }
     #main-content .home-row-cover a { grid-template-columns: 96px minmax(0, 1fr); }
 }

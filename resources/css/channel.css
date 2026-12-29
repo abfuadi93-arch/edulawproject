@@ -109,6 +109,7 @@
 .j-kicker { color: var(--color-brand-crimson); font-size: var(--t-label); line-height: var(--l-label); font-weight: var(--w-strong); letter-spacing: .1em; text-transform: uppercase; }
 .j-meta { margin-top: 6px; color: var(--channel-muted); font-size: var(--t-small); line-height: var(--l-small); }
 .j-meta strong { color: var(--color-brand-navy); font-weight: var(--w-strong); }
+.j-meta-short { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .j-due { margin-top: 4px; color: var(--color-brand-crimson); font-size: var(--t-small); line-height: var(--l-small); font-weight: var(--w-strong); }
 .j-due span { color: var(--channel-muted); font-weight: var(--w-text); }
 .j-text { margin-top: 8px; color: #475569; font-size: var(--t-body); line-height: var(--l-body); }
@@ -169,7 +170,7 @@
 /* Tentang */
 .j-split { display: grid; gap: 36px; }
 .j-quote { padding-left: 20px; border-left: 3px solid var(--color-brand-amber); color: var(--color-brand-navy); font-size: var(--t-title); line-height: 1.55; font-style: italic; }
-.j-vision { color: var(--color-brand-navy); font-size: var(--t-lead); line-height: 1.4; }
+.j-vision { color: var(--color-brand-navy); font-size: var(--t-title); line-height: 1.6; }
 .j-numbered li { display: grid; grid-template-columns: 36px minmax(0, 1fr); align-items: baseline; gap: 12px; padding-block: 12px; border-bottom: 1px solid var(--channel-rule); color: #334155; font-size: var(--t-body); line-height: var(--l-body); }
 .j-numbered li:first-child { padding-top: 0; }
 .j-numbered li:last-child { border-bottom: 0; }
@@ -213,6 +214,10 @@
     .j-filter input[type=search] { grid-column: auto; }
     .j-filter button { width: auto; padding-inline: 22px; }
     .j-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 56px; }
+    /* Visi sepertiga, misi dua pertiga: setiap misi cukup satu baris dan kolomnya sejajar dengan bagian Manager. */
+    .j-split-third { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+    .j-split-third > :last-child { grid-column: span 2; }
+    .j-split-third .j-numbered li { grid-template-columns: 28px minmax(0, 1fr); }
     .j-points { grid-template-columns: repeat(var(--points, 4), minmax(0, 1fr)); }
     .shared-cta { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 56px; padding-block: 48px; }
 }
@@ -300,3 +305,15 @@
     .editorial-archive .editorial-filter { grid-template-columns: repeat(3, minmax(0, 1fr)) auto; }
     .editorial-archive .editorial-filter input[type=search] { grid-column: 1 / -1; }
 }
+
+/* Video lain di samping pemutar */
+.j-videos article { padding-block: 14px; border-bottom: 1px solid var(--channel-rule); }
+.j-videos article:last-child { border-bottom: 0; }
+.j-videos a { display: grid; grid-template-columns: 128px minmax(0, 1fr); align-items: start; gap: 14px; }
+#main-content .journal .j-videos h3 { font-size: var(--t-small); line-height: var(--l-small); }
+.j-videos a:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
+.j-videos .j-meta { margin-top: 4px; }
+
+/* Delapan tombol bagikan muat satu baris di kolom samping */
+.j-detail-aside [data-edulaw-share-group] { gap: 6px; }
+.j-detail-aside [data-edulaw-share-group] > :is(a, button) { width: 36px; height: 36px; }

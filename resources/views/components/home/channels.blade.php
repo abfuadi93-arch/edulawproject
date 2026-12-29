@@ -8,6 +8,7 @@
                 @php
                     $publicationDate = $publication->publication_date_display;
                     $authorNames = $publication->authors->pluck('name')->map(fn ($name): string => trim((string) $name))->filter()->take(2)->join(', ');
+                    $shownDate = in_array($publicationDate, ['Belum diketahui', '-', null, ''], true) ? null : $publicationDate;
                 @endphp
                 <article class="home-row home-row-cover" data-home-publication>
                     <a href="{{ route('publications.show', $publication->slug) }}">
@@ -19,7 +20,7 @@
                         </div>
                         <div class="min-w-0">
                             <h3>{{ typo($publication->title) }}</h3>
-                            <p class="home-byline">{{ collect([$authorNames, in_array($publicationDate, ['Belum diketahui', '-', null, ''], true) ? null : $publicationDate])->filter()->join(' · ') }}</p>
+                            <p class="home-byline">{{ $authorNames }}@if ($shownDate){{ $authorNames !== '' ? ' · ' : '' }}<span class="nobr">{{ $shownDate }}</span>@endif</p>
                         </div>
                     </a>
                 </article>

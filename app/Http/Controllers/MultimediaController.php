@@ -17,6 +17,9 @@ class MultimediaController extends Controller
 
         return view('multimedia.show', [
             'video' => $video,
+            'otherVideos' => Multimedia::query()->published()->youtubeVideos()->whereKeyNot($video->id)
+                ->orderByDesc('published_at')->orderByDesc('id')->get()
+                ->filter(fn (Multimedia $other): bool => $other->watch_url && PublicContentQuality::multimedia($other))->take(5)->values(),
             'isIndexable' => PublicContentQuality::multimedia($video),
         ]);
     }

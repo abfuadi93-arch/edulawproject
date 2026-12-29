@@ -45,15 +45,39 @@
                     allowfullscreen
                 ></iframe>
             </div>
+
+            <section>
+                <x-shared.ruled-heading>Tentang video</x-shared.ruled-heading>
+                <div class="j-body whitespace-pre-line">{{ trim(strip_tags($video->description ?? '')) }}</div>
+                @if ($sourceUrl)
+                    <p class="j-text">Bacaan pendamping: <a href="{{ $sourceUrl }}" class="font-bold text-brand-navy underline underline-offset-4">Liputan resmi Mahkamah Konstitusi RI</a>.</p>
+                @endif
+                <div class="j-actions"><a href="https://www.youtube.com/watch?v={{ $video->youtube_video_id }}" target="_blank" rel="noopener noreferrer" class="channel-head-action channel-head-action-primary">Tonton di YouTube ↗</a></div>
+            </section>
         </div>
-        <div class="min-w-0">
-            <x-shared.ruled-heading>Tentang video</x-shared.ruled-heading>
-            <div class="j-body whitespace-pre-line">{{ trim(strip_tags($video->description ?? '')) }}</div>
-            @if ($sourceUrl)
-                <p class="j-text">Bacaan pendamping: <a href="{{ $sourceUrl }}" class="font-bold text-brand-navy underline underline-offset-4">Liputan resmi Mahkamah Konstitusi RI</a>.</p>
-            @endif
-            <div class="j-actions"><a href="https://www.youtube.com/watch?v={{ $video->youtube_video_id }}" target="_blank" rel="noopener noreferrer" class="channel-head-action channel-head-action-primary">Tonton di YouTube ↗</a></div>
-        </div>
+
+        @if ($otherVideos->isNotEmpty())
+            <aside class="j-detail-aside" aria-label="Video lainnya">
+                <x-shared.ruled-heading :url="route('multimedia.index')" link="Semua Video">Video lainnya</x-shared.ruled-heading>
+                <div class="j-videos">
+                    @foreach ($otherVideos as $other)
+                        <article>
+                            <a href="{{ $other->watch_url }}">
+                                <div class="j-photo j-photo-video">
+                                    @if ($other->thumbnail_url)
+                                        <x-responsive-image :src="$other->thumbnail_url" alt="" loading="lazy" :widths="[160, 240, 320]" sizes="128px" />
+                                    @endif
+                                </div>
+                                <div class="min-w-0">
+                                    <h3>{{ typo($other->title) }}</h3>
+                                    @if ($other->published_at)<p class="j-meta">{{ $other->published_at->locale('id')->translatedFormat('j F Y') }}</p>@endif
+                                </div>
+                            </a>
+                        </article>
+                    @endforeach
+                </div>
+            </aside>
+        @endif
     </div>
 </article>
 @endsection

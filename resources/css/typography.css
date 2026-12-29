@@ -47,6 +47,9 @@
     word-spacing: .05em; /* spasi bawaan Plus Jakarta Sans rapat */
 }
 
+/* Baris terakhir tidak menyisakan satu kata. */
+#main-content :is(p, li, dd) { text-wrap: pretty; }
+
 /* Judul */
 #main-content :is(h1, h2, h3, h4, h5, h6) {
     font-family: inherit;
