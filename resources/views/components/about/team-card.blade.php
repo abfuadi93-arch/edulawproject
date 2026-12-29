@@ -6,7 +6,7 @@
     $role = $person['organization_position'] ?? $person['position'] ?? 'Contributor';
 @endphp
 
-<article class="group min-w-0">
+<article {{ $attributes->class('group min-w-0') }}>
     @if ($hasProfile)
         <a href="{{ route('profiles.show', $profile->slug) }}" class="block focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-brand-amber" aria-label="Lihat profil {{ $person['name'] }}">
     @else

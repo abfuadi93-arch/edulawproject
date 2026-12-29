@@ -17,11 +17,21 @@
     }
     .about-team-groups { display: grid; gap: 40px 16px; margin-top: 40px; }
     .about-team-group { min-width: 0; }
+    .about-team-rule { display: none; }
     @media (min-width: 1024px) {
         /* Kelompok selebar jumlah anggotanya, sehingga kelompok kecil berbagi baris. */
         .about-team-groups { grid-template-columns: repeat(8, minmax(0, 1fr)); }
         .about-team-group { grid-column: span var(--team-span); }
         .about-team-group .about-team-grid { grid-template-columns: repeat(var(--team-span), minmax(0, 1fr)); }
+    }
+    @media (min-width: 1280px) {
+        .about-team-groups { grid-template-columns: repeat(var(--team-columns), minmax(0, 1fr)); gap: 0 16px; }
+        .about-team-group, .about-team-group .about-team-grid { display: contents; }
+        .about-team-groups :is(.j-group, .about-team-rule) { display: flex; grid-column: var(--col) / span var(--span); grid-row: var(--row); margin-bottom: 20px; }
+        .about-team-rule { overflow: hidden; align-items: end; padding-bottom: 8px; border-bottom: 1px solid #cfd8e3; color: #526175; font-size: 14px; line-height: 24px; white-space: nowrap; }
+        .about-team-grid > article { grid-column: var(--col); grid-row: var(--row); margin-bottom: 32px; }
+        #main-content .journal .about-team-grid h4 { font-size: 15px; }
+        #main-content .about-team-grid p { font-size: 13px; word-spacing: 0; }
     }
 </style>
 @endpush
@@ -244,6 +254,25 @@
         ->filter(fn (array $group): bool => $group['members']->isNotEmpty())
         ->values();
 
+    // Layar lebar: kelompok berikutnya langsung mengisi sisa baris di kanan kelompok sebelumnya.
+    // Pakai 8 atau 9 kolom, mana yang menyisakan ruang kosong lebih sedikit.
+    $teamTotal = $teamGroups->sum(fn (array $group): int => $group['members']->count());
+    $teamColumns = collect([8, 9])->sortBy(fn (int $columns): int => ($columns - $teamTotal % $columns) % $columns)->first();
+    $teamStart = 0;
+    $teamGroups = $teamGroups->map(function (array $group) use (&$teamStart, $teamColumns): array {
+        $start = $teamStart;
+        $teamStart += $group['members']->count();
+        $segments = [];
+
+        for ($position = $start; $position < $teamStart; $position += $span) {
+            $column = $position % $teamColumns;
+            $span = min($teamColumns - $column, $teamStart - $position);
+            $segments[] = '--col: '.($column + 1).'; --span: '.$span.'; --row: '.(intdiv($position, $teamColumns) * 2 + 1);
+        }
+
+        return [...$group, 'start' => $start, 'segments' => $segments];
+    });
+
     $heroParagraphs = $paragraphs($aboutHero?->body);
     $whyParagraphs = $paragraphs($aboutWhy?->body);
     $heroDescription = $heroParagraphs->first()
@@ -367,13 +396,17 @@
                 </div>
             @endif
 
-            <div class="about-team-groups">
+            <div class="about-team-groups" style="--team-columns: {{ $teamColumns }}">
             @foreach ($teamGroups as $group)
                 <div class="about-team-group" style="--team-span: {{ max(2, min(8, $group['members']->count())) }}">
-                    <h3 class="j-group">{{ $group['label'] }}@if ($group['members']->count() > 2)<small>{{ $group['members']->count() }} profil</small>@endif</h3>
+                    <h3 class="j-group" style="{{ $group['segments'][0] }}">{{ $group['label'] }}@if ($group['members']->count() > 2)<small>{{ $group['members']->count() }} profil</small>@endif</h3>
+                    @foreach (array_slice($group['segments'], 1) as $segment)
+                        <div class="about-team-rule" style="{{ $segment }}" aria-hidden="true">{{ $group['label'] }} (lanjutan)</div>
+                    @endforeach
                     <div id="tim-{{ $group['key'] }}" class="about-team-grid mt-5 grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-8">
                         @foreach ($group['members'] as $member)
-                            <x-about.team-card :person="$member" :profile="$profileFor($member)" />
+                            @php($place = $group['start'] + $loop->index)
+                            <x-about.team-card :person="$member" :profile="$profileFor($member)" style="--col: {{ $place % $teamColumns + 1 }}; --row: {{ intdiv($place, $teamColumns) * 2 + 2 }}" />
                         @endforeach
                     </div>
                     @if ($group['members']->count() > 4)
