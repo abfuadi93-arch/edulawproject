@@ -31,7 +31,7 @@ it('shows all authors below the title in order, with the citation', function () 
     }
 
     $this->get(route('insights.show', $insight->slug))->assertOk()
-        ->assertSeeInOrder(['4 September 2026', '</h1>', 'Ditulis oleh', 'Ani Pertama', 'Budi Kedua', 'Cara Mengutip', 'Ani Pertama dan Budi Kedua, “Ketika'], false)
+        ->assertSeeInOrder(['</h1>', '4 September 2026', 'Ditulis oleh', 'Ani Pertama', 'Budi Kedua', 'Cara Mengutip', 'Ani Pertama dan Budi Kedua, “Ketika'], false)
         ->assertDontSee('Pengungkapan Kepentingan');
 });
 

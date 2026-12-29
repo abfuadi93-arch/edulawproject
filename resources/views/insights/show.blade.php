@@ -264,6 +264,7 @@
         ->values();
     $publicProfileIds = \App\Models\Author::query()->publicProfile()->whereKey($publicAuthors->modelKeys())->pluck('id')->all();
     $citation = \App\Support\ArticleCitation::make($insight, $publicAuthors->pluck('name'));
+    $articleFields = $insight->legalFields->where('is_active', true)->values();
     $disclosure = trim((string) $insight->disclosure);
     $additionalAuthorsCount = max($insight->authors->count() - 1, 0);
     $authorInitials = \Illuminate\Support\Str::of($authorName)
@@ -294,8 +295,20 @@
 <div class="bg-transparent">
     <div class="article-progress" data-reading-progress aria-hidden="true"></div>
     <section class="article-page">
-        <div class="section-shell">
-            <header>
+        <header class="article-hero{{ $coverImage ? '' : ' article-hero-plain' }}">
+            @if ($coverImage)
+                <x-responsive-image
+                    :src="$coverImage"
+                    :alt="$insight->title"
+                    :widths="[640, 960, 1280, 1600]"
+                    sizes="100vw"
+                    loading="eager"
+                    fetchpriority="high"
+                    class="article-hero-image"
+                    onerror="this.onerror=null;this.src='{{ asset('images/hero/hero-edulaw.jpg') }}';"
+                />
+            @endif
+            <div class="section-shell article-hero-inner">
                 <nav class="article-crumbs" aria-label="Breadcrumb">
                     <a href="{{ route('home') }}">Beranda</a>
                     <span aria-hidden="true">/</span>
@@ -306,10 +319,25 @@
                     @endif
                 </nav>
 
-                <p class="article-dates"><time @if ($insight->published_at) datetime="{{ $insight->published_at->toDateString() }}" @endif>{{ $publishedDate }}</time> · <span>{{ $readingTime($insight) }}</span></p>
+                <div class="article-hero-text">
+                    <p class="article-hero-field">
+                        @forelse ($articleFields as $field)
+                            <a href="{{ route('insights.index', ['bidang' => $field->slug]) }}#insight-archive">{{ $field->name }}</a>
+                        @empty
+                            <span>{{ $categoryName }}</span>
+                        @endforelse
+                    </p>
+                    <h1>{{ typo($insight->title) }}</h1>
+                    @if ($insight->excerpt)
+                        <p class="article-dek">{{ typo($insight->excerpt) }}</p>
+                    @endif
+                    <p class="article-dates"><time @if ($insight->published_at) datetime="{{ $insight->published_at->toDateString() }}" @endif>{{ $publishedDate }}</time> · <span>{{ $readingTime($insight) }}</span></p>
+                </div>
+            </div>
+        </header>
 
-                <h1>{{ typo($insight->title) }}</h1>
-
+        <div class="section-shell">
+            <article class="article-main">
                 <x-insight.tools :title="$insight->title" :url="$shareUrl" />
 
                 @if ($publicAuthors->isNotEmpty())
@@ -326,27 +354,6 @@
                             </span>
                         @endforeach
                     </p>
-                @endif
-
-                @if ($insight->excerpt)
-                    <p class="article-dek">{{ typo($insight->excerpt) }}</p>
-                @endif
-            </header>
-
-            <article class="article-main">
-                @if ($coverImage)
-                    <div class="article-cover">
-                        <x-responsive-image
-                            :src="$coverImage"
-                            :alt="$insight->title"
-                            :widths="[480, 768, 960, 1280]"
-                            sizes="(min-width: 720px) 680px, 100vw"
-                            loading="eager"
-                            fetchpriority="high"
-                            class="absolute inset-0 h-full w-full object-cover"
-                            onerror="this.onerror=null;this.src='{{ asset('images/hero/hero-edulaw.jpg') }}';"
-                        />
-                    </div>
                 @endif
 
                 @if ($articleHeadings->count() > 1)
@@ -471,10 +478,10 @@
                                     <dt>Jenis tulisan</dt>
                                     <dd><a href="{{ route('insights.index', ['jenis' => $insight->article_type?->value]) }}#insight-archive">{{ $insight->display_type }}</a></dd>
                                 </div>
-                                @if ($insight->legalFields->where('is_active', true)->isNotEmpty())
+                                @if ($articleFields->isNotEmpty())
                                     <div>
                                         <dt>Bidang hukum</dt>
-                                        <dd>@foreach ($insight->legalFields->where('is_active', true) as $field)<a href="{{ route('insights.index', ['bidang' => $field->slug]) }}#insight-archive">{{ $field->name }}</a>@endforeach</dd>
+                                        <dd>@foreach ($articleFields as $field)<a href="{{ route('insights.index', ['bidang' => $field->slug]) }}#insight-archive">{{ $field->name }}</a>@endforeach</dd>
                                     </div>
                                 @endif
                                 @if ($editorName)
