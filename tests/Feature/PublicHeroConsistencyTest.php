@@ -67,8 +67,17 @@ test('halaman kanal memakai judul bagian bergaris yang sama', function () {
 
         expect($html)->toContain('class="journal')
             ->toContain('j-heading')
-            ->toContain('shared-cta-section')
             ->not->toContain('channel-feature-card')
             ->not->toContain('shared-cta-panel');
+    }
+});
+
+test('ajakan kolaborasi hanya tampil di halaman yang dikunjungi calon mitra', function () {
+    foreach (['about', 'programs.index', 'publications.index', 'opportunities.index'] as $route) {
+        $this->get(route($route))->assertOk()->assertSee('shared-cta-section', false);
+    }
+
+    foreach (['insights.index', 'multimedia.index', 'contact.index', 'collaboration.index'] as $route) {
+        $this->get(route($route))->assertOk()->assertDontSee('shared-cta-section', false);
     }
 });

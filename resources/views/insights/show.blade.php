@@ -378,15 +378,5 @@
             </div>
         </section>
     @endif
-
-    <x-shared.cta-collaboration
-        eyebrow="Kolaborasi Editorial"
-        title="Punya topik hukum yang perlu dibahas lebih dalam?"
-        body="Ajak Edulaw Project mengembangkan tulisan, diskusi, atau serial edukasi hukum yang relevan untuk pembaca Anda."
-        :primary-url="route('collaboration.index')"
-        primary-label="Ajukan Kolaborasi"
-        :secondary-url="route('insights.index')"
-        secondary-label="Lihat Editorial Lainnya"
-    />
 </div>
 @endsection

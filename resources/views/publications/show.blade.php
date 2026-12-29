@@ -239,15 +239,5 @@
             </div>
         </section>
     @endif
-
-    <x-shared.cta-collaboration
-        eyebrow="Kolaborasi Riset"
-        title="Kembangkan riset dan literasi hukum tanpa batas bersama Edulaw Project."
-        body="Kami membuka ruang kolaborasi untuk riset, publikasi, diskusi, dan penguatan kebijakan hukum yang berdampak bagi masyarakat."
-        :primary-url="$collaborationUrl"
-        primary-label="Ajukan Kolaborasi"
-        :secondary-url="$indexUrl"
-        secondary-label="Lihat Publikasi Lainnya"
-    />
 </div>
 @endsection

@@ -131,16 +131,5 @@
             </div>
         </section>
     @endif
-
-    <x-shared.cta-section
-        heading-id="multimedia-collaboration-heading"
-        eyebrow="Kolaborasi Multimedia"
-        title="Punya gagasan konten hukum?"
-        body="Edulaw membuka ruang kolaborasi untuk video, Shorts/Reels, dokumentasi foto, dan konten edukasi hukum."
-        :primary-url="$collaborationUrl"
-        primary-label="Ajukan Kolaborasi"
-        :secondary-url="$contactUrl"
-        secondary-label="Hubungi Edulaw"
-    />
 </div>
 @endsection

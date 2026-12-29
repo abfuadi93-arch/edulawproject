@@ -101,17 +101,5 @@
             </aside>
         </div>
     </section>
-
-    {{-- Closing CTA --}}
-    <x-shared.cta-collaboration
-        eyebrow="Langkah Berikutnya"
-        title="Mari susun format kolaborasi yang paling tepat."
-        title-class="lg:whitespace-nowrap"
-        body="Ceritakan kebutuhan, sasaran peserta, dan bentuk kegiatan yang Anda bayangkan agar Edulaw dapat menyiapkan respons yang relevan."
-        :primary-url="route('collaboration.index').'#form-kolaborasi'"
-        primary-label="Isi Form Kolaborasi"
-        :secondary-url="route('contact.index')"
-        secondary-label="Hubungi Kami"
-    />
 </div>
 @endsection

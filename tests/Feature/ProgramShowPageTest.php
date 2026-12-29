@@ -67,7 +67,7 @@ test('program detail page renders compact editorial layout without repeated tech
         ->assertSee('Program terkait')
         ->assertDontSee('Bagikan Program')
         ->assertDontSee('data-edulaw-share-group', false)
-        ->assertSee('Bangun Literasi Hukum Bersama Edulaw Project')
+        ->assertDontSee('shared-cta-section', false)
         ->assertSeeInOrder(['Jadwal &amp; lokasi', 'Informasi program'], false)
         ->getContent();
 

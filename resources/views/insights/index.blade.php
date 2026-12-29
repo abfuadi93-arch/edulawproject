@@ -123,16 +123,5 @@
             </div>
         </section>
     @endif
-
-    <x-shared.cta-section
-        heading-id="editorial-contribution-heading"
-        eyebrow="Kontribusi Editorial"
-        title="Punya gagasan hukum yang penting untuk ruang publik?"
-        body="Edulaw membuka ruang bagi penulis dan mitra untuk mengembangkan artikel, analisis, serta kolaborasi pengetahuan hukum yang relevan dan dapat dipertanggungjawabkan."
-        :primary-url="route('collaboration.index')"
-        primary-label="Ajukan Kolaborasi"
-        :secondary-url="route('about')"
-        secondary-label="Tentang Editorial"
-    />
 </div>
 @endsection

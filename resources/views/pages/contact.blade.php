@@ -106,16 +106,5 @@
             </div>
         </div>
     </section>
-
-    {{-- Closing CTA --}}
-    <x-shared.cta-collaboration
-        eyebrow="Mulai Kolaborasi"
-        title="Sudah siap merancang agenda bersama Edulaw?"
-        body="Jika kebutuhan Anda sudah jelas, lanjutkan ke formulir kolaborasi agar tim kami dapat menindaklanjuti dengan konteks yang lengkap."
-        :primary-url="route('collaboration.index')"
-        primary-label="Ajukan Kolaborasi"
-        :secondary-url="route('programs.index')"
-        secondary-label="Lihat Program"
-    />
 </div>
 @endsection
