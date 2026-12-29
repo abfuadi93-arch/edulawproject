@@ -54,7 +54,7 @@ test('password baru harus kuat', function () {
         ->fillForm(['name' => 'B', 'email' => 'b@example.test', 'password' => 'pendek1', 'password_confirmation' => 'pendek1', 'roles' => [$role]])
         ->call('create')->assertHasFormErrors(['password']);
     Livewire::test(CreateUser::class)
-        ->fillForm(['name' => 'B', 'email' => 'b@example.test', 'password' => 'kata sandi 2026', 'password_confirmation' => 'kata sandi 2026', 'roles' => [$role]])
+        ->fillForm(['name' => 'B', 'email' => 'b@example.test', 'password' => 'sandi026', 'password_confirmation' => 'sandi026', 'roles' => [$role]])
         ->call('create')->assertHasNoFormErrors();
 });
 

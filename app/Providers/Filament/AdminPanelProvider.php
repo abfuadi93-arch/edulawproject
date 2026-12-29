@@ -6,7 +6,9 @@ use App\Filament\Auth\Pages\Register;
 use App\Filament\Pages\EditMyProfile;
 use App\Http\Middleware\UseIndonesianLocale;
 use App\Support\EdulawSite;
+use App\Support\InitialsAvatar;
 use Filament\Auth\MultiFactor\App\AppAuthentication;
+use Filament\Facades\Filament;
 use Filament\FontProviders\LocalFontProvider;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
@@ -71,6 +73,7 @@ class AdminPanelProvider extends PanelProvider
                 'primary' => Color::hex('#1f3c69'),
                 'gray' => Color::Slate,
             ])
+            ->defaultAvatarProvider(InitialsAvatar::class)
             ->globalSearch()
             ->databaseNotifications(fn (): bool => auth()->user()?->can('view_editorial_notifications') ?? false)
             ->databaseNotificationsPolling('60s')
@@ -90,7 +93,10 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->userMenuItems([
                 'profile' => MenuItem::make()
-                    ->label('Keamanan Akun'),
+                    ->label('Keamanan Akun')
+                    ->icon('heroicon-o-shield-check')
+                    ->url(fn (): ?string => Filament::getProfileUrl())
+                    ->sort(-1),
                 MenuItem::make()
                     ->label('Profil Saya')
                     ->icon('heroicon-o-identification')

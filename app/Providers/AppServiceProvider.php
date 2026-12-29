@@ -81,7 +81,7 @@ class AppServiceProvider extends ServiceProvider
         }
 
         // Berlaku saat password dibuat atau diganti; password lama tetap dapat dipakai masuk.
-        Password::defaults(fn (): Password => Password::min(12)->letters()->numbers());
+        Password::defaults(fn (): Password => Password::min(8)->letters()->numbers());
 
         Gate::before(function (User $user): ?bool {
             return $user->hasRole('super_admin') ? true : null;

@@ -78,3 +78,12 @@ test('panel berbahasa Indonesia tanpa mengubah bahasa halaman publik', function 
     $this->get('/')->assertSee('lang="id"', false);
     $this->actingAs(panelAdmin())->get('/admin')->assertOk()->assertSee('lang="id"', false)->assertSee('Dasbor');
 });
+
+test('menu akun menuju halaman keamanan dan avatar tidak memanggil layanan luar', function () {
+    $this->actingAs(panelAdmin())->get('/admin')->assertOk()
+        ->assertSee('href="'.Filament::getPanel('admin')->getProfileUrl().'"', false)
+        ->assertSee('Keamanan Akun')
+        ->assertDontSee('ui-avatars.com', false);
+
+    $this->get(Filament::getPanel('admin')->getProfileUrl())->assertOk()->assertSee('Aplikasi authenticator');
+});

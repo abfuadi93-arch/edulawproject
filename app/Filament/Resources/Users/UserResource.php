@@ -72,7 +72,7 @@ class UserResource extends Resource
                             ->dehydrated(fn ($state) => filled($state))
                             ->required(fn (string $operation): bool => $operation === 'create')
                             ->rule(Password::default())
-                            ->helperText('Minimal 12 karakter, memuat huruf dan angka.')
+                            ->helperText('Minimal 8 karakter, memuat huruf dan angka.')
                             ->same('password_confirmation')
                             ->autocomplete('new-password'),
 
