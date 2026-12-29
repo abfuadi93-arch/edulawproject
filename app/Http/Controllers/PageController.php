@@ -57,8 +57,12 @@ class PageController extends Controller
             })
             ->unique(fn (Author $author): string => $this->profileLookupKey($author->name))
             ->values();
+        // Kelompok penulis dan peneliti baru tampil setelah punya tulisan yang terbit.
+        // Pimpinan, manajer, dan tim operasional tampil tanpa syarat ini.
+        $contributorIds = Author::query()->withPublicContribution()->pluck('id')->all();
         $organizationProfiles = $profiles
             ->filter(fn (Author $author): bool => $author->show_in_organization !== false)
+            ->filter(fn (Author $author): bool => ! $this->needsPublishedWork($author) || in_array($author->id, $contributorIds, true))
             ->values();
 
         return view('pages.about', [
@@ -83,6 +87,18 @@ class PageController extends Controller
                 ->map(fn ($profiles) => $profiles->values()),
             'sharedCta' => EdulawSite::block('shared.cta'),
         ]);
+    }
+
+    private function needsPublishedWork(Author $author): bool
+    {
+        if (($author->profile_role_key ?: 'team') !== 'team') {
+            return false;
+        }
+
+        $group = Author::canonicalOrganizationGroup($author->organization_group)
+            ?? Author::inferOrganizationGroup($author->position, $author->name);
+
+        return ! in_array($group, ['creative_operations', 'speaker_moderator'], true);
     }
 
     private function profileLookupKey(string $name): string

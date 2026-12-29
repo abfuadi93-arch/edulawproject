@@ -9,6 +9,17 @@ use App\Models\PublicationType;
 use App\Models\User;
 use Illuminate\Support\Str;
 
+function givePublishedInsight(Author ...$authors): Insight
+{
+    $insight = Insight::query()->create([
+        'title' => 'Tulisan Terbit Tim', 'slug' => 'tulisan-terbit-tim-'.Str::lower(Str::random(8)),
+        'content' => '<p>Isi tulisan.</p>', 'status' => 'published', 'published_at' => now()->subDay(),
+    ]);
+    $insight->authors()->attach(collect($authors)->pluck('id'));
+
+    return $insight;
+}
+
 test('active public profile page shows biography writings and publications', function () {
     $author = Author::query()->create([
         'name' => 'Aulia Rahman',
@@ -317,6 +328,8 @@ test('about page team cards link to active public profiles', function () {
         ]);
     }
 
+    givePublishedInsight(...Author::query()->where('profile_type', 'team')->get());
+
     $publicOnlyProfile = Author::query()->create([
         'name' => 'Kontributor Publik',
         'slug' => 'kontributor-publik',
@@ -434,6 +447,8 @@ test('about page shows the position stored on each profile', function () {
         'profile_type' => 'team', 'organization_group' => 'research_team', 'is_active' => true,
     ]);
 
+    givePublishedInsight($profile);
+
     $this->get(route('about'))->assertOk()->assertSeeInOrder(['Amirudin Nur Wahid', 'Senior Researcher'])->assertDontSee('Junior Researcher');
 
     $profile->update(['position' => 'Editorial Lead']);
@@ -459,6 +474,7 @@ test('about page collapses long team groups and never repeats a founder role', f
             'profile_type' => 'team', 'organization_group' => 'research_team', 'is_active' => true,
         ]);
     }
+    givePublishedInsight(...Author::query()->get());
     Author::query()->create([
         'name' => 'Umi Zakia Azzahro', 'slug' => 'umi-zakia-azzahro', 'position' => 'Co-Founder',
         'profile_type' => 'director', 'is_active' => true, 'show_in_organization' => false,
@@ -472,4 +488,28 @@ test('about page collapses long team groups and never repeats a founder role', f
     $card = Str::betweenFirst($html, 'aria-label="Lihat profil Umi Zakia Azzahro"', '</article>');
     expect(substr_count($card, 'Co-Founder'))->toBe(1)
         ->and($card)->toContain('<h3>Umi <span class="j-call-name">Zakia</span> Azzahro</h3>');
+});
+
+test('about page shows writers and researchers only after their first published writing', function () {
+    $make = fn (string $name, string $position, string $group): Author => Author::query()->create([
+        'name' => $name, 'slug' => Str::slug($name), 'position' => $position,
+        'profile_type' => 'team', 'organization_group' => $group, 'is_active' => true,
+    ]);
+    $writer = $make('Penulis Nol', 'Writer', 'writer');
+    $make('Peneliti Nol', 'Senior Researcher', 'research_team');
+    $make('Desainer Nol', 'Desainer Grafis', 'creative_operations');
+    Author::query()->create([
+        'name' => 'Manajer Nol', 'slug' => 'manajer-nol', 'position' => 'Program Manager', 'profile_type' => 'manager', 'is_active' => true,
+    ]);
+    $insight = givePublishedInsight($writer);
+    $insight->update(['status' => 'draft', 'published_at' => null]);
+
+    $this->get(route('about'))->assertOk()
+        ->assertSee('Desainer Nol')->assertSee('Manajer Nol')
+        ->assertDontSee('Penulis Nol')->assertDontSee('Peneliti Nol');
+    $this->get(route('profiles.show', $writer->slug))->assertOk();
+
+    $insight->update(['status' => 'published', 'published_at' => now()->subDay()]);
+
+    $this->get(route('about'))->assertOk()->assertSee('Penulis Nol')->assertDontSee('Peneliti Nol');
 });

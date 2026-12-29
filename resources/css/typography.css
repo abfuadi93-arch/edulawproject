@@ -98,5 +98,9 @@
 footer :is(h2, p, a) { font-size: var(--t-small); line-height: var(--l-small); }
 footer :is(h2, a) { font-weight: var(--w-strong); }
 footer a:not(:hover), footer p { color: #e2e8f0; }
+/* Irama daftar footer: setiap baris setinggi 24px dengan jarak 10px di semua kolom. */
+.footer-list { display: grid; gap: 0.625rem; margin-top: 1rem; }
+.footer-list :is(a, p) { line-height: 1.5rem; }
+.footer-list li > :is(a, p) { display: block; }
 /* Alamat surel panjang: tidak menempel pada kolom media sosial. */
 footer a[href^="mailto:"] { overflow-wrap: anywhere; }

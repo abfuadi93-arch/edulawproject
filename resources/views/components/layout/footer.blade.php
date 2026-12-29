@@ -38,8 +38,6 @@
     ])->filter(fn (array $link): bool => filled($link['url']));
 
     $legalLinks = collect([
-        ['label' => 'Standar Editorial', 'route' => 'editorial-standards'],
-        ['label' => 'Kebijakan Koreksi', 'route' => 'corrections-policy'],
         ['label' => 'Kebijakan Privasi', 'route' => 'privacy'],
         ['label' => 'Syarat & Ketentuan', 'route' => 'terms'],
         ['label' => 'RSS', 'route' => 'feed'],
@@ -47,7 +45,7 @@
 @endphp
 
 <footer class="border-t border-white/10 bg-brand-navy text-white">
-    <div class="mx-auto grid max-w-7xl grid-cols-[minmax(0,3fr)_minmax(0,2fr)] sm:grid-cols-2 items-start gap-x-5 gap-y-7 px-5 py-8 sm:gap-8 sm:px-6 lg:grid-cols-[minmax(0,20fr)_minmax(0,14fr)_minmax(0,14fr)_minmax(0,18fr)_minmax(0,12fr)] lg:gap-6 lg:px-8 lg:py-10">
+    <div class="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3.5 sm:grid-cols-2 gap-y-8 px-5 py-10 sm:gap-x-8 sm:px-6 lg:grid-cols-[minmax(0,18rem)_repeat(4,auto)] lg:justify-between lg:gap-x-6 lg:px-8">
         <div class="col-span-2 min-w-0 lg:col-span-1">
             <a href="{{ route('home') }}" class="inline-flex focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-amber" aria-label="{{ $siteName }} — Beranda">
                 @if ($footerLogo)
@@ -68,7 +66,7 @@
 
         <nav class="min-w-0" aria-label="Navigasi footer">
             <h2 class="text-base font-bold text-brand-amber">Navigasi</h2>
-            <ul class="mt-4 grid gap-2.5">
+            <ul class="footer-list">
                 @foreach ($channelLinks as $link)
                     <li><a href="{{ route($link['route']) }}" class="text-sm font-medium text-slate-200 transition hover:text-brand-amber focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-amber">{{ $link['label'] }}</a></li>
                 @endforeach
@@ -77,7 +75,7 @@
 
         <nav class="min-w-0" aria-label="Sumber daya footer">
             <h2 class="text-base font-bold text-brand-amber">Sumber Daya</h2>
-            <ul class="mt-4 grid gap-2.5">
+            <ul class="footer-list">
                 @foreach ($resourceLinks as $link)
                     <li><a href="{{ route($link['route']) }}" class="text-sm font-medium text-slate-200 transition hover:text-brand-amber focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-amber">{{ $link['label'] }}</a></li>
                 @endforeach
@@ -86,7 +84,7 @@
 
         <div class="min-w-0">
             <h2 class="text-base font-bold text-brand-amber">Kontak</h2>
-            <ul class="mt-4 grid gap-2.5">
+            <ul class="footer-list">
                 @if ($emailUrl)
                     <li><!--email_off--><a href="{{ $emailUrl }}" class="break-words text-sm text-slate-200 transition hover:text-brand-amber focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-amber">{{ $email }}</a><!--/email_off--></li>
                 @endif
@@ -99,7 +97,7 @@
 
         <div class="min-w-0">
             <h2 class="text-base font-bold text-brand-amber">Ikuti Kami</h2>
-            <div class="mt-4 grid grid-cols-1 gap-2.5" aria-label="Media sosial Edulaw Project">
+            <div class="footer-list" aria-label="Media sosial Edulaw Project">
                 @foreach ($socialLinks as $link)
                     <a href="{{ $link['url'] }}" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 text-sm font-medium text-slate-200 transition hover:text-brand-amber focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-amber" aria-label="{{ $link['label'] }} Edulaw Project">
                         <span class="grid size-6 shrink-0 place-items-center rounded-md bg-white/10 text-brand-amber" aria-hidden="true">
