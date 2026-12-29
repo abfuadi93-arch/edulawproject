@@ -25,7 +25,7 @@
                             </div>
                             <h3>{{ typo($lead->title) }}</h3>
                             @if ($lead->excerpt)<p class="home-lead-text">{{ typo($lead->excerpt) }}</p>@endif
-                            <p class="home-byline"><strong>{{ $lead->display_author }}</strong>@if ($lead->published_at) · {{ $lead->published_at->locale('id')->translatedFormat('j F Y') }}@endif{{ $lead->article_format ? ' · '.$lead->article_format->label() : '' }}{{ $lead->reading_time ? ' · '.$lead->reading_time.' menit baca' : '' }}</p>
+                            <p class="home-byline"><strong>{{ $lead->display_author }}</strong>@if ($lead->published_at) · <span class="nobr">{{ $lead->published_at->locale('id')->translatedFormat('j F Y') }}</span>@endif{{ $lead->article_format ? ' · '.$lead->article_format->label() : '' }}{{ $lead->reading_time ? ' · '.$lead->reading_time.' menit baca' : '' }}</p>
                         </a>
                     </article>
                 </div>
@@ -35,9 +35,17 @@
                     @foreach ($latest as $insight)
                         <article class="home-item" data-home-insight>
                             <a href="{{ route('insights.show', $insight->slug) }}">
-                                <h3>{{ typo($insight->title) }}</h3>
-                                <p class="home-byline"><strong>{{ $insight->display_author }}</strong>@if ($insight->published_at) · {{ $insight->published_at->locale('id')->translatedFormat('j F Y') }}@endif</p>
-                                @if ($insight->excerpt)<p class="home-item-text">{{ typo($insight->excerpt) }}</p>@endif
+                                <div class="min-w-0">
+                                    <h3>{{ typo($insight->title) }}</h3>
+                                    <p class="home-byline"><strong>{{ $insight->display_author }}</strong>@if ($insight->published_at) · <span class="nobr">{{ $insight->published_at->locale('id')->translatedFormat('j F Y') }}</span>@endif</p>
+                                    @if ($insight->excerpt)<p class="home-item-text">{{ typo($insight->excerpt) }}</p>@endif
+                                </div>
+                                <div class="home-photo">
+                                    <x-home.media-fallback kind="editorial" />
+                                    @if ($insight->cover_image_url)
+                                        <x-responsive-image :src="$insight->cover_image_url" alt="" :widths="[240, 320, 480, 640]" sizes="(min-width: 1024px) 168px, (min-width: 640px) 200px, 104px" width="480" height="360" onerror="this.remove()" />
+                                    @endif
+                                </div>
                             </a>
                         </article>
                     @endforeach

@@ -26,6 +26,8 @@
 .home-item:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
 #main-content .home-item h3 { font-size: var(--t-title); line-height: var(--l-title); }
 .home-item .home-byline { margin-top: 6px; }
+#main-content .home-item a { display: grid; grid-template-columns: minmax(0, 1fr) 104px; align-items: start; gap: 18px; }
+.home-item .home-photo, .home-panel .home-photo { aspect-ratio: 4 / 3; }
 .home-item-text { display: none; margin-top: 8px; color: #334155; font-size: var(--t-body); line-height: var(--l-body); }
 
 /* Bidang hukum */
@@ -38,6 +40,8 @@
 #main-content .home-tabs a:focus-visible { outline-offset: -3px; }
 .home-panel { display: grid; gap: 24px; }
 .home-panel[hidden] { display: none; }
+#main-content .home-panel a { display: grid; grid-template-columns: minmax(0, 1fr) 104px; align-items: start; gap: 18px; }
+.home-panel .home-photo { order: 1; }
 #main-content .home-panel h3 { font-size: var(--t-title); line-height: var(--l-title); }
 
 /* Riset, program, dan peluang */
@@ -71,14 +75,18 @@
 #main-content .home-closing dt { margin-top: 6px; color: #475569; font-size: var(--t-small); line-height: var(--l-small); font-weight: var(--w-text); }
 
 @media (min-width: 640px) {
-    .home-item-text { display: block; }
+    .home-item-text { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+    #main-content .home-item a { grid-template-columns: minmax(0, 1fr) 200px; gap: 24px; }
 }
 @media (min-width: 768px) {
     .home-panel { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px; }
+    #main-content .home-panel a { display: block; }
+    .home-panel .home-photo { margin-bottom: 14px; aspect-ratio: 16 / 10; }
 }
 @media (min-width: 1024px) {
     .home-front { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 56px; padding-block: 28px 44px; }
     .home-item { margin-bottom: 22px; padding-bottom: 22px; }
+    #main-content .home-item a { grid-template-columns: minmax(0, 1fr) 168px; }
     .home-channels { padding-block: 52px; }
     .home-channels-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; }
     .home-closing { padding-block: 56px; }

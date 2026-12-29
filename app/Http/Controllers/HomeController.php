@@ -144,7 +144,7 @@ class HomeController extends Controller
     private function fields(array $shownIds): Collection
     {
         $insights = Insight::query()
-            ->select(['id', 'title', 'slug', 'published_at'])
+            ->select(['id', 'title', 'slug', 'cover_image', 'published_at'])
             ->with(['authors.user', 'legalFields:id'])
             ->published()
             ->whereNotIn('id', $shownIds)
