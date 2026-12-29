@@ -351,7 +351,7 @@ it('keeps the homepage compact and closes with one collaboration invitation', fu
         ->assertDontSee('Open Submission');
     $main = Str::betweenFirst($response->getContent(), 'id="main-content"', '</main>');
 
-    expect(substr_count($main, '<section'))->toBe(3)
+    expect(substr_count($main, '<section'))->toBe(4)
         ->and(substr_count($main, 'href="'.route('about').'"'))->toBe(1)
         ->and(substr_count($main, 'href="'.route('collaboration.index').'"'))->toBe(1);
 });

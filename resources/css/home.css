@@ -10,18 +10,35 @@
 .home-more { display: inline-flex; min-height: 44px; align-items: center; color: var(--color-brand-navy); font-size: var(--t-small); line-height: var(--l-small); font-weight: var(--w-strong); }
 .home-photo { position: relative; overflow: hidden; border-radius: 10px; background: #e8eef4; }
 .home-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-:is(.home-front, .home-fields, .home-channels) article a { display: block; border-radius: 6px; }
-:is(.home-front, .home-fields, .home-channels) article a:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+:is(.home-opening, .home-fields, .home-channels) article a { display: block; border-radius: 6px; }
+:is(.home-opening, .home-fields, .home-channels) article a:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
 :is(.home-opening, .home-fields, .home-channels, .home-closing) a:focus-visible { outline: 2px solid var(--color-brand-amber); outline-offset: 4px; }
 
-/* Pembuka */
-.home-strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 32px; padding-block: 10px; border-bottom: 1px solid var(--home-rule); color: var(--home-muted); font-size: var(--t-small); line-height: var(--l-small); }
-#main-content .home-strip h1 { color: inherit; font-size: var(--t-small); line-height: var(--l-small); font-weight: var(--w-text); letter-spacing: 0; }
-.home-front { display: grid; gap: 36px; padding-block: 24px 36px; }
-.home-lead .home-photo { aspect-ratio: 3 / 2; }
-#main-content .home-lead h3 { margin-top: 20px; font-size: var(--t-lead); line-height: var(--l-lead); letter-spacing: -.016em; text-wrap: balance; }
-.home-lead-text { margin-top: 12px; color: #334155; font-size: var(--t-read); line-height: var(--l-read); }
-.home-lead .home-byline { margin-top: 12px; }
+/* Hero: sampul tulisan utama selebar layar, teksnya sejajar logo */
+.home-hero { position: relative; display: grid; min-height: clamp(500px, 78svh, 720px); overflow: hidden; background: var(--color-brand-navy); color: #fff; isolation: isolate; }
+.home-hero::after { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgb(10 20 40 / .6) 0, rgb(10 20 40 / .24) 30%, rgb(10 20 40 / .7) 66%, rgb(10 20 40 / .92) 100%); content: ''; }
+.home-hero-plain { min-height: 380px; }
+.home-hero-image { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+.home-hero:has(.home-lead a:hover) .home-hero-image { transform: scale(1.02); }
+.home-hero-inner { display: flex; flex-direction: column; justify-content: space-between; gap: 48px; padding-bottom: 36px; }
+.home-strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 32px; padding-block: 12px; border-bottom: 1px solid rgb(255 255 255 / .34); font-size: var(--t-small); line-height: var(--l-small); text-shadow: 0 1px 6px rgb(10 20 40 / .7); }
+#main-content .home-strip h1 { color: #fff; font-size: var(--t-small); line-height: var(--l-small); font-weight: var(--w-text); letter-spacing: 0; }
+.home-hero-text { max-width: 820px; }
+.home-hero-label { color: #f3cd6b; font-size: var(--t-small); line-height: var(--l-small); font-weight: var(--w-title); text-shadow: 0 1px 6px rgb(10 20 40 / .7); }
+#main-content .home-lead h2 { margin-top: 8px; color: #fff; font-size: clamp(29px, 3.7vw, 50px); line-height: 1.12; font-weight: var(--w-title); letter-spacing: -.02em; overflow-wrap: anywhere; text-wrap: balance; }
+.home-lead a::after { position: absolute; inset: 0; z-index: 1; content: ''; }
+.home-lead a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 7px; }
+.home-lead a:focus-visible { outline: 0; }
+.home-lead a:focus-visible::after { outline: 3px solid var(--color-brand-amber); outline-offset: -6px; }
+.home-lead-text { max-width: 64ch; margin-top: 14px; color: #eef2f8; font-size: var(--t-read); line-height: 1.6; }
+.home-lead :is(.home-byline, .home-byline strong) { color: #fff; }
+.home-lead .home-byline { margin-top: 14px; }
+.home-hero-action { display: inline-flex; min-height: 46px; align-items: center; margin-top: 22px; border-radius: 8px; padding-inline: 22px; background: #fff; color: var(--color-brand-navy); font-size: var(--t-small); line-height: var(--l-small); font-weight: var(--w-strong); }
+@media (max-width: 639px) { .home-hero::after { background: linear-gradient(180deg, rgb(10 20 40 / .62) 0, rgb(10 20 40 / .5) 30%, rgb(10 20 40 / .92) 100%); } }
+@media (prefers-reduced-motion: reduce) { .home-hero-image { transition: none; } }
+
+/* Terbaru */
+.home-opening { padding-block: 36px; }
 .home-item { margin-bottom: 18px; padding-bottom: 18px; border-bottom: 1px solid var(--home-rule); }
 .home-item:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
 #main-content .home-item h3 { font-size: var(--t-title); line-height: var(--l-title); }
@@ -84,9 +101,13 @@
     .home-panel .home-photo { margin-bottom: 14px; aspect-ratio: 16 / 10; }
 }
 @media (min-width: 1024px) {
-    .home-front { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 56px; padding-block: 28px 44px; }
-    .home-item { margin-bottom: 22px; padding-bottom: 22px; }
-    #main-content .home-item a { grid-template-columns: minmax(0, 1fr) 168px; }
+    .home-hero-inner { padding-bottom: 56px; }
+    .home-opening { padding-block: 48px 44px; }
+    .home-latest { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+    .home-latest .home-item { margin: 0; padding: 0; border: 0; }
+    #main-content .home-latest .home-item a { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 16px; align-items: stretch; }
+    .home-latest .home-photo { aspect-ratio: 3 / 2; }
+    .home-latest .home-item-text { display: block; overflow: visible; }
     .home-channels { padding-block: 52px; }
     .home-channels-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; }
     .home-closing { padding-block: 56px; }
