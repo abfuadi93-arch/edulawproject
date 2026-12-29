@@ -46,6 +46,7 @@ Route::middleware(TrackPageVisit::class)->group(function (): void {
     Route::get('/', [HomeController::class, 'index'])->middleware(PreventStaleOpportunityPages::class)->name('home');
 
     Route::get('/tentang', [PageController::class, 'about'])->name('about');
+    Route::redirect('/profil/siti-mahmudha', '/profil/siti-mahmuda', 301);
     Route::get('/profil/{slug}', [ProfileController::class, 'show'])->name('profiles.show');
     Route::get('/kolaborasi', [CollaborationController::class, 'index'])->name('collaboration.index');
     Route::post('/kolaborasi', [CollaborationController::class, 'store'])->middleware('throttle:public-forms')->name('collaboration.store');
