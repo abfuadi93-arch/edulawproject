@@ -16,13 +16,13 @@
                 @foreach ($slides as $slide)
                     <article @class(['home-slide', 'is-current' => $loop->first]) role="group" aria-roledescription="slide" aria-label="{{ $loop->iteration }} dari {{ $loop->count }}" data-home-lead>
                         @if ($slide->cover_image_url)
-                            <x-responsive-image :src="$slide->cover_image_url" :alt="'Sampul '.$slide->title" :widths="[480, 640, 960, 1280, 1600]" sizes="(min-width: 768px) 72vw, 88vw" :fetchpriority="$loop->first ? 'high' : 'auto'" :loading="$loop->first ? 'eager' : 'lazy'" onerror="this.remove()" />
+                            <x-responsive-image :src="$slide->cover_image_url" :alt="'Sampul '.$slide->title" :widths="[480, 640, 960, 1280, 1600]" sizes="(min-width: 1280px) 710px, (min-width: 768px) 56vw, 92vw" :fetchpriority="$loop->first ? 'high' : 'auto'" :loading="$loop->first ? 'eager' : 'lazy'" onerror="this.remove()" />
                         @endif
                         <div class="home-slide-text">
                             <p class="home-hero-label">{{ in_array($slide->id, $pickIds, true) ? 'Pilihan Editor' : ($loop->first ? 'Tulisan utama' : 'Tulisan terbaru') }}</p>
                             <h2><a href="{{ route('insights.show', $slide->slug) }}">{{ typo($slide->title) }}</a></h2>
                             @if ($slide->excerpt)<p class="home-lead-text">{{ typo($slide->excerpt) }}</p>@endif
-                            <p class="home-byline"><strong>{{ $slide->display_author }}</strong>@if ($slide->published_at) · <span class="nobr">{{ $slide->published_at->locale('id')->translatedFormat('j F Y') }}</span>@endif{{ $slide->article_format ? ' · '.$slide->article_format->label() : '' }}{{ $slide->reading_time ? ' · '.$slide->reading_time.' menit baca' : '' }}</p>
+                            <p class="home-byline"><strong>{{ $slide->display_author }}</strong>@if ($slide->published_at) · <span class="nobr">{{ $slide->published_at->locale('id')->translatedFormat('j F Y') }}</span>@endif@if ($slide->reading_time) · <span class="nobr">{{ $slide->article_format ? $slide->article_format->label().' · ' : '' }}{{ $slide->reading_time }} menit baca</span>@elseif ($slide->article_format) · {{ $slide->article_format->label() }}@endif</p>
                         </div>
                     </article>
                 @endforeach
