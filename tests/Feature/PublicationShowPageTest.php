@@ -24,15 +24,15 @@ test('publication detail hero contains eyebrow and title without body metadata',
 
     $html = $this->get(route('publications.show', $publication->slug))
         ->assertOk()
-        ->assertSee('Publikasi &amp; Riset', false)
+        ->assertSee('Riset &amp; Publikasi', false)
         ->assertSee('Detail Publikasi')
-        ->assertSee('Preview PDF')
+        ->assertSee('Dokumen PDF belum tersedia.')
         ->assertSee('Buka Sumber Publikasi')
         ->assertDontSee('Bagikan Publikasi')
         ->assertDontSee('data-edulaw-share-group', false)
         ->getContent();
 
-    $hero = Str::between($html, '<div class="publication-show">', '<section class="publication-body">');
+    $hero = Str::between($html, 'data-channel-head', '</header>');
 
     expect($hero)
         ->toContain('Judul Riset Fullwidth')
@@ -117,7 +117,7 @@ test('publication detail shows download action only in pdf preview card', functi
 
     $html = $this->get(route('publications.show', $publication->slug))
         ->assertOk()
-        ->assertSee('Ringkasan Publikasi')
+        ->assertSee('id="ringkasan"', false)
         ->getContent();
 
     expect(substr_count($html, 'Unduh Publikasi'))->toBe(1);
@@ -209,9 +209,9 @@ test('publication detail presents substantive HTML before the document and omits
 
     $html = $this->get(route('publications.show', $publication->slug))
         ->assertOk()
-        ->assertSee('Ringkasan Publikasi')
-        ->assertSee('Pertanyaan / Fokus Penelitian')
-        ->assertSee('Temuan Utama')
+        ->assertSee('id="ringkasan"', false)
+        ->assertSee('Fokus penelitian')
+        ->assertSee('Temuan utama')
         ->assertSee('Metode')
         ->assertSee('Kontribusi')
         ->assertDontSee('>Implikasi<', false)

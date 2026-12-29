@@ -35,7 +35,7 @@ it('shows matching public content and excludes drafts and scheduled results', fu
 
     $this->get(route('search.index', ['q' => ['Konstitusi']]))
         ->assertOk()
-        ->assertSee('Masukkan kata kunci untuk mulai mencari.');
+        ->assertSee('Contoh kata kunci');
 });
 
 it('keeps an editorial byline but omits the URL of a nonpublic profile', function () {

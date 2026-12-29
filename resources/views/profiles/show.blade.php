@@ -64,390 +64,6 @@
     ])" />
 @endpush
 
-@push('styles')
-<style>
-    .profile-page {
-        --profile-navy: #102a4c;
-        --profile-navy-deep: #081b33;
-        --profile-paper: #f6f8fb;
-        --profile-white: #ffffff;
-        --profile-gold: #d99a25;
-        --profile-gold-text: #8a5a0f;
-        --profile-muted: #526175;
-        background: var(--profile-paper);
-        color: var(--profile-navy);
-    }
-
-    .profile-shell {
-        margin-inline: auto;
-        max-width: 80rem;
-        padding-inline: 1.25rem;
-        width: 100%;
-    }
-
-    .profile-section {
-        padding-block: 3rem 4.25rem;
-    }
-
-    .profile-layout {
-        display: grid;
-        gap: 1.75rem;
-        grid-template-columns: 292px minmax(0, 1fr);
-    }
-
-    .profile-card {
-        background: var(--profile-white);
-        border: 1px solid rgba(16, 42, 76, .12);
-        border-radius: 1.25rem;
-        box-shadow: 0 14px 36px rgba(16, 42, 76, .06);
-    }
-
-    .profile-sidebar {
-        align-self: start;
-        display: grid;
-        gap: 1rem;
-        position: sticky;
-        top: 6.5rem;
-    }
-
-    .profile-card__pad {
-        padding: 1.35rem;
-    }
-
-    .profile-kicker {
-        color: var(--profile-gold-text);
-        font-size: .6875rem;
-        font-weight: 900;
-        letter-spacing: .14em;
-        text-transform: uppercase;
-    }
-
-    .profile-heading {
-        color: var(--profile-navy);
-        font-size: clamp(1.55rem, 2vw, 2rem);
-        font-weight: 900;
-        letter-spacing: 0;
-        line-height: 1.1;
-    }
-
-    .profile-copy {
-        color: var(--profile-muted);
-        font-size: 1rem;
-        line-height: 1.65;
-    }
-
-    .profile-info-list {
-        display: grid;
-        gap: 1rem;
-        margin-top: 1.15rem;
-    }
-
-    .profile-info-list dt {
-        color: var(--profile-muted);
-        font-size: .6875rem;
-        font-weight: 900;
-        letter-spacing: .12em;
-        text-transform: uppercase;
-    }
-
-    .profile-info-list dd {
-        color: var(--profile-navy);
-        font-size: .875rem;
-        font-weight: 700;
-        line-height: 1.45;
-        margin-top: .25rem;
-    }
-
-    .profile-chip-list {
-        display: flex;
-        flex-wrap: wrap;
-        gap: .55rem;
-        margin-top: .85rem;
-    }
-
-    .profile-chip {
-        border: 1px solid rgba(217, 154, 37, .3);
-        border-radius: 999px;
-        color: var(--profile-navy);
-        display: inline-flex;
-        font-size: .75rem;
-        font-weight: 700;
-        line-height: 1;
-        padding: .52rem .72rem;
-    }
-
-    .profile-main {
-        display: grid;
-        gap: 1.75rem;
-        min-width: 0;
-    }
-
-    .profile-section-head {
-        align-items: end;
-        display: flex;
-        gap: 1rem;
-        justify-content: space-between;
-        margin-bottom: 1.1rem;
-    }
-
-    .profile-section-link {
-        color: var(--profile-gold-text);
-        flex: none;
-        font-size: .875rem;
-        font-weight: 900;
-        white-space: nowrap;
-    }
-
-    .profile-featured-article,
-    .profile-compact-row,
-    .profile-publication-card {
-        border: 1px solid rgba(16, 42, 76, .12);
-        border-radius: 1.15rem;
-        color: inherit;
-        min-width: 0;
-        overflow: hidden;
-        transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
-    }
-
-    .profile-featured-article:hover,
-    .profile-compact-row:hover,
-    .profile-publication-card:hover {
-        border-color: rgba(16, 42, 76, .28);
-        box-shadow: 0 18px 44px rgba(16, 42, 76, .08);
-        transform: translateY(-2px);
-    }
-
-    .profile-featured-article {
-        display: grid;
-        grid-template-columns: minmax(190px, 240px) minmax(0, 1fr);
-    }
-
-    .profile-article-media {
-        background: linear-gradient(135deg, var(--profile-navy), var(--profile-gold));
-        overflow: hidden;
-    }
-
-    .profile-article-media img {
-        display: block;
-        height: 100%;
-        object-fit: cover;
-        width: 100%;
-    }
-
-    .profile-featured-article .profile-article-media {
-        min-height: 190px;
-    }
-
-    .profile-featured-body {
-        padding: 1.15rem;
-    }
-
-    .profile-card-meta {
-        color: var(--profile-gold-text);
-        font-size: .6875rem;
-        font-weight: 900;
-        letter-spacing: .12em;
-        text-transform: uppercase;
-    }
-
-    .profile-card-title {
-        color: var(--profile-navy);
-        font-size: 1.125rem;
-        font-weight: 900;
-        letter-spacing: 0;
-        line-height: 1.25;
-        margin-top: .45rem;
-    }
-
-    .profile-card-desc {
-        color: var(--profile-muted);
-        display: -webkit-box;
-        font-size: .875rem;
-        -webkit-box-orient: vertical;
-
-
-        line-height: 1.65;
-        margin-top: .7rem;
-        overflow: hidden;
-    }
-
-    .profile-card-foot {
-        align-items: center;
-        color: var(--profile-muted);
-        display: flex;
-        flex-wrap: wrap;
-        font-size: .75rem;
-        font-weight: 700;
-        gap: .45rem;
-        margin-top: .9rem;
-    }
-
-    .profile-compact-list {
-        display: grid;
-        gap: .72rem;
-        margin-top: 1rem;
-    }
-
-    .profile-subhead {
-        color: var(--profile-muted);
-        font-size: .6875rem;
-        font-weight: 900;
-        letter-spacing: .12em;
-        margin-bottom: .1rem;
-        text-transform: uppercase;
-    }
-
-    .profile-compact-row {
-        align-items: center;
-        display: grid;
-        gap: .85rem;
-        grid-template-columns: 96px minmax(0, 1fr);
-        padding: .62rem;
-    }
-
-    .profile-compact-thumb {
-        aspect-ratio: 6 / 5;
-        border-radius: .82rem;
-    }
-
-    .profile-compact-title {
-        color: var(--profile-navy);
-        display: -webkit-box;
-        font-size: 1rem;
-        font-weight: 900;
-        -webkit-box-orient: vertical;
-
-
-        letter-spacing: 0;
-        line-height: 1.28;
-        overflow: hidden;
-    }
-
-    .profile-publication-list {
-        display: grid;
-        gap: .75rem;
-    }
-
-    .profile-publication-card {
-        align-items: center;
-        display: flex;
-        gap: 1rem;
-        justify-content: space-between;
-        padding: 1rem;
-    }
-
-    .profile-publication-card__body {
-        min-width: 0;
-    }
-
-    .profile-publication-link {
-        align-items: center;
-        border: 1px solid rgba(217, 154, 37, .34);
-        border-radius: 999px;
-        color: var(--profile-gold-text);
-        display: inline-flex;
-        flex: none;
-        font-size: .75rem;
-        font-weight: 900;
-        min-height: 2.2rem;
-        padding-inline: .85rem;
-    }
-
-    .profile-empty {
-        align-items: center;
-        border: 1px dashed rgba(16, 42, 76, .22);
-        border-radius: 1.15rem;
-        color: var(--profile-muted);
-        display: grid;
-        gap: .7rem;
-        justify-items: center;
-        padding: 1.35rem;
-        text-align: center;
-    }
-
-    .profile-empty__icon {
-        align-items: center;
-        background: rgba(217, 154, 37, .12);
-        border: 1px solid rgba(217, 154, 37, .22);
-        border-radius: 999px;
-        color: var(--profile-gold-text);
-        display: flex;
-        height: 3rem;
-        justify-content: center;
-        width: 3rem;
-    }
-
-    .profile-empty strong {
-        color: var(--profile-navy);
-        font-size: 1rem;
-        font-weight: 900;
-    }
-
-    .profile-empty p {
-        font-size: .875rem;
-        line-height: 1.65;
-        max-width: 520px;
-    }
-
-    @media (min-width: 640px) {
-        .profile-shell { padding-inline: 1.5rem; }
-    }
-
-    @media (min-width: 1024px) {
-        .profile-shell { padding-inline: 2rem; }
-    }
-
-    @media (max-width: 900px) {
-        .profile-layout {
-            grid-template-columns: 1fr;
-        }
-
-        .profile-sidebar {
-            position: static;
-        }
-    }
-
-    @media (max-width: 720px) {
-        .profile-section {
-            padding-block: 2.1rem 3rem;
-        }
-
-        .profile-card__pad {
-            padding: 1.05rem;
-        }
-
-        .profile-section-head {
-            align-items: start;
-            flex-direction: column;
-            margin-bottom: .9rem;
-        }
-
-        .profile-featured-article {
-            grid-template-columns: 1fr;
-        }
-
-        .profile-featured-article .profile-article-media {
-            aspect-ratio: 16 / 10;
-            min-height: 0;
-        }
-
-        .profile-compact-row {
-            grid-template-columns: 82px minmax(0, 1fr);
-        }
-
-        .profile-publication-card {
-            align-items: stretch;
-            flex-direction: column;
-        }
-
-        .profile-publication-link {
-            justify-content: center;
-            width: 100%;
-        }
-    }
-</style>
-@endpush
-
 @section('content')
 @php
     $initials = Str::of($author->name)
@@ -527,12 +143,12 @@
         }
     };
 
-    $excerpt = fn ($value, int $limit = 150): string => (trim(strip_tags((string) $value)));
+    $excerpt = fn ($value): string => Str::limit(Str::squish(strip_tags((string) $value)), 260);
 @endphp
 
-<div class="profile-page">
+<div class="journal profile-page overflow-x-clip">
     <header class="channel-head profile-head" data-channel-head>
-        <div class="profile-shell">
+        <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
             <nav class="channel-head-crumbs" aria-label="Breadcrumb">
                 <a href="{{ route('home') }}">Beranda</a>
                 <span aria-hidden="true">/</span>
@@ -561,195 +177,85 @@
         </div>
     </header>
 
-    <section class="profile-section">
-        <div class="profile-shell profile-layout">
-            <aside class="profile-sidebar">
-                <div class="profile-card profile-card__pad">
-                    <p class="profile-kicker">Informasi Singkat</p>
-
-                    <dl class="profile-info-list">
-                        <div>
-                            <dt>Posisi</dt>
-                            <dd>{{ $publicPosition }}</dd>
-                        </div>
-                        <div>
-                            <dt>Institusi</dt>
-                            <dd>{{ $publicInstitution }}</dd>
-                        </div>
-                        @if ($author->location)
-                            <div>
-                                <dt>Lokasi</dt>
-                                <dd>{{ $author->location }}</dd>
-                            </div>
-                        @endif
-                        @if ($joinedAt)
-                            <div>
-                                <dt>Bergabung sejak</dt>
-                                <dd>{{ $joinedAt }}</dd>
-                            </div>
-                        @endif
-                        <div>
-                            <dt>Peran</dt>
-                            <dd>{{ $publicRole }}</dd>
-                        </div>
-                    </dl>
-                </div>
-
-                @if ($profileLinks->isNotEmpty())
-                    <div class="profile-card profile-card__pad">
-                        <p class="profile-kicker">Tautan</p>
-                        <dl class="profile-info-list">
-                            @foreach ($profileLinks as $label => $url)
-                                <div>
-                                    <dt>{{ $label }}</dt>
-                                    <dd><a href="{{ $url }}" target="_blank" rel="noopener noreferrer">Buka profil</a></dd>
-                                </div>
-                            @endforeach
-                        </dl>
+    <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8 j-detail">
+        <div class="j-detail-main">
+            @if ($bioParagraphs->isNotEmpty())
+                <section>
+                    <x-shared.ruled-heading>Tentang {{ $author->name }}</x-shared.ruled-heading>
+                    <div class="edulaw-readable j-body">
+                        @foreach ($bioParagraphs as $paragraph)
+                            <p>{{ $paragraph }}</p>
+                        @endforeach
                     </div>
-                @endif
-
-                @if ($focusItems->isNotEmpty())
-                    <div class="profile-card profile-card__pad">
-                        <p class="profile-kicker">Fokus Kajian</p>
-                        <div class="profile-chip-list">
-                            @foreach ($focusItems as $topic)
-                                <span class="profile-chip">{{ $topic }}</span>
-                            @endforeach
-                        </div>
-                    </div>
-                @endif
-            </aside>
-
-            <div class="profile-main">
-                @if ($bioParagraphs->isNotEmpty())
-                    <section class="profile-card profile-card__pad">
-                        <p class="profile-kicker">Biografi</p>
-                        <h2 class="profile-heading mt-2">Tentang {{ $author->name }}</h2>
-                        <div class="edulaw-readable profile-copy mt-5">
-                            @foreach ($bioParagraphs as $paragraph)
-                                <p>{{ $paragraph }}</p>
-                            @endforeach
-                        </div>
-                    </section>
-                @endif
-
-                <section id="tulisan" class="profile-card profile-card__pad">
-                    <div class="profile-section-head">
-                        <div>
-                            <p class="profile-kicker">Tulisan</p>
-                            <h2 class="profile-heading mt-2">Tulisan Terbaru oleh {{ $author->name }}</h2>
-                        </div>
-
-                        @if ($totalInsights > 0)
-                            <a class="profile-section-link" href="{{ route('insights.index', ['author' => $author->slug, 'archive' => 'latest']) }}#insight-archive">
-                                Lihat semua tulisan &rarr;
-                            </a>
-                        @endif
-                    </div>
-
-                    @if ($insights->isNotEmpty())
-                        @php
-                            $featuredInsight = $insights->first();
-                            $otherInsights = $insights->skip(1)->values();
-                        @endphp
-
-                        <a href="{{ route('insights.show', $featuredInsight->slug) }}" class="profile-featured-article">
-                            <div class="profile-article-media">
-                                @if ($featuredInsight->cover_image_url)
-                                    <x-responsive-image :src="$featuredInsight->cover_image_url" :alt="'Sampul '.$featuredInsight->title" :widths="[480, 640, 960]" sizes="(min-width: 1024px) 500px, 100vw" />
-                                @endif
-                            </div>
-                            <div class="profile-featured-body">
-                                <p class="profile-card-meta">{{ $featuredInsight->display_type }}</p>
-                                <h3 class="type-role-card profile-card-title">{{ $featuredInsight->title }}</h3>
-                                <p class="profile-card-desc">{{ $excerpt($featuredInsight->excerpt ?: $featuredInsight->content, 165) }}</p>
-                                <div class="profile-card-foot">
-                                    <span>{{ $publishedDate($featuredInsight->published_at) }}</span>
-                                    <span aria-hidden="true">&middot;</span>
-                                    @if ($featuredInsight->article_format)<span>{{ $featuredInsight->article_format->label() }}</span>@endif
-                                    <span>{{ $featuredInsight->reading_time ? $featuredInsight->reading_time.' menit baca' : 'Editorial' }}</span>
-                                </div>
-                            </div>
-                        </a>
-
-                        @if ($otherInsights->isNotEmpty())
-                            <div class="profile-compact-list">
-                                <p class="profile-subhead">Tulisan lainnya</p>
-
-                                @foreach ($otherInsights as $insight)
-                                    <a href="{{ route('insights.show', $insight->slug) }}" class="profile-compact-row">
-                                        <div class="profile-article-media profile-compact-thumb">
-                                            @if ($insight->cover_image_url)
-                                                <x-responsive-image :src="$insight->cover_image_url" :alt="'Sampul '.$insight->title" :widths="[240, 320, 480]" sizes="240px" />
-                                            @endif
-                                        </div>
-                                        <div class="min-w-0">
-                                            <h3 class="type-role-compact profile-compact-title">{{ $insight->title }}</h3>
-                                            <div class="profile-card-foot">
-                                                <span>{{ $insight->display_type }}</span>
-                                                <span aria-hidden="true">&middot;</span>
-                                                <span>{{ $publishedDate($insight->published_at) }}</span>
-                                                <span aria-hidden="true">&middot;</span>
-                                                @if ($insight->article_format)<span>{{ $insight->article_format->label() }}</span>@endif
-                                                <span>{{ $insight->reading_time ? $insight->reading_time.' menit baca' : 'Editorial' }}</span>
-                                            </div>
-                                        </div>
-                                    </a>
-                                @endforeach
-                            </div>
-                        @endif
-                    @else
-                        <div class="profile-empty">
-                            <span class="profile-empty__icon" aria-hidden="true">
-                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-                                    <path d="M7 4h7l3 3v13H7V4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
-                                    <path d="M14 4v4h4M9.5 12h5M9.5 15.5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-                                </svg>
-                            </span>
-                            <strong>Belum ada tulisan</strong>
-                            <p>Editorial yang ditulis oleh {{ $author->name }} akan tampil di sini.</p>
-                        </div>
-                    @endif
                 </section>
+            @endif
 
-                @if ($publications->isNotEmpty())
-                <section id="publikasi" class="profile-card profile-card__pad">
-                    <div class="profile-section-head">
-                        <div>
-                            <p class="profile-kicker">Publikasi</p>
-                            <h2 class="profile-heading mt-2">Publikasi oleh {{ $author->name }}</h2>
-                        </div>
-
-                        @if ($totalPublications > 0)
-                            <span class="profile-section-link">{{ $totalPublications }} publikasi</span>
-                        @endif
+            <section id="tulisan">
+                <x-shared.ruled-heading :url="$totalInsights > 0 ? route('insights.index', ['author' => $author->slug, 'archive' => 'latest']).'#insight-archive' : null" link="Lihat semua tulisan">Tulisan terbaru</x-shared.ruled-heading>
+                @if ($insights->isNotEmpty())
+                    <div class="j-rows j-single">
+                        @foreach ($insights as $insight)
+                            <article class="j-row j-row-wide">
+                                <a href="{{ route('insights.show', $insight->slug) }}" class="j-photo" tabindex="-1" aria-hidden="true">
+                                    @if ($insight->cover_image_url)
+                                        <x-responsive-image :src="$insight->cover_image_url" :alt="'Sampul '.$insight->title" loading="lazy" :widths="[240, 320, 480]" sizes="180px" />
+                                    @endif
+                                </a>
+                                <div class="min-w-0">
+                                    <p class="j-kicker">{{ $insight->display_type }}</p>
+                                    <h3><a href="{{ route('insights.show', $insight->slug) }}">{{ $insight->title }}</a></h3>
+                                    @if ($loop->first)<p class="j-text j-clamp">{{ $excerpt($insight->excerpt ?: $insight->content) }}</p>@endif
+                                    <p class="j-meta">{{ collect([$publishedDate($insight->published_at), $insight->article_format?->label(), $insight->reading_time ? $insight->reading_time.' menit baca' : null])->filter()->join(' · ') }}</p>
+                                </div>
+                            </article>
+                        @endforeach
                     </div>
-
-                        <div class="profile-publication-list">
-                            @foreach ($publications as $publication)
-                                <article class="profile-publication-card">
-                                    <div class="profile-publication-card__body">
-                                        <p class="profile-card-meta">{{ $publication->type?->name ?: 'Publikasi' }}</p>
-                                        <h3 class="type-role-card profile-card-title">{{ $publication->title }}</h3>
-                                        <div class="profile-card-foot">
-                                            <span>{{ $publishedDate($publication->published_at) }}</span>
-                                            @if ($publication->page_count)
-                                                <span aria-hidden="true">&middot;</span>
-                                                <span>{{ $publication->page_count }} halaman</span>
-                                            @endif
-                                        </div>
-                                    </div>
-                                    <a href="{{ route('publications.show', $publication->slug) }}" class="profile-publication-link">
-                                        Detail
-                                    </a>
-                                </article>
-                            @endforeach
-                        </div>
-                </section>
+                @else
+                    <p class="j-text" style="margin-top: 0"><strong>Belum ada tulisan.</strong> Editorial yang ditulis oleh {{ $author->name }} akan tampil di sini.</p>
                 @endif
-            </div>
+            </section>
+
+            @if ($publications->isNotEmpty())
+                <section id="publikasi">
+                    <x-shared.ruled-heading :note="$totalPublications.' publikasi'">Publikasi</x-shared.ruled-heading>
+                    <div class="j-rows j-single">
+                        @foreach ($publications as $publication)
+                            <article class="j-row j-row-text">
+                                <div class="min-w-0">
+                                    <p class="j-kicker">{{ $publication->type?->name ?: 'Publikasi' }}</p>
+                                    <h3><a href="{{ route('publications.show', $publication->slug) }}">{{ $publication->title }}</a></h3>
+                                    <p class="j-meta">{{ $publishedDate($publication->published_at) }}{{ $publication->page_count ? ' · '.$publication->page_count.' halaman' : '' }}</p>
+                                </div>
+                            </article>
+                        @endforeach
+                    </div>
+                </section>
+            @endif
         </div>
-    </section>
+
+        <aside class="j-detail-aside j-detail-first">
+            <section>
+                <x-shared.ruled-heading>Informasi singkat</x-shared.ruled-heading>
+                <dl class="j-facts">
+                    @foreach (array_filter(['Posisi' => $publicPosition, 'Institusi' => $publicInstitution, 'Lokasi' => $author->location, 'Bergabung sejak' => $joinedAt, 'Peran' => $publicRole]) as $label => $value)
+                        <div><dt>{{ $label }}</dt><dd>{{ $value }}</dd></div>
+                    @endforeach
+                    @foreach ($profileLinks as $label => $url)
+                        <div><dt>{{ $label }}</dt><dd><a href="{{ $url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $label }} {{ $author->name }} (membuka tab baru)">Buka profil</a></dd></div>
+                    @endforeach
+                </dl>
+            </section>
+            @if ($focusItems->isNotEmpty())
+                <section>
+                    <x-shared.ruled-heading>Fokus kajian</x-shared.ruled-heading>
+                    <div class="profile-chip-list">
+                        @foreach ($focusItems as $topic)
+                            <span class="profile-chip">{{ $topic }}</span>
+                        @endforeach
+                    </div>
+                </section>
+            @endif
+        </aside>
+    </div>
 </div>
 @endsection

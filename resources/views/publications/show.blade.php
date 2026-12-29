@@ -119,204 +119,126 @@
     $relatedYear = fn ($item): string => $item->publication_year ?: 'Dokumen digital';
 @endphp
 
-<div class="publication-show">
-    <section data-publication-hero class="relative isolate overflow-hidden bg-brand-navy py-3 text-white">
-        @if ($coverImage)
-            <x-responsive-image
-                :src="$coverImage"
-                :alt="$publication->title"
-                :widths="[480, 768, 960, 1280, 1600]"
-                sizes="100vw"
-                loading="eager"
-                fetchpriority="high"
-                class="absolute inset-0 z-0 h-full w-full object-cover"
-            />
-        @else
-            <div class="absolute inset-0 z-0 bg-[radial-gradient(circle_at_18%_24%,rgba(245,185,67,0.22),transparent_30%),radial-gradient(circle_at_82%_22%,rgba(37,183,160,0.18),transparent_28%),linear-gradient(135deg,#071427,#1f3c69_54%,#10243f)]"></div>
-        @endif
+<div class="journal publication-show overflow-x-clip">
+    <x-shared.primary-hero
+        :title="$publication->title"
+        :kicker="$typeName"
+        :breadcrumbs="[
+            ['label' => 'Beranda', 'url' => route('home')],
+            ['label' => 'Riset & Publikasi', 'url' => $indexUrl],
+            ['label' => 'Detail Publikasi'],
+        ]"
+    />
 
-        <div class="absolute inset-0 z-0 bg-linear-to-r from-[#06132a]/96 via-[#06132a]/78 to-[#06132a]/42"></div>
-        <div class="absolute inset-0 z-0 bg-linear-to-t from-[#06132a]/82 via-transparent to-[#06132a]/18"></div>
-
-        <div class="relative z-10 mx-auto flex max-w-7xl flex-col justify-center px-5 py-7 sm:px-6 sm:py-8 lg:min-h-[240px] lg:px-8 lg:py-4">
-            <nav class="flex flex-wrap items-center gap-2 text-xs font-bold text-white/72 sm:text-sm" aria-label="Breadcrumb">
-                <a href="{{ route('home') }}" class="transition hover:text-white">Beranda</a>
-                <span class="text-white/42">/</span>
-                <a href="{{ $indexUrl }}" class="transition hover:text-white">Publikasi &amp; Riset</a>
-                <span class="text-white/42">/</span>
-                <span class="text-white">Detail Publikasi</span>
-            </nav>
-
-            <div class="mt-4 min-w-0 w-full">
-                <span class="edulaw-badge edulaw-badge-md edulaw-badge-dark">
-                    {{ $typeName }}
-                </span>
-
-                <h1 class="mt-3 w-full break-words text-4xl font-bold leading-tight tracking-tight text-white">
-                    {{ $publication->title }}
-                </h1>
-
-            </div>
-        </div>
-    </section>
-
-    <section class="publication-body">
-        <div class="bg-[#f8fafc] py-10 lg:py-14">
-            <div class="mx-auto grid max-w-7xl gap-8 px-5 sm:px-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:px-8">
-                <div class="space-y-7">
-                    @if (! $summaryIsGeneric)
-                        <article id="ringkasan" class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-                            <p class="text-xs font-bold uppercase tracking-[0.24em] text-brand-teal">
-                                Ringkasan Publikasi
-                            </p>
-
-                            <div class="edulaw-readable mt-5 max-w-3xl text-slate-700">
-                                @if ($summaryIsHtml)
-                                    {!! $summarySource !!}
-                                @else
-                                    @foreach ($summaryParagraphs as $paragraph)
-                                        <p>{{ $paragraph }}</p>
-                                    @endforeach
-                                @endif
-                            </div>
-                        </article>
-                    @endif
-
-                    @if ($researchQuestions->isNotEmpty())
-                        <section id="fokus-penelitian" class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-                            <p class="text-xs font-bold uppercase tracking-[0.24em] text-brand-teal">Pertanyaan / Fokus Penelitian</p>
-                            <ul class="mt-5 space-y-3 text-base leading-[1.65] text-slate-700">
-                                @foreach ($researchQuestions as $question)
-                                    <li class="flex gap-3"><span class="mt-2 size-2 shrink-0 rounded-full bg-brand-amber" aria-hidden="true"></span><span class="max-w-[65ch]">{{ $question }}</span></li>
-                                @endforeach
-                            </ul>
-                        </section>
-                    @endif
-
-                    @if ($keyFindings->isNotEmpty())
-                        <section id="temuan-utama" class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-                            <p class="text-xs font-bold uppercase tracking-[0.24em] text-brand-teal">Temuan Utama</p>
-                            <ol class="mt-5 space-y-4">
-                                @foreach ($keyFindings as $finding)
-                                    <li class="grid grid-cols-[36px_minmax(0,1fr)] gap-3 text-base leading-[1.65] text-slate-700">
-                                        <span class="grid size-9 place-items-center rounded-full bg-brand-amber-soft text-xs font-bold text-brand-navy">{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
-                                        <span class="max-w-[65ch] pt-1">{{ $finding }}</span>
-                                    </li>
-                                @endforeach
-                            </ol>
-                        </section>
-                    @endif
-
-                    @foreach ($substantiveSections as $section)
-                        <section id="{{ $section['id'] }}" class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-                            <p class="text-xs font-bold uppercase tracking-[0.24em] text-brand-teal">{{ $section['title'] }}</p>
-                            <div class="edulaw-readable mt-5 max-w-3xl text-slate-700">
-                                @foreach ($paragraphsFor($section['body']) as $paragraph)
-                                    <p>{{ $paragraph }}</p>
-                                @endforeach
-                            </div>
-                        </section>
-                    @endforeach
-
-                    <article id="preview-pdf" class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 lg:p-8">
-                        <div class="flex flex-col gap-4 border-b border-slate-100 pb-5 sm:flex-row sm:items-start sm:justify-between">
-                            <div>
-                                <p class="text-xs font-bold uppercase tracking-[0.24em] text-brand-teal">Dokumen</p>
-                                <h2 class="mt-3 text-2xl font-bold tracking-tight text-brand-navy sm:text-3xl">Preview PDF</h2>
-                            </div>
-
-                            @if ($pdfUrl)
-                                <a href="{{ $pdfUrl }}" class="inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl bg-brand-amber px-4 py-2.5 text-sm font-bold text-brand-black shadow-sm transition hover:-translate-y-0.5 hover:bg-[#e7a72d]">Unduh Publikasi</a>
-                            @elseif ($externalUrl)
-                                <a href="{{ $externalUrl }}" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl bg-brand-navy px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-brand-black">Buka Sumber Publikasi</a>
-                            @endif
-                        </div>
-
-                        <div class="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-slate-100">
-                            @if ($pdfPreviewUrl)
-                                <iframe src="{{ $pdfPreviewUrl }}" title="Preview dokumen {{ $publication->title }}" loading="lazy" class="h-[520px] w-full bg-white lg:h-[720px]"></iframe>
-                            @else
-                                <div class="flex min-h-[240px] items-center justify-center bg-linear-to-br from-brand-navy via-[#102f55] to-brand-teal/80 p-8 text-center text-white">
-                                    <div class="max-w-md"><p class="text-xs font-bold uppercase tracking-[0.24em] text-brand-amber">Dokumen PDF belum tersedia.</p><p class="mt-4 text-base font-bold leading-[1.65] text-white/78">Gunakan sumber publikasi jika tersedia, atau kembali ke katalog untuk membaca publikasi lain.</p></div>
-                                </div>
-                            @endif
-                        </div>
-                    </article>
-
-
-                    @if ($relatedCollection->isNotEmpty())
-                        <section class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-                            <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-                                <div>
-                                    <p class="text-xs font-bold uppercase tracking-[0.24em] text-brand-teal">
-                                        Publikasi Terkait
-                                    </p>
-                                    <h2 class="mt-3 text-2xl font-bold tracking-tight text-brand-navy">
-                                        Baca publikasi lainnya.
-                                    </h2>
-                                </div>
-
-                                <a href="{{ $indexUrl }}" class="text-sm font-bold text-brand-navy underline-offset-4 transition hover:text-brand-teal hover:underline">
-                                    Semua Publikasi
-                                </a>
-                            </div>
-
-                            <div class="mt-6 grid gap-4 md:grid-cols-3">
-                                @foreach ($relatedCollection->take(3) as $relatedPublication)
-                                    <article class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
-                                        <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-teal">
-                                            {{ $relatedTypeName($relatedPublication) }}
-                                        </p>
-                                        <h3 class="type-role-compact mt-3  text-base font-bold leading-snug text-brand-navy">
-                                            {{ $relatedPublication->title }}
-                                        </h3>
-                                        <p class="mt-3 text-sm font-bold text-slate-500">
-                                            {{ $relatedYear($relatedPublication) }} · {{ $relatedPublication->pdf_file ? 'PDF digital' : 'Dokumen digital' }}
-                                        </p>
-                                        <a href="{{ route('publications.show', $relatedPublication->slug) }}" class="mt-4 inline-flex text-sm font-bold text-brand-navy transition hover:text-brand-teal">
-                                            Lihat Detail →
-                                        </a>
-                                    </article>
-                                @endforeach
-                            </div>
-                        </section>
-                    @endif
-                </div>
-
-                <aside class="space-y-6 self-start lg:sticky lg:top-24">
-                    <section class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-                        <p class="text-xs font-bold uppercase tracking-[0.24em] text-brand-teal">
-                            Detail Publikasi
-                        </p>
-
-                        <dl class="mt-5 divide-y divide-slate-100 text-sm">
-                            @foreach ($metadataRows as $row)
-                                <div class="flex justify-between gap-5 py-3.5 first:pt-0">
-                                    <dt class="font-bold text-slate-500">{{ $row['label'] }}</dt>
-                                    <dd class="max-w-[58%] text-right font-bold text-brand-navy">{{ $row['value'] }}</dd>
-                                </div>
+    <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8 j-detail">
+        <div class="j-detail-main">
+            @if (! $summaryIsGeneric)
+                <article id="ringkasan">
+                    <x-shared.ruled-heading>Ringkasan</x-shared.ruled-heading>
+                    <div class="edulaw-readable j-body">
+                        @if ($summaryIsHtml)
+                            {!! $summarySource !!}
+                        @else
+                            @foreach ($summaryParagraphs as $paragraph)
+                                <p>{{ $paragraph }}</p>
                             @endforeach
-                        </dl>
-
-                        @if ($tags->isNotEmpty())
-                            <div class="mt-5 border-t border-slate-100 pt-5">
-                                <p class="text-[11px] font-bold uppercase tracking-[0.20em] text-slate-400">
-                                    Kata Kunci
-                                </p>
-                                <div class="mt-3 flex flex-wrap gap-2">
-                                    @foreach ($tags as $tag)
-                                        <span class="rounded-full bg-brand-teal-soft px-3 py-1.5 text-xs font-bold text-brand-navy">
-                                            #{{ $tag->name }}
-                                        </span>
-                                    @endforeach
-                                </div>
-                            </div>
                         @endif
-                    </section>
-                </aside>
-            </div>
+                    </div>
+                </article>
+            @endif
+
+            @if ($researchQuestions->isNotEmpty())
+                <section id="fokus-penelitian">
+                    <x-shared.ruled-heading>Fokus penelitian</x-shared.ruled-heading>
+                    <ul class="j-bullets">
+                        @foreach ($researchQuestions as $question)
+                            <li>{{ $question }}</li>
+                        @endforeach
+                    </ul>
+                </section>
+            @endif
+
+            @if ($keyFindings->isNotEmpty())
+                <section id="temuan-utama">
+                    <x-shared.ruled-heading>Temuan utama</x-shared.ruled-heading>
+                    <ol class="j-numbered">
+                        @foreach ($keyFindings as $finding)
+                            <li><span aria-hidden="true">{{ $loop->iteration }}</span><p>{{ $finding }}</p></li>
+                        @endforeach
+                    </ol>
+                </section>
+            @endif
+
+            @foreach ($substantiveSections as $section)
+                <section id="{{ $section['id'] }}">
+                    <x-shared.ruled-heading>{{ $section['title'] }}</x-shared.ruled-heading>
+                    <div class="edulaw-readable j-body">
+                        @foreach ($paragraphsFor($section['body']) as $paragraph)
+                            <p>{{ $paragraph }}</p>
+                        @endforeach
+                    </div>
+                </section>
+            @endforeach
+
+            <section id="preview-pdf">
+                <x-shared.ruled-heading>Dokumen</x-shared.ruled-heading>
+                @if ($pdfPreviewUrl)
+                    <div class="j-frame">
+                        <iframe src="{{ $pdfPreviewUrl }}" title="Preview dokumen {{ $publication->title }}" loading="lazy" class="h-[520px] w-full bg-white lg:h-[720px]"></iframe>
+                    </div>
+                @else
+                    <p class="j-text" style="margin-top: 0">Dokumen PDF belum tersedia.{{ $externalUrl ? ' Dokumen lengkap dapat dibaca di sumber publikasinya.' : '' }}</p>
+                    @if ($externalUrl)
+                        <div class="j-actions"><a href="{{ $externalUrl }}" target="_blank" rel="noopener noreferrer" class="channel-head-action channel-head-action-primary">Buka Sumber Publikasi ↗</a></div>
+                    @endif
+                @endif
+            </section>
         </div>
-    </section>
+
+        <aside class="j-detail-aside j-detail-first" aria-label="Detail publikasi">
+            @if ($coverImage)
+                <div class="j-photo j-photo-page max-lg:hidden">
+                    <x-responsive-image :src="$coverImage" :alt="'Sampul '.$publication->title" loading="eager" fetchpriority="high" :widths="[320, 480, 640]" sizes="340px" onerror="this.parentNode.remove()" />
+                </div>
+            @endif
+            <section>
+                <x-shared.ruled-heading>Detail publikasi</x-shared.ruled-heading>
+                <dl class="j-facts">
+                    @foreach ($metadataRows as $row)
+                        <div><dt>{{ $row['label'] }}</dt><dd>{{ $row['value'] }}</dd></div>
+                    @endforeach
+                </dl>
+                @if ($pdfUrl)
+                    <div class="j-stack mt-5"><a href="{{ $pdfUrl }}" class="channel-head-action channel-head-action-primary">Unduh Publikasi</a></div>
+                @endif
+            </section>
+            @if ($tags->isNotEmpty())
+                <section>
+                    <x-shared.ruled-heading>Kata kunci</x-shared.ruled-heading>
+                    <p class="j-tags mt-3">@foreach ($tags as $tag)<span>{{ $tag->name }}</span>@endforeach</p>
+                </section>
+            @endif
+        </aside>
+    </div>
+
+    @if ($relatedCollection->isNotEmpty())
+        <section class="j-section" style="padding-top: 0">
+            <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+                <x-shared.ruled-heading :url="$indexUrl" link="Semua Publikasi">Publikasi terkait</x-shared.ruled-heading>
+                <div class="j-points" style="--points: 3">
+                    @foreach ($relatedCollection->take(3) as $relatedPublication)
+                        <article class="j-card">
+                            <a href="{{ route('publications.show', $relatedPublication->slug) }}">
+                                <p class="j-kicker">{{ $relatedTypeName($relatedPublication) }}</p>
+                                <h3>{{ $relatedPublication->title }}</h3>
+                                <p class="j-meta">{{ $relatedYear($relatedPublication) }}</p>
+                            </a>
+                        </article>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endif
 
     <x-shared.cta-collaboration
         eyebrow="Kolaborasi Riset"

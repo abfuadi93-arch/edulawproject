@@ -52,7 +52,7 @@
     ];
 @endphp
 
-<div class="overflow-x-clip bg-[#f7f8fa] text-brand-ink">
+<div class="journal overflow-x-clip">
     {{-- Hero --}}
     <x-shared.primary-hero
         title="Terhubung dengan Edulaw Project"
@@ -67,165 +67,40 @@
         <a href="{{ url('/kolaborasi') }}" class="channel-head-action">Ajukan Kolaborasi</a>
     </x-shared.primary-hero>
 
-    {{-- Contact Channels --}}
-    <section class="bg-white channel-section">
-        <div class="section-shell">
-            <div class="max-w-3xl">
-                <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-brand-teal">
-                    Kanal Resmi
-                </p>
-
-                <h2 class="mt-2 font-display text-2xl font-bold leading-tight text-brand-navy sm:text-3xl">
-                    Pilih kanal komunikasi yang paling sesuai.
-                </h2>
-
-                <p class="mt-2 max-w-3xl text-base leading-[1.65] text-slate-600">
-                    Edulaw Project menyediakan beberapa kanal untuk memudahkan komunikasi
-                    terkait program, publikasi, kolaborasi, dan informasi umum.
-                </p>
-            </div>
-
-            <div class="mt-6 grid gap-3 md:grid-cols-3">
-                @foreach ($contactChannels as $channel)
-                    @if ($channel['icon'] === 'mail')
-                        <!--email_off-->
-                    @endif
-                    <article class="rounded-[14px] bg-[#f7f8fa] p-5 sm:p-6">
-                        <div class="flex min-w-0 items-center gap-3">
-                            <div class="grid size-10 shrink-0 place-items-center rounded-full bg-brand-teal-soft text-brand-navy">
-                                @if ($channel['icon'] === 'mail')
-                                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                                        <path d="M4 6h16v12H4V6Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
-                                        <path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                                    </svg>
-                                @elseif ($channel['icon'] === 'phone')
-                                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                                        <path d="M7 4h3l1.5 4-2 1.2c.9 1.9 2.4 3.4 4.3 4.3l1.2-2L19 13v3c0 1.7-1.3 3-3 3A11 11 0 0 1 5 8c0-1.7 1.3-3 3-3Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                                    </svg>
-                                @else
-                                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                                        <rect x="5" y="5" width="14" height="14" rx="4" stroke="currentColor" stroke-width="1.8"/>
-                                        <circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="1.8"/>
-                                        <circle cx="16.5" cy="7.5" r="0.8" fill="currentColor"/>
-                                    </svg>
-                                @endif
-                            </div>
-
-                            <div class="min-w-0">
-                                <h3 class="text-xl font-bold leading-tight text-brand-navy">
-                                    {{ $channel['title'] }}
-                                </h3>
-
-                                <p class="mt-1 break-words text-sm font-bold leading-5 text-brand-ink">
-                                    {{ $channel['value'] }}
-                                </p>
-                            </div>
-                        </div>
-
-                        <p class="mt-4 text-sm leading-normal text-slate-600">
-                            {{ $channel['description'] }}
-                        </p>
-
-                        <a
-                            href="{{ $channel['url'] }}"
-                            target="{{ str_starts_with($channel['url'], 'http') ? '_blank' : '_self' }}"
-                            rel="{{ str_starts_with($channel['url'], 'http') ? 'noopener noreferrer' : '' }}"
-                            class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-brand-navy transition hover:text-brand-teal"
-                        >
-                            {{ $channel['label'] }}
-                            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                                <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            </svg>
-                        </a>
-                    </article>
-                    @if ($channel['icon'] === 'mail')
-                        <!--/email_off-->
-                    @endif
-                @endforeach
-            </div>
-        </div>
-    </section>
-
-    {{-- Form Section --}}
-    <section id="form-kontak" class="scroll-mt-20 channel-section">
-        <div class="section-shell grid gap-5 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
-            <aside>
-                <div class="sticky top-24 rounded-[14px] bg-brand-navy p-6 text-white sm:p-7">
-                    <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-amber">
-                        Kirim Pesan
-                    </p>
-
-                    <h2 class="mt-2 font-display text-2xl font-bold leading-tight text-white sm:text-3xl">
-                        Sampaikan pertanyaan Anda kepada Edulaw.
-                    </h2>
-
-                    <p class="mt-4 text-sm font-medium leading-normal text-white/85">
-                        Gunakan formulir ini untuk pertanyaan umum, informasi program,
-                        publikasi, multimedia, kerja sama, atau komunikasi lainnya.
-                    </p>
-
-                    <div class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
-                        <div class="rounded-[12px] bg-white/8 p-4">
-                            <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-brand-gold-light">
-                                Respons
-                            </p>
-                            <p class="mt-2 text-sm font-bold leading-normal text-white/75">
-                                Pesan akan ditinjau oleh pengelola Edulaw Project dan direspons melalui email atau kanal kontak yang tersedia.
-                            </p>
-                        </div>
-
-                        <div class="rounded-[12px] bg-white/8 p-4">
-                            <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-brand-gold-light">
-                                Kolaborasi
-                            </p>
-                            <a
-                                href="{{ url('/kolaborasi') }}"
-                                class="mt-3 inline-flex items-center gap-2 text-sm font-bold text-white transition hover:text-brand-amber"
-                            >
-                                Ajukan kerja sama
-                                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                                    <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                </svg>
-                            </a>
-                        </div>
+    <section id="form-kontak" class="scroll-mt-20">
+        <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8 j-detail">
+            <div class="j-detail-main"><x-forms.contact-form /></div>
+            <aside class="j-detail-aside j-detail-first">
+                <section>
+                    <x-shared.ruled-heading>Kanal resmi</x-shared.ruled-heading>
+                    <div>
+                        @foreach ($contactChannels as $channel)
+                            @if ($channel['icon'] === 'mail')
+                                <!--email_off-->
+                            @endif
+                            <article class="j-channel">
+                                <h3>{{ $channel['title'] }}</h3>
+                                <a href="{{ $channel['url'] }}" @if (str_starts_with($channel['url'], 'http')) target="_blank" rel="noopener noreferrer" @endif aria-label="{{ $channel['label'] }}: {{ $channel['value'] }}">{{ $channel['value'] }}</a>
+                                <p class="j-meta">{{ $channel['description'] }}</p>
+                            </article>
+                            @if ($channel['icon'] === 'mail')
+                                <!--/email_off-->
+                            @endif
+                        @endforeach
                     </div>
-                </div>
+                </section>
             </aside>
-
-            <div>
-                <x-forms.contact-form />
-            </div>
         </div>
     </section>
 
-    {{-- FAQ --}}
-    <section class="bg-white channel-section">
-        <div class="section-shell grid gap-6 lg:grid-cols-[0.42fr_0.58fr] lg:items-start">
-            <div>
-                <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-brand-teal">
-                    Pertanyaan Umum
-                </p>
-
-                <h2 class="mt-2 font-display text-2xl font-bold leading-tight text-brand-navy sm:text-3xl">
-                    Informasi sebelum menghubungi kami.
-                </h2>
-
-                <p class="mt-2 text-base leading-[1.65] text-slate-600">
-                    Beberapa informasi berikut dapat membantu Anda menentukan kanal komunikasi
-                    atau jenis pesan yang ingin disampaikan.
-                </p>
-            </div>
-
-            <div class="divide-y divide-slate-200 rounded-[14px] bg-[#f7f8fa] px-5 sm:px-6">
+    <section class="j-section" style="padding-top: 0">
+        <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+            <x-shared.ruled-heading>Pertanyaan umum</x-shared.ruled-heading>
+            <div class="j-points" style="--points: 2">
                 @foreach ($faqItems as $item)
-                    <article class="py-5 first:pt-5 last:pb-5">
-                        <h3 class="text-lg font-bold leading-snug text-brand-navy">
-                            {{ $item['question'] }}
-                        </h3>
-
-                        <p class="mt-3 text-sm leading-normal text-slate-600">
-                            {{ $item['answer'] }}
-                        </p>
+                    <article>
+                        <h3>{{ $item['question'] }}</h3>
+                        <p class="j-text">{{ $item['answer'] }}</p>
                     </article>
                 @endforeach
             </div>

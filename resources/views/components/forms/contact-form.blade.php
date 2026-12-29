@@ -1,19 +1,13 @@
 <form
     method="POST"
     action="{{ url('/kontak') }}"
-    class="rounded-[14px] bg-white p-5 sm:p-7"
+    class="j-form"
 >
     @csrf
     <x-forms.spam-guard />
 
     <div>
-        <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-teal">
-            Form Kontak
-        </p>
-
-        <h2 class="mt-2 font-display text-2xl font-bold text-brand-navy sm:text-3xl">
-            Kirim Pesan
-        </h2>
+        <x-shared.ruled-heading>Kirim pesan</x-shared.ruled-heading>
 
         <p class="mt-3 text-sm leading-normal text-slate-600">
             Isi formulir berikut untuk pertanyaan umum, informasi program, publikasi,
@@ -39,7 +33,7 @@
             >
 
             @error('name')
-                <p class="mt-2 text-xs font-medium text-red-600">{{ $message }}</p>
+                <p class="mt-2 text-sm font-bold text-red-700">{{ $message }}</p>
             @enderror
         </div>
 
@@ -60,7 +54,7 @@
             >
 
             @error('email')
-                <p class="mt-2 text-xs font-medium text-red-600">{{ $message }}</p>
+                <p class="mt-2 text-sm font-bold text-red-700">{{ $message }}</p>
             @enderror
         </div>
 
@@ -98,7 +92,7 @@
             </select>
 
             @error('subject')
-                <p class="mt-2 text-xs font-medium text-red-600">{{ $message }}</p>
+                <p class="mt-2 text-sm font-bold text-red-700">{{ $message }}</p>
             @enderror
         </div>
 
@@ -118,20 +112,13 @@
             >{{ old('message') }}</textarea>
 
             @error('message')
-                <p class="mt-2 text-xs font-medium text-red-600">{{ $message }}</p>
+                <p class="mt-2 text-sm font-bold text-red-700">{{ $message }}</p>
             @enderror
         </div>
     </div>
 
     {{-- Privacy note --}}
-    <div class="mt-5 flex gap-3 rounded-[12px] bg-[#f7f8fa] p-4 text-sm leading-normal text-slate-700">
-        <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-silver text-brand-ink">
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M12 3 5 6v6c0 4.4 2.8 7.4 7 9 4.2-1.6 7-4.6 7-9V6l-7-3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
-                <path d="m9.5 12 1.7 1.7 3.6-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-        </span>
-
+    <div class="mt-5 text-sm leading-normal text-slate-600">
         <p>
             Data yang Anda berikan akan digunakan untuk menanggapi pesan dan kebutuhan
             komunikasi terkait Edulaw Project. Lihat

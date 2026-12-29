@@ -17,7 +17,7 @@
 
 @endphp
 
-<div class="bg-transparent">
+<div class="journal overflow-x-clip">
     {{-- Header --}}
     <x-shared.primary-hero
         title="Temukan Konten Edulaw"
@@ -33,191 +33,59 @@
         </form>
     </x-shared.primary-hero>
 
-    {{-- Content --}}
-    <section class="py-14 lg:py-20">
-        <div class="mx-auto grid max-w-7xl gap-10 px-5 sm:px-6 lg:grid-cols-[minmax(0,1fr)_320px] lg:px-8">
-            {{-- Results --}}
-            <div>
-                @if ($query !== '')
-                    <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-                        <div>
-                            <p class="text-xs font-bold uppercase tracking-[0.18em] text-brand-navy">
-                                Hasil Pencarian
-                            </p>
-
-                            <h2 class="mt-3 text-2xl font-bold tracking-tight text-brand-ink sm:text-3xl">
-                                Hasil untuk “{{ $query }}”
-                            </h2>
-
-                            <p class="mt-3 text-sm leading-normal text-slate-600">
-                                Menampilkan hingga delapan hasil dari setiap kanal.
-                            </p>
-                        </div>
-
-                        <div class="edulaw-badge edulaw-badge-lg edulaw-badge-neutral normal-case tracking-normal">
-                            <span class="h-2 w-2 rounded-full bg-brand-blue"></span>
-                            {{ count($results) }} hasil ditemukan
-                        </div>
-                    </div>
-
-                    <div class="mt-8 space-y-5">
-                        @forelse ($results as $result)
-                            <article class="group rounded-4xl border border-slate-200 bg-white p-5 shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-brand-silver hover:shadow-xl hover:shadow-slate-900/5 sm:p-6">
-                                <a
-                                    href="{{ str_starts_with($result['url'], 'http') ? $result['url'] : url($result['url']) }}"
-                                    @if (!empty($result['external']))
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                    @endif
-                                    class="block"
-                                >
-                                    <div class="flex flex-wrap items-center gap-3">
-                                        <span class="edulaw-badge edulaw-badge-navy">
-                                            {{ $result['type'] }}
-                                        </span>
-
-                                        <span class="edulaw-badge edulaw-badge-muted">
-                                            {{ $result['meta'] }}
-                                        </span>
+    <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8 j-detail">
+        <div class="j-detail-main">
+            @if ($query !== '')
+                <section>
+                    <x-shared.ruled-heading :note="count($results).' hasil ditemukan'">Hasil untuk “{{ $query }}”</x-shared.ruled-heading>
+                    @if (count($results) > 0)
+                        <div class="j-rows j-single">
+                            @foreach ($results as $result)
+                                <article class="j-row j-row-text">
+                                    <div class="min-w-0">
+                                        <p class="j-kicker">{{ $result['type'] }}</p>
+                                        <h3><a href="{{ str_starts_with($result['url'], 'http') ? $result['url'] : url($result['url']) }}" @if (! empty($result['external'])) target="_blank" rel="noopener noreferrer" @endif>{{ $result['title'] }}@if (! empty($result['external'])) <span aria-hidden="true">↗</span><span class="sr-only">(membuka tab baru)</span>@endif</a></h3>
+                                        <p class="j-text">{{ \Illuminate\Support\Str::limit(\Illuminate\Support\Str::squish(strip_tags((string) $result['excerpt'])), 220) }}</p>
+                                        <p class="j-meta">{{ collect([$result['meta'], $result['date']])->filter()->unique()->join(' · ') }}</p>
                                     </div>
-
-                                    <h3 class="mt-4 text-xl font-bold leading-tight text-brand-ink sm:text-2xl">
-                                        {{ $result['title'] }}
-                                    </h3>
-
-                                    <p class="mt-3 text-sm leading-normal text-slate-600 sm:text-base sm:leading-[1.65]">
-                                        {{ \Illuminate\Support\Str::limit(\Illuminate\Support\Str::squish(strip_tags((string) $result['excerpt'])), 220) }}
-                                    </p>
-
-                                    <div class="mt-5 flex flex-wrap items-center justify-between gap-4">
-                                        <p class="type-role-meta font-normal text-slate-500">
-                                            {{ $result['date'] }}
-                                        </p>
-
-                                        <span class="inline-flex items-center gap-2 text-sm font-bold text-brand-ink transition group-hover:text-brand-ink">
-                                            Buka
-                                            <svg class="h-4 w-4 transition group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                                                <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                            </svg>
-                                        </span>
-                                    </div>
-                                </a>
-                            </article>
-                        @empty
-                            <div class="rounded-4xl border border-slate-200 bg-white p-8 text-center shadow-sm">
-                                <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-mist text-brand-ink">
-                                    <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                                        <path d="m21 21-4.3-4.3M10.8 18a7.2 7.2 0 1 1 0-14.4 7.2 7.2 0 0 1 0 14.4Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-                                    </svg>
-                                </div>
-
-                                <h2 class="mt-5 text-2xl font-bold text-brand-ink">
-                                    Tidak ada hasil ditemukan.
-                                </h2>
-
-                                <p class="mt-3 text-sm leading-normal text-slate-600">
-                                    Coba gunakan kata kunci lain atau jelajahi kanal utama Edulaw Project.
-                                </p>
-                            </div>
-                        @endforelse
-                    </div>
-
-                @else
-                    {{-- Empty state before search --}}
-                    <div class="rounded-4xl border border-slate-200 bg-white p-8 shadow-sm sm:p-10">
-                        <div class="flex h-16 w-16 items-center justify-center rounded-2xl bg-brand-navy text-white">
-                            <svg class="h-8 w-8" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                                <path d="m21 21-4.3-4.3M10.8 18a7.2 7.2 0 1 1 0-14.4 7.2 7.2 0 0 1 0 14.4Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-                            </svg>
+                                </article>
+                            @endforeach
                         </div>
-
-                        <h2 class="mt-6 max-w-2xl text-3xl font-bold leading-tight tracking-tight text-brand-ink sm:text-4xl">
-                            Masukkan kata kunci untuk mulai mencari.
-                        </h2>
-
-                        <p class="mt-4 max-w-2xl text-base leading-[1.65] text-slate-600">
-                            Gunakan kolom pencarian di atas untuk menemukan konten tentang hukum,
-                            kebijakan publik, konstitusi, program, publikasi, atau peluang.
-                        </p>
-
-                        <div class="mt-8">
-                            <p class="text-xs font-bold uppercase tracking-[0.18em] text-brand-navy">
-                                Contoh Kata Kunci
-                            </p>
-
-                            <div class="mt-4 flex flex-wrap gap-2">
-                                @foreach ($popularKeywords as $keyword)
-                                    <a
-                                        href="{{ url('/search') }}?q={{ urlencode($keyword) }}"
-                                        class="edulaw-badge edulaw-badge-lg edulaw-badge-muted normal-case tracking-normal transition hover:border-brand-navy hover:bg-brand-mist hover:text-brand-navy"
-                                    >
-                                        {{ $keyword }}
-                                    </a>
-                                @endforeach
-                            </div>
+                        <p class="j-meta mt-5">Menampilkan hingga delapan hasil dari setiap kanal.</p>
+                    @else
+                        <div class="j-empty">
+                            <h3>Tidak ada hasil ditemukan.</h3>
+                            <p>Coba gunakan kata kunci lain atau jelajahi kanal utama Edulaw Project.</p>
                         </div>
-                    </div>
-                @endif
-            </div>
+                    @endif
+                </section>
+            @endif
 
-            {{-- Sidebar --}}
-            <aside class="space-y-6">
-                <div class="rounded-4xl bg-brand-navy p-6 text-white shadow-sm">
-                    <p class="text-xs font-bold uppercase tracking-[0.18em] text-slate-300">
-                        Jelajahi Kanal
-                    </p>
-
-                    <h3 class="mt-4 text-xl font-bold leading-tight text-white">
-                        Temukan konten berdasarkan kanal utama.
-                    </h3>
-
-                    <div class="mt-6 grid gap-3">
-                        <a
-                            href="{{ url('/insight') }}"
-                            class="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-bold text-white transition hover:bg-white/10"
-                        >
-                            Editorial
-                        </a>
-
-                        <a
-                            href="{{ url('/riset-publikasi') }}"
-                            class="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-bold text-white transition hover:bg-white/10"
-                        >
-                            Riset &amp; Publikasi
-                        </a>
-
-                        <a
-                            href="{{ url('/program') }}"
-                            class="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-bold text-white transition hover:bg-white/10"
-                        >
-                            Program
-                        </a>
-
-                        <a
-                            href="{{ url('/opportunities') }}"
-                            class="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-bold text-white transition hover:bg-white/10"
-                        >
-                            Peluang
-                        </a>
-
-                        <a
-                            href="{{ url('/multimedia') }}"
-                            class="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-bold text-white transition hover:bg-white/10"
-                        >
-                            Multimedia
-                        </a>
-                    </div>
-                </div>
-
-                <x-shared.cta-card
-                    eyebrow="Belum Menemukan?"
-                    title="Hubungi Edulaw Project."
-                    body="Sampaikan pertanyaan atau kebutuhan informasi melalui halaman kontak."
-                    :url="url('/kontak')"
-                    label="Hubungi Kami"
-                />
-            </aside>
+            <section>
+                <x-shared.ruled-heading>Contoh kata kunci</x-shared.ruled-heading>
+                <p class="j-tags">
+                    @foreach ($popularKeywords as $keyword)
+                        <a href="{{ url('/search') }}?q={{ urlencode($keyword) }}" class="py-1.5 hover:underline">{{ $keyword }}</a>
+                    @endforeach
+                </p>
+            </section>
         </div>
-    </section>
+
+        <aside class="j-detail-aside">
+            <nav aria-label="Kanal utama Edulaw">
+                <x-shared.ruled-heading>Jelajahi kanal</x-shared.ruled-heading>
+                <ul class="j-toc">
+                    @foreach (['Program' => '/program', 'Editorial' => '/insight', 'Riset & Publikasi' => '/riset-publikasi', 'Peluang' => '/opportunities', 'Multimedia' => '/multimedia'] as $label => $path)
+                        <li><a href="{{ url($path) }}">{{ $label }}</a></li>
+                    @endforeach
+                </ul>
+            </nav>
+            <section>
+                <x-shared.ruled-heading>Belum menemukan?</x-shared.ruled-heading>
+                <p class="j-text">Sampaikan pertanyaan atau kebutuhan informasi melalui halaman kontak.</p>
+                <div class="j-actions"><a href="{{ url('/kontak') }}" class="channel-head-action">Hubungi Kami</a></div>
+            </section>
+        </aside>
+    </div>
 </div>
 @endsection

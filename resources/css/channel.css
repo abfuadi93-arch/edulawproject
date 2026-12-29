@@ -213,3 +213,59 @@
     .j-points { grid-template-columns: repeat(var(--points, 4), minmax(0, 1fr)); }
     .shared-cta { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 56px; padding-block: 48px; }
 }
+
+/* Halaman detail dan pendukung */
+.channel-head .j-kicker + h1 { margin-top: 4px; }
+.j-detail { display: grid; gap: 36px; padding-block: 28px 48px; }
+.j-detail-main { display: grid; align-content: start; gap: 40px; min-width: 0; }
+.j-detail-main > * { min-width: 0; }
+.j-detail-aside { min-width: 0; }
+.j-detail-aside > * + * { margin-top: 28px; }
+.j-detail-first { order: -1; }
+#main-content .journal .j-detail-main .j-heading { margin-bottom: 18px; }
+#main-content .journal .j-detail-aside .j-heading { margin-bottom: 6px; font-size: 20px; }
+.j-body, #main-content .journal .j-body { max-width: 68ch; color: #334155; font-size: 17px; line-height: 1.7; }
+.j-body > :first-child { margin-top: 0; }
+.j-facts > div { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 12px; padding-block: 10px; border-bottom: 1px solid var(--channel-rule); }
+.j-facts dt { color: var(--channel-muted); font-size: 14px; line-height: 1.5; }
+.j-facts dd { color: var(--color-brand-navy); font-size: 14px; font-weight: 700; line-height: 1.5; overflow-wrap: anywhere; }
+.j-facts dd a { text-decoration: underline; text-decoration-color: #e5b128; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.j-facts-wide { display: grid; gap: 0 40px; }
+.j-stack { display: grid; gap: 10px; }
+.j-stack .channel-head-action { justify-content: center; text-align: center !important; }
+.j-note { padding-left: 16px; border-left: 3px solid var(--color-brand-amber); color: #334155; font-size: 16px; line-height: 1.6; }
+.j-bullets li { padding-block: 10px; border-bottom: 1px solid var(--channel-rule); color: #334155; font-size: 16px; line-height: 1.6; }
+.j-bullets li:first-child { padding-top: 0; }
+.j-bullets li:last-child { border-bottom: 0; }
+.j-tags { display: flex; flex-wrap: wrap; gap: 6px 18px; color: var(--color-brand-navy); font-size: 14px; font-weight: 700; }
+.j-initials { display: grid; place-items: center; aspect-ratio: 1; border-radius: 10px; background: #e3ebf4; color: var(--color-brand-navy); font-family: var(--channel-serif); font-size: 26px; }
+.j-row-square .j-photo { aspect-ratio: 1; }
+.j-row-wide { grid-template-columns: 112px minmax(0, 1fr); }
+.j-row-wide .j-photo { aspect-ratio: 16 / 10; }
+.j-row-text { grid-template-columns: minmax(0, 1fr); }
+.j-single { grid-template-columns: minmax(0, 1fr) !important; }
+.j-single .j-row:nth-child(2) { padding-top: 18px; }
+.j-frame { overflow: hidden; border: 1px solid var(--channel-rule); border-radius: 10px; background: #f1f5fa; }
+.j-poster { position: relative; }
+.j-poster img { display: block; width: 100%; max-height: 72vh; object-fit: contain; }
+.j-toc a { display: block; padding-block: 9px; border-bottom: 1px solid var(--channel-rule); color: var(--color-brand-navy); font-size: 14px; line-height: 1.5; }
+.j-toc a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.profile-chip-list { display: flex; flex-wrap: wrap; gap: 0 18px; }
+.profile-chip { padding-block: 6px; color: var(--color-brand-navy); font-size: 14px; font-weight: 700; }
+#main-content .journal form.j-form { padding: 0; border-radius: 0; background: none; }
+.j-form :is(input, select, textarea):not([type=hidden]):not([type=checkbox]) { border-color: #b9c6d6; background: #fff; }
+
+@media (min-width: 640px) {
+    .j-facts-wide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .j-row-wide { grid-template-columns: 180px minmax(0, 1fr); }
+}
+@media (min-width: 1024px) {
+    .j-detail { grid-template-columns: minmax(0, 1fr) 340px; gap: 64px; padding-block: 40px 64px; }
+    .j-detail-first { order: 0; }
+    .j-detail-aside { position: sticky; top: 96px; align-self: start; }
+    .j-detail-left { grid-template-columns: 280px minmax(0, 1fr); }
+}
+.j-channel { padding-block: 14px; border-bottom: 1px solid var(--channel-rule); }
+#main-content .journal .j-channel h3 { font-size: 17px; }
+.j-channel a { color: var(--color-brand-navy); font-size: 16px; font-weight: 700; text-decoration: underline; text-decoration-color: #e5b128; text-decoration-thickness: 2px; text-underline-offset: 4px; overflow-wrap: anywhere; }
+#main-content:has(> .journal) { background: #fff; }

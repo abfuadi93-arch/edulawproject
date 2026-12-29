@@ -45,7 +45,7 @@
 
 @endphp
 
-<div class="overflow-x-clip bg-[#f7f8fa] text-brand-ink">
+<div class="journal overflow-x-clip">
     {{-- Hero --}}
     <x-shared.primary-hero
         title="Bangun Literasi Hukum Bersama Edulaw Project"
@@ -60,135 +60,45 @@
         <a href="{{ url('/program') }}" class="channel-head-action">Lihat Program</a>
     </x-shared.primary-hero>
 
-    {{-- Scope --}}
-    <section class="bg-white channel-section">
-        <div class="section-shell">
-            <div class="max-w-3xl">
-                <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-brand-teal">
-                    Bentuk Kolaborasi
-                </p>
-
-                <h2 class="mt-2 font-display text-2xl font-bold leading-tight text-brand-navy sm:text-3xl">
-                    Ruang kerja sama yang dapat dikembangkan bersama.
-                </h2>
-
-                <p class="mt-2 max-w-3xl text-base leading-[1.65] text-slate-600">
-                    Kolaborasi dapat disesuaikan dengan kebutuhan mitra, sasaran peserta,
-                    format kegiatan, dan tujuan pengembangan literasi hukum.
-                </p>
-            </div>
-
-            <div class="mt-6 grid gap-3 md:grid-cols-2 lg:grid-cols-4">
-                @foreach ($collaborationScopes as $index => $scope)
-                    <article class="rounded-[14px] bg-[#f7f8fa] p-5">
-                        <div class="grid size-9 place-items-center rounded-full bg-brand-amber-soft text-xs font-bold text-brand-navy">
-                            {{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}
-                        </div>
-
-                        <h3 class="mt-4 text-lg font-bold leading-tight text-brand-navy">
-                            {{ $scope['title'] }}
-                        </h3>
-
-                        <p class="mt-3 text-sm leading-normal text-slate-600">
-                            {{ $scope['description'] }}
-                        </p>
+    <section class="j-section">
+        <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+            <x-shared.ruled-heading>Bentuk kolaborasi</x-shared.ruled-heading>
+            <div class="j-points">
+                @foreach ($collaborationScopes as $scope)
+                    <article>
+                        <h3>{{ $scope['title'] }}</h3>
+                        <p class="j-text">{{ $scope['description'] }}</p>
                     </article>
                 @endforeach
             </div>
         </div>
     </section>
 
-    {{-- Process --}}
-    <section class="channel-section">
-        <div class="section-shell">
-            <div>
-                <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-brand-teal">
-                    Alur Kolaborasi
-                </p>
-
-                <h2 class="mt-2 font-display text-2xl font-bold leading-tight text-brand-navy sm:text-3xl">
-                    Dari usulan hingga pelaksanaan program.
-                </h2>
-
-                <p class="mt-2 max-w-3xl text-base leading-[1.65] text-slate-600">
-                    Setiap usulan kolaborasi akan ditinjau secara bertahap agar kegiatan yang
-                    dirancang sesuai dengan kebutuhan mitra dan arah pengembangan Edulaw Project.
-                </p>
-            </div>
-
-            <div class="mt-6 grid gap-3 md:grid-cols-2 lg:grid-cols-4">
-                @foreach ($steps as $index => $step)
-                    <article class="rounded-[14px] bg-white p-5">
-                        <div class="grid size-9 place-items-center rounded-full bg-brand-teal-soft text-xs font-bold text-brand-navy">
-                            {{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}
-                        </div>
-
-                        <div class="mt-4">
-                            <h3 class="text-lg font-bold text-brand-navy">
-                                {{ $step['title'] }}
-                            </h3>
-
-                            <p class="mt-2 text-sm leading-normal text-slate-600">
-                                {{ $step['description'] }}
-                            </p>
-                        </div>
-                    </article>
+    <section class="j-section j-tint">
+        <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+            <x-shared.ruled-heading>Alur kolaborasi</x-shared.ruled-heading>
+            <ol class="j-points">
+                @foreach ($steps as $step)
+                    <li>
+                        <span class="j-year" aria-hidden="true">{{ $loop->iteration }}</span>
+                        <h3 class="mt-2">{{ $step['title'] }}</h3>
+                        <p class="j-text">{{ $step['description'] }}</p>
+                    </li>
                 @endforeach
-            </div>
+            </ol>
         </div>
     </section>
 
-    {{-- Form Section --}}
-    <section id="form-kolaborasi" class="scroll-mt-20 bg-white channel-section">
-        <div class="section-shell grid gap-5 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
-            <aside>
-                <div class="sticky top-24 rounded-[14px] bg-brand-navy p-6 text-white sm:p-7">
-                    <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-amber">
-                        Ajukan Kolaborasi
-                    </p>
-
-                    <h2 class="mt-2 font-display text-2xl font-bold leading-tight text-white sm:text-3xl">
-                        Ceritakan gagasan kerja sama Anda.
-                    </h2>
-
-                    <p class="mt-4 text-sm font-medium leading-normal text-white/85">
-                        Gunakan formulir ini untuk menyampaikan usulan program, diskusi,
-                        riset, publikasi, pelatihan, atau bentuk kerja sama lain yang relevan.
-                    </p>
-
-                    <div class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
-                        <div class="rounded-[12px] bg-white/8 p-4">
-                            <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-brand-gold-light">
-                                Respons
-                            </p>
-                            <p class="mt-2 text-sm font-bold leading-normal text-white/75">
-                                Tim Edulaw Project akan meninjau usulan dan menghubungi Anda melalui kontak yang tersedia.
-                            </p>
-                        </div>
-
-                        <div class="rounded-[12px] bg-white/8 p-4">
-                            <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-brand-gold-light">
-                                Kontak Cepat
-                            </p>
-                            <a
-                                href="https://wa.me/6281529927677"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="mt-3 inline-flex items-center gap-2 text-sm font-bold text-white transition hover:text-brand-amber"
-                            >
-                                Hubungi via WhatsApp
-                                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                                    <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                </svg>
-                            </a>
-                        </div>
-                    </div>
-                </div>
+    <section id="form-kolaborasi" class="scroll-mt-20">
+        <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8 j-detail">
+            <div class="j-detail-main"><x-forms.collaboration-form /></div>
+            <aside class="j-detail-aside">
+                <section>
+                    <x-shared.ruled-heading>Setelah usulan dikirim</x-shared.ruled-heading>
+                    <p class="j-text">Tim Edulaw Project akan meninjau usulan dan menghubungi Anda melalui kontak yang tersedia.</p>
+                    <p class="j-text">Untuk pertanyaan singkat, <a href="https://wa.me/6281529927677" target="_blank" rel="noopener noreferrer" class="font-bold text-brand-navy underline underline-offset-4">hubungi kami via WhatsApp</a>.</p>
+                </section>
             </aside>
-
-            <div>
-                <x-forms.collaboration-form />
-            </div>
         </div>
     </section>
 

@@ -43,7 +43,7 @@
 @endpush
 
 @section('content')
-<div class="bg-transparent">
+<div class="journal overflow-x-clip">
     <x-shared.primary-hero
         :title="$definition['title']"
         :description="$definition['seo_description']"
@@ -58,86 +58,52 @@
         ]"
     />
 
-    <section id="insight-archive" aria-labelledby="category-articles-heading" class="mx-auto max-w-7xl px-5 py-12 sm:px-6 lg:px-8 lg:py-16">
-        <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-                <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-brick">Artikel Pilihan Kanal</p>
-                <h2 id="category-articles-heading" class="mt-2 font-display text-3xl font-bold text-brand-navy">
-                    Artikel {{ $definition['name'] }}
-                </h2>
-            </div>
-            <p class="text-sm font-bold text-slate-500">
-                Menampilkan {{ $insights->firstItem() ?? 0 }}–{{ $insights->lastItem() ?? 0 }} dari {{ $insights->total() }} artikel
-            </p>
-        </div>
-
-        <div class="mt-8 grid gap-x-6 gap-y-9 md:grid-cols-2 lg:grid-cols-3">
-            @forelse ($insights as $article)
-                <article class="group flex min-w-0 flex-col">
-                    <a href="{{ route('insights.show', $article->slug) }}" class="block rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-amber">
-                        <div class="relative aspect-[16/10] overflow-hidden rounded-2xl bg-brand-navy shadow-sm ring-1 ring-black/5">
-                            @if (filled($article->cover_image) && edulaw_file_exists($article->cover_image))
-                                <x-responsive-image :src="$article->cover_image_url" :alt="$article->title" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03] motion-reduce:transition-none" :widths="[320, 480, 640]" sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" />
-                            @else
-                                <div class="absolute inset-0 bg-linear-to-br from-brand-navy via-[#244972] to-[#0f766e]"></div>
-                                <div class="absolute inset-0 grid place-items-center text-4xl font-bold text-white/15">{{ Str::upper(Str::substr($definition['name'], 0, 1)) }}</div>
-                            @endif
-                        </div>
-                        <div class="pt-4">
-                            <p class="text-[11px] font-bold uppercase tracking-[0.15em] text-brand-brick">
-                                {{ $definition['name'] }}
-                            </p>
-                            <h3 class="type-role-card mt-2  text-xl font-bold leading-snug text-brand-ink transition group-hover:text-brand-navy">
-                                {{ $article->title }}
-                            </h3>
-                            @if (filled($article->excerpt))
-                                <p class="mt-3  text-sm leading-normal text-slate-600">
-                                    {{ (strip_tags($article->excerpt)) }}
-                                </p>
-                            @endif
-                            <p class="mt-4 type-role-meta font-normal text-slate-500">
-                                {{ Carbon::parse($article->published_at)->locale('id')->translatedFormat('d F Y') }}
-                                @if ($article->article_format)
-                                    · {{ $article->article_format->label() }}
-                                @endif
-                                @if ($article->reading_time)
-                                    · {{ $article->reading_time }} menit baca
-                                @endif
-                            </p>
-                        </div>
-                    </a>
-                </article>
-            @empty
-                <div class="md:col-span-2 lg:col-span-3">
-                    <div class="rounded-2xl border border-dashed border-slate-300 bg-[#fbfaf7] px-6 py-12 text-center">
-                        <h3 class="text-lg font-bold text-brand-navy">Artikel sedang dipersiapkan</h3>
-                        <p class="mx-auto mt-2 max-w-xl text-sm leading-normal text-slate-600">Kunjungi kembali kanal ini atau jelajahi kanal editorial lain yang sudah memiliki artikel terbit.</p>
-                    </div>
+    <section id="insight-archive" aria-labelledby="category-articles-heading" class="j-section">
+        <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+            <x-shared.ruled-heading id="category-articles-heading" :note="$insights->total() > 0 ? 'Menampilkan '.$insights->firstItem().'–'.$insights->lastItem().' dari '.$insights->total().' artikel' : null">Artikel {{ $definition['name'] }}</x-shared.ruled-heading>
+            @if ($insights->isNotEmpty())
+                <div class="j-cards">
+                    @foreach ($insights as $article)
+                        <article class="j-card">
+                            <a href="{{ route('insights.show', $article->slug) }}">
+                                <div class="j-photo">
+                                    @if (filled($article->cover_image) && edulaw_file_exists($article->cover_image))
+                                        <x-responsive-image :src="$article->cover_image_url" :alt="$article->title" loading="lazy" :widths="[320, 480, 640]" sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" />
+                                    @endif
+                                </div>
+                                <p class="j-kicker">{{ $definition['name'] }}</p>
+                                <h3>{{ $article->title }}</h3>
+                                @if (filled($article->excerpt))<p class="j-text j-clamp">{{ strip_tags($article->excerpt) }}</p>@endif
+                                <p class="j-meta">{{ collect([Carbon::parse($article->published_at)->locale('id')->translatedFormat('d F Y'), $article->article_format?->label(), $article->reading_time ? $article->reading_time.' menit baca' : null])->filter()->join(' · ') }}</p>
+                            </a>
+                        </article>
+                    @endforeach
                 </div>
-            @endforelse
-        </div>
+            @else
+                <div class="j-empty">
+                    <h3>Artikel sedang dipersiapkan</h3>
+                    <p>Kunjungi kembali kanal ini atau jelajahi kanal editorial lain yang sudah memiliki artikel terbit.</p>
+                </div>
+            @endif
 
-        @if ($insights->hasPages())
-            <div class="mt-12 border-t border-slate-200 pt-8">
-                <x-shared.pagination :paginator="$insights" label="Navigasi halaman kategori editorial" />
-            </div>
-        @endif
+            @if ($insights->hasPages())
+                <div class="mt-12 border-t border-slate-200 pt-8">
+                    <x-shared.pagination :paginator="$insights" label="Navigasi halaman kategori editorial" />
+                </div>
+            @endif
+        </div>
     </section>
 
-    <section aria-labelledby="related-categories-heading" class="border-t border-slate-200 bg-[#fbfaf7] py-12 sm:py-14">
+    <section aria-labelledby="related-categories-heading" class="j-section j-tint">
         <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-            <div class="max-w-2xl">
-                <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-brick">Kanal Terkait</p>
-                <h2 id="related-categories-heading" class="mt-2 font-display text-3xl font-bold text-brand-navy">Lanjutkan penelusuran</h2>
-            </div>
-            <div class="mt-7 grid gap-4 md:grid-cols-3">
+            <x-shared.ruled-heading id="related-categories-heading">Kanal terkait</x-shared.ruled-heading>
+            <div class="j-points" style="--points: 3">
                 @foreach ($relatedCategories as $related)
-                    <a href="{{ $related['url'] }}" class="group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-brand-navy/30 hover:shadow-md">
-                        <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-brand-brick">{{ number_format($related['article_count'], 0, ',', '.') }} artikel</p>
-                        <h3 class="mt-2 text-lg font-bold text-brand-ink transition group-hover:text-brand-navy">{{ $related['name'] }}</h3>
-                        <p class="mt-2  text-sm leading-normal text-slate-600">{{ $related['seo_description'] }}</p>
-                        <span class="mt-4 inline-flex text-sm font-bold text-brand-navy underline decoration-brand-amber decoration-2 underline-offset-4">Buka kanal</span>
-                    </a>
+                    <article>
+                        <h3><a href="{{ $related['url'] }}" class="hover:underline">{{ $related['name'] }}</a></h3>
+                        <p class="j-text">{{ $related['seo_description'] }}</p>
+                        <p class="j-meta">{{ number_format($related['article_count'], 0, ',', '.') }} artikel</p>
+                    </article>
                 @endforeach
             </div>
         </div>

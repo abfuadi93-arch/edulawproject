@@ -49,7 +49,7 @@ it('shows one read-also link that is not repeated among related articles', funct
         ->getContent();
     $xpath = new DOMXPath(tap(new DOMDocument, fn ($document) => @$document->loadHTML($html)));
     $also = $xpath->query('//aside[@data-read-also]//a');
-    $related = collect($xpath->query('//section[@aria-labelledby="related-editorials-heading"]//h3/a'))->map(fn ($link) => $link->getAttribute('href'));
+    $related = collect($xpath->query('//section[@aria-labelledby="related-editorials-heading"]//article/a'))->map(fn ($link) => $link->getAttribute('href'));
 
     expect($also->length)->toBe(1)
         ->and($related)->toHaveCount(3)

@@ -1,6 +1,7 @@
 @props([
     'title',
     'description' => null,
+    'kicker' => null,
     'breadcrumbs' => [],
     'stats' => [],
     'panelLabel' => null,
@@ -33,6 +34,7 @@
 
         <div class="channel-head-row">
             <div class="min-w-0">
+                @if ($kicker)<p class="j-kicker">{{ $kicker }}</p>@endif
                 <h1>{{ $title }}</h1>
                 @if ($description)<p class="channel-head-text">{{ $description }}</p>@endif
             </div>

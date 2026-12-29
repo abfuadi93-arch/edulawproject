@@ -97,7 +97,7 @@ class SearchController extends Controller
                     'excerpt' => $item->card_summary,
                     'date' => $item->deadline_varies ? $item->deadline_display : $item->deadline?->locale('id')?->translatedFormat('d F Y'),
                     'url' => $item->application_link,
-                    'meta' => ucfirst(str_replace('_', ' ', (string) $item->type)),
+                    'meta' => $item->display_type,
                     'external' => true,
                     'sort_date' => optional($item->deadline)?->timestamp ?? 0,
                 ]);

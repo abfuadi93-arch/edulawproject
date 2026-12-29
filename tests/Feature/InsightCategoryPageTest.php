@@ -32,7 +32,7 @@ test('core editorial categories have permanent indexable landing pages', functio
         ->assertSee('<link rel="canonical" href="'.$url.'">', false)
         ->assertSee('<meta name="robots" content="index,follow">', false)
         ->assertSee($insight->title)
-        ->assertSee('Kanal Terkait')
+        ->assertSee('Kanal terkait')
         ->assertDontSee('Tentang '.$name)
         ->assertDontSee('Jelajahi Insight')
         ->assertDontSee('images/hero/insight-category-pattern.webp', false)

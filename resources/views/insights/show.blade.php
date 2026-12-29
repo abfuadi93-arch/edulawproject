@@ -365,73 +365,23 @@
     />
 
     @if ($displayRelatedInsights->isNotEmpty())
-        <section class="border-t border-slate-200 bg-white py-14 lg:py-16" aria-labelledby="related-editorials-heading">
+        <section class="journal j-section" aria-labelledby="related-editorials-heading">
             <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-                <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-                    <div>
-                        <p class="text-xs font-bold uppercase tracking-[0.2em] text-[#a8660a]">
-                            Baca Juga
-                        </p>
-
-                        <h2 id="related-editorials-heading" class="mt-3 border-l-4 border-brand-amber pl-4 text-3xl font-bold tracking-tight text-brand-navy sm:text-4xl">
-                            Editorial Terkait
-                        </h2>
-                        <p class="mt-4 max-w-2xl text-sm leading-normal text-slate-500 sm:text-base">
-                            Lanjutkan membaca perspektif dan analisis hukum yang masih berkaitan dengan topik ini.
-                        </p>
-                    </div>
-
-                    <a
-                        href="{{ route('insights.index') }}"
-                        class="inline-flex w-fit items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-bold text-brand-navy shadow-sm transition hover:border-brand-amber hover:bg-[#f8f5ee]"
-                    >
-                        Lihat Semua Editorial
-                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                            <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                    </a>
-                </div>
-
-                <div class="mt-10 grid items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3">
+                <x-shared.ruled-heading id="related-editorials-heading" :url="route('insights.index')" link="Semua Editorial">Editorial Terkait</x-shared.ruled-heading>
+                <div class="j-cards">
                     @foreach ($displayRelatedInsights as $item)
-                        <article class="group flex h-full min-h-[25rem] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:border-brand-amber/60 hover:shadow-lg hover:shadow-slate-900/10">
-                            <a href="{{ route('insights.show', $item->slug) }}" class="relative block aspect-[16/10] shrink-0 overflow-hidden bg-slate-100">
-                                <x-responsive-image
-                                    :src="$item->cover_image_url"
-                                    alt="{{ $item->title }}"
-                                    class="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                                    loading="lazy"
-                                    :widths="[320, 480, 640, 960]"
-                                    sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"
-                                    onerror="this.onerror=null;this.src='{{ asset('images/hero/hero-edulaw.jpg') }}';"
-                                />
-                            </a>
-
-                            <div class="flex flex-1 flex-col p-5 sm:p-6">
-                                <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-[#a8660a]">
-                                    {{ $item->display_type }}
-                                </p>
-
-                                <h3 class="type-role-compact mt-3  min-h-[2.75rem] text-base font-bold leading-snug text-brand-navy">
-                                    <a href="{{ route('insights.show', $item->slug) }}">
-                                        {{ $item->title }}
-                                    </a>
-                                </h3>
-
-                                @if ($item->excerpt)
-                                    <p class="mt-3  text-sm leading-relaxed text-slate-500">
-                                        {{ $item->excerpt }}
-                                    </p>
-                                @endif
-
-                                <div class="mt-auto flex items-center gap-1.5 border-t border-slate-100 pt-5 type-role-meta font-normal text-slate-400">
-                                    <time datetime="{{ optional($item->published_at)?->toDateString() }}">
-                                        {{ $item->published_at?->locale('id')?->translatedFormat('d F Y') }}
-                                    </time>
-                                    <span class="mx-1">&middot;</span>
-                                    {{ $readingTime($item) }}
+                        <article class="j-card">
+                            <a href="{{ route('insights.show', $item->slug) }}">
+                                <div class="j-photo">
+                                    @if (filled($item->cover_image) && edulaw_file_exists($item->cover_image))
+                                        <x-responsive-image :src="$item->cover_image_url" :alt="$item->title" loading="lazy" :widths="[320, 480, 640]" sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" />
+                                    @endif
                                 </div>
-                            </div>
+                                <p class="j-kicker">{{ $item->display_type }}</p>
+                                <h3>{{ $item->title }}</h3>
+                                @if (filled($item->excerpt))<p class="j-text j-clamp">{{ strip_tags($item->excerpt) }}</p>@endif
+                                <p class="j-meta"><time datetime="{{ $item->published_at?->toDateString() }}">{{ $item->published_at?->locale('id')->translatedFormat('d F Y') }}</time> · {{ $readingTime($item) }}</p>
+                            </a>
                         </article>
                     @endforeach
                 </div>

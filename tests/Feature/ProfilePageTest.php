@@ -149,8 +149,8 @@ test('public profile shows compact latest writings without pagination', function
 
     $this->get(route('profiles.show', $author->slug))
         ->assertOk()
-        ->assertSee('Tulisan Terbaru oleh Penulis Ringkas')
-        ->assertSee('Tulisan lainnya')
+        ->assertSee('Tulisan terbaru')
+        ->assertSee('Lihat semua tulisan')
         ->assertSee('Tulisan Ringkas 1')
         ->assertSee('Tulisan Ringkas 4')
         ->assertDontSee('Tulisan Ringkas 5')
@@ -186,7 +186,7 @@ test('public profile limits publications to latest three compact items', functio
 
     $this->get(route('profiles.show', $author->slug))
         ->assertOk()
-        ->assertSee('Publikasi oleh Peneliti Publikasi')
+        ->assertSee('id="publikasi"', false)
         ->assertSee('4 publikasi')
         ->assertSee('Publikasi Ringkas 1')
         ->assertSee('Publikasi Ringkas 3')
