@@ -4,6 +4,7 @@ namespace App\Providers\Filament;
 
 use App\Filament\Auth\Pages\Register;
 use App\Filament\Pages\EditMyProfile;
+use App\Http\Middleware\UseIndonesianLocale;
 use App\Support\EdulawSite;
 use Filament\FontProviders\LocalFontProvider;
 use Filament\Http\Middleware\Authenticate;
@@ -14,12 +15,12 @@ use Filament\Navigation\MenuItem;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
+use Filament\Support\Enums\Platform;
 use Filament\Support\Enums\Width;
 use Filament\View\PanelsRenderHook;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
-use Illuminate\Foundation\Vite;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\Support\HtmlString;
@@ -63,7 +64,7 @@ class AdminPanelProvider extends PanelProvider
             })
             ->brandLogoHeight('2.5rem')
             ->favicon(asset('images/logo/icon-logo.png'))
-            ->font('Lato', provider: LocalFontProvider::class)
+            ->font('Plus Jakarta Sans', provider: LocalFontProvider::class)
             ->colors([
                 'primary' => Color::hex('#1f3c69'),
                 'gray' => Color::Slate,
@@ -72,7 +73,7 @@ class AdminPanelProvider extends PanelProvider
             ->databaseNotifications(fn (): bool => auth()->user()?->can('view_editorial_notifications') ?? false)
             ->databaseNotificationsPolling('60s')
             ->globalSearchKeyBindings(['command+k', 'ctrl+k'])
-            ->globalSearchFieldSuffix('META+K')
+            ->globalSearchFieldSuffix(fn (): string => Platform::detect() === Platform::Mac ? '⌘K' : 'Ctrl+K')
             ->sidebarCollapsibleOnDesktop()
             ->maxContentWidth(Width::Full)
             ->viteTheme('resources/css/filament/admin/theme.css')
@@ -82,7 +83,7 @@ class AdminPanelProvider extends PanelProvider
                 'Interaksi',
                 'Referensi',
                 'Akun',
-                'Pengaturan Website',
+                'Pengaturan Situs',
                 'Akses Admin',
             ])
             ->userMenuItems([
@@ -94,7 +95,7 @@ class AdminPanelProvider extends PanelProvider
                     ->url(fn (): string => EditMyProfile::getUrl())
                     ->sort(-2),
                 MenuItem::make()
-                    ->label('Lihat Website')
+                    ->label('Lihat Situs')
                     ->icon('heroicon-o-arrow-top-right-on-square')
                     ->url(url('/'), true)
                     ->sort(5),
@@ -110,7 +111,6 @@ class AdminPanelProvider extends PanelProvider
             ->renderHook(
                 PanelsRenderHook::HEAD_END,
                 fn (): HtmlString => new HtmlString(
-                    app(Vite::class)->fonts('lato')->toHtml()."\n".
                     '<meta name="robots" content="noindex,nofollow">'
                 )
             )
@@ -137,6 +137,7 @@ class AdminPanelProvider extends PanelProvider
                 DisableBladeIconComponents::class,
                 DispatchServingFilamentEvent::class,
             ])
+            ->middleware([UseIndonesianLocale::class], isPersistent: true)
             ->authMiddleware([
                 Authenticate::class,
             ]);

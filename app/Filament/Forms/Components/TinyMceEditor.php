@@ -9,6 +9,7 @@ use Filament\Forms\Components\Concerns\HasPlaceholder;
 use Filament\Forms\Components\Contracts\CanBeLengthConstrained as CanBeLengthConstrainedContract;
 use Filament\Forms\Components\Field;
 use Filament\Support\Concerns\HasExtraAlpineAttributes;
+use Illuminate\Support\Facades\Vite;
 
 class TinyMceEditor extends Field implements CanBeLengthConstrainedContract
 {
@@ -51,7 +52,9 @@ class TinyMceEditor extends Field implements CanBeLengthConstrainedContract
             'block_formats' => 'Paragraph=p; Heading 2=h2; Heading 3=h3; Heading 4=h4',
             'browser_spellcheck' => true,
             'content_style' => implode(' ', [
-                'body { font-family: Lato, Arial, sans-serif; font-size: 16px; line-height: 1.78; max-width: 76ch; margin: 1.5rem auto; padding: 0 1rem; }',
+                "@font-face { font-family: 'Plus Jakarta Sans'; src: url('".Vite::asset('resources/fonts/plus-jakarta-sans/latin-normal.woff2')."') format('woff2'); font-weight: 200 800; }",
+                "@font-face { font-family: 'Plus Jakarta Sans'; src: url('".Vite::asset('resources/fonts/plus-jakarta-sans/latin-italic.woff2')."') format('woff2'); font-weight: 200 800; font-style: italic; }",
+                'body { font-family: Plus Jakarta Sans, Arial, sans-serif; font-size: 16px; line-height: 1.78; max-width: 76ch; margin: 1.5rem auto; padding: 0 1rem; }',
                 'p { margin: 0 0 1rem; }',
                 'h2, h3, h4 { color: inherit; line-height: 1.3; margin: 1.6em 0 .6em; }',
                 'blockquote { border-left: 4px solid #d99a21; margin: 1.5rem 0; padding: .8rem 1.2rem; background: rgba(148, 163, 184, .12); }',

@@ -15,20 +15,10 @@
             <span class="edulaw-performance-period">{{ $activities->count() }} aktivitas</span>
         </header>
 
-        <div class="divide-y divide-slate-200 px-5">
+        <div class="divide-y divide-slate-200">
             @forelse ($activities as $activity)
-                @php
-                    $toneClass = match ($activity['tone']) {
-                        'green' => 'bg-emerald-50 text-emerald-700 ring-emerald-100',
-                        'orange' => 'bg-orange-50 text-orange-700 ring-orange-100',
-                        'red' => 'bg-rose-50 text-rose-700 ring-rose-100',
-                        'purple' => 'bg-violet-50 text-violet-700 ring-violet-100',
-                        default => 'bg-blue-50 text-blue-700 ring-blue-100',
-                    };
-                @endphp
-
                 <a href="{{ $activity['url'] }}" class="group flex gap-3 py-3.5">
-                    <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full text-[11px] font-black ring-1 {{ $toneClass }}">
+                    <span class="edulaw-activity-initials">
                         {{ $activity['initials'] }}
                     </span>
 

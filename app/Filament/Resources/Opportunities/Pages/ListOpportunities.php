@@ -4,6 +4,7 @@ namespace App\Filament\Resources\Opportunities\Pages;
 
 use App\Filament\Resources\Concerns\HasEdulawResourceList;
 use App\Filament\Resources\Opportunities\OpportunityResource;
+use App\Support\OpportunityDeadline;
 use Filament\Resources\Pages\ListRecords;
 use Illuminate\Database\Eloquent\Builder;
 
@@ -30,6 +31,12 @@ class ListOpportunities extends ListRecords
             'open' => [
                 'label' => 'Dibuka',
                 'query' => fn (Builder $query): Builder => $query->where('status', 'open'),
+            ],
+            'expired' => [
+                'label' => 'Lewat Tenggat',
+                'query' => fn (Builder $query): Builder => $query
+                    ->where('status', 'open')
+                    ->whereDate('deadline', '<', OpportunityDeadline::today()->toDateString()),
             ],
             'closed' => [
                 'label' => 'Ditutup',

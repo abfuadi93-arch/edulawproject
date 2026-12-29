@@ -18,7 +18,7 @@ class EditorialStatusOverview extends StatsOverviewWidget
 
     protected ?string $heading = 'Status Editorial';
 
-    protected ?string $description = 'Ringkasan alur Insight yang aktif.';
+    protected ?string $description = 'Ringkasan alur artikel yang aktif.';
 
     protected static ?int $sort = -85;
 
@@ -99,7 +99,7 @@ class EditorialStatusOverview extends StatsOverviewWidget
             : AssignedInsightResource::getUrl('index');
 
         return [
-            Stat::make('Draft', number_format($counts['draft'], 0, ',', '.'))
+            Stat::make('Draf', number_format($counts['draft'], 0, ',', '.'))
                 ->description('Masih dalam penyusunan')
                 ->descriptionIcon('heroicon-o-pencil-square')
                 ->color('primary')
@@ -107,7 +107,7 @@ class EditorialStatusOverview extends StatsOverviewWidget
                 ->extraAttributes(['class' => 'edulaw-stat edulaw-stat-blue'])
                 ->url($indexUrl),
 
-            Stat::make('Review', number_format($counts['review'], 0, ',', '.'))
+            Stat::make('Ditinjau', number_format($counts['review'], 0, ',', '.'))
                 ->description('Menunggu keputusan Editor')
                 ->descriptionIcon('heroicon-o-clock')
                 ->color('warning')
@@ -115,7 +115,7 @@ class EditorialStatusOverview extends StatsOverviewWidget
                 ->extraAttributes(['class' => 'edulaw-stat edulaw-stat-amber'])
                 ->url($indexUrl),
 
-            Stat::make('Published', number_format($counts['published'], 0, ',', '.'))
+            Stat::make('Terbit', number_format($counts['published'], 0, ',', '.'))
                 ->description('Sudah diterbitkan')
                 ->descriptionIcon('heroicon-o-globe-alt')
                 ->color('success')

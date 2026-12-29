@@ -7,6 +7,7 @@ use Filament\Widgets\Widget;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 
 class TrafficOverviewWidget extends Widget
 {
@@ -59,13 +60,13 @@ class TrafficOverviewWidget extends Widget
             ->count('visitor_id');
 
         return [
-            'title' => $this->isEditorDashboard() ? 'Traffic Editorial' : 'Traffic Website',
+            'title' => $this->isEditorDashboard() ? 'Kunjungan Editorial' : 'Kunjungan Situs',
             'description' => $this->isEditorDashboard()
                 ? 'Ringkasan pembaca halaman Editorial dan Riset & Publikasi.'
-                : 'Ringkasan audiens dan page views website publik.',
+                : 'Pembaca halaman publik. Kunjungan admin, robot, dan tautan filter tidak dihitung.',
             'stats' => [
                 [
-                    'label' => 'Page views hari ini',
+                    'label' => 'Halaman dibuka hari ini',
                     'value' => number_format($todayVisits, 0, ',', '.'),
                     'icon' => 'heroicon-o-calendar-days',
                     'tone' => 'primary',
@@ -89,6 +90,7 @@ class TrafficOverviewWidget extends Widget
                     'tone' => 'warning',
                 ],
             ],
+            'filterLinkVisits' => $this->isEditorDashboard() ? 0 : PageVisit::query()->fromFilterLinks()->since($lastThirtyDays)->count(),
             'trendTitle' => $period === 'month' ? 'Tren 30 Hari' : 'Tren Mingguan',
             'chartSeries' => $chart['series'],
             'chartWidth' => $chart['width'],
@@ -113,7 +115,7 @@ class TrafficOverviewWidget extends Widget
             $visitors = (int) ($count?->visitors ?? 0);
 
             return [
-                'label' => $date->format('d M'),
+                'label' => $date->translatedFormat('j M'),
                 'views' => $views,
                 'visitors' => $visitors,
                 'date' => $date->toDateString(),
@@ -135,7 +137,7 @@ class TrafficOverviewWidget extends Widget
                     ->first();
 
                 return [
-                    'label' => $bucketStart->format('d M').'–'.$bucketEnd->format('d M'),
+                    'label' => $bucketStart->translatedFormat('j M').'–'.$bucketEnd->translatedFormat('j M'),
                     'views' => (int) ($counts?->views ?? 0),
                     'visitors' => (int) ($counts?->visitors ?? 0),
                 ];
@@ -147,7 +149,7 @@ class TrafficOverviewWidget extends Widget
     {
         $chartBottom = 210;
         $plotHeight = 160;
-        $slotWidth = 140;
+        $slotWidth = 700 / max(1, count($series));
         $maxValue = max(
             1,
             (int) collect($series)
@@ -158,7 +160,7 @@ class TrafficOverviewWidget extends Widget
         $series = collect($series)
             ->values()
             ->map(function (array $item, int $index) use ($chartBottom, $maxValue, $plotHeight, $slotWidth): array {
-                $x = 70 + ($index * $slotWidth);
+                $x = (int) round(($index + 0.5) * $slotWidth);
                 $viewsHeight = $item['views'] > 0
                     ? max(4, (int) round(($item['views'] / $maxValue) * $plotHeight))
                     : 0;
@@ -176,7 +178,7 @@ class TrafficOverviewWidget extends Widget
 
         return [
             'series' => $series->all(),
-            'width' => max(700, $series->count() * $slotWidth),
+            'width' => 700,
             'linePoints' => $series
                 ->map(fn (array $item): string => $item['x'].','.$item['visitorsY'])
                 ->implode(' '),
@@ -193,6 +195,10 @@ class TrafficOverviewWidget extends Widget
                 DB::raw('COUNT(DISTINCT visitor_id) as visitors'),
             ])
             ->where('visited_at', '>=', $startDate)
+            // Artikel sudah diperingkat di kotak Artikel Populer.
+            ->unless($this->isEditorDashboard(), fn (Builder $query) => $query->where(
+                fn (Builder $route) => $route->whereNull('route_name')->orWhere('route_name', '!=', 'insights.show'),
+            ))
             ->groupBy('path', 'route_name')
             ->orderByDesc('views')
             ->limit(5)
@@ -209,7 +215,7 @@ class TrafficOverviewWidget extends Widget
 
     private function visitsQuery(): Builder
     {
-        $query = PageVisit::query()->where('status_code', 200);
+        $query = PageVisit::query()->audience();
 
         if ($this->isEditorDashboard()) {
             $query->whereIn('route_name', [
@@ -236,8 +242,15 @@ class TrafficOverviewWidget extends Widget
 
     private function pageLabel(string $path): string
     {
-        return $path === '/'
-            ? 'Beranda'
-            : '/'.ltrim($path, '/');
+        $path = trim($path, '/');
+
+        return match ($path) {
+            '' => 'Beranda',
+            'insight' => 'Editorial',
+            'riset-publikasi' => 'Riset & Publikasi',
+            default => str_contains($path, '/')
+                ? Str::of($path)->afterLast('/')->replace('-', ' ')->ucfirst()->limit(70)->toString()
+                : Str::of($path)->replace('-', ' ')->title()->toString(),
+        };
     }
 }

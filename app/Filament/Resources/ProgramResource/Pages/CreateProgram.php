@@ -25,7 +25,7 @@ class CreateProgram extends CreateRecordAndReturn
     {
         return [
             $this->getCancelFormAction()->label('Batal')->extraAttributes(['class' => 'edulaw-program-cancel']),
-            Action::make('save_draft')->label('Simpan Draft')->color('gray')
+            Action::make('save_draft')->label('Simpan Draf')->color('gray')
                 ->action(fn () => $this->createWithStatus('draft')),
             Action::make('publish_program')->label('Publikasikan')
                 ->action(fn () => $this->createWithStatus('published')),

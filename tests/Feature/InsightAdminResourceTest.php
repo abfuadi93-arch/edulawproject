@@ -32,15 +32,15 @@ test('insight admin resource derives excerpt and seo fallback from content', fun
 
 test('insight admin resource exposes editorial workflow statuses and maps legacy values', function () {
     expect(InsightResource::statusOptions())->toBe([
-        'draft' => 'Draft',
-        'review' => 'Sedang Direview',
+        'draft' => 'Draf',
+        'review' => 'Ditinjau',
         'published' => 'Terbit',
     ])
-        ->and(InsightResource::statusLabel('submitted'))->toBe('Sedang Direview')
-        ->and(InsightResource::statusLabel('revision_requested'))->toBe('Draft')
+        ->and(InsightResource::statusLabel('submitted'))->toBe('Ditinjau')
+        ->and(InsightResource::statusLabel('revision_requested'))->toBe('Draf')
         ->and(InsightResource::statusLabel('archived'))->toBe('Diarsipkan')
         ->and(InsightResource::statusLabel('published'))->toBe('Terbit')
-        ->and(InsightResource::statusLabel('reviewed'))->toBe('Sedang Direview');
+        ->and(InsightResource::statusLabel('reviewed'))->toBe('Ditinjau');
 });
 
 test('simplification migration safely maps legacy insight statuses', function () {

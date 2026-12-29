@@ -62,7 +62,7 @@ test('admin dashboard renders traffic widget', function () {
         ->actingAs($user)
         ->get('/admin')
         ->assertOk()
-        ->assertSee('Traffic Website')
+        ->assertSee('Kunjungan Situs')
         ->assertSee('Halaman Teratas')
         ->assertSee('Beranda');
 });

@@ -27,7 +27,7 @@ class ViewEditorialWorkspace extends EditRecord
 
     protected static string $resource = EditorialResource::class;
 
-    protected static ?string $title = 'Workspace Editor';
+    protected static ?string $title = 'Ruang Kerja Editor';
 
     protected function authorizeAccess(): void
     {
@@ -87,7 +87,7 @@ class ViewEditorialWorkspace extends EditRecord
                     && (Auth::user()?->can('requestRevision', $this->getRecord()) ?? false))
                 ->action(fn (array $data) => $this->runWorkflowAction(
                     fn () => app(InsightEditorialWorkflowService::class)->requestRevision($this->getRecord(), Auth::user(), $data['editor_notes']),
-                    'Naskah dikembalikan ke Draft.',
+                    'Naskah dikembalikan ke Draf.',
                 )),
             Action::make('publish')
                 ->label('Simpan & Terbitkan')

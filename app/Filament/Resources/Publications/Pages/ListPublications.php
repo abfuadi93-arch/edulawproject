@@ -28,11 +28,11 @@ class ListPublications extends ListRecords
         return $this->makeStatusTabs([
             'all' => ['label' => 'Semua'],
             'draft' => [
-                'label' => 'Draft',
+                'label' => 'Draf',
                 'query' => fn (Builder $query): Builder => $query->whereIn('status', ['draft', 'reviewed']),
             ],
             'published' => [
-                'label' => 'Published',
+                'label' => 'Terbit',
                 'query' => fn (Builder $query): Builder => $query->where('status', 'published'),
             ],
             'archived' => [

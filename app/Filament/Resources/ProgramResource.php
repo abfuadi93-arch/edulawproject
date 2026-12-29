@@ -126,12 +126,12 @@ class ProgramResource extends Resource
                     ->splitKeys(['Enter', ','])
                     ->nestedRecursiveRules(['string', 'max:100'])
                     ->columnSpanFull(),
-                Select::make('publication_status')->label('Status Publikasi')->options(['draft' => 'Draft', 'published' => 'Published'])->default('draft')->required()->live(),
+                Select::make('publication_status')->label('Status Publikasi')->options(['draft' => 'Draf', 'published' => 'Terbit'])->default('draft')->required()->live(),
             ])->columns(['default' => 1, 'md' => 2])->columnSpanFull(),
             Section::make('Jadwal & Pelaksanaan')->schema([
                 DatePicker::make('event_date')
                     ->label('Tanggal Mulai')
-                    ->required(fn (Get $get): bool => $get('publication_status') === 'published')->helperText('Wajib saat dipublikasikan; draft boleh belum memiliki jadwal.')
+                    ->required(fn (Get $get): bool => $get('publication_status') === 'published')->helperText('Wajib saat dipublikasikan; draf boleh belum memiliki jadwal.')
                     ->live(),
                 DatePicker::make('end_date')->label('Tanggal Selesai')->live()
                     ->requiredWith('end_time')->afterOrEqual('event_date')
@@ -362,7 +362,7 @@ class ProgramResource extends Resource
                     ->helperText('Kode dua huruf, misalnya ID.'),
                 Select::make('organizer_type')->label('Jenis Penyelenggara')
                     ->options(['Organization' => 'Organisasi', 'Person' => 'Individu'])->default('Organization')->live(),
-                TextInput::make('organizer_url')->label('Website Penyelenggara')->url()->rules(['regex:~^https?://~'])
+                TextInput::make('organizer_url')->label('Situs Penyelenggara')->url()->rules(['regex:~^https?://~'])
                     ->maxLength(255)->columnSpanFull()->placeholder('https://...'),
                 Toggle::make('certificate_available')
                     ->label('Sertifikat Tersedia')
@@ -695,7 +695,7 @@ class ProgramResource extends Resource
                         ->visible(fn (Program $record): bool => filled($record->slug)
                             && $record->publication_status === 'published'
                             && in_array($record->status, ['upcoming', 'ongoing', 'completed', 'portfolio', 'archived'], true)),
-                    EditAction::make()->label('Edit'),
+                    EditAction::make()->label('Sunting'),
                     ReplicateAction::make()
                         ->label('Duplikasi')
                         ->visible(fn (): bool => static::canCreate())
@@ -804,20 +804,20 @@ class ProgramResource extends Resource
     public static function publicationStatusOptions(): array
     {
         return [
-            'draft' => 'Draft',
-            'reviewed' => 'Reviewed',
-            'published' => 'Published',
+            'draft' => 'Draf',
+            'reviewed' => 'Ditinjau',
+            'published' => 'Terbit',
         ];
     }
 
     public static function publicationStatusLabel(?string $status): string
     {
         return match ($status) {
-            'draft' => 'Draft',
-            'reviewed' => 'Reviewed',
-            'published' => 'Published',
-            'archived' => 'Archived',
-            default => ucfirst((string) ($status ?: 'Draft')),
+            'draft' => 'Draf',
+            'reviewed' => 'Ditinjau',
+            'published' => 'Terbit',
+            'archived' => 'Diarsipkan',
+            default => ucfirst((string) ($status ?: 'Draf')),
         };
     }
 

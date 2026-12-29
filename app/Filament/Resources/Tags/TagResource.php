@@ -165,7 +165,7 @@ class TagResource extends Resource
             ])
             ->recordActions([
                 ActionGroup::make([
-                    EditAction::make()->label('Edit'),
+                    EditAction::make()->label('Sunting'),
                     DeleteAction::make()
                         ->label('Hapus')
                         ->requiresConfirmation()

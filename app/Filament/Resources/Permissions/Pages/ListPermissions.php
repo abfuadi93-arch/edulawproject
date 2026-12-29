@@ -14,11 +14,11 @@ class ListPermissions extends ListRecords
 
     protected function getListDescription(): string
     {
-        return 'Kelola izin teknis yang digunakan oleh role admin.';
+        return 'Kelola izin teknis yang digunakan oleh peran admin.';
     }
 
     protected function getCreateButtonLabel(): string
     {
-        return 'Tambah Permission';
+        return 'Tambah Izin';
     }
 }

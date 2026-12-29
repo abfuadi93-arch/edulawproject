@@ -588,20 +588,20 @@ class PublicationResource extends Resource
     public static function statusOptions(): array
     {
         return [
-            'draft' => 'Draft',
-            'reviewed' => 'Reviewed',
-            'published' => 'Published',
+            'draft' => 'Draf',
+            'reviewed' => 'Ditinjau',
+            'published' => 'Terbit',
         ];
     }
 
     public static function statusLabel(?string $status): string
     {
         return match ($status) {
-            'draft' => 'Draft',
-            'reviewed' => 'Reviewed',
-            'published' => 'Published',
-            'archived' => 'Archived',
-            default => ucfirst((string) ($status ?: 'Draft')),
+            'draft' => 'Draf',
+            'reviewed' => 'Ditinjau',
+            'published' => 'Terbit',
+            'archived' => 'Diarsipkan',
+            default => ucfirst((string) ($status ?: 'Draf')),
         };
     }
 
@@ -669,7 +669,7 @@ class PublicationResource extends Resource
                     ->badge()
                     ->sortable()
                     ->color(fn (?string $state): string => static::statusColor($state))
-                    ->formatStateUsing(fn (?string $state): string => $state === 'reviewed' ? 'Draft' : static::statusLabel($state))
+                    ->formatStateUsing(fn (?string $state): string => $state === 'reviewed' ? 'Draf' : static::statusLabel($state))
                     ->extraHeaderAttributes(['class' => 'edulaw-resource-status-header'])
                     ->extraCellAttributes(['class' => 'edulaw-resource-status-cell']),
 
@@ -725,8 +725,8 @@ class PublicationResource extends Resource
                 SelectFilter::make('status')
                     ->label('Status')
                     ->options([
-                        'draft' => 'Draft',
-                        'published' => 'Published',
+                        'draft' => 'Draf',
+                        'published' => 'Terbit',
                         'archived' => 'Diarsipkan',
                     ])
                     ->query(function (Builder $query, array $data): void {
@@ -782,7 +782,7 @@ class PublicationResource extends Resource
                         ->visible(fn (Publication $record): bool => filled($record->slug)
                             && $record->status === 'published'
                             && (! $record->published_at || $record->published_at->isPast())),
-                    EditAction::make()->label('Edit'),
+                    EditAction::make()->label('Sunting'),
                     ReplicateAction::make()
                         ->label('Duplikasi')
                         ->visible(fn (): bool => static::canCreate())

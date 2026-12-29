@@ -57,7 +57,7 @@ class EditorialWorkQueueWidget extends Widget
         return [
             'key' => 'written',
             'title' => 'Tulisan Saya',
-            'description' => 'Naskah yang Anda buat sebagai writer.',
+            'description' => 'Naskah yang Anda buat sebagai penulis.',
             'count' => (clone $query)->count(),
             'icon' => 'heroicon-o-pencil-square',
             'color' => 'primary',

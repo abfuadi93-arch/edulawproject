@@ -30,7 +30,7 @@ class AdminStatsOverview extends StatsOverviewWidget
 
     protected ?string $heading = 'Ringkasan Edulaw';
 
-    protected ?string $description = 'Metrik utama editorial, publikasi, kontributor, dan audiens website.';
+    protected ?string $description = 'Metrik utama editorial, publikasi, kontributor, dan pembaca situs.';
 
     protected static ?int $sort = -90;
 
@@ -48,7 +48,7 @@ class AdminStatsOverview extends StatsOverviewWidget
         return [
             'sm' => 2,
             'lg' => 3,
-            'xl' => 3,
+            'xl' => 6,
         ];
     }
 
@@ -65,7 +65,7 @@ class AdminStatsOverview extends StatsOverviewWidget
             return $this->getContributorStats();
         }
 
-        $counts = Cache::remember('dashboard.stats-overview.v4', now()->addMinutes(5), fn (): array => [
+        $counts = Cache::remember('dashboard.stats-overview.v5', now()->addMinutes(5), fn (): array => [
             'insights' => [
                 'total' => Insight::query()->count(),
                 'month' => Insight::query()->where('created_at', '>=', now()->startOfMonth())->count(),
@@ -89,11 +89,11 @@ class AdminStatsOverview extends StatsOverviewWidget
             ],
             'visits' => [
                 'month' => PageVisit::query()
-                    ->where('status_code', 200)
+                    ->audience()
                     ->since(now()->subDays(29)->startOfDay())
                     ->count(),
                 'week' => PageVisit::query()
-                    ->where('status_code', 200)
+                    ->audience()
                     ->since(now()->subDays(6)->startOfDay())
                     ->count(),
                 'chart' => $this->weeklyVisitCounts(),
@@ -117,7 +117,7 @@ class AdminStatsOverview extends StatsOverviewWidget
         $stats = [];
 
         if ($user?->can('view insights')) {
-            $stats[] = Stat::make('Total Insight', number_format($counts['insights']['total'], 0, ',', '.'))
+            $stats[] = Stat::make('Total Artikel', number_format($counts['insights']['total'], 0, ',', '.'))
                 ->description($counts['insights']['month'].' baru bulan ini')
                 ->descriptionIcon('heroicon-o-arrow-trending-up')
                 ->chart($counts['insights']['chart'])
@@ -126,20 +126,20 @@ class AdminStatsOverview extends StatsOverviewWidget
                 ->url(InsightResource::getUrl('index'))
                 ->extraAttributes(['class' => 'edulaw-stat edulaw-stat-navy']);
 
-            $stats[] = Stat::make('Insight Terbit', number_format($counts['insights']['published'], 0, ',', '.'))
+            $stats[] = Stat::make('Artikel Terbit', number_format($counts['insights']['published'], 0, ',', '.'))
                 ->description($counts['insights']['published_month'].' terbit bulan ini')
                 ->descriptionIcon('heroicon-o-check-badge')
                 ->color('success')
                 ->icon('heroicon-o-globe-alt')
-                ->url(InsightResource::getUrl('index', ['activeTab' => 'published']))
+                ->url(InsightResource::getUrl('index', ['tab' => 'published']))
                 ->extraAttributes(['class' => 'edulaw-stat edulaw-stat-emerald']);
 
-            $stats[] = Stat::make('Dalam Review', number_format($counts['insights']['review'], 0, ',', '.'))
+            $stats[] = Stat::make('Dalam Tinjauan', number_format($counts['insights']['review'], 0, ',', '.'))
                 ->description('memerlukan keputusan editorial')
                 ->descriptionIcon('heroicon-o-clock')
                 ->color('warning')
                 ->icon('heroicon-o-document-magnifying-glass')
-                ->url(InsightResource::getUrl('index', ['activeTab' => 'review']))
+                ->url(InsightResource::getUrl('index', ['tab' => 'review']))
                 ->extraAttributes(['class' => 'edulaw-stat edulaw-stat-amber']);
         }
 
@@ -199,7 +199,7 @@ class AdminStatsOverview extends StatsOverviewWidget
         }
 
         $stats[] = Stat::make('Kunjungan 30 Hari', number_format($counts['visits']['month'], 0, ',', '.'))
-            ->description(number_format($counts['visits']['week'], 0, ',', '.').' page views dalam 7 hari')
+            ->description(number_format($counts['visits']['week'], 0, ',', '.').' dalam 7 hari terakhir')
             ->descriptionIcon('heroicon-o-arrow-trending-up')
             ->chart($counts['visits']['chart'])
             ->color('primary')
@@ -219,7 +219,7 @@ class AdminStatsOverview extends StatsOverviewWidget
     protected function getDescription(): ?string
     {
         return $this->isContributorDashboard()
-            ? 'Tulisan yang Anda buat sebagai writer dan naskah yang ditugaskan kepada Anda sebagai editor.'
+            ? 'Tulisan yang Anda buat sebagai penulis dan naskah yang ditugaskan kepada Anda sebagai editor.'
             : parent::getDescription();
     }
 
@@ -239,12 +239,12 @@ class AdminStatsOverview extends StatsOverviewWidget
         $stats = [];
 
         if ($this->canWriteInsights()) {
-            $stats[] = Stat::make('Draft Tulisan Saya', number_format($counts['written_draft'], 0, ',', '.'))
+            $stats[] = Stat::make('Draf Tulisan Saya', number_format($counts['written_draft'], 0, ',', '.'))
                 ->description('masih dapat Anda kerjakan')
                 ->descriptionIcon('heroicon-o-pencil-square')
                 ->color('primary')
                 ->icon('heroicon-o-document-text')
-                ->url(InsightResource::getUrl('index', ['activeTab' => 'draft']))
+                ->url(InsightResource::getUrl('index', ['tab' => 'draft']))
                 ->extraAttributes(['class' => 'edulaw-stat edulaw-stat-blue']);
             $stats[] = Stat::make('Tulisan Saya', number_format($counts['written'], 0, ',', '.'))
                 ->description('seluruh tulisan yang Anda buat')
@@ -256,12 +256,12 @@ class AdminStatsOverview extends StatsOverviewWidget
         }
 
         if ($this->canReviewInsights()) {
-            $stats[] = Stat::make('Menunggu Review Anda', number_format($counts['assigned_review'], 0, ',', '.'))
+            $stats[] = Stat::make('Menunggu Tinjauan Anda', number_format($counts['assigned_review'], 0, ',', '.'))
                 ->description('perlu keputusan Anda')
                 ->descriptionIcon('heroicon-o-clock')
                 ->color('warning')
                 ->icon('heroicon-o-document-magnifying-glass')
-                ->url(AssignedInsightResource::getUrl('index', ['activeTab' => 'review']))
+                ->url(AssignedInsightResource::getUrl('index', ['tab' => 'review']))
                 ->extraAttributes(['class' => 'edulaw-stat edulaw-stat-amber']);
             $stats[] = Stat::make('Tugas Saya', number_format($counts['assigned'], 0, ',', '.'))
                 ->description('seluruh naskah yang ditugaskan')
@@ -317,7 +317,7 @@ class AdminStatsOverview extends StatsOverviewWidget
     {
         return collect(range(6, 0))
             ->map(fn (int $daysAgo): int => PageVisit::query()
-                ->where('status_code', 200)
+                ->audience()
                 ->whereDate('visited_at', now()->subDays($daysAgo)->toDateString())
                 ->count())
             ->all();

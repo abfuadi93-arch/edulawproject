@@ -26,7 +26,7 @@ class RecentActivityWidget extends Widget
         'xl' => 5,
     ];
 
-    protected static ?int $sort = 10;
+    protected static ?int $sort = 6;
 
     protected static bool $isLazy = false;
 
@@ -104,7 +104,7 @@ class RecentActivityWidget extends Widget
             ->get()
             ->map(fn (Insight $insight): array => $this->activity(
                 userName: $this->actorName($insight->updater?->name, $insight->creator?->name),
-                action: 'memperbarui Editorial',
+                action: 'memperbarui artikel',
                 title: $insight->title,
                 date: $insight->updated_at,
                 tone: 'blue',
@@ -165,7 +165,7 @@ class RecentActivityWidget extends Widget
             ->take(2)
             ->get()
             ->map(fn (ContactMessage $message): array => $this->activity(
-                userName: $message->name ?: 'Pengunjung Website',
+                userName: $message->name ?: 'Pengunjung Situs',
                 action: 'mengirim pesan kontak',
                 title: $message->subject ?: $message->name,
                 date: $message->updated_at,
@@ -185,7 +185,7 @@ class RecentActivityWidget extends Widget
             ->take(2)
             ->get()
             ->map(fn (CollaborationSubmission $submission): array => $this->activity(
-                userName: $submission->name ?: 'Pengunjung Website',
+                userName: $submission->name ?: 'Pengunjung Situs',
                 action: 'mengirim permintaan kolaborasi',
                 title: $submission->subject ?: $submission->name,
                 date: $submission->updated_at,
@@ -226,24 +226,24 @@ class RecentActivityWidget extends Widget
     private function editorialEventLabel(string $event): string
     {
         return match ($event) {
-            'draft_created' => 'membuat draft Insight',
+            'draft_created' => 'membuat draf Artikel',
             'submitted_for_review',
-            'submission_submitted' => 'mengirim naskah untuk review',
+            'submission_submitted' => 'mengirim naskah untuk ditinjau',
             'resubmitted_for_review' => 'mengirim ulang naskah',
             'editor_assigned' => 'menugaskan Editor',
             'editor_changed' => 'mengganti Editor',
             'assignment_accepted' => 'menerima penugasan Editor',
             'assignment_completed' => 'menyelesaikan penugasan Editor',
             'editor_note_saved' => 'menyimpan catatan editorial',
-            'review_started' => 'memulai review naskah',
+            'review_started' => 'memulai tinjauan naskah',
             'revision_requested' => 'meminta revisi',
             'revision_submitted' => 'mengirim hasil revisi',
             'insight_approved' => 'menyetujui naskah',
             'published',
-            'insight_published' => 'menerbitkan Insight',
+            'insight_published' => 'menerbitkan Artikel',
             'notification_sent' => 'mengirim notifikasi editorial',
             'workflow_stage_changed' => 'memindahkan tahap editorial',
-            'archived' => 'mengarsipkan Insight',
+            'archived' => 'mengarsipkan Artikel',
             default => Str::headline($event),
         };
     }

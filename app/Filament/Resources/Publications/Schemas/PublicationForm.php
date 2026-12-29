@@ -75,9 +75,9 @@ class PublicationForm
                     ->numeric(),
                 Select::make('status')
                     ->options([
-                        'draft' => 'Draft',
-                        'reviewed' => 'Reviewed',
-                        'published' => 'Published',
+                        'draft' => 'Draf',
+                        'reviewed' => 'Ditinjau',
+                        'published' => 'Terbit',
                     ])
                     ->required()
                     ->default('draft'),

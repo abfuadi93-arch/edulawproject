@@ -83,13 +83,18 @@ class TrackPageVisit
             return false;
         }
 
+        // Pemilik akun panel sedang bekerja, bukan membaca sebagai pengunjung.
+        if ($request->hasSession() && $request->user()) {
+            return false;
+        }
+
         return ! $this->isBot((string) $request->userAgent());
     }
 
     private function isBot(string $userAgent): bool
     {
-        if ($userAgent === '') {
-            return false;
+        if (trim($userAgent) === '') {
+            return true;
         }
 
         return Str::contains(Str::lower($userAgent), [
@@ -102,6 +107,14 @@ class TrackPageVisit
             'whatsapp',
             'telegrambot',
             'linkedinbot',
+            'headless',
+            'curl/',
+            'wget',
+            'python',
+            'scrapy',
+            'go-http-client',
+            'node-fetch',
+            'axios',
         ]);
     }
 

@@ -157,7 +157,7 @@ class AuthorResource extends Resource
                                             ->live()
                                             ->helperText('Maksimal 1000 karakter.')
                                             ->hint(fn (?string $state): string => sprintf('%d/1000 karakter', mb_strlen((string) $state)))
-                                            ->placeholder('Tulis bio profil yang dapat ditampilkan pada website.')
+                                            ->placeholder('Tulis bio profil yang dapat ditampilkan pada situs.')
                                             ->columnSpanFull(),
 
                                         TagsInput::make('interests')
@@ -467,7 +467,7 @@ class AuthorResource extends Resource
                         ->url(fn (Author $record): string => route('profiles.show', $record->slug))
                         ->openUrlInNewTab()
                         ->visible(fn (Author $record): bool => $record->is_active && filled($record->slug)),
-                    EditAction::make()->label('Edit'),
+                    EditAction::make()->label('Sunting'),
                     Action::make('view_insights')
                         ->label('Lihat Artikel')
                         ->icon('heroicon-o-newspaper')

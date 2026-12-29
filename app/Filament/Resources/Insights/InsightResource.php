@@ -50,11 +50,11 @@ class InsightResource extends Resource
 
     protected static string|\UnitEnum|null $navigationGroup = 'Editorial';
 
-    protected static ?string $navigationLabel = 'Semua Insight';
+    protected static ?string $navigationLabel = 'Semua Artikel';
 
-    protected static ?string $modelLabel = 'Insight';
+    protected static ?string $modelLabel = 'Artikel';
 
-    protected static ?string $pluralModelLabel = 'Semua Insight';
+    protected static ?string $pluralModelLabel = 'Semua Artikel';
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-newspaper';
 
@@ -64,12 +64,12 @@ class InsightResource extends Resource
 
     public static function getNavigationLabel(): string
     {
-        return static::isSuperAdmin() ? 'Semua Insight' : 'Tulisan Saya';
+        return static::isSuperAdmin() ? 'Semua Artikel' : 'Tulisan Saya';
     }
 
     public static function getPluralModelLabel(): string
     {
-        return static::isSuperAdmin() ? 'Semua Insight' : 'Tulisan Saya';
+        return static::isSuperAdmin() ? 'Semua Artikel' : 'Tulisan Saya';
     }
 
     public static function form(Schema $schema): Schema
@@ -198,7 +198,7 @@ class InsightResource extends Resource
                             ->schema([
                                 Placeholder::make('status_info')
                                     ->label('Status')
-                                    ->content(fn (?Insight $record): string => $record?->status->canonical()->label() ?? 'Draft'),
+                                    ->content(fn (?Insight $record): string => $record?->status->canonical()->label() ?? 'Draf'),
                                 Placeholder::make('editor_info')
                                     ->label('Editor')
                                     ->content(fn (?Insight $record): string => $record?->assignedEditor?->name ?? 'Belum ditugaskan'),
@@ -320,7 +320,7 @@ class InsightResource extends Resource
 
         if (($data['status'] ?? null) === InsightStatus::Published->value) {
             $errors = collect([
-                'cover_image' => blank($data['cover_image'] ?? null) ? 'Cover wajib diisi sebelum artikel diterbitkan.' : null,
+                'cover_image' => blank($data['cover_image'] ?? null) ? 'Sampul wajib diisi sebelum artikel diterbitkan.' : null,
                 'excerpt' => blank($data['excerpt'] ?? null) ? 'Ringkasan wajib diisi sebelum artikel diterbitkan.' : null,
             ])->filter()->all();
 
@@ -462,7 +462,7 @@ class InsightResource extends Resource
                 TextColumn::make('assignedEditor.name')
                     ->label('Editor')
                     ->placeholder('Belum ditugaskan')
-                    ->limit(22)
+                    ->wrap()
                     ->tooltip(fn (Insight $record): ?string => $record->assignedEditor?->name)
                     ->visible(fn (): bool => static::canManageEditorialWorkflow())
                     ->visibleFrom('md')
@@ -474,6 +474,7 @@ class InsightResource extends Resource
                     ->dateTime('d M Y')
                     ->sortable()
                     ->visibleFrom('lg')
+                    ->toggleable(isToggledHiddenByDefault: true)
                     ->extraHeaderAttributes(['class' => 'edulaw-insight-submitted-header'])
                     ->extraCellAttributes(['class' => 'edulaw-insight-submitted-cell']),
                 TextColumn::make('updated_at')
@@ -492,7 +493,7 @@ class InsightResource extends Resource
             ])
             ->recordActions([
                 ActionGroup::make([
-                    EditAction::make()->label('Edit'),
+                    EditAction::make()->label('Sunting'),
                     EditorialResource::assignmentAction(),
                     EditorialResource::reassignmentAction(),
                     Action::make('workspace')
@@ -501,7 +502,7 @@ class InsightResource extends Resource
                         ->url(fn (Insight $record): string => EditorialResource::getUrl('workspace', ['record' => $record]))
                         ->visible(fn (Insight $record): bool => Auth::user()?->can('accessEditorialWorkspace', $record) ?? false),
                     Action::make('submit')
-                        ->label('Kirim untuk Review')
+                        ->label('Kirim untuk Ditinjau')
                         ->icon('heroicon-o-paper-airplane')
                         ->color('primary')
                         ->requiresConfirmation()
@@ -509,14 +510,14 @@ class InsightResource extends Resource
                         ->action(function (Insight $record): void {
                             try {
                                 app(InsightEditorialWorkflowService::class)->submit($record, Auth::user());
-                                Notification::make()->success()->title('Naskah dikirim untuk review')->send();
+                                Notification::make()->success()->title('Naskah dikirim untuk ditinjau')->send();
                             } catch (ValidationException $exception) {
                                 Notification::make()->danger()->title('Naskah belum lengkap')->body(collect($exception->errors())->flatten()->implode(' '))->persistent()->send();
                             }
                         }),
                     EditorialResource::historyAction(),
                     Action::make('view_public')
-                        ->label('Lihat di website')
+                        ->label('Lihat di situs')
                         ->icon('heroicon-o-eye')
                         ->url(fn (Insight $record): string => route('insights.show', $record->slug))
                         ->openUrlInNewTab()

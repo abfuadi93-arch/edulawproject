@@ -99,18 +99,18 @@ class UserResource extends Resource
                     ])
                     ->columns(['default' => 1, 'lg' => 2]),
 
-                Section::make('Role')
+                Section::make('Peran')
                     ->description('Atur peran pengguna dalam panel admin.')
                     ->schema([
                         Select::make('roles')
-                            ->label('Role')
+                            ->label('Peran')
                             ->relationship('roles', 'name')
                             ->multiple()
                             ->searchable()
                             ->preload()
                             ->required()
                             ->disabled(fn (?User $record): bool => $record ? static::isLastSuperAdmin($record) : false)
-                            ->helperText('Satu akun dapat memiliki lebih dari satu role. Role Super Admin terakhir dikunci untuk mencegah kehilangan akses.'),
+                            ->helperText('Satu akun dapat memiliki lebih dari satu peran. Peran Super Admin terakhir dikunci untuk mencegah kehilangan akses.'),
                     ]),
             ]);
     }
@@ -133,7 +133,7 @@ class UserResource extends Resource
                     ->extraCellAttributes(['class' => 'edulaw-user-account-cell']),
 
                 TextColumn::make('roles.name')
-                    ->label('Role')
+                    ->label('Peran')
                     ->badge()
                     ->formatStateUsing(fn (string $state): string => Str::headline($state))
                     ->separator(',')
@@ -172,7 +172,7 @@ class UserResource extends Resource
             ->emptyStateDescription('Tambahkan akun untuk memberikan akses ke panel administrasi.')
             ->filters([
                 SelectFilter::make('roles')
-                    ->label('Role')
+                    ->label('Peran')
                     ->relationship('roles', 'name')
                     ->multiple()
                     ->searchable()
@@ -184,9 +184,9 @@ class UserResource extends Resource
                     ->falseLabel('Akses nonaktif'),
 
                 TernaryFilter::make('without_role')
-                    ->label('Kepemilikan Role')
-                    ->trueLabel('Tanpa role')
-                    ->falseLabel('Memiliki role')
+                    ->label('Kepemilikan Peran')
+                    ->trueLabel('Tanpa peran')
+                    ->falseLabel('Memiliki peran')
                     ->queries(
                         true: fn (Builder $query): Builder => $query->doesntHave('roles'),
                         false: fn (Builder $query): Builder => $query->has('roles'),
@@ -194,7 +194,7 @@ class UserResource extends Resource
             ])
             ->recordActions([
                 ActionGroup::make([
-                    EditAction::make()->label('Edit'),
+                    EditAction::make()->label('Sunting'),
                     Action::make('toggle_active')
                         ->label(fn (User $record): string => $record->is_active ? 'Nonaktifkan' : 'Aktifkan')
                         ->icon(fn (User $record): string => $record->is_active ? 'heroicon-o-no-symbol' : 'heroicon-o-check-circle')

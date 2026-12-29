@@ -19,6 +19,6 @@ class ListRoles extends ListRecords
 
     protected function getCreateButtonLabel(): string
     {
-        return 'Tambah Role';
+        return 'Tambah Peran';
     }
 }

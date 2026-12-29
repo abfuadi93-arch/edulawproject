@@ -19,7 +19,7 @@
         $latestPublications = $this->getLatestPublications();
         $statusValue = fn ($status): ?string => $status instanceof \BackedEnum ? $status->value : $status;
         $statusLabel = fn ($status): string => match ($statusValue($status)) {
-            'published' => 'Published',
+            'published' => 'Terbit',
             'review', 'submitted', 'editor_assigned', 'in_review', 'revised', 'approved', 'reviewed' => 'Sedang Direview',
             'revision_requested' => 'Draft',
             default => 'Draft',

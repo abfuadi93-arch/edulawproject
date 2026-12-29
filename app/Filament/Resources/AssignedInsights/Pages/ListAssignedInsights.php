@@ -20,9 +20,9 @@ class ListAssignedInsights extends ListRecords
     {
         return [
             'all' => Tab::make('Semua'),
-            'draft' => Tab::make('Draft')->modifyQueryUsing(fn (Builder $query): Builder => $query->where('status', 'draft')),
-            'review' => Tab::make('Review')->modifyQueryUsing(fn (Builder $query): Builder => $query->where('status', 'review')),
-            'published' => Tab::make('Published')->modifyQueryUsing(fn (Builder $query): Builder => $query->where('status', 'published')),
+            'draft' => Tab::make('Draf')->modifyQueryUsing(fn (Builder $query): Builder => $query->where('status', 'draft')),
+            'review' => Tab::make('Ditinjau')->modifyQueryUsing(fn (Builder $query): Builder => $query->where('status', 'review')),
+            'published' => Tab::make('Terbit')->modifyQueryUsing(fn (Builder $query): Builder => $query->where('status', 'published')),
         ];
     }
 

@@ -71,7 +71,7 @@ class EditorialPipelineWidget extends Widget
                     'status' => $status->label(),
                     'statusColor' => $status->color(),
                     'editor' => $insight->assignedEditor?->name ?: 'Belum ditugaskan',
-                    'deadline' => $deadline?->translatedFormat('d M Y') ?: 'Tanpa deadline',
+                    'deadline' => $deadline?->translatedFormat('j M Y') ?: 'Tanpa tenggat',
                     'overdue' => $deadline?->isPast() ?? false,
                     'url' => EditorialResource::getUrl('workspace', ['record' => $insight]),
                 ];

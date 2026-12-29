@@ -23,7 +23,7 @@ enum InsightStatus: string
     public function label(): string
     {
         return match ($this) {
-            self::Draft => 'Draft',
+            self::Draft => 'Draf',
             self::Review,
             self::Submitted,
             self::EditorAssigned,
@@ -31,7 +31,7 @@ enum InsightStatus: string
             self::Revised,
             self::Approved,
             self::Rejected,
-            self::LegacyReviewed => 'Sedang Direview',
+            self::LegacyReviewed => 'Ditinjau',
             self::RevisionRequested => 'Draf',
             self::Published => 'Terbit',
             self::Archived => 'Diarsipkan',

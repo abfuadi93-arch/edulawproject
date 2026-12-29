@@ -1,4 +1,5 @@
 @import '../../../../vendor/filament/filament/resources/css/theme.css';
+@import '../../fonts.css';
 @import '../../font-stack.css';
 @import './workspace.css';
 
@@ -231,7 +232,7 @@
 
 .fi-sidebar-group-label {
     color: rgba(219, 230, 242, 0.56);
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -471,7 +472,7 @@
     flex: 0 0 auto;
     padding-inline: 0.35rem;
     padding-block: 0.1rem;
-    font-size: 0.625rem;
+    font-size: 0.75rem;
 }
 
 .edulaw-insight-placement-cell {
@@ -582,10 +583,6 @@
 }
 
 @media (max-width: 89.999rem) {
-    .edulaw-insight-table :is(.edulaw-insight-updated-header, .edulaw-insight-updated-cell) {
-        display: none;
-    }
-
     .edulaw-insight-table :is(.edulaw-insight-article-header, .edulaw-insight-article-cell) {
         width: calc(65% - 6.25rem);
     }
@@ -644,7 +641,7 @@
     }
 
     .edulaw-insight-meta {
-        font-size: 0.6875rem;
+        font-size: 0.75rem;
     }
 }
 
@@ -729,7 +726,7 @@
 .edulaw-assigned-insight-table .fi-ta-text-item-description {
     overflow: hidden;
     color: var(--edulaw-admin-muted);
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     line-height: 1.35;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -1184,7 +1181,7 @@
 .edulaw-user-table .edulaw-user-initials {
     width: 2.4rem;
     height: 2.4rem;
-    font-size: 0.7rem;
+    font-size: 0.75rem;
 }
 
 .edulaw-user-table .edulaw-user-account-cell .edulaw-table-identity {
@@ -1418,7 +1415,7 @@
     display: none;
     overflow: hidden;
     color: rgb(100 116 139);
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     line-height: 1.2;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -1961,7 +1958,7 @@
     }
 
     .edulaw-resource-content-meta {
-        font-size: 0.6875rem;
+        font-size: 0.75rem;
     }
 }
 
@@ -2045,7 +2042,7 @@
     background: rgba(15, 23, 42, 0.36);
     padding: 0.35rem 0.65rem;
     color: #dbeafe;
-    font-size: 0.65rem;
+    font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -2153,7 +2150,7 @@
     background: #f8fafc;
     padding: 0.35rem 0.65rem;
     color: #64748b;
-    font-size: 0.65rem;
+    font-size: 0.75rem;
     font-weight: 700;
 }
 
@@ -2420,7 +2417,7 @@
 
 .fi-fo-field-wrp-helper-text,
 .fi-fo-field-wrp-error-message {
-    font-size: 0.73rem;
+    font-size: 0.75rem;
     line-height: 1.55;
 }
 
@@ -2501,13 +2498,13 @@
 
 .fi-btn.fi-color-primary {
     background: var(--edulaw-admin-blue);
-    color: #f5c66d !important;
+    color: #ffffff !important;
     box-shadow: 0 10px 20px -16px rgba(31, 60, 105, 0.72);
 }
 
 .fi-btn.fi-color-primary:hover {
     background: var(--edulaw-navy-700);
-    color: #ffe1a3 !important;
+    color: #ffffff !important;
 }
 
 .fi-btn.fi-color-primary .fi-icon {
@@ -2597,7 +2594,7 @@
 
 .fi-badge {
     border-radius: 999px;
-    font-size: 0.68rem;
+    font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 0;
 }
@@ -2671,7 +2668,7 @@
 .edulaw-topbar-user-role {
     margin-top: 0.08rem;
     color: var(--edulaw-admin-muted);
-    font-size: 0.66rem;
+    font-size: 0.75rem;
     font-weight: 700;
 }
 
@@ -2814,7 +2811,7 @@
     margin-top: 0.15rem;
     overflow: hidden;
     color: var(--edulaw-admin-muted);
-    font-size: 0.74rem;
+    font-size: 0.75rem;
     line-height: 1.35;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -3087,12 +3084,12 @@
 
 .dark .edulaw-latest-insights-view-all {
     background: rgba(245, 185, 67, 0.14);
-    color: #f5c66d !important;
+    color: #ffffff !important;
 }
 
 .dark .edulaw-latest-insights-view-all:hover {
     background: rgba(245, 185, 67, 0.22);
-    color: #ffe1a3 !important;
+    color: #ffffff !important;
 }
 
 .dark .edulaw-pipeline-metric-navy,
@@ -3371,12 +3368,12 @@
 /* Actions, toggles and badges */
 .dark .fi-btn.fi-color-primary {
     background: #1f3c69;
-    color: #f5c66d !important;
+    color: #ffffff !important;
 }
 
 .dark .fi-btn.fi-color-primary:hover {
     background: #2b4f7f;
-    color: #ffe1a3 !important;
+    color: #ffffff !important;
 }
 
 .dark .fi-btn.fi-color-gray {
@@ -3954,4 +3951,644 @@
 
 .fi-actions > .edulaw-program-cancel {
     margin-inline-end: auto;
+}
+
+/* Nuansa situs publik untuk panel: putih, navy, garis tipis, garis navy di bawah
+   judul, angka merah pekat, gold hanya sebagai penanda. */
+:root {
+    --font-weight-extrabold: 600;
+    --font-weight-black: 600;
+    --font-weight-bold: 600;
+    --brand-crimson: #9b1c1c;
+    --brand-gold: #e5b128;
+    --brand-ice: #edf3fa;
+}
+
+html:not(.dark) {
+    --bg-primary: #ffffff;
+    --bg-card-hover: #edf3fa;
+    --border: #d5dde8;
+    --border-strong: #a9b8cc;
+    --divider: #d5dde8;
+    --text-primary: #1f3c69;
+    --text-body: #1e293b;
+    --text-muted: #526075;
+    --card-radius: 0.625rem;
+    --card-shadow: none;
+    --danger: #9b1c1c;
+    --edulaw-admin-ink: #1e293b;
+    --edulaw-admin-heading: #1f3c69;
+    --edulaw-admin-muted: #526075;
+    --edulaw-admin-soft: #ffffff;
+    --edulaw-admin-panel-subtle: #ffffff;
+    --edulaw-admin-border: #d5dde8;
+    --edulaw-admin-border-strong: #a9b8cc;
+    --edulaw-admin-border-navy: #d5dde8;
+    --edulaw-admin-red: #9b1c1c;
+}
+
+.dark {
+    --brand-crimson: #f0a3a3;
+    --brand-ice: #20395d;
+}
+
+.fi-body {
+    word-spacing: 0.04em; /* spasi bawaan huruf ini rapat, sama seperti di situs */
+}
+
+/* Bilah samping: terang seperti kepala situs. */
+html:not(.dark) .fi-sidebar,
+html:not(.dark) .fi-sidebar-header,
+html:not(.dark) .fi-sidebar-footer {
+    border-color: var(--border);
+    background: #ffffff;
+    box-shadow: none;
+}
+
+html:not(.dark) .fi-sidebar .edulaw-admin-brand-logo-image-dark {
+    display: block;
+}
+
+html:not(.dark) .fi-sidebar .edulaw-admin-brand-logo-image-light {
+    display: none;
+}
+
+.fi-sidebar-nav {
+    padding-inline: 0.9rem;
+    gap: 0;
+}
+
+.fi-sidebar-group + .fi-sidebar-group {
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border);
+}
+
+.fi-sidebar-group-btn {
+    padding-inline: 0.65rem;
+}
+
+.fi-sidebar-group-label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.fi-sidebar-item-label {
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.fi-sidebar-item-btn {
+    min-height: 2.25rem;
+    border-radius: 0.5rem;
+}
+
+html:not(.dark) .fi-sidebar-group-label {
+    color: var(--text-muted);
+}
+
+html:not(.dark) .fi-sidebar :is(.fi-sidebar-item-btn, .fi-sidebar-item-label) {
+    color: #334155;
+}
+
+html:not(.dark) .fi-sidebar :is(.fi-sidebar-item-icon, .fi-sidebar-group-collapse-btn) {
+    color: #7587a0;
+}
+
+html:not(.dark) .fi-sidebar-item-btn:hover,
+html:not(.dark) .fi-sidebar-item.fi-active > .fi-sidebar-item-btn {
+    background: var(--brand-ice);
+}
+
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn {
+    box-shadow: inset 3px 0 0 var(--brand-gold);
+}
+
+html:not(.dark) .fi-sidebar-item-btn:hover :is(.fi-sidebar-item-icon, .fi-sidebar-item-label),
+html:not(.dark) .fi-sidebar-item.fi-active > .fi-sidebar-item-btn :is(.fi-sidebar-item-icon, .fi-sidebar-item-label) {
+    color: #1f3c69;
+}
+
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn .fi-sidebar-item-label {
+    font-weight: 600;
+}
+
+/* Ukuran terkecil 12 px. */
+.fi-badge,
+.fi-badge .fi-badge-label,
+.fi-badge.fi-size-xs,
+.edulaw-insight-meta,
+.edulaw-insight-meta *,
+.edulaw-resource-content-meta,
+.edulaw-resource-content-meta * {
+    font-size: 0.75rem;
+}
+
+/* Judul halaman. */
+.fi-page .fi-header-heading,
+.edulaw-dashboard-greeting {
+    color: var(--text-primary);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+.fi-btn {
+    border-radius: 0.5rem;
+    font-weight: 600;
+}
+
+/* Kepala dasbor. */
+.edulaw-performance-hero {
+    overflow: visible;
+    padding-bottom: 1.1rem;
+    border: 0;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+}
+
+.edulaw-performance-hero .edulaw-performance-hero-layout {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.25rem 2rem;
+    padding: 0;
+}
+
+.edulaw-performance-kicker {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--brand-crimson);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.edulaw-dashboard-greeting {
+    margin-top: 0.35rem;
+    font-size: 1.75rem;
+}
+
+.edulaw-dashboard-role,
+.edulaw-dashboard-date {
+    color: var(--text-muted);
+    font-size: 0.8125rem;
+}
+
+.edulaw-dashboard-date {
+    justify-content: flex-end;
+    margin-bottom: 0.6rem;
+}
+
+.edulaw-dashboard-tools .edulaw-performance-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.5rem;
+}
+
+.edulaw-performance-action {
+    width: auto;
+    min-height: 2.5rem;
+    border-color: var(--border-strong);
+    border-radius: 0.5rem;
+    background: transparent;
+    padding: 0.5rem 0.9rem;
+    color: var(--text-primary);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    backdrop-filter: none;
+}
+
+.edulaw-performance-action:hover {
+    transform: none;
+    border-color: var(--text-primary);
+    background: var(--brand-ice);
+}
+
+.edulaw-performance-action-primary,
+.edulaw-performance-action-primary:hover {
+    order: 1;
+    border-color: #1f3c69;
+    background: #1f3c69;
+    color: #ffffff;
+}
+
+.edulaw-performance-action-primary:hover {
+    background: #2b4f7f;
+}
+
+/* Bagian dasbor: tanpa bingkai, bergaris navy di bawah judul seperti beranda situs. */
+.fi-page:has(.edulaw-performance-hero) .fi-page-content {
+    gap: 2.25rem;
+}
+
+.fi-page:has(.edulaw-performance-hero) .fi-wi {
+    column-gap: 2.5rem;
+    row-gap: 2.25rem;
+}
+
+.fi-page:has(.edulaw-performance-hero) .edulaw-admin-card,
+.fi-page:has(.edulaw-performance-hero) .edulaw-admin-card:hover {
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+}
+
+.fi-page:has(.edulaw-performance-hero) .edulaw-performance-panel-header {
+    align-items: flex-end;
+    flex-direction: row;
+    padding: 0 0 0.7rem;
+    border-bottom: 2px solid var(--text-primary);
+}
+
+.fi-page:has(.edulaw-performance-hero) .edulaw-performance-panel-header p:first-child {
+    color: var(--text-primary);
+    font-size: 1.1875rem;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.fi-page:has(.edulaw-performance-hero) .edulaw-performance-panel-header p + p {
+    font-size: 0.8125rem;
+}
+
+.fi-page:has(.edulaw-performance-hero) .edulaw-performance-panel-icon {
+    display: none;
+}
+
+.fi-page:has(.edulaw-performance-hero) .edulaw-performance-period {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--text-muted);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.fi-page:has(.edulaw-performance-hero) .edulaw-panel-link {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+html:not(.dark) .edulaw-admin-card :is(.text-slate-950, .text-slate-800) {
+    color: #1f3c69;
+}
+
+html:not(.dark) .edulaw-admin-card .text-slate-500 {
+    color: #526075;
+}
+
+/* Angka utama. */
+.fi-page:has(.edulaw-performance-hero) .fi-wi-stats-overview .fi-section-content {
+    gap: 0;
+    border-block: 1px solid var(--border);
+    background: var(--brand-ice);
+}
+
+.fi-page:has(.edulaw-performance-hero) .fi-wi-stats-overview-stat.edulaw-stat,
+.fi-page:has(.edulaw-performance-hero) .fi-wi-stats-overview-stat.edulaw-stat:hover {
+    min-height: 0;
+    padding: 1rem 1.1rem;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    transform: none;
+}
+
+.fi-page:has(.edulaw-performance-hero) .fi-wi-stats-overview-stat.edulaw-stat::after,
+.fi-page:has(.edulaw-performance-hero) .edulaw-stat :is(.fi-wi-stats-overview-stat-chart, .fi-icon) {
+    display: none;
+}
+
+.fi-page:has(.edulaw-performance-hero) .edulaw-stat .fi-wi-stats-overview-stat-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+
+.fi-page:has(.edulaw-performance-hero) .edulaw-stat .fi-wi-stats-overview-stat-value {
+    order: -1;
+    align-self: flex-start;
+    color: var(--brand-crimson);
+    font-size: 1.75rem;
+    font-weight: 500;
+    line-height: 1.2;
+    text-align: start;
+}
+
+.fi-page:has(.edulaw-performance-hero) .edulaw-stat .fi-wi-stats-overview-stat-label {
+    color: var(--text-primary);
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.fi-page:has(.edulaw-performance-hero) .edulaw-stat .fi-wi-stats-overview-stat-description,
+.fi-page:has(.edulaw-performance-hero) .edulaw-stat .fi-wi-stats-overview-stat-description * {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+}
+
+/* Kunjungan. */
+.edulaw-traffic {
+    display: grid;
+    gap: 1.5rem 2.5rem;
+    padding-top: 1.25rem;
+}
+
+.edulaw-traffic-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.edulaw-figure {
+    color: var(--brand-crimson);
+    font-size: 1.5rem;
+    font-weight: 500;
+    line-height: 1.25;
+}
+
+.edulaw-figure-label {
+    color: var(--text-muted);
+    font-size: 0.8125rem;
+}
+
+.edulaw-legend-bar {
+    background: #1f3c69;
+}
+
+.edulaw-legend-line {
+    background: #9b1c1c;
+}
+
+@media (min-width: 48rem) {
+    .edulaw-traffic-stats {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 80rem) {
+    .edulaw-traffic {
+        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    }
+
+    .edulaw-traffic-stats {
+        grid-column: 1 / -1;
+    }
+}
+
+.edulaw-traffic svg[viewBox] {
+    height: auto;
+    max-height: 17rem;
+}
+
+.dark .edulaw-traffic svg[viewBox] rect {
+    fill: #6f91b8;
+}
+
+.dark .edulaw-traffic svg[viewBox] text {
+    fill: #cbd5e1;
+    stroke: none;
+}
+
+/* Daftar berperingkat. */
+.edulaw-ranked-list > li {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding-block: 0.85rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.edulaw-ranked-title {
+    color: var(--text-primary);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+.edulaw-ranked-title:hover,
+.edulaw-ranked-meta a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.edulaw-ranked-meta {
+    margin-top: 0.2rem;
+    color: var(--text-muted);
+    font-size: 0.8125rem;
+}
+
+.edulaw-ranked-value {
+    flex: none;
+    color: var(--brand-crimson);
+    font-size: 1.125rem;
+    font-weight: 500;
+    line-height: 1.3;
+    text-align: end;
+}
+
+.edulaw-ranked-value span {
+    display: block;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    font-weight: 400;
+}
+
+/* Daftar artikel: waktu pembaruan selalu utuh. */
+@media (min-width: 72rem) {
+    .edulaw-insight-table :is(.edulaw-insight-updated-header, .edulaw-insight-updated-cell) {
+        width: 10rem;
+    }
+
+    .edulaw-insight-table :is(.edulaw-insight-editor-header, .edulaw-insight-editor-cell) {
+        width: 11rem;
+    }
+}
+
+.edulaw-insight-table .edulaw-insight-editor-cell .fi-ta-text-item-label,
+.edulaw-insight-table .edulaw-insight-editor-cell .fi-ta-text {
+    white-space: normal;
+}
+
+@media (max-width: 47.999rem) {
+    .edulaw-dashboard-tools,
+    .edulaw-performance-action {
+        width: 100%;
+    }
+
+    .edulaw-dashboard-date,
+    .edulaw-dashboard-tools .edulaw-performance-actions {
+        justify-content: flex-start;
+    }
+
+    .edulaw-dashboard-tools .edulaw-performance-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .edulaw-topbar-site-link {
+        display: none;
+    }
+}
+
+.edulaw-traffic > * {
+    min-width: 0;
+}
+
+.fi-page:has(.edulaw-performance-hero) .fi-wi-stats-overview .fi-section {
+    overflow: visible;
+}
+
+.fi-sidebar-group,
+.fi-sidebar-nav-groups {
+    row-gap: 0.15rem;
+}
+
+.fi-sidebar-nav-groups {
+    margin-inline: 0;
+}
+
+.edulaw-attention-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex: none;
+    color: var(--text-muted);
+}
+
+.edulaw-attention-count {
+    flex: none;
+    color: var(--text-primary);
+    font-size: 1.125rem;
+    font-weight: 500;
+}
+
+.edulaw-attention-count.is-urgent,
+.edulaw-alert-level.is-urgent {
+    color: var(--brand-crimson);
+}
+
+.edulaw-alert-level {
+    flex: none;
+    color: var(--text-muted);
+    font-size: 0.8125rem;
+    font-weight: 600;
+}
+
+.edulaw-activity-initials {
+    display: grid;
+    width: 2.25rem;
+    height: 2.25rem;
+    flex: none;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--brand-ice);
+    color: var(--text-primary);
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.edulaw-ranked-metric {
+    margin-top: 0.25rem;
+    color: var(--brand-crimson);
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+html:not(.dark) .fi-btn.fi-color-primary:not(.fi-outlined),
+html:not(.dark) .fi-btn.fi-color-primary:not(.fi-outlined) :is(.fi-icon, span) {
+    color: #ffffff !important;
+}
+
+html:not(.dark) .fi-btn {
+    box-shadow: none;
+}
+
+html:not(.dark) .fi-tabs-item.fi-active {
+    background: var(--brand-ice);
+}
+
+html:not(.dark) .fi-tabs-item.fi-active .fi-tabs-item-label {
+    color: #1f3c69;
+}
+
+@media (max-width: 47.999rem) {
+    .fi-global-search-field .fi-input-wrp-suffix {
+        display: none;
+    }
+
+    .fi-page:has(.edulaw-performance-hero) .fi-wi-stats-overview .fi-section-content {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        padding: 0.5rem 0;
+    }
+
+    .fi-page:has(.edulaw-performance-hero) .fi-wi-stats-overview .fi-section-content > * {
+        grid-column: auto !important;
+    }
+
+    .fi-page:has(.edulaw-performance-hero) .fi-wi-stats-overview-stat.edulaw-stat {
+        padding: 0.6rem 0.9rem;
+    }
+}
+
+/* Kelas warna terang di kartu dasbor, disesuaikan untuk mode gelap. */
+.dark .edulaw-admin-card :is(.text-slate-950, .text-slate-800, .text-slate-700) {
+    color: var(--text-primary);
+}
+
+.dark .edulaw-admin-card :is(.text-slate-500, .text-slate-600) {
+    color: var(--text-muted);
+}
+
+.dark .edulaw-admin-card :is(.bg-white, .bg-slate-50, select) {
+    background-color: var(--bg-primary);
+}
+
+.dark .edulaw-admin-card .bg-slate-200 {
+    background-color: var(--border);
+}
+
+.dark .edulaw-admin-card :is(.border-slate-200, .divide-slate-200 > *, select) {
+    border-color: var(--border);
+}
+
+.dark .edulaw-admin-card a:hover {
+    background-color: transparent;
+}
+
+.dark .edulaw-pipeline-metric {
+    color: var(--text-primary);
+}
+
+.dark .edulaw-legend-bar {
+    background: #6f91b8;
+}
+
+.dark .edulaw-traffic svg[viewBox] line {
+    stroke: var(--border);
+}
+
+.dark .edulaw-traffic svg[viewBox] :is(polyline, circle),
+.dark .edulaw-traffic svg[viewBox] circle {
+    stroke: var(--brand-crimson);
+}
+
+.dark .edulaw-legend-line {
+    background: var(--brand-crimson);
+}
+
+.dark .fi-page:has(.edulaw-performance-hero) .fi-wi-stats-overview .fi-section-header {
+    background: none !important;
 }

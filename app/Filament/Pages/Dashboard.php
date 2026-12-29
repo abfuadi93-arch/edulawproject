@@ -2,15 +2,22 @@
 
 namespace App\Filament\Pages;
 
+use App\Filament\Widgets\LatestInsightsWidget;
 use Filament\Pages\Dashboard as BaseDashboard;
 
 class Dashboard extends BaseDashboard
 {
-    protected static ?string $title = 'Edulaw Editorial Workspace';
+    protected static ?string $title = 'Ruang Kerja Edulaw';
 
-    protected static ?string $navigationLabel = 'Dashboard';
+    protected static ?string $navigationLabel = 'Dasbor';
 
     protected static ?int $navigationSort = -10;
+
+    /** Artikel yang baru diperbarui sudah tercakup di Aktivitas Terbaru. */
+    public function getWidgets(): array
+    {
+        return array_values(array_diff(parent::getWidgets(), [LatestInsightsWidget::class]));
+    }
 
     public function getHeading(): null
     {

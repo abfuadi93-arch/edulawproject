@@ -14,7 +14,7 @@ class EdulawContentAlerts extends Widget
 
     protected int|string|array $columnSpan = [
         'md' => 6,
-        'xl' => 6,
+        'xl' => 12,
     ];
 
     protected static ?int $sort = 40;
@@ -23,11 +23,8 @@ class EdulawContentAlerts extends Widget
 
     public static function canView(): bool
     {
-        if (! auth()->user()?->hasRole('super_admin')) {
-            return false;
-        }
-
-        return true;
+        // Hanya muncul bila ada yang perlu diperiksa.
+        return (auth()->user()?->hasRole('super_admin') ?? false) && (new static)->getViewData()['alerts']->isNotEmpty();
     }
 
     protected function getViewData(): array
@@ -60,7 +57,7 @@ class EdulawContentAlerts extends Widget
                     'description' => 'Matikan debug di production agar detail error dan path server tidak tampil ke publik.',
                 ] : null,
                 Publication::where('status', 'draft')->exists() ? [
-                    'label' => 'Publikasi masih draft',
+                    'label' => 'Publikasi masih draf',
                     'severity' => 'high',
                     'description' => 'Periksa metadata, file PDF, dan status publikasi sebelum ditayangkan.',
                 ] : null,

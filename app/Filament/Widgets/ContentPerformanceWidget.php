@@ -2,7 +2,6 @@
 
 namespace App\Filament\Widgets;
 
-use App\Models\Insight;
 use App\Models\PageVisit;
 use App\Models\Program;
 use App\Models\Publication;
@@ -17,10 +16,10 @@ class ContentPerformanceWidget extends Widget
 
     protected int|string|array $columnSpan = [
         'md' => 6,
-        'xl' => 6,
+        'xl' => 12,
     ];
 
-    protected static ?int $sort = 30;
+    protected static ?int $sort = 20;
 
     protected static bool $isLazy = false;
 
@@ -29,7 +28,6 @@ class ContentPerformanceWidget extends Widget
         $user = auth()->user();
 
         return (bool) $user && collect([
-            'view insights',
             'view publications',
             'view programs',
         ])->contains(fn (string $permission): bool => $user->can($permission));
@@ -39,18 +37,13 @@ class ContentPerformanceWidget extends Widget
     {
         $user = auth()->user();
         $scope = collect([
-            'insights' => $user?->can('view insights') ?? false,
             'publications' => $user?->can('view publications') ?? false,
             'programs' => $user?->can('view programs') ?? false,
         ]);
-        $cacheKey = 'dashboard.content-performance.v3.'.sha1($scope->toJson());
+        $cacheKey = 'dashboard.content-performance.v4.'.sha1($scope->toJson());
 
         return Cache::remember($cacheKey, now()->addMinutes(5), function () use ($scope): array {
             $items = collect();
-
-            if ($scope['insights']) {
-                $items->push($this->topEditorial());
-            }
 
             if ($scope['publications']) {
                 $items->push($this->topPublication());
@@ -60,31 +53,14 @@ class ContentPerformanceWidget extends Widget
                 $items->push($this->topProgram());
             }
 
-            if ($scope['insights']) {
-                $items->push($this->latestPublishedInsight());
-            }
-
             return ['items' => $items->values()->all()];
         });
-    }
-
-    private function topEditorial(): array
-    {
-        return $this->topVisitedContent(
-            label: 'Editorial terpopuler',
-            routeName: 'insights.show',
-            model: Insight::class,
-            titleColumn: 'title',
-            tone: 'blue',
-            icon: 'heroicon-o-newspaper',
-            urlResolver: fn (Insight $insight): string => route('insights.show', $insight->slug),
-        );
     }
 
     private function topPublication(): array
     {
         return $this->topVisitedContent(
-            label: 'Publikasi paling banyak diunduh',
+            label: 'Publikasi terbanyak diunduh',
             routeName: 'publications.download',
             model: Publication::class,
             titleColumn: 'title',
@@ -119,11 +95,12 @@ class ContentPerformanceWidget extends Widget
         string $tone,
         string $icon,
         callable $urlResolver,
-        string $metricLabel = 'views',
+        string $metricLabel = 'kunjungan',
     ): array {
         $visit = PageVisit::query()
             ->selectRaw('path, COUNT(*) as views')
             ->where('route_name', $routeName)
+            ->audience()
             ->where('visited_at', '>=', now()->subDays(30)->startOfDay())
             ->groupBy('path')
             ->orderByDesc('views')
@@ -165,33 +142,11 @@ class ContentPerformanceWidget extends Widget
         ];
     }
 
-    private function latestPublishedInsight(): array
-    {
-        $insight = Insight::query()
-            ->published()
-            ->latest('published_at')
-            ->first();
-
-        if (! $insight) {
-            return $this->emptyItem('Editorial terbaru', 'blue', 'heroicon-o-clock');
-        }
-
-        return [
-            'label' => 'Editorial terbaru',
-            'title' => $insight->title,
-            'metric' => $insight->published_at?->diffForHumans() ?? 'Sudah terbit',
-            'tone' => 'blue',
-            'icon' => 'heroicon-o-clock',
-            'url' => route('insights.show', $insight->slug),
-            'isEmpty' => false,
-        ];
-    }
-
     private function emptyItem(string $label, string $tone, string $icon): array
     {
         return [
             'label' => $label,
-            'title' => 'No data yet',
+            'title' => 'Belum ada data',
             'metric' => 'Menunggu data yang valid',
             'tone' => $tone,
             'icon' => $icon,

@@ -29,7 +29,7 @@ class LatestInsightsWidget extends TableWidget
     public function table(Table $table): Table
     {
         return $table
-            ->heading('Insight Terbaru')
+            ->heading('Artikel Terbaru')
             ->description('Lima naskah yang paling baru diperbarui dalam ruang editorial.')
             ->query(
                 InsightResource::getEloquentQuery()
@@ -73,7 +73,7 @@ class LatestInsightsWidget extends TableWidget
                 ? InsightResource::getUrl('edit', ['record' => $record])
                 : null)
             ->paginated(false)
-            ->emptyStateHeading('Belum ada Insight')
+            ->emptyStateHeading('Belum ada artikel')
             ->emptyStateDescription('Naskah terbaru akan muncul setelah konten editorial dibuat.')
             ->emptyStateIcon('heroicon-o-newspaper');
     }

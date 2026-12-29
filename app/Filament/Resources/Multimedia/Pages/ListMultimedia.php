@@ -28,7 +28,7 @@ class ListMultimedia extends ListRecords
         return $this->makeStatusTabs([
             'all' => ['label' => 'Semua'],
             'draft' => [
-                'label' => 'Draft',
+                'label' => 'Draf',
                 'query' => fn (Builder $query): Builder => $query->where('status', 'draft'),
             ],
             'published' => [

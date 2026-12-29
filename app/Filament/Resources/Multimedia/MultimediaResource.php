@@ -152,7 +152,7 @@ class MultimediaResource extends Resource
                                         Select::make('status')
                                             ->label('Status')
                                             ->options([
-                                                'draft' => 'Draft',
+                                                'draft' => 'Draf',
                                                 'published' => 'Dipublikasikan',
                                                 'archived' => 'Diarsipkan',
                                             ])
@@ -192,7 +192,7 @@ class MultimediaResource extends Resource
                                             ->required(fn (Get $get): bool => $get('type') === 'gallery')
                                             ->helperText(fn (Get $get): string => match ($get('type')) {
                                                 'reels' => 'Opsional. Jika kosong, thumbnail Shorts/Reels akan diambil otomatis dari platform.',
-                                                'gallery' => 'Gunakan cover album landscape rasio 16:9 atau 4:3.',
+                                                'gallery' => 'Gunakan sampul album mendatar rasio 16:9 atau 4:3.',
                                                 default => 'Gunakan thumbnail landscape rasio 16:9. Jika kosong, thumbnail YouTube digunakan otomatis.',
                                             })
                                             ->columnSpanFull(),
@@ -317,7 +317,7 @@ class MultimediaResource extends Resource
                         default => 'warning',
                     })
                     ->formatStateUsing(fn (?string $state): string => match ($state) {
-                        'draft' => 'Draft',
+                        'draft' => 'Draf',
                         'published', 'terbit' => 'Dipublikasikan',
                         'archived' => 'Diarsipkan',
                         default => $state ? Str::headline($state) : '—',
@@ -372,8 +372,8 @@ class MultimediaResource extends Resource
                 SelectFilter::make('status')
                     ->label('Status')
                     ->options([
-                        'draft' => 'Draft',
-                        'published' => 'Published',
+                        'draft' => 'Draf',
+                        'published' => 'Terbit',
                         'archived' => 'Diarsipkan',
                     ]),
 
@@ -403,7 +403,7 @@ class MultimediaResource extends Resource
                         ->url(fn (Multimedia $record): ?string => $record->media_url)
                         ->openUrlInNewTab()
                         ->visible(fn (Multimedia $record): bool => filled($record->media_url)),
-                    Actions\EditAction::make()->label('Edit'),
+                    Actions\EditAction::make()->label('Sunting'),
                     Actions\ReplicateAction::make()
                         ->label('Duplikasi')
                         ->visible(fn (): bool => static::canCreate())

@@ -129,7 +129,7 @@ test('opportunity create form presents a simplified primary flow', function () {
         ->assertSee('Teks Tautan 2 (Opsional)')
         ->assertSee('URL Tautan 2 (Opsional)')
         ->assertSee('Create Opportunity')
-        ->assertSee('Simpan Opportunity')
+        ->assertSee('Simpan Peluang')
         ->assertSee('Simpan &amp; Buat Lagi', false)
         ->assertSee('Unggah Poster Utama untuk mengaktifkan pilihan ini.');
 });

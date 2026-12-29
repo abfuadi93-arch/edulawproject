@@ -40,11 +40,11 @@ class EditorialResource extends Resource
 
     protected static string|\UnitEnum|null $navigationGroup = 'Editorial';
 
-    protected static ?string $navigationLabel = 'Semua Insight';
+    protected static ?string $navigationLabel = 'Semua Artikel';
 
-    protected static ?string $modelLabel = 'Insight';
+    protected static ?string $modelLabel = 'Artikel';
 
-    protected static ?string $pluralModelLabel = 'Semua Insight';
+    protected static ?string $pluralModelLabel = 'Semua Artikel';
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-clipboard-document-check';
 
@@ -70,7 +70,7 @@ class EditorialResource extends Resource
                             Grid::make(['default' => 1, 'sm' => 2, 'lg' => 6])->schema([
                                 Placeholder::make('status_info')
                                     ->label('Status')
-                                    ->content(fn (?Insight $record): string => $record?->status->canonical()->label() ?? 'Draft')
+                                    ->content(fn (?Insight $record): string => $record?->status->canonical()->label() ?? 'Draf')
                                     ->columnSpan(['lg' => 2]),
                                 Placeholder::make('editor_info')
                                     ->label('Editor')
@@ -92,7 +92,7 @@ class EditorialResource extends Resource
                         ])
                         ->columnSpan(['xl' => 8]),
                     Section::make('Pengaturan Terbit')
-                        ->description('Tentukan kapan artikel tersedia di website.')
+                        ->description('Tentukan kapan artikel tersedia di situs.')
                         ->schema([
                             DateTimePicker::make('published_at')
                                 ->label('Jadwal Terbit (WIB)')

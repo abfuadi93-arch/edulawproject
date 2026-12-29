@@ -136,7 +136,7 @@ test('dashboard super admin menampilkan metrik editorial tabel insight dan audit
         'insight_id' => $insight->id,
         'actor_id' => $user->id,
         'event' => 'review_started',
-        'description' => 'Editor memulai review naskah.',
+        'description' => 'Editor memulai tinjauan naskah.',
     ]);
 
     $this->actingAs($user);
@@ -144,9 +144,9 @@ test('dashboard super admin menampilkan metrik editorial tabel insight dan audit
 
     Livewire::test(AdminStatsOverview::class)
         ->assertSee('Ringkasan Edulaw')
-        ->assertSee('Total Insight')
-        ->assertSee('Insight Terbit')
-        ->assertSee('Dalam Review')
+        ->assertSee('Total Artikel')
+        ->assertSee('Artikel Terbit')
+        ->assertSee('Dalam Tinjauan')
         ->assertSee('Kunjungan 30 Hari');
 
     Livewire::test(EditorialPipelineWidget::class)
@@ -154,11 +154,11 @@ test('dashboard super admin menampilkan metrik editorial tabel insight dan audit
         ->assertSee('Naskah Audit Dashboard');
 
     Livewire::test(LatestInsightsWidget::class)
-        ->assertSee('Insight Terbaru')
+        ->assertSee('Artikel Terbaru')
         ->assertSee('Naskah Audit Dashboard');
 
     Livewire::test(RecentActivityWidget::class)
         ->assertSee('Aktivitas Terbaru')
-        ->assertSee('memulai review naskah')
+        ->assertSee('memulai tinjauan naskah')
         ->assertSee('Naskah Audit Dashboard');
 });

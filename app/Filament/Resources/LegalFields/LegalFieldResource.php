@@ -79,7 +79,7 @@ class LegalFieldResource extends Resource
             ])
             ->defaultSort('sort_order')
             ->recordActions([
-                EditAction::make()->label('Edit'),
+                EditAction::make()->label('Sunting'),
                 DeleteAction::make()
                     ->label('Hapus')
                     ->requiresConfirmation()

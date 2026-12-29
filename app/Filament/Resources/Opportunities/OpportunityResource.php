@@ -264,7 +264,7 @@ class OpportunityResource extends Resource
                                     ])
                                     ->columns(1),
 
-                                Section::make('Deadline')
+                                Section::make('Tenggat')
                                     ->icon('heroicon-o-calendar-days')
                                     ->schema([
                                         DatePicker::make('deadline')
@@ -604,7 +604,7 @@ class OpportunityResource extends Resource
             ])
             ->recordActions([
                 Actions\ActionGroup::make([
-                    Actions\EditAction::make()->label('Edit'),
+                    Actions\EditAction::make()->label('Sunting'),
                     Actions\ReplicateAction::make()
                         ->label('Duplikasi')
                         ->visible(fn (): bool => static::canCreate())

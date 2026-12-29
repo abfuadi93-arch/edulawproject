@@ -12,7 +12,7 @@
     "src": "_lato-700-normal-D0hIvJyG.woff2"
   },
   "resources/css/app.css": {
-    "file": "assets/app-BLTsmxE-.css",
+    "file": "assets/app-vaXCrDCV.css",
     "name": "app",
     "names": [
       "app.css"
@@ -36,13 +36,19 @@
     "isEntry": true
   },
   "resources/css/filament/admin/theme.css": {
-    "file": "assets/theme-BEL15Cf3.css",
+    "file": "assets/theme-CJHpOHWi.css",
     "name": "theme",
     "names": [
       "theme.css"
     ],
     "src": "resources/css/filament/admin/theme.css",
-    "isEntry": true
+    "isEntry": true,
+    "assets": [
+      "assets/latin-normal-Bt7XTwU7.woff2",
+      "assets/latin-italic-CHl92Kby.woff2",
+      "assets/latin-ext-normal-lDTdmkD6.woff2",
+      "assets/arrows-Be-MxaLb.woff2"
+    ]
   },
   "resources/css/home.css": {
     "file": "assets/home-BurdP9Fi.css",

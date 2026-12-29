@@ -16,8 +16,8 @@ class ListInsights extends ListRecords
     protected function getListDescription(): string
     {
         return auth()->user()?->hasAnyRole(['super_admin', 'Super Admin', 'SuperAdmin'])
-            ? 'Kelola seluruh naskah dengan alur sederhana: Draft, Review, dan Published.'
-            : 'Tulisan yang Anda buat sebagai writer, dari Draft hingga Published.';
+            ? 'Kelola seluruh naskah dengan alur sederhana: Draf, Ditinjau, dan Terbit.'
+            : 'Tulisan yang Anda buat sebagai penulis, dari Draf hingga Terbit.';
     }
 
     protected function getCreateButtonLabel(): string
@@ -38,15 +38,15 @@ class ListInsights extends ListRecords
                 ],
             ] : []),
             'draft' => [
-                'label' => 'Draft',
+                'label' => 'Draf',
                 'query' => fn (Builder $query): Builder => $query->where('status', 'draft'),
             ],
             'review' => [
-                'label' => 'Review',
+                'label' => 'Ditinjau',
                 'query' => fn (Builder $query): Builder => $query->where('status', 'review'),
             ],
             'published' => [
-                'label' => 'Published',
+                'label' => 'Terbit',
                 'query' => fn (Builder $query): Builder => $query->where('status', 'published'),
             ],
         ]);

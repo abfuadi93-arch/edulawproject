@@ -65,7 +65,7 @@ test('supporting admin lists render localized headings and descriptions', functi
         [AuthorResource::getUrl('index'), 'Profil Kontributor', 'Kelola profil penulis, penyusun, dan kontributor Edulaw.'],
         [UserResource::getUrl('index'), 'Akun Admin', 'Kelola akun yang dapat mengakses panel administrasi.'],
         [RoleResource::getUrl('index'), 'Role', 'Kelola kelompok kewenangan untuk akun admin.'],
-        [PermissionResource::getUrl('index'), 'Permission', 'Kelola izin teknis yang digunakan oleh role admin.'],
+        [PermissionResource::getUrl('index'), 'Permission', 'Kelola izin teknis yang digunakan oleh peran admin.'],
     ];
 
     foreach ($expectations as [$url, $heading, $description]) {

@@ -3,7 +3,7 @@
         <header class="border-b border-slate-200 px-5 py-4 dark:border-white/10 sm:px-6">
             <h2 class="text-base font-bold text-slate-950 dark:text-white">Ruang Kerja Editorial Saya</h2>
             <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
-                Tanggung jawab writer dan editor dipisahkan berdasarkan pemilik tulisan dan penugasan editor.
+                Tanggung jawab penulis dan editor dipisahkan berdasarkan pemilik tulisan dan penugasan editor.
             </p>
         </header>
 

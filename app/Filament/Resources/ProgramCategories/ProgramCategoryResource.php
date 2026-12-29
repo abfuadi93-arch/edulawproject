@@ -173,7 +173,7 @@ class ProgramCategoryResource extends Resource
             ])
             ->recordActions([
                 ActionGroup::make([
-                    EditAction::make()->label('Edit'),
+                    EditAction::make()->label('Sunting'),
                     Action::make('toggle_active')
                         ->label(fn (ProgramCategory $record): string => $record->is_active ? 'Nonaktifkan' : 'Aktifkan')
                         ->icon(fn (ProgramCategory $record): string => $record->is_active ? 'heroicon-o-no-symbol' : 'heroicon-o-check-circle')

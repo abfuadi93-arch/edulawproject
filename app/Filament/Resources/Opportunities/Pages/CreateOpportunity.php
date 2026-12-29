@@ -30,7 +30,7 @@ class CreateOpportunity extends CreateRecordAndReturn
         return [
             $this->getCancelFormAction()->label('Batal'),
             $this->getCreateAnotherFormAction()->label('Simpan & Buat Lagi'),
-            $this->getCreateFormAction()->label('Simpan Opportunity'),
+            $this->getCreateFormAction()->label('Simpan Peluang'),
         ];
     }
 

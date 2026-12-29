@@ -224,12 +224,12 @@ test('publication admin share preview is never empty', function () {
 
 test('publication admin resource exposes simplified statuses and keeps archived as legacy label', function () {
     expect(PublicationResource::statusOptions())->toBe([
-        'draft' => 'Draft',
-        'reviewed' => 'Reviewed',
-        'published' => 'Published',
+        'draft' => 'Draf',
+        'reviewed' => 'Ditinjau',
+        'published' => 'Terbit',
     ])
-        ->and(PublicationResource::statusLabel('archived'))->toBe('Archived')
-        ->and(PublicationResource::statusLabel('reviewed'))->toBe('Reviewed')
+        ->and(PublicationResource::statusLabel('archived'))->toBe('Diarsipkan')
+        ->and(PublicationResource::statusLabel('reviewed'))->toBe('Ditinjau')
         ->and(PublicationResource::normalizeStatusForForm('archived'))->toBe('draft');
 });
 

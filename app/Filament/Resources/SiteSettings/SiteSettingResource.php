@@ -28,7 +28,7 @@ class SiteSettingResource extends Resource
 
     protected static bool $shouldRegisterNavigation = false;
 
-    protected static string|\UnitEnum|null $navigationGroup = 'Pengaturan Website';
+    protected static string|\UnitEnum|null $navigationGroup = 'Pengaturan Situs';
 
     protected static ?string $navigationLabel = 'Pengaturan Situs';
 
@@ -103,7 +103,7 @@ class SiteSettingResource extends Resource
                             ->default(0),
 
                         Toggle::make('is_public')
-                            ->label('Tersedia untuk website publik')
+                            ->label('Tersedia untuk situs publik')
                             ->default(true),
                     ])
                     ->columns(1),

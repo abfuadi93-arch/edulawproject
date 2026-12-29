@@ -15,53 +15,34 @@
             <span class="edulaw-performance-period">30 hari terakhir</span>
         </header>
 
-        <div class="space-y-4 p-5">
-            <div class="grid grid-cols-2 gap-3 md:grid-cols-4">
+        <div class="edulaw-traffic">
+            <div class="edulaw-traffic-stats">
                 @foreach ($stats as $stat)
-                    @php
-                        $toneClass = match ($stat['tone']) {
-                            'success' => 'text-emerald-700 bg-emerald-50',
-                            'warning' => 'text-orange-700 bg-orange-50',
-                            default => 'text-blue-700 bg-blue-50',
-                        };
-                    @endphp
-
-                    <article class="rounded-xl border border-slate-200 bg-white p-3">
-                        <div class="flex items-start justify-between gap-3">
-                            <div>
-                                <p class="text-[11px] font-bold leading-4 text-slate-500">
-                                    {{ $stat['label'] }}
-                                </p>
-                                <p class="mt-1 text-xl font-black text-slate-950">
-                                    {{ $stat['value'] }}
-                                </p>
-                            </div>
-                            <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg {{ $toneClass }}">
-                                <x-filament::icon :icon="$stat['icon']" class="h-4 w-4" />
-                            </span>
-                        </div>
-                    </article>
+                    <div>
+                        <p class="edulaw-figure">{{ $stat['value'] }}</p>
+                        <p class="edulaw-figure-label">{{ $stat['label'] }}</p>
+                    </div>
                 @endforeach
             </div>
 
-            <article class="rounded-xl border border-slate-200 bg-white p-4">
+            <article class="edulaw-traffic-chart">
                 <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
                     <div>
-                        <p class="text-xs font-black uppercase tracking-wide text-slate-500">{{ $trendTitle }}</p>
-                        <div class="mt-2 flex items-center gap-4 text-[10px] font-bold text-slate-500">
+                        <p class="text-sm font-black text-slate-950">{{ $trendTitle }}</p>
+                        <div class="mt-2 flex items-center gap-4 text-xs font-bold text-slate-500">
                             <span class="inline-flex items-center gap-1.5">
-                                <span class="h-2.5 w-4 rounded-sm bg-blue-600"></span>
-                                Batang: Pageviews
+                                <span class="h-2.5 w-4 rounded-sm edulaw-legend-bar"></span>
+                                Halaman dibuka
                             </span>
                             <span class="inline-flex items-center gap-1.5">
-                                <span class="h-0.5 w-5 bg-emerald-500"></span>
-                                Garis: Visitors
+                                <span class="h-0.5 w-5 edulaw-legend-line"></span>
+                                Pengunjung
                             </span>
                         </div>
                     </div>
 
                     <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-600">
-                        <span class="sr-only">Periode grafik traffic</span>
+                        <span class="sr-only">Periode grafik kunjungan</span>
                         <select
                             wire:model.live="trafficPeriod"
                             class="rounded-lg border border-slate-200 bg-white py-2 pl-3 pr-8 text-xs font-bold text-slate-700 shadow-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
@@ -73,21 +54,21 @@
                 </div>
 
                 <div
-                    class="overflow-x-auto rounded-xl border border-slate-200 bg-slate-50/70 p-2"
+                    class="overflow-x-auto"
                     wire:loading.class="opacity-60"
                     wire:target="trafficPeriod"
                 >
                     <svg
                         viewBox="0 0 {{ $chartWidth }} 260"
                         class="h-[260px] w-full"
-                        style="min-width: 700px"
+                        style="min-width: 34rem"
                         role="img"
-                        aria-label="{{ $trendTitle }}: batang menunjukkan pageviews dan garis menunjukkan visitors"
+                        aria-label="{{ $trendTitle }}: batang menunjukkan halaman dibuka dan garis menunjukkan pengunjung"
                     >
                         <defs>
                             <linearGradient id="trafficBarGradient" x1="0" y1="0" x2="0" y2="1">
                                 <stop offset="0%" stop-color="#1f3c69" />
-                                <stop offset="100%" stop-color="#8ca8c8" />
+                                <stop offset="100%" stop-color="#1f3c69" />
                             </linearGradient>
                         </defs>
 
@@ -109,7 +90,7 @@
                                 y="{{ $point['viewsY'] }}"
                                 width="44"
                                 height="{{ $point['viewsHeight'] }}"
-                                rx="8"
+                                rx="3"
                                 fill="url(#trafficBarGradient)"
                             />
                             <text
@@ -117,7 +98,7 @@
                                 y="{{ max(24, $point['viewsY'] - 9) }}"
                                 text-anchor="middle"
                                 fill="#1f3c69"
-                                font-size="12"
+                                font-size="15"
                                 font-weight="800"
                             >{{ $point['views'] }}</text>
                         @endforeach
@@ -126,8 +107,8 @@
                             <polyline
                                 points="{{ $linePoints }}"
                                 fill="none"
-                                stroke="#10b981"
-                                stroke-width="4"
+                                stroke="#9b1c1c"
+                                stroke-width="2.5"
                                 stroke-linecap="round"
                                 stroke-linejoin="round"
                                 vector-effect="non-scaling-stroke"
@@ -138,17 +119,20 @@
                             <circle
                                 cx="{{ $point['x'] }}"
                                 cy="{{ $point['visitorsY'] }}"
-                                r="6"
+                                r="4"
                                 fill="#ffffff"
-                                stroke="#10b981"
-                                stroke-width="4"
+                                stroke="#9b1c1c"
+                                stroke-width="2.5"
                                 vector-effect="non-scaling-stroke"
                             />
                             <text
                                 x="{{ $point['x'] + 15 }}"
                                 y="{{ max(22, $point['visitorsY'] - 9) }}"
-                                fill="#047857"
-                                font-size="12"
+                                fill="#9b1c1c"
+                                stroke="#fff"
+                                stroke-width="4"
+                                paint-order="stroke"
+                                font-size="15"
                                 font-weight="800"
                             >{{ $point['visitors'] }}</text>
                             <text
@@ -156,7 +140,7 @@
                                 y="242"
                                 text-anchor="middle"
                                 fill="#64748b"
-                                font-size="11"
+                                font-size="15"
                                 font-weight="700"
                             >{{ $point['label'] }}</text>
                         @endforeach
@@ -164,26 +148,26 @@
                 </div>
             </article>
 
-            <article class="rounded-xl border border-slate-200 bg-white">
-                <header class="border-b border-slate-200 px-4 py-3">
-                    <p class="text-xs font-black uppercase tracking-wide text-slate-500">
+            <article class="edulaw-traffic-pages">
+                <header class="border-b border-slate-200 pb-3">
+                    <p class="text-sm font-black text-slate-950">
                         Halaman Teratas
                     </p>
+                    @if ($filterLinkVisits > 0)
+                        <p class="mt-1 text-xs edulaw-admin-muted">{{ number_format($filterLinkVisits, 0, ',', '.') }} pembukaan tautan filter, umumnya oleh robot, tidak dihitung.</p>
+                    @endif
                 </header>
 
                 <div class="divide-y divide-slate-200">
                     @forelse ($topPages as $page)
-                        <a href="{{ $page['url'] }}" target="_blank" rel="noopener" class="flex items-center justify-between gap-4 px-4 py-3 transition hover:bg-slate-50">
+                        <a href="{{ $page['url'] }}" target="_blank" rel="noopener" class="flex items-center justify-between gap-4 py-3 transition hover:bg-slate-50">
                             <span class="min-w-0">
                                 <span class="block truncate text-sm font-black text-slate-950">
                                     {{ $page['label'] }}
                                 </span>
-                                <span class="mt-0.5 block truncate text-xs edulaw-admin-muted">
-                                    {{ $page['route'] }}
-                                </span>
                             </span>
                             <span class="shrink-0 text-right">
-                                <span class="inline-flex rounded-full bg-blue-50 px-2.5 py-1 text-xs font-black text-blue-700">
+                                <span class="edulaw-attention-count is-urgent">
                                     {{ $page['views'] }}
                                 </span>
                             </span>
@@ -191,10 +175,10 @@
                     @empty
                         <div class="p-6 text-center">
                             <p class="text-sm font-black text-slate-950">
-                                Data traffic belum tersedia.
+                                Data kunjungan belum tersedia.
                             </p>
                             <p class="mt-1 text-xs edulaw-admin-muted">
-                                Page views akan tampil setelah halaman publik dikunjungi.
+                                Kunjungan akan tampil setelah halaman publik dikunjungi.
                             </p>
                         </div>
                     @endforelse

@@ -29,7 +29,7 @@ class ContentBlockResource extends Resource
 
     protected static bool $shouldRegisterNavigation = false;
 
-    protected static string|\UnitEnum|null $navigationGroup = 'Pengaturan Website';
+    protected static string|\UnitEnum|null $navigationGroup = 'Pengaturan Situs';
 
     protected static ?string $navigationLabel = 'Blok Konten';
 
@@ -55,7 +55,7 @@ class ContentBlockResource extends Resource
                 Section::make('Lokasi dan Status')
                     ->schema([
                         Select::make('area')
-                            ->label('Area Website')
+                            ->label('Area Situs')
                             ->options(self::areaOptions())
                             ->searchable()
                             ->required(),

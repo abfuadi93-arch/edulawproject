@@ -74,7 +74,7 @@ class InsightCategoryResource extends Resource
                             ->required()
                             ->unique(ignoreRecord: true)
                             ->maxLength(255)
-                            ->helperText('Slug digunakan sebagai identitas kategori di website.'),
+                            ->helperText('Slug digunakan sebagai identitas kategori di situs.'),
 
                         Textarea::make('description')
                             ->label('Deskripsi')
@@ -195,7 +195,7 @@ class InsightCategoryResource extends Resource
             ])
             ->recordActions([
                 ActionGroup::make([
-                    EditAction::make()->label('Edit'),
+                    EditAction::make()->label('Sunting'),
                     Action::make('toggle_active')
                         ->label(fn (InsightCategory $record): string => $record->is_active ? 'Nonaktifkan' : 'Aktifkan')
                         ->icon(fn (InsightCategory $record): string => $record->is_active ? 'heroicon-o-no-symbol' : 'heroicon-o-check-circle')

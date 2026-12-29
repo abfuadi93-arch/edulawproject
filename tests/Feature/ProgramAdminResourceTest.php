@@ -99,7 +99,7 @@ test('program create form presents a simplified primary flow', function () {
         ->assertSee('Mulai dari template')
         ->assertSee('Status Publikasi')
         ->assertSee('Memerlukan pendaftaran?')
-        ->assertSee('Simpan Draft')
+        ->assertSee('Simpan Draf')
         ->assertSee('Publikasikan')
         ->assertDontSee('Simpan &amp; Buat Lagi', false);
 });
@@ -264,16 +264,16 @@ test('program resource assigns the next sequence automatically', function () {
 
 test('program admin resource exposes simplified statuses with archived fallback labels', function () {
     expect(ProgramResource::publicationStatusOptions())->toBe([
-        'draft' => 'Draft',
-        'reviewed' => 'Reviewed',
-        'published' => 'Published',
+        'draft' => 'Draf',
+        'reviewed' => 'Ditinjau',
+        'published' => 'Terbit',
     ])
         ->and(ProgramResource::statusOptions())->toBe([
             'upcoming' => 'Akan Datang',
             'ongoing' => 'Berlangsung',
             'archived' => 'Diarsipkan',
         ])
-        ->and(ProgramResource::publicationStatusLabel('archived'))->toBe('Archived')
+        ->and(ProgramResource::publicationStatusLabel('archived'))->toBe('Diarsipkan')
         ->and(ProgramResource::statusLabel('archived'))->toBe('Diarsipkan')
         ->and(ProgramResource::statusLabel('completed'))->toBe('Diarsipkan')
         ->and(ProgramResource::normalizePublicationStatusForForm('archived'))->toBe('draft')

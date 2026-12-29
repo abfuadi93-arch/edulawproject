@@ -1,6 +1,5 @@
 <x-filament-widgets::widget>
     <section class="edulaw-performance-hero">
-        <div class="edulaw-performance-hero-glow" aria-hidden="true"></div>
         <div class="edulaw-performance-hero-layout">
             <div class="min-w-0">
                 <div class="flex flex-wrap items-center gap-2.5">
@@ -13,14 +12,6 @@
                 <h1 class="edulaw-dashboard-greeting">
                     Selamat datang, {{ $displayName }}.
                 </h1>
-                <p class="mt-2 max-w-2xl text-sm leading-6 text-slate-300">
-                    Semua aktivitas editorial dalam satu tempat. Lanjutkan pekerjaan dan pantau perkembangan konten Anda.
-                </p>
-
-                <a href="{{ $websiteUrl }}" target="_blank" rel="noopener" class="mt-5 inline-flex items-center gap-2 text-xs font-black text-amber-200 transition hover:text-white">
-                    Lihat website publik
-                    <x-filament::icon icon="heroicon-o-arrow-top-right-on-square" class="h-4 w-4" />
-                </a>
             </div>
 
             <div class="edulaw-dashboard-tools">
@@ -38,7 +29,7 @@
                     @if ($canCreateInsight)
                         <a href="{{ $insightCreateUrl }}" class="edulaw-performance-action edulaw-performance-action-primary">
                             <x-filament::icon icon="heroicon-o-pencil-square" class="h-4 w-4" />
-                            Tulis Insight
+                            Tulis Artikel
                         </a>
                     @endif
 

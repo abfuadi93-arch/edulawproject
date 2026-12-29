@@ -22,7 +22,7 @@ class SiteMetricResource extends Resource
 {
     protected static ?string $model = SiteMetric::class;
 
-    protected static string|\UnitEnum|null $navigationGroup = 'Pengaturan Website';
+    protected static string|\UnitEnum|null $navigationGroup = 'Pengaturan Situs';
 
     protected static ?string $navigationLabel = 'Statistik Situs';
 
@@ -79,7 +79,7 @@ class SiteMetricResource extends Resource
                 TextColumn::make('updated_at')->label('Diperbarui')->dateTime('d M Y, H:i'),
             ])
             ->paginated(false)
-            ->recordActions([EditAction::make()->label('Edit')]);
+            ->recordActions([EditAction::make()->label('Sunting')]);
     }
 
     public static function getPages(): array

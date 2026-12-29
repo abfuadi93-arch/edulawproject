@@ -29,11 +29,11 @@ class RoleResource extends Resource
 
     protected static string|\UnitEnum|null $navigationGroup = 'Akses Admin';
 
-    protected static ?string $navigationLabel = 'Role';
+    protected static ?string $navigationLabel = 'Peran';
 
-    protected static ?string $modelLabel = 'Role';
+    protected static ?string $modelLabel = 'Peran';
 
-    protected static ?string $pluralModelLabel = 'Role';
+    protected static ?string $pluralModelLabel = 'Peran';
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-shield-check';
 
@@ -45,10 +45,10 @@ class RoleResource extends Resource
     {
         return $schema
             ->components([
-                Section::make('Informasi Role')
+                Section::make('Informasi Peran')
                     ->schema([
                         TextInput::make('name')
-                            ->label('Nama Role')
+                            ->label('Nama Peran')
                             ->required()
                             ->maxLength(255)
                             ->unique(ignoreRecord: true),
@@ -62,15 +62,15 @@ class RoleResource extends Resource
                     ])
                     ->columns(2),
 
-                Section::make('Permission')
+                Section::make('Izin')
                     ->schema([
                         CheckboxList::make('permissions')
-                            ->label('Pilih Permission')
+                            ->label('Pilih Izin')
                             ->relationship('permissions', 'name')
                             ->searchable()
                             ->bulkToggleable()
                             ->columns(['default' => 1, 'md' => 2, 'xl' => 3])
-                            ->helperText('Gunakan pilih semua atau bersihkan semua untuk mengatur izin role secara efisien.'),
+                            ->helperText('Gunakan pilih semua atau bersihkan semua untuk mengatur izin peran secara efisien.'),
                     ]),
             ]);
     }
@@ -81,18 +81,18 @@ class RoleResource extends Resource
             ->extraAttributes(['class' => 'edulaw-access-table edulaw-role-table'])
             ->columns([
                 TextColumn::make('name')
-                    ->label('Role')
+                    ->label('Peran')
                     ->formatStateUsing(fn (string $state): string => Str::headline($state))
                     ->searchable()
                     ->sortable()
                     ->copyable()
-                    ->copyMessage('Nama role disalin')
+                    ->copyMessage('Nama peran disalin')
                     ->tooltip(fn (Role $record): string => $record->name)
                     ->extraHeaderAttributes(['class' => 'edulaw-role-name-header'])
                     ->extraCellAttributes(['class' => 'edulaw-role-name-cell']),
 
                 TextColumn::make('permissions_count')
-                    ->label('Permission')
+                    ->label('Izin')
                     ->numeric()
                     ->badge()
                     ->formatStateUsing(fn (int $state): string => "{$state} izin")
@@ -123,10 +123,10 @@ class RoleResource extends Resource
                     ->extraCellAttributes(['class' => 'edulaw-role-updated-cell']),
             ])
             ->defaultSort('name')
-            ->searchPlaceholder('Cari role...')
+            ->searchPlaceholder('Cari peran...')
             ->emptyStateIcon('heroicon-o-shield-check')
-            ->emptyStateHeading('Belum ada role')
-            ->emptyStateDescription('Buat role untuk mengelompokkan kewenangan akun admin.')
+            ->emptyStateHeading('Belum ada peran')
+            ->emptyStateDescription('Buat peran untuk mengelompokkan kewenangan akun admin.')
             ->filters([
                 TernaryFilter::make('used')
                     ->label('Penggunaan')
@@ -140,7 +140,7 @@ class RoleResource extends Resource
             ])
             ->recordActions([
                 ActionGroup::make([
-                    EditAction::make()->label('Edit'),
+                    EditAction::make()->label('Sunting'),
                     Action::make('view_users')
                         ->label('Lihat Akun')
                         ->icon('heroicon-o-users')

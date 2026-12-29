@@ -15,10 +15,10 @@ class PopularInsightsWidget extends Widget
 
     protected int|string|array $columnSpan = [
         'md' => 6,
-        'xl' => 12,
+        'xl' => 7,
     ];
 
-    protected static ?int $sort = 20;
+    protected static ?int $sort = 5;
 
     protected static bool $isLazy = false;
 
@@ -66,7 +66,7 @@ class PopularInsightsWidget extends Widget
                     'category' => $insight->category?->name ?: 'Tanpa kategori',
                     'views' => $visitCount,
                     'viewsLabel' => number_format($visitCount, 0, ',', '.'),
-                    'published' => $insight->published_at?->format('d M Y') ?: '-',
+                    'published' => $insight->published_at?->translatedFormat('j M Y') ?: '-',
                     'editUrl' => InsightResource::getUrl('edit', ['record' => $insight]),
                     'publicUrl' => filled($insight->slug) ? route('insights.show', $insight->slug) : null,
                 ];

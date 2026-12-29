@@ -28,11 +28,11 @@ class PermissionResource extends Resource
 
     protected static string|\UnitEnum|null $navigationGroup = 'Akses Admin';
 
-    protected static ?string $navigationLabel = 'Permission';
+    protected static ?string $navigationLabel = 'Izin';
 
-    protected static ?string $modelLabel = 'Permission';
+    protected static ?string $modelLabel = 'Izin';
 
-    protected static ?string $pluralModelLabel = 'Permission';
+    protected static ?string $pluralModelLabel = 'Izin';
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-key';
 
@@ -44,14 +44,14 @@ class PermissionResource extends Resource
     {
         return $schema
             ->components([
-                Section::make('Informasi Permission')
+                Section::make('Informasi Izin')
                     ->schema([
                         TextInput::make('name')
-                            ->label('Nama Permission')
+                            ->label('Nama Izin')
                             ->required()
                             ->maxLength(255)
                             ->unique(ignoreRecord: true)
-                            ->helperText('Mengubah nama permission dapat memengaruhi pengecekan izin di aplikasi.'),
+                            ->helperText('Mengubah nama izin dapat memengaruhi pengecekan izin di aplikasi.'),
 
                         TextInput::make('guard_name')
                             ->label('Guard')
@@ -62,10 +62,10 @@ class PermissionResource extends Resource
                     ])
                     ->columns(2),
 
-                Section::make('Role')
+                Section::make('Peran')
                     ->schema([
                         Select::make('roles')
-                            ->label('Role')
+                            ->label('Peran')
                             ->relationship('roles', 'name')
                             ->multiple()
                             ->searchable()
@@ -80,11 +80,11 @@ class PermissionResource extends Resource
             ->extraAttributes(['class' => 'edulaw-access-table edulaw-permission-table'])
             ->columns([
                 TextColumn::make('name')
-                    ->label('Permission')
+                    ->label('Izin')
                     ->searchable()
                     ->sortable()
                     ->copyable()
-                    ->copyMessage('Nama permission disalin')
+                    ->copyMessage('Nama izin disalin')
                     ->extraHeaderAttributes(['class' => 'edulaw-permission-name-header'])
                     ->extraCellAttributes(['class' => 'edulaw-permission-name-cell']),
 
@@ -98,7 +98,7 @@ class PermissionResource extends Resource
                     ->extraCellAttributes(['class' => 'edulaw-permission-group-cell']),
 
                 TextColumn::make('roles_count')
-                    ->label('Dipakai Role')
+                    ->label('Dipakai Peran')
                     ->numeric()
                     ->badge()
                     ->formatStateUsing(fn (int $state): string => "{$state} role")
@@ -119,10 +119,10 @@ class PermissionResource extends Resource
 
             ])
             ->defaultSort('name')
-            ->searchPlaceholder('Cari permission...')
+            ->searchPlaceholder('Cari izin...')
             ->emptyStateIcon('heroicon-o-key')
-            ->emptyStateHeading('Belum ada permission')
-            ->emptyStateDescription('Buat permission teknis untuk digunakan oleh role admin.')
+            ->emptyStateHeading('Belum ada izin')
+            ->emptyStateDescription('Buat izin teknis untuk digunakan oleh peran admin.')
             ->filters([
                 SelectFilter::make('group')
                     ->label('Kelompok Resource')
@@ -149,7 +149,7 @@ class PermissionResource extends Resource
             ])
             ->recordActions([
                 ActionGroup::make([
-                    EditAction::make()->label('Edit'),
+                    EditAction::make()->label('Sunting'),
                     DeleteAction::make()
                         ->label('Hapus')
                         ->requiresConfirmation()

@@ -29,7 +29,7 @@ class EditInsight extends EditRecordAndReturn
 
     public function getHeading(): string
     {
-        return 'Edit Insight';
+        return 'Sunting Artikel';
     }
 
     public function getSubheading(): ?string
@@ -39,7 +39,7 @@ class EditInsight extends EditRecordAndReturn
 
     public function getBreadcrumbs(): array
     {
-        return [InsightResource::getUrl('index') => InsightResource::getNavigationLabel(), 'Edit Insight'];
+        return [InsightResource::getUrl('index') => InsightResource::getNavigationLabel(), 'Sunting Artikel'];
     }
 
     protected function getSaveFormAction(): Action
@@ -56,12 +56,12 @@ class EditInsight extends EditRecordAndReturn
     {
         return [
             Action::make('submit_for_review')
-                ->label('Kirim untuk Review')
+                ->label('Kirim untuk Ditinjau')
                 ->icon('heroicon-o-paper-airplane')
                 ->color('primary')
                 ->requiresConfirmation()
-                ->modalHeading('Kirim naskah untuk review?')
-                ->modalDescription('Perubahan disimpan dan status berubah dari Draft menjadi Review. Naskah tidak dapat diedit Penulis sampai Editor meminta perbaikan.')
+                ->modalHeading('Kirim naskah untuk ditinjau?')
+                ->modalDescription('Perubahan disimpan dan status berubah dari Draf menjadi Ditinjau. Naskah tidak dapat diedit Penulis sampai Editor meminta perbaikan.')
                 ->modalSubmitActionLabel('Simpan & Kirim')
                 ->visible(fn (): bool => InsightResource::canSubmitRecord($this->getRecord()))
                 ->action(function (): void {
@@ -72,7 +72,7 @@ class EditInsight extends EditRecordAndReturn
                         Notification::make()
                             ->success()
                             ->title('Naskah berhasil dikirim')
-                            ->body('Status naskah sekarang Review.')
+                            ->body('Status naskah sekarang Ditinjau.')
                             ->send();
 
                         $this->redirect(InsightResource::getUrl('index'));

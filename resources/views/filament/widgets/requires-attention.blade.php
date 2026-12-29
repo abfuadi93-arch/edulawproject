@@ -10,38 +10,28 @@
                     Perlu Perhatian
                 </p>
                 <p class="mt-1 text-xs leading-5 edulaw-admin-muted">
-                    Pekerjaan operasional yang perlu segera ditindaklanjuti.
+                    Kiriman dan konten yang menunggu tindakan.
                 </p>
                 </div>
             </div>
-            <span class="rounded-full bg-slate-50 px-2.5 py-1 text-xs font-black text-slate-600 ring-1 ring-slate-200">
-                {{ $pendingCount }}
-            </span>
+            <span class="edulaw-performance-period">{{ $pendingCount }} hal</span>
         </header>
 
         <div class="divide-y divide-slate-200">
             @forelse ($items as $item)
-                @php
-                    $toneClass = match ($item['tone']) {
-                        'green' => 'border-emerald-500 bg-emerald-50 text-emerald-700',
-                        'orange' => 'border-orange-500 bg-orange-50 text-orange-700',
-                        'red' => 'border-rose-500 bg-rose-50 text-rose-700',
-                        default => 'border-blue-500 bg-blue-50 text-blue-700',
-                    };
-                @endphp
-
-                <a href="{{ $item['url'] }}" class="flex items-center justify-between gap-4 border-l-4 border-l-transparent p-4 transition hover:border-l-current hover:bg-slate-50">
+                <a href="{{ $item['url'] }}" class="flex items-center justify-between gap-4 py-3 transition hover:bg-slate-50">
                     <span class="flex min-w-0 items-center gap-3">
-                        <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg {{ $toneClass }}">
-                            <x-filament::icon :icon="$item['icon']" class="h-4 w-4" />
-                        </span>
+                        <x-filament::icon :icon="$item['icon']" class="edulaw-attention-icon" />
                         <span class="min-w-0">
                             <span class="block truncate text-sm font-black text-slate-950">
                                 {{ $item['label'] }}
                             </span>
+                            @if (filled($item['note'] ?? null))
+                                <span class="mt-0.5 block text-xs edulaw-admin-muted">{{ $item['note'] }}</span>
+                            @endif
                         </span>
                     </span>
-                    <span class="shrink-0 rounded-full bg-white px-2.5 py-1 text-xs font-black text-slate-700 ring-1 ring-slate-200">
+                    <span class="edulaw-attention-count {{ $item['tone'] === 'red' ? 'is-urgent' : '' }}">
                         {{ $item['count'] }}
                     </span>
                 </a>
@@ -50,7 +40,7 @@
                     <div class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-emerald-50 text-emerald-600">
                         <x-filament::icon icon="heroicon-o-check" class="h-5 w-5" />
                     </div>
-                    <p class="text-sm font-black text-emerald-700">✓ Tidak ada tindakan tertunda.</p>
+                    <p class="text-sm font-black text-emerald-700">Tidak ada tindakan tertunda.</p>
                 </div>
             @endforelse
         </div>
