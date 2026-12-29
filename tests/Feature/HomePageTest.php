@@ -143,7 +143,7 @@ it('renders available homepage data safely without inventing missing metadata', 
         ->assertSee(route('publications.show', $publication->slug), false)
         ->assertSee($program->name)
         ->assertSee(route('programs.show', $program->slug), false)
-        ->assertSee($insight->excerpt)
+        ->assertDontSee($insight->excerpt)
         ->assertDontSee($publication->excerpt)
         ->assertDontSee($program->short_description)
         ->assertDontSee('<script>alert("x")</script>', false)
@@ -231,12 +231,12 @@ it('falls back to the nearest archived programs when no active program exists', 
     expect(substr_count($html, 'data-home-program'))->toBe(2);
 });
 
-it('opens with a recent editor pick in a three-slide hero above the next three articles, without duplicates', function () {
+it('opens with a recent editor pick among five hero articles and two event photos above the next three articles, without duplicates', function () {
     $pick = Insight::query()->create([
         'title' => 'Insight Utama Beranda', 'slug' => 'insight-utama-beranda',
         'status' => 'published', 'published_at' => now()->subDays(20), 'featured' => true,
     ]);
-    $latest = collect(range(1, 5))->map(fn (int $position) => Insight::query()->create([
+    $latest = collect(range(1, 7))->map(fn (int $position) => Insight::query()->create([
         'title' => "Insight Published {$position}", 'slug' => "insight-published-{$position}", 'excerpt' => "Ringkasan {$position}.",
         'status' => 'published', 'published_at' => now()->subDays($position),
     ]));
@@ -250,11 +250,11 @@ it('opens with a recent editor pick in a three-slide hero above the next three a
     $html = $this->get(route('home'))->assertOk()
         ->assertDontSee('Insight Status draft')
         ->assertDontSee('Insight Status reviewed')
-        ->assertSeeInOrder(['data-home-lead', 'Pilihan Editor', $pick->title, $latest[0]->title, $latest[1]->title, 'id="artikel-terbaru"', $latest[2]->title, 'Ringkasan 3.', $latest[3]->title, $latest[4]->title], false)
+        ->assertSeeInOrder(['data-home-lead', 'Pilihan Editor', $pick->title, $latest[0]->title, 'Diskusi Literasi Konstitusi', $latest[1]->title, $latest[2]->title, 'Rapat Kerja Edulaw Project', $latest[3]->title, 'id="artikel-terbaru"', $latest[4]->title, 'Ringkasan 5.', $latest[5]->title, $latest[6]->title], false)
         ->getContent();
 
     expect(substr_count($html, 'data-home-insight'))->toBe(3)
-        ->and(substr_count($html, 'data-home-lead>'))->toBe(3);
+        ->and(substr_count($html, 'data-home-lead>'))->toBe(7);
     foreach ([$pick, ...$latest] as $insight) {
         expect(substr_count($html, 'href="'.route('insights.show', $insight->slug).'"'))->toBe(1);
     }
@@ -273,7 +273,7 @@ it('replaces an editor pick older than thirty days with the newest article', fun
 it('groups older articles by legal field and links each tab to its archive', function () {
     LegalField::query()->update(['is_active' => true]);
     $ids = LegalField::query()->pluck('id', 'slug');
-    $articles = collect(range(1, 8))->map(function (int $position) use ($ids) {
+    $articles = collect(range(1, 10))->map(function (int $position) use ($ids) {
         $insight = Insight::query()->create(['title' => "Tulisan Bidang {$position}", 'slug' => "tulisan-bidang-{$position}", 'status' => 'published', 'published_at' => now()->subDays($position)]);
         $insight->legalFields()->attach($ids['pemilu']);
 
@@ -283,7 +283,7 @@ it('groups older articles by legal field and links each tab to its archive', fun
     $this->get(route('home'))->assertOk()
         ->assertSee('href="'.route('insights.index', ['bidang' => 'pemilu']).'#insight-archive"', false)
         ->assertViewHas('homeFields', fn ($fields): bool => $fields->pluck('slug')->all() === ['pemilu']
-            && $fields[0]['items']->pluck('id')->all() === $articles->slice(6, 3)->pluck('id')->all());
+            && $fields[0]['items']->pluck('id')->all() === $articles->slice(8, 3)->pluck('id')->all());
 });
 
 it('does not label the newest fallback as an editor pick', function () {
@@ -352,7 +352,7 @@ it('keeps the homepage compact and closes with one collaboration invitation', fu
     $main = Str::betweenFirst($response->getContent(), 'id="main-content"', '</main>');
 
     expect(substr_count($main, '<section'))->toBe(4)
-        ->and(substr_count($main, 'href="'.route('about').'"'))->toBe(1)
+        ->and(substr_count($main, 'href="'.route('about').'"'))->toBe(2)
         ->and(substr_count($main, 'href="'.route('collaboration.index').'"'))->toBe(1);
 });
 

@@ -25,6 +25,28 @@ return [
         'address_country' => 'ID',
     ],
 
+    // Foto kegiatan yang selalu tampil di hero beranda, di antara tulisan. `after` = tampil setelah slide ke-berapa.
+    'hero_photos' => [
+        [
+            'after' => 2,
+            'label' => 'Kegiatan',
+            'title' => 'Diskusi Literasi Konstitusi',
+            'image' => 'images/hero/hero-edulaw.jpg',
+            'alt' => 'Tiga orang duduk berdiskusi di depan rak buku dalam Diskusi Literasi Konstitusi',
+            'position' => '50% 40%',
+            'route' => 'programs.archive',
+        ],
+        [
+            'after' => 5,
+            'label' => 'Kegiatan',
+            'title' => 'Rapat Kerja Edulaw Project',
+            'image' => 'images/programs/diksi-original.webp',
+            'alt' => 'Foto bersama tim dalam Rapat Kerja Edulaw Project',
+            'position' => '50% 62%',
+            'route' => 'about',
+        ],
+    ],
+
     // Akun baru dibuat super admin di menu Pengguna. Buka lagi hanya bila diperlukan.
     'admin_registration' => [
         'enabled' => (bool) env('ADMIN_REGISTRATION_ENABLED', false),

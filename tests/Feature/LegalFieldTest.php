@@ -28,7 +28,7 @@ it('lists only active fields that have published articles and filters the archiv
     legalInsight('draf-pidana', 'draft')->legalFields()->attach($ids['pidana']);
     legalInsight('tanpa-bidang');
 
-    foreach (range(1, 6) as $i) {
+    foreach (range(1, 8) as $i) {
         legalInsight('pembuka-'.$i)->update(['published_at' => now()->subHours($i)]);
     }
 

@@ -18,7 +18,7 @@ class HomeController extends Controller
 {
     private const FEATURED_DAYS = 30;
 
-    private const HERO_COUNT = 3;
+    private const HERO_COUNT = 5;
 
     private const LATEST_COUNT = 3;
 
@@ -35,6 +35,10 @@ class HomeController extends Controller
         $picks = $insights()->featured()->where('published_at', '>=', now()->subDays(self::FEATURED_DAYS))->limit(self::HERO_COUNT)->get();
         $heroPickIds = $picks->modelKeys();
         $heroInsights = $picks->concat($insights()->whereKeyNot($heroPickIds)->limit(self::HERO_COUNT - $picks->count())->get());
+        $heroSlides = $heroInsights->toBase();
+        foreach (config('edulaw.hero_photos', []) as $photo) {
+            $heroSlides->splice($photo['after'], 0, [$photo]);
+        }
         $latestInsights = $insights()->whereKeyNot($heroInsights->modelKeys())->limit(self::LATEST_COUNT)->get();
         $homeFields = $this->fields([...$heroInsights->modelKeys(), ...$latestInsights->modelKeys()]);
 
@@ -123,6 +127,7 @@ class HomeController extends Controller
 
         return view('home', compact(
             'heroInsights',
+            'heroSlides',
             'heroPickIds',
             'latestInsights',
             'homeFields',

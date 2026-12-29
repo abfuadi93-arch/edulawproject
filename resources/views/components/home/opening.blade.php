@@ -11,31 +11,37 @@
     </div>
 
     @if ($slides->isNotEmpty())
-        <div class="home-slider" role="group" aria-roledescription="carousel" aria-label="Tulisan utama" data-home-slider>
+        <div class="home-slider" role="group" aria-roledescription="carousel" aria-label="Tulisan dan kegiatan pilihan" data-home-slider>
             <div class="home-slides" data-slides>
                 @foreach ($slides as $slide)
-                    <article @class(['home-slide', 'is-current' => $loop->first]) role="group" aria-roledescription="slide" aria-label="{{ $loop->iteration }} dari {{ $loop->count }}" data-home-lead>
-                        @if ($slide->cover_image_url)
-                            <x-responsive-image :src="$slide->cover_image_url" :alt="'Sampul '.$slide->title" :widths="[480, 640, 960, 1280, 1600]" sizes="(min-width: 1280px) 710px, (min-width: 768px) 56vw, 92vw" :fetchpriority="$loop->first ? 'high' : 'auto'" :loading="$loop->first ? 'eager' : 'lazy'" onerror="this.remove()" />
+                    @php
+                        $insight = $slide instanceof \App\Models\Insight ? $slide : null;
+                        $title = $insight ? $insight->title : $slide['title'];
+                        $image = $insight ? $insight->cover_image_url : asset($slide['image']);
+                    @endphp
+                    <article @class(['home-slide', 'is-photo' => ! $insight, 'is-current' => $loop->first]) role="group" aria-roledescription="slide" aria-label="{{ $loop->iteration }} dari {{ $loop->count }}" data-home-lead>
+                        @if ($image)
+                            <x-responsive-image :src="$image" :alt="$insight ? 'Sampul '.$title : $slide['alt']" :widths="[480, 640, 960, 1280, 1600]" sizes="(min-width: 1280px) 1216px, 94vw" :fetchpriority="$loop->first ? 'high' : 'auto'" :loading="$loop->first ? 'eager' : 'lazy'" :style="$insight ? null : 'object-position: '.$slide['position']" onerror="this.remove()" />
                         @endif
                         <div class="home-slide-text">
-                            <p class="home-hero-label">{{ in_array($slide->id, $pickIds, true) ? 'Pilihan Editor' : ($loop->first ? 'Tulisan utama' : 'Tulisan terbaru') }}</p>
-                            <h2><a href="{{ route('insights.show', $slide->slug) }}">{{ typo($slide->title) }}</a></h2>
-                            @if ($slide->excerpt)<p class="home-lead-text">{{ typo($slide->excerpt) }}</p>@endif
-                            <p class="home-byline"><strong>{{ $slide->display_author }}</strong>@if ($slide->published_at) · <span class="nobr">{{ $slide->published_at->locale('id')->translatedFormat('j F Y') }}</span>@endif@if ($slide->reading_time) · <span class="nobr">{{ $slide->article_format ? $slide->article_format->label().' · ' : '' }}{{ $slide->reading_time }} menit baca</span>@elseif ($slide->article_format) · {{ $slide->article_format->label() }}@endif</p>
+                            <p class="home-hero-label">{{ $insight ? (in_array($insight->id, $pickIds, true) ? 'Pilihan Editor' : ($loop->first ? 'Tulisan utama' : 'Tulisan terbaru')) : $slide['label'] }}</p>
+                            <h2><a href="{{ $insight ? route('insights.show', $insight->slug) : route($slide['route']) }}">{{ typo($title) }}</a></h2>
+                            @if ($insight)
+                                <p class="home-byline"><strong>{{ $insight->display_author }}</strong>@if ($insight->published_at) · <span class="nobr">{{ $insight->published_at->locale('id')->translatedFormat('j F Y') }}</span>@endif@if ($insight->reading_time) · <span class="nobr">{{ $insight->article_format ? $insight->article_format->label().' · ' : '' }}{{ $insight->reading_time }} menit baca</span>@elseif ($insight->article_format) · {{ $insight->article_format->label() }}@endif</p>
+                            @endif
                         </div>
                     </article>
                 @endforeach
             </div>
             @if ($slides->count() > 1)
                 <div class="home-slider-controls" data-slider-controls hidden>
-                    <button type="button" data-prev aria-label="Tulisan sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+                    <button type="button" data-prev aria-label="Slide sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
                     <div class="home-slider-dots">
                         @foreach ($slides as $slide)
-                            <button type="button" data-dot aria-label="Tulisan {{ $loop->iteration }}" @if ($loop->first) aria-current="true" @endif></button>
+                            <button type="button" data-dot aria-label="Slide {{ $loop->iteration }}" @if ($loop->first) aria-current="true" @endif></button>
                         @endforeach
                     </div>
-                    <button type="button" data-next aria-label="Tulisan berikutnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+                    <button type="button" data-next aria-label="Slide berikutnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
                     <button type="button" data-pause aria-label="Hentikan pergantian otomatis"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path data-icon-pause d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path data-icon-play d="M8 5v14l11-7z" hidden/></svg></button>
                 </div>
             @endif
@@ -153,7 +159,7 @@
                     </article>
                 @endforeach
             </div>
-        @elseif ($slides->isEmpty())
+        @elseif ($slides->whereInstanceOf(\App\Models\Insight::class)->isEmpty())
             <div class="home-empty-state my-8">
                 <p class="text-sm leading-normal text-slate-600">Editorial terbaru sedang disiapkan.</p>
                 <a href="{{ route('insights.index') }}" class="home-more">Semua Editorial →</a>

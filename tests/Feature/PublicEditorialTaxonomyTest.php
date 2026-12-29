@@ -29,7 +29,7 @@ it('shows fields and types and combines their archive filters', function () {
     $this->get('/insight/'.$article->slug)->assertOk()
         ->assertSee('Jenis tulisan')->assertSee('Analisis')->assertSee('Bidang hukum')
         ->assertSee('13 Agustus 2026')->assertDontSee('13 August 2026');
-    foreach (range(1, 6) as $i) {
+    foreach (range(1, 8) as $i) {
         Insight::query()->create(['title' => "Pembuka {$i}", 'slug' => "pembuka-{$i}", 'status' => 'published', 'published_at' => now()->subHours($i)]);
     }
     $this->get('/')->assertOk()->assertSee('bidang=pidana', false);
