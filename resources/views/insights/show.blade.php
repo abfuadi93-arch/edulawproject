@@ -165,15 +165,13 @@
                     @endif
                 </nav>
 
-                <h1>{{ $insight->title }}</h1>
+                <p class="article-dates"><time @if ($insight->published_at) datetime="{{ $insight->published_at->toDateString() }}" @endif>{{ $publishedDate }}</time> · <span>{{ $readingTime($insight) }}</span></p>
 
-                @if ($insight->excerpt)
-                    <p class="article-dek">{{ $insight->excerpt }}</p>
-                @endif
+                <h1>{{ $insight->title }}</h1>
 
                 @if ($publicAuthors->isNotEmpty())
                     <p class="article-byline" data-article-byline>
-                        <span>Oleh</span>
+                        <span>Ditulis oleh</span>
                         @foreach ($publicAuthors as $author)
                             @php($separator = $loop->last ? '' : ($loop->remaining === 1 ? ($loop->count > 2 ? ', dan' : ' dan') : ','))
                             <span>
@@ -187,39 +185,38 @@
                     </p>
                 @endif
 
-                <p class="article-dates"><span>{{ $publishedDate }}</span> · <span>{{ $readingTime($insight) }}</span></p>
-
-                <div class="article-share" role="group" aria-label="Bagikan atau cetak tulisan">
-                    <a href="https://wa.me/?text={{ rawurlencode($insight->title.' '.$shareUrl) }}" target="_blank" rel="noopener noreferrer">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.6a8 8 0 0 1-11.8 7L4 20l1.4-4.1A8 8 0 1 1 20 11.6Z"/></svg>
-                        WhatsApp
-                    </a>
-                    <button type="button" data-copy-link="{{ $shareUrl }}" hidden>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>
-                        <span role="status">Salin tautan</span>
-                    </button>
-                    <button type="button" data-print hidden>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V4h10v5M7 17H4v-7h16v7h-3M7 14h10v6H7z"/></svg>
-                        Cetak / PDF
-                    </button>
-                </div>
+                @if ($insight->excerpt)
+                    <p class="article-dek">{{ $insight->excerpt }}</p>
+                @endif
             </header>
 
-            <div class="article-grid">
-            <article class="min-w-0">
+            <article class="article-main">
                 @if ($coverImage)
                     <div class="article-cover">
                         <x-responsive-image
                             :src="$coverImage"
                             :alt="$insight->title"
                             :widths="[480, 768, 960, 1280]"
-                            sizes="(min-width: 1024px) 720px, 100vw"
+                            sizes="(min-width: 768px) 720px, 100vw"
                             loading="eager"
                             fetchpriority="high"
                             class="absolute inset-0 h-full w-full object-cover"
                             onerror="this.onerror=null;this.src='{{ asset('images/hero/hero-edulaw.jpg') }}';"
                         />
                     </div>
+                @endif
+
+                @if ($articleHeadings->isNotEmpty())
+                    <details class="article-toc">
+                        <summary id="article-toc-heading">Daftar Isi <span>{{ $articleHeadings->count() }} bagian</span></summary>
+                        <nav aria-labelledby="article-toc-heading">
+                            <ol>
+                                @foreach ($articleHeadings as $heading)
+                                    <li><a href="#{{ $heading['id'] }}">{{ $heading['title'] }}</a></li>
+                                @endforeach
+                            </ol>
+                        </nav>
+                    </details>
                 @endif
 
                 @if ($insight->public_key_points !== [])
@@ -274,53 +271,30 @@
                     </section>
                 @endif
 
+                <div class="article-share" role="group" aria-label="Bagikan atau cetak tulisan">
+                    <a href="https://wa.me/?text={{ rawurlencode($insight->title.' '.$shareUrl) }}" target="_blank" rel="noopener noreferrer">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.6a8 8 0 0 1-11.8 7L4 20l1.4-4.1A8 8 0 1 1 20 11.6Z"/></svg>
+                        WhatsApp
+                    </a>
+                    <button type="button" data-copy-link="{{ $shareUrl }}" hidden>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>
+                        <span role="status">Salin tautan</span>
+                    </button>
+                    <button type="button" data-print hidden>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V4h10v5M7 17H4v-7h16v7h-3M7 14h10v6H7z"/></svg>
+                        Cetak / PDF
+                    </button>
+                </div>
+
                 <section class="article-note" aria-labelledby="article-citation-heading">
                     <h2 id="article-citation-heading">Cara Mengutip</h2>
                     <p id="article-citation">{{ $citation }}</p>
                     <button type="button" class="article-copy" data-copy-citation hidden>Salin sitasi</button>
                     <span class="sr-only" role="status" data-copy-status></span>
                 </section>
-            </article>
 
-            <aside class="insight-sidebar article-aside" aria-label="Informasi artikel">
-                @if ($articleHeadings->isNotEmpty())
-                    <nav class="article-toc" aria-labelledby="article-toc-heading">
-                        <h2 id="article-toc-heading">Daftar Isi</h2>
-                        <ol>
-                            @foreach ($articleHeadings as $heading)
-                                <li><a href="#{{ $heading['id'] }}">{{ $heading['title'] }}</a></li>
-                            @endforeach
-                        </ol>
-                    </nav>
-                @endif
-
-                <section aria-labelledby="article-about-heading">
+                <section class="article-about" aria-labelledby="article-about-heading">
                     <h2 id="article-about-heading">Tentang Artikel</h2>
-
-                    <div class="article-writers">
-                        @forelse ($publicAuthors as $author)
-                            <div class="article-writer">
-                                @if ($author->photo_url)
-                                    <x-responsive-image :src="$author->photo_url" :alt="'Foto profil '.$author->name" loading="lazy" :widths="[96, 160, 240]" sizes="80px" />
-                                @else
-                                    <span class="article-initials" aria-hidden="true">{{ \Illuminate\Support\Str::of($author->name)->explode(' ')->filter()->map(fn ($part) => mb_substr($part, 0, 1))->take(2)->implode('') }}</span>
-                                @endif
-                                <div>
-                                    <strong>
-                                        @if (in_array($author->id, $publicProfileIds, true))
-                                            <a href="{{ route('profiles.show', $author->slug) }}">{{ $author->name }}</a>
-                                        @else
-                                            {{ $author->name }}
-                                        @endif
-                                    </strong>
-                                    <span>{{ collect([$author->position, $author->institution])->filter()->join(' · ') ?: 'Edulaw Project' }}</span>
-                                </div>
-                            </div>
-                        @empty
-                            <p>Penulis tidak tercantum</p>
-                        @endforelse
-                    </div>
-
                     <dl class="article-facts">
                         <div>
                             <dt>Jenis tulisan</dt>
@@ -349,10 +323,61 @@
                         @endif
                     </dl>
                 </section>
-            </aside>
-            </div>
+
+                @if ($publicAuthors->isNotEmpty())
+                    <section class="article-writers" aria-label="Tentang penulis">
+                        @foreach ($publicAuthors as $author)
+                            @php($bio = \Illuminate\Support\Str::limit(\Illuminate\Support\Str::squish(strip_tags((string) $author->bio)), 280, '…', true))
+                            <div class="article-writer">
+                                @if ($author->photo_url)
+                                    <x-responsive-image :src="$author->photo_url" :alt="'Foto profil '.$author->name" loading="lazy" :widths="[96, 160, 240]" sizes="80px" />
+                                @else
+                                    <span class="article-initials" aria-hidden="true">{{ \Illuminate\Support\Str::of($author->name)->explode(' ')->filter()->map(fn ($part) => mb_substr($part, 0, 1))->take(2)->implode('') }}</span>
+                                @endif
+                                <div>
+                                    <h2>
+                                        @if (in_array($author->id, $publicProfileIds, true))
+                                            <a href="{{ route('profiles.show', $author->slug) }}">{{ $author->name }}</a>
+                                        @else
+                                            {{ $author->name }}
+                                        @endif
+                                    </h2>
+                                    <p class="article-writer-role">{{ collect([$author->position, $author->institution])->filter()->join(' · ') ?: 'Edulaw Project' }}</p>
+                                    @if ($bio !== '' && in_array($author->id, $publicProfileIds, true))<p>{{ $bio }}</p>@endif
+                                </div>
+                            </div>
+                        @endforeach
+                    </section>
+                @endif
+            </article>
         </div>
     </section>
+
+    @php($authorInsights = $authorInsights ?? collect())
+    @if ($authorInsights->isNotEmpty() || $displayRelatedInsights->isNotEmpty())
+        <section class="journal j-section article-next" aria-label="Bacaan berikutnya">
+            <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+                <div class="article-next-grid">
+                    @if ($displayRelatedInsights->isNotEmpty())
+                        <section aria-labelledby="related-editorials-heading">
+                            <x-shared.ruled-heading id="related-editorials-heading" :url="route('insights.index')" link="Semua Editorial">Editorial Terkait</x-shared.ruled-heading>
+                            @foreach ($displayRelatedInsights as $item)
+                                <x-insight.entry :article="$item" photo />
+                            @endforeach
+                        </section>
+                    @endif
+                    @if ($authorInsights->isNotEmpty())
+                        <section aria-labelledby="author-editorials-heading">
+                            <x-shared.ruled-heading id="author-editorials-heading">{{ $publicAuthors->count() === 1 ? 'Tulisan lain '.$publicAuthors->first()->name : 'Tulisan lain para penulis' }}</x-shared.ruled-heading>
+                            @foreach ($authorInsights as $item)
+                                <x-insight.entry :article="$item" :text="false" />
+                            @endforeach
+                        </section>
+                    @endif
+                </div>
+            </div>
+        </section>
+    @endif
 
     <x-shared.cta-collaboration
         eyebrow="Kolaborasi Editorial"
@@ -363,30 +388,5 @@
         :secondary-url="route('insights.index')"
         secondary-label="Lihat Editorial Lainnya"
     />
-
-    @if ($displayRelatedInsights->isNotEmpty())
-        <section class="journal j-section" aria-labelledby="related-editorials-heading">
-            <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-                <x-shared.ruled-heading id="related-editorials-heading" :url="route('insights.index')" link="Semua Editorial">Editorial Terkait</x-shared.ruled-heading>
-                <div class="j-cards">
-                    @foreach ($displayRelatedInsights as $item)
-                        <article class="j-card">
-                            <a href="{{ route('insights.show', $item->slug) }}">
-                                <div class="j-photo">
-                                    @if (filled($item->cover_image) && edulaw_file_exists($item->cover_image))
-                                        <x-responsive-image :src="$item->cover_image_url" :alt="$item->title" loading="lazy" :widths="[320, 480, 640]" sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" />
-                                    @endif
-                                </div>
-                                <p class="j-kicker">{{ $item->display_type }}</p>
-                                <h3>{{ $item->title }}</h3>
-                                @if (filled($item->excerpt))<p class="j-text j-clamp">{{ strip_tags($item->excerpt) }}</p>@endif
-                                <p class="j-meta"><time datetime="{{ $item->published_at?->toDateString() }}">{{ $item->published_at?->locale('id')->translatedFormat('d F Y') }}</time> · {{ $readingTime($item) }}</p>
-                            </a>
-                        </article>
-                    @endforeach
-                </div>
-            </div>
-        </section>
-    @endif
 </div>
 @endsection

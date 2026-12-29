@@ -1,7 +1,9 @@
 <?php
 
+use App\Models\Author;
 use App\Models\Insight;
 use App\Models\InsightCategory;
+use App\Models\LegalField;
 use App\Models\PageVisit;
 use App\Models\Tag;
 
@@ -110,7 +112,7 @@ test('published insight index and detail pages render', function () {
         ->assertSee('Membaca Hukum Secara Publik')
         ->assertSee('Tentang Artikel')
         ->assertDontSee('Bagikan Artikel')
-        ->assertSee('insight-sidebar article-aside', false)
+        ->assertDontSee('article-aside', false)
         ->assertDontSee('md:grid-cols-2 lg:sticky', false)
         ->assertDontSee('lg:max-h-[calc(100vh-7rem)]', false)
         ->assertDontSee('lg:overflow-y-auto', false)
@@ -500,7 +502,7 @@ test('editorial archive pagination remains available', function () {
         ->assertSee('#insight-archive', false)
         ->assertViewHas('insights', fn ($insights) => $insights->perPage() === 12
             && $insights->currentPage() === 2
-            && $insights->count() === 1);
+            && $insights->count() === 2);
 });
 
 test('editorial archive supports publication sorting', function () {
@@ -536,7 +538,7 @@ test('editorial archive supports publication sorting', function () {
     $response->assertViewHas('insights', fn ($insights): bool => $insights->pluck('id')->all() === [$oldest->id, $newest->id]);
 });
 
-test('the lead article is not repeated in the archive or the ranking', function () {
+test('the front page shows each article once and leaves the full list to the archive', function () {
     $articles = collect(range(1, 3))->map(fn (int $position) => Insight::query()->create([
         'title' => "Tulisan Uji {$position}",
         'slug' => "tulisan-uji-{$position}",
@@ -561,8 +563,14 @@ test('the lead article is not repeated in the archive or the ranking', function 
         ->assertOk()
         ->assertSee('data-featured-editorial="'.$articles[0]->id.'"', false)
         ->assertSee('3 tulisan')
-        ->assertViewHas('insights', fn ($insights): bool => $insights->pluck('id')->all() === $others)
+        ->assertViewHas('latestInsights', fn ($insights): bool => $insights->pluck('id')->all() === $others)
+        ->assertDontSee('data-editorial-card', false)
         ->assertViewHas('popularInsights', fn ($insights): bool => $insights->pluck('id')->all() === $others);
+
+    $this->get(route('insights.index', ['archive' => 'latest']))
+        ->assertOk()
+        ->assertDontSee('data-featured-editorial', false)
+        ->assertViewHas('insights', fn ($insights): bool => $insights->pluck('id')->all() === $articles->pluck('id')->all());
 
     $this->get(route('insights.index', ['q' => 'Tulisan Uji']))
         ->assertOk()
@@ -596,4 +604,41 @@ test('ranking counts only successful past visits and keeps five published articl
             && $items->first()->visit_count === 8
             && $items->skip(1)->every(fn ($item): bool => $item->visit_count === 1));
     expect(substr_count($response->getContent(), 'data-most-read-item'))->toBe(5);
+});
+
+test('the front page groups older articles by legal field and brings back archive picks', function () {
+    $make = fn (string $slug, $date) => Insight::query()->create([
+        'title' => 'Tulisan '.$slug, 'slug' => $slug, 'content' => '<p>Isi.</p>',
+        'status' => 'published', 'published_at' => $date,
+    ]);
+    foreach (range(1, 5) as $i) {
+        $make('baru-'.$i, now()->subMinutes($i));
+    }
+    $field = LegalField::query()->updateOrCreate(['slug' => 'pidana'], ['name' => 'Pidana', 'is_active' => true]);
+    $inField = $make('pidana-lama', now()->subDays(10));
+    $inField->legalFields()->attach($field);
+    $old = $make('arsip-lama', now()->subYear());
+    $draft = $make('arsip-draf', now()->subYear());
+    $draft->update(['status' => 'draft']);
+
+    $this->get(route('insights.index'))->assertOk()
+        ->assertViewHas('latestInsights', fn ($items): bool => $items->count() === 4)
+        ->assertViewHas('fieldColumns', fn ($columns): bool => $columns->count() === 1 && $columns[0]['items']->pluck('id')->all() === [$inField->id])
+        ->assertViewHas('archivePicks', fn ($items): bool => $items->pluck('id')->all() === [$old->id])
+        ->assertSee('Dari arsip');
+});
+
+test('the article page lists other writing by the same author without repeating related articles', function () {
+    $author = Author::query()->create(['name' => 'Penulis Rutin', 'slug' => 'penulis-rutin', 'is_active' => true, 'bio' => 'Peneliti hukum tata negara.']);
+    foreach (range(1, 8) as $i) {
+        Insight::query()->create([
+            'title' => 'Karya '.$i, 'slug' => 'karya-'.$i, 'content' => '<p>Isi.</p>',
+            'status' => 'published', 'published_at' => now()->subDays($i),
+        ])->authors()->attach($author, ['author_order' => 1, 'role' => 'Author']);
+    }
+
+    $this->get(route('insights.show', 'karya-1'))->assertOk()
+        ->assertSee('Tulisan lain Penulis Rutin')
+        ->assertSee('Peneliti hukum tata negara.')
+        ->assertViewHas('authorInsights', fn ($items): bool => $items->pluck('slug')->all() === ['karya-6', 'karya-7', 'karya-8']);
 });

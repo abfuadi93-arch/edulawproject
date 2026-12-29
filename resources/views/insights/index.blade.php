@@ -5,7 +5,7 @@
 
 @push('head')
     @php
-        $insightListSchemaItems = collect([$lead])->filter()->concat($insights->items())
+        $insightListSchemaItems = ($lead ? collect([$lead])->concat($latestInsights)->concat($fieldColumns->pluck('items')->flatten()) : collect($insights->items()))
             ->filter(fn ($item): bool => \App\Support\PublicContentQuality::insight($item))
             ->map(fn ($item): array => [
                 'name' => $item->title,
@@ -21,71 +21,14 @@
 
 @section('content')
 @php
-    use Illuminate\Pagination\AbstractPaginator;
-    use Illuminate\Support\Carbon;
-    use Illuminate\Support\Str;
-
-    $archiveItems = $insights instanceof AbstractPaginator ? $insights->getCollection() : collect($insights ?? []);
-    $selectedCategory = $selectedCategory ?? request('category');
-    $selectedTag = $selectedTag ?? request('tag');
-    $search = $search ?? request('q', '');
-    $featuredOnly = (bool) ($featuredOnly ?? request()->boolean('featured'));
-    $selectedSort = $selectedSort ?? request('sort', 'latest');
-
-    $categoryName = fn ($article): string => $article?->display_type ?? 'Editorial';
-
-    $publishedDate = function ($article): string {
-        if (blank($article?->published_at)) {
-            return '';
-        }
-
-        try {
-            return Carbon::parse($article->published_at)->locale('id')->translatedFormat('d F Y');
-        } catch (Throwable) {
-            return (string) $article->published_at;
-        }
-    };
-
-    $readingTime = function ($article): string {
-        $format = $article?->article_format ? $article->article_format->label().' · ' : '';
-
-        if (filled($article?->reading_time)) {
-            return $format.$article->reading_time.' menit baca';
-        }
-
-        $words = str_word_count(strip_tags((string) ($article?->content ?? '')));
-
-        return $format.max(1, (int) ceil($words / 200)).' menit baca';
-    };
-
-    $authorName = function ($article): string {
-        if ($article && $article->relationLoaded('authors') && $article->authors->isNotEmpty()) {
-            return $article->authors
-                ->sortBy(fn ($author) => $author->pivot?->author_order ?? 999)
-                ->pluck('name')
-                ->filter()
-                ->join(', ');
-        }
-
-        return 'Edulaw Project';
-    };
-
-    $excerpt = function ($article): string {
-        if (! $article) {
-            return '';
-        }
-
-        $text = Str::squish(strip_tags((string) ($article->excerpt ?: $article->content)));
-        $title = Str::squish(strip_tags((string) $article->title));
-
-        if ($title !== '' && Str::startsWith(Str::lower($text), Str::lower($title))) {
-            $text = ltrim(Str::substr($text, Str::length($title)), " \t\n\r\0\x0B:-–—|.");
-        }
-
-        return $text;
-    };
-
     $latestArchiveUrl = route('insights.index', ['archive' => 'latest']).'#insight-archive';
+    $activeFilters = collect([
+        filled($search) ? '“'.$search.'”' : null,
+        $selectedField?->name,
+        $selectedType?->label(),
+        filled($selectedTag) ? ($selectedTagName ?? $selectedTag) : null,
+        $selectedAuthorName ?? null,
+    ])->filter();
 @endphp
 
 <div class="journal overflow-x-clip">
@@ -95,69 +38,91 @@
     />
 
     @if ($lead)
-        <x-insight.front
-            :lead="$lead"
-            :popular="$popularInsights"
-            :category-name="$categoryName"
-            :published-date="$publishedDate"
-            :reading-time="$readingTime"
-            :author-name="$authorName"
-            :excerpt="$excerpt"
-        />
-    @endif
+        <x-insight.front :lead="$lead" :latest="$latestInsights" :fields="$fieldColumns" :picks="$archivePicks" :popular="$popularInsights" />
 
-    <section id="insight-archive" class="editorial-archive scroll-mt-20">
-        <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-            <h2 class="j-heading">
-                <span>{{ $featuredOnly ? 'Pilihan editor' : ($isFiltered ? 'Hasil penelusuran' : 'Semua tulisan') }}</span>
-                <small>
-                    {{ $isFiltered ? $insights->total() : ($publishedEditorialCount ?? $insights->total()) }} tulisan{{ collect([
-                        filled($search) ? '“'.$search.'”' : null,
-                        ($selectedField ?? null)?->name,
-                        ($selectedType ?? null)?->label(),
-                        filled($selectedTag) ? ($selectedTagName ?? $selectedTag) : null,
-                    ])->filter()->map(fn ($label) => ' · '.$label)->join('') }}
-                    @if ($isFiltered) · <a href="{{ $latestArchiveUrl }}">Atur ulang</a>@endif
-                </small>
-            </h2>
-
-            <x-insight.filter
-                :legal-fields="$legalFields"
-                :selected-tag="$selectedTag"
-                :selected-field="$selectedField?->slug"
-                :selected-type="$selectedType?->value"
-                :search="$search"
-                :featured-only="$featuredOnly"
-                :selected-sort="$selectedSort"
-            />
-
-            <div class="editorial-grid">
-                @forelse ($archiveItems as $article)
-                    <article class="editorial-card" data-editorial-card>
-                        <a href="{{ route('insights.show', $article->slug) }}">
-                            <div class="editorial-photo">
-                                @if (filled($article->cover_image) && edulaw_file_exists($article->cover_image))
-                                    <x-responsive-image :src="$article->cover_image_url" :alt="'Sampul '.$article->title" loading="lazy" :widths="[240, 480, 640]" sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 112px" />
-                                @endif
-                            </div>
-                            <div class="min-w-0">
-                                <p class="editorial-kicker">{{ $categoryName($article) }}</p>
-                                <h3>{{ $article->title }}</h3>
-                                @if (filled($article->excerpt))<p class="editorial-card-text">{{ $article->excerpt }}</p>@endif
-                                <p class="editorial-byline">{{ $authorName($article) }} · {{ $publishedDate($article) }}</p>
-                            </div>
-                        </a>
-                    </article>
-                @empty
-                    <p class="col-span-full py-10 text-center text-slate-600">{{ filled($search) ? 'Tidak ada tulisan yang cocok dengan pencarian “'.$search.'”.' : 'Tulisan belum ditemukan.' }}</p>
-                @endforelse
+        <section id="insight-archive" class="j-section scroll-mt-20">
+            <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+                <x-shared.ruled-heading :url="$latestArchiveUrl" :link="'Buka arsip, '.$publishedEditorialCount.' tulisan'">Semua tulisan</x-shared.ruled-heading>
+                <x-insight.filter :legal-fields="$legalFields" />
+                <dl class="editorial-index">
+                    @if ($legalFields->isNotEmpty())
+                        <div>
+                            <dt>Bidang hukum</dt>
+                            <dd>
+                                @foreach ($legalFields as $field)
+                                    <a href="{{ route('insights.index', ['bidang' => $field->slug]) }}#insight-archive">{{ $field->name }} <span>{{ $field->published_insights_count }}</span></a>
+                                @endforeach
+                            </dd>
+                        </div>
+                    @endif
+                    @if ($topics->isNotEmpty())
+                        <div>
+                            <dt>Topik</dt>
+                            <dd>
+                                @foreach ($topics as $topic)
+                                    <a href="{{ route('insights.index', ['tag' => $topic->slug]) }}#insight-archive">{{ $topic->name }} <span>{{ $topic->published_insights_count }}</span></a>
+                                @endforeach
+                            </dd>
+                        </div>
+                    @endif
+                </dl>
             </div>
+        </section>
+    @else
+        <section id="insight-archive" class="j-section scroll-mt-20">
+            <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+                <div class="editorial-archive">
+                    <div class="min-w-0">
+                        <h2 class="j-heading">
+                            <span>{{ $featuredOnly ? 'Pilihan editor' : ($isFiltered ? 'Hasil penelusuran' : 'Semua tulisan') }}</span>
+                            <small>
+                                {{ $insights->total() }} tulisan{{ $activeFilters->map(fn ($label) => ' · '.$label)->join('') }}
+                                @if ($isFiltered) · <a href="{{ $latestArchiveUrl }}">Atur ulang</a>@endif
+                            </small>
+                        </h2>
 
-            @if ($insights->hasPages())
-                <x-shared.pagination :paginator="$insights" fragment="insight-archive" />
-            @endif
-        </div>
-    </section>
+                        <x-insight.filter
+                            :legal-fields="$legalFields"
+                            :selected-tag="$selectedTag"
+                            :selected-field="$selectedField?->slug"
+                            :selected-type="$selectedType?->value"
+                            :search="$search"
+                            :featured-only="$featuredOnly"
+                            :selected-sort="$selectedSort"
+                        />
+
+                        <div class="mt-7">
+                            @forelse ($insights as $article)
+                                <x-insight.entry :article="$article" photo data-editorial-card />
+                            @empty
+                                <p class="j-text">{{ filled($search) ? 'Tidak ada tulisan yang cocok dengan pencarian “'.$search.'”.' : 'Tulisan belum ditemukan.' }}</p>
+                            @endforelse
+                        </div>
+
+                        @if ($insights->hasPages())
+                            <x-shared.pagination :paginator="$insights" fragment="insight-archive" />
+                        @endif
+                    </div>
+
+                    <aside class="editorial-archive-aside" aria-label="Telusuri tulisan">
+                        @if ($legalFields->isNotEmpty())
+                            <nav aria-label="Bidang hukum">
+                                <x-shared.ruled-heading>Bidang hukum</x-shared.ruled-heading>
+                                <ul class="editorial-field-list">
+                                    @foreach ($legalFields as $field)
+                                        <li><a href="{{ route('insights.index', ['bidang' => $field->slug]) }}#insight-archive" @if ($selectedField?->is($field)) aria-current="true" @endif>{{ $field->name }} <span>{{ $field->published_insights_count }}</span></a></li>
+                                    @endforeach
+                                </ul>
+                            </nav>
+                        @endif
+                        @if ($popularInsights->isNotEmpty())
+                            <x-insight.ranking :articles="$popularInsights" />
+                        @endif
+                    </aside>
+                </div>
+            </div>
+        </section>
+    @endif
 
     <x-shared.cta-section
         heading-id="editorial-contribution-heading"

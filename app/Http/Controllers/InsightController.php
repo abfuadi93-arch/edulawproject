@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Enums\ArticleType;
+use App\Models\Author;
 use App\Models\Insight;
 use App\Models\InsightCategory;
 use App\Models\LegalField;
@@ -23,6 +24,17 @@ class InsightController extends Controller
 
     /** Editorial Utama kembali ke tulisan terbaru setelah masa ini agar halaman tidak tampak basi. */
     private const FEATURED_DAYS = 30;
+
+    private const LATEST_ARTICLES = 4;
+
+    private const FIELD_COLUMNS = 3;
+
+    private const FIELD_ARTICLES = 3;
+
+    private const ARCHIVE_PICKS = 4;
+
+    /** Tulisan yang lebih tua dari ini dapat muncul kembali di "Dari arsip". */
+    private const ARCHIVE_PICK_DAYS = 60;
 
     private const CATEGORY_PAGES = [
         'law-governance' => [
@@ -96,20 +108,6 @@ class InsightController extends Controller
             ->when($featuredOnly, fn ($query) => $query->featured())
             ->when($search !== '', fn ($query) => $query->search($search));
 
-        $featuredMain = Insight::query()
-            ->with(['categoryRelation', 'authors.user'])
-            ->published()
-            ->featured()
-            ->where('published_at', '>=', now()->subDays(self::FEATURED_DAYS))
-            ->orderByDesc('published_at')
-            ->latest('id')
-            ->first() ?: Insight::query()
-            ->with(['categoryRelation', 'authors.user'])
-            ->published()
-            ->orderByDesc('published_at')
-            ->latest('id')
-            ->first();
-
         $query = $query->when($search !== '', fn ($query) => $query->orderBySearchRelevance($search));
 
         $query = match ($sort) {
@@ -118,19 +116,21 @@ class InsightController extends Controller
             default => $query->orderByDesc('published_at')->latest('id'),
         };
 
-        // Tulisan utama sudah tampil di atas arsip, jadi tidak diulang selama arsip belum disaring.
         $isFiltered = $search !== '' || filled($category) || filled($author) || filled($tag) || $selectedField || $selectedType || $featuredOnly || $sort !== 'latest';
 
-        $insights = $query
-            ->when(! $isFiltered && $featuredMain, fn ($query) => $query->whereKeyNot($featuredMain->getKey()))
-            ->paginate(self::ITEMS_PER_PAGE)
-            ->withQueryString();
+        $insights = $query->paginate(self::ITEMS_PER_PAGE)->withQueryString();
 
         abort_if($insights->currentPage() > $insights->lastPage(), 404);
 
+        // Halaman depan hanya untuk /insight tanpa saringan; selebihnya adalah arsip.
+        $isFront = ! $isFiltered && $request->query('archive') !== 'latest' && $insights->currentPage() === 1 && $insights->isNotEmpty();
+
+        if (! $isFront) {
+            $insights->appends('archive', 'latest');
+        }
+
         return view('insights.index', [
-            'lead' => ! $isFiltered && $insights->currentPage() === 1 ? $featuredMain : null,
-            'popularInsights' => ! $isFiltered && $insights->currentPage() === 1 ? PopularInsights::except([$featuredMain?->id]) : collect(),
+            ...($isFront ? $this->front($legalFields) : ['lead' => null, 'popularInsights' => PopularInsights::except()]),
             'insights' => $insights,
             'publishedEditorialCount' => Insight::query()->published()->count(),
             'editorialCategoryCount' => $legalFields->count(),
@@ -140,11 +140,67 @@ class InsightController extends Controller
             'selectedType' => $selectedType,
             'legalFields' => $legalFields,
             'selectedTagName' => filled($tag) ? Tag::query()->where('slug', $tag)->value('name') : null,
+            'selectedAuthorName' => filled($author) ? Author::query()->publicProfile()->where('slug', $author)->value('name') : null,
             'search' => $search,
             'featuredOnly' => $featuredOnly,
             'selectedSort' => $sort,
             'isFiltered' => $isFiltered,
         ]);
+    }
+
+    /**
+     * Setiap tulisan hanya tampil sekali: utama, terbaru, menurut bidang, lalu dari arsip.
+     *
+     * @param  Collection<int, LegalField>  $legalFields
+     * @return array<string, mixed>
+     */
+    private function front(Collection $legalFields): array
+    {
+        $articles = fn () => Insight::query()->with(['categoryRelation', 'authors.user'])->published();
+        $newest = fn () => $articles()->orderByDesc('published_at')->latest('id');
+
+        $lead = $newest()->featured()->where('published_at', '>=', now()->subDays(self::FEATURED_DAYS))->first() ?? $newest()->first();
+        $latest = $newest()->whereKeyNot($lead->getKey())->limit(self::LATEST_ARTICLES)->get();
+        $shown = $latest->modelKeys();
+        $shown[] = $lead->getKey();
+
+        $fields = collect();
+        foreach ($legalFields->sortByDesc('published_insights_count')->take(self::FIELD_COLUMNS) as $field) {
+            $items = $newest()
+                ->whereNotIn('id', $shown)
+                ->whereHas('legalFields', fn ($query) => $query->whereKey($field->getKey()))
+                ->limit(self::FIELD_ARTICLES)
+                ->get();
+
+            if ($items->isNotEmpty()) {
+                $fields->push(['field' => $field, 'items' => $items]);
+                $shown = [...$shown, ...$items->modelKeys()];
+            }
+        }
+
+        // Berganti setiap pekan, tetapi tetap sama bagi semua pembaca dalam pekan itu.
+        $week = now()->format('o-W');
+        $pickIds = Insight::query()->published()
+            ->where('published_at', '<', now()->subDays(self::ARCHIVE_PICK_DAYS))
+            ->whereNotIn('id', $shown)
+            ->pluck('id')
+            ->sortBy(fn (int $id): string => md5($week.'-'.$id))
+            ->take(self::ARCHIVE_PICKS);
+
+        return [
+            'lead' => $lead,
+            'latestInsights' => $latest,
+            'fieldColumns' => $fields,
+            'archivePicks' => $articles()->whereKey($pickIds->all())->orderByDesc('published_at')->get(),
+            'popularInsights' => PopularInsights::except([$lead->getKey()]),
+            'topics' => Tag::query()
+                ->withCount(['insights as published_insights_count' => fn ($query) => $query->published()])
+                ->whereHas('insights', fn ($query) => $query->published(), '>=', 2)
+                ->orderByDesc('published_insights_count')
+                ->orderBy('name')
+                ->limit(18)
+                ->get(),
+        ];
     }
 
     public function category(Request $request, string $categorySlug): View
@@ -220,10 +276,21 @@ class InsightController extends Controller
             ->firstOrFail();
 
         $relatedInsights = $relatedInsightFinder->for($insight, 4);
+        $authorIds = $insight->authors->where('is_active', true)->modelKeys();
 
         return view('insights.show', [
             'insight' => $insight,
             'relatedInsights' => $relatedInsights,
+            'authorInsights' => $authorIds === [] ? collect() : Insight::query()
+                ->with('authors.user')
+                ->published()
+                ->whereKeyNot($insight->getKey())
+                ->whereNotIn('id', $relatedInsights->pluck('id'))
+                ->whereHas('authors', fn ($query) => $query->whereKey($authorIds))
+                ->orderByDesc('published_at')
+                ->latest('id')
+                ->limit(3)
+                ->get(),
             'categoryUrl' => route('insights.index', ['jenis' => $insight->article_type?->value]),
             'isIndexable' => PublicContentQuality::insight($insight),
             'showAds' => InsightAdsEligibility::allows($insight, $request),

@@ -1,9 +1,6 @@
 @extends('layouts.app')
 
 @php
-    use Illuminate\Support\Carbon;
-    use Illuminate\Support\Str;
-
     $currentPage = $insights->currentPage();
     $pageSuffix = $currentPage > 1 ? " - Halaman {$currentPage}" : '';
     $pageTitle = $definition['seo_title'].$pageSuffix;
@@ -60,51 +57,36 @@
 
     <section id="insight-archive" aria-labelledby="category-articles-heading" class="j-section">
         <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-            <x-shared.ruled-heading id="category-articles-heading" :note="$insights->total() > 0 ? 'Menampilkan '.$insights->firstItem().'–'.$insights->lastItem().' dari '.$insights->total().' artikel' : null">Artikel {{ $definition['name'] }}</x-shared.ruled-heading>
-            @if ($insights->isNotEmpty())
-                <div class="j-cards">
-                    @foreach ($insights as $article)
-                        <article class="j-card">
-                            <a href="{{ route('insights.show', $article->slug) }}">
-                                <div class="j-photo">
-                                    @if (filled($article->cover_image) && edulaw_file_exists($article->cover_image))
-                                        <x-responsive-image :src="$article->cover_image_url" :alt="$article->title" loading="lazy" :widths="[320, 480, 640]" sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" />
-                                    @endif
-                                </div>
-                                <p class="j-kicker">{{ $definition['name'] }}</p>
-                                <h3>{{ $article->title }}</h3>
-                                @if (filled($article->excerpt))<p class="j-text j-clamp">{{ strip_tags($article->excerpt) }}</p>@endif
-                                <p class="j-meta">{{ collect([Carbon::parse($article->published_at)->locale('id')->translatedFormat('d F Y'), $article->article_format?->label(), $article->reading_time ? $article->reading_time.' menit baca' : null])->filter()->join(' · ') }}</p>
-                            </a>
-                        </article>
-                    @endforeach
-                </div>
-            @else
-                <div class="j-empty">
-                    <h3>Artikel sedang dipersiapkan</h3>
-                    <p>Kunjungi kembali kanal ini atau jelajahi kanal editorial lain yang sudah memiliki artikel terbit.</p>
-                </div>
-            @endif
+            <div class="editorial-archive">
+                <div class="min-w-0">
+                    <x-shared.ruled-heading id="category-articles-heading" :note="$insights->total() > 0 ? 'Menampilkan '.$insights->firstItem().'–'.$insights->lastItem().' dari '.$insights->total().' artikel' : null">Artikel {{ $definition['name'] }}</x-shared.ruled-heading>
+                    @forelse ($insights as $article)
+                        <x-insight.entry :article="$article" photo />
+                    @empty
+                        <div class="j-empty">
+                            <h3>Artikel sedang dipersiapkan</h3>
+                            <p>Kunjungi kembali kanal ini atau jelajahi kanal editorial lain yang sudah memiliki artikel terbit.</p>
+                        </div>
+                    @endforelse
 
-            @if ($insights->hasPages())
-                <div class="mt-12 border-t border-slate-200 pt-8">
-                    <x-shared.pagination :paginator="$insights" label="Navigasi halaman kategori editorial" />
+                    @if ($insights->hasPages())
+                        <x-shared.pagination :paginator="$insights" label="Navigasi halaman kategori editorial" />
+                    @endif
                 </div>
-            @endif
-        </div>
-    </section>
 
-    <section aria-labelledby="related-categories-heading" class="j-section j-tint">
-        <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-            <x-shared.ruled-heading id="related-categories-heading">Kanal terkait</x-shared.ruled-heading>
-            <div class="j-points" style="--points: 3">
-                @foreach ($relatedCategories as $related)
-                    <article>
-                        <h3><a href="{{ $related['url'] }}" class="hover:underline">{{ $related['name'] }}</a></h3>
-                        <p class="j-text">{{ $related['seo_description'] }}</p>
-                        <p class="j-meta">{{ number_format($related['article_count'], 0, ',', '.') }} artikel</p>
-                    </article>
-                @endforeach
+                <aside class="editorial-archive-aside" aria-labelledby="related-categories-heading">
+                    <section>
+                        <x-shared.ruled-heading id="related-categories-heading">Kanal terkait</x-shared.ruled-heading>
+                        @foreach ($relatedCategories as $related)
+                            <article class="entry">
+                                <h3><a href="{{ $related['url'] }}">{{ $related['name'] }}</a></h3>
+                                <p class="entry-meta">{{ number_format($related['article_count'], 0, ',', '.') }} artikel</p>
+                                <p class="entry-text">{{ $related['seo_description'] }}</p>
+                            </article>
+                        @endforeach
+                    </section>
+                    <p><a href="{{ route('insights.index') }}" class="j-link">Semua Editorial →</a></p>
+                </aside>
             </div>
         </div>
     </section>
