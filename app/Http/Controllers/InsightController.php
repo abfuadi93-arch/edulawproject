@@ -27,7 +27,7 @@ class InsightController extends Controller
 
     private const LATEST_ARTICLES = 4;
 
-    private const ARCHIVE_PICKS = 4;
+    private const ARCHIVE_PICKS = 3;
 
     /** Tulisan yang lebih tua dari ini dapat muncul kembali di "Dari arsip". */
     private const ARCHIVE_PICK_DAYS = 60;
