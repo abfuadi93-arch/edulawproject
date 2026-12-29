@@ -179,7 +179,7 @@ class InsightResource extends Resource
                                 Select::make('tags')->label('Tag')->relationship('tags', 'name')->multiple()->searchable()->preload()->columnSpanFull(),
                                 TextInput::make('slug')->label('Slug')->disabled(fn (?Insight $record): bool => (bool) ($record?->published_at || $record?->status?->canonical() === InsightStatus::Published))->required()->unique(ignoreRecord: true)->maxLength(255)->columnSpanFull(),
                                 TextInput::make('seo_title')->label('SEO Title')->maxLength(300)->columnSpanFull(),
-                                Textarea::make('seo_description')->label('SEO Description')->rows(3)->maxLength(180)->columnSpanFull(),
+                                Textarea::make('seo_description')->label('Deskripsi SEO')->rows(3)->maxLength(190)->helperText('Sebaiknya paling panjang 160 karakter.')->columnSpanFull(),
                                 FileUpload::make('og_image')
                                     ->label('OG Image')
                                     ->image()
@@ -370,7 +370,8 @@ class InsightResource extends Resource
             return null;
         }
 
-        return Str::limit($text, $limit, '...');
+        // Batas sudah termasuk tanda elipsis, agar hasilnya tidak ditolak saat artikel disimpan lagi.
+        return mb_strlen($text) <= $limit ? $text : Str::limit($text, $limit - 3, '...');
     }
 
     public static function estimateReadingTime(?string $html): int
