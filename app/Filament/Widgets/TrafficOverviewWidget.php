@@ -247,6 +247,7 @@ class TrafficOverviewWidget extends Widget
         return match ($path) {
             '' => 'Beranda',
             'insight' => 'Editorial',
+            'opportunities' => 'Peluang',
             'riset-publikasi' => 'Riset & Publikasi',
             default => str_contains($path, '/')
                 ? Str::of($path)->afterLast('/')->replace('-', ' ')->ucfirst()->limit(70)->toString()

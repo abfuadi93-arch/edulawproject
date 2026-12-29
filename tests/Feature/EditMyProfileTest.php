@@ -180,7 +180,7 @@ test('profile page shows author statistics and five latest linked contents', fun
 
     Livewire::actingAs($user)
         ->test(EditMyProfile::class)
-        ->assertSee('Insight diterbitkan')
+        ->assertSee('Artikel diterbitkan')
         ->assertSee('Total View')
         ->assertSee('Insight 6')
         ->assertDontSee('Insight 1')

@@ -38,7 +38,7 @@
     >
         <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             @foreach ([
-                ['label' => 'Insight diterbitkan', 'value' => $statistics['insights'], 'icon' => 'heroicon-o-newspaper'],
+                ['label' => 'Artikel diterbitkan', 'value' => $statistics['insights'], 'icon' => 'heroicon-o-newspaper'],
                 ['label' => 'Publikasi', 'value' => $statistics['publications'], 'icon' => 'heroicon-o-book-open'],
                 ['label' => 'Program', 'value' => $statistics['programs'], 'icon' => 'heroicon-o-calendar-days'],
                 ['label' => 'Total View', 'value' => $statistics['views'], 'icon' => 'heroicon-o-eye'],

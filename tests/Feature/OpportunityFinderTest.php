@@ -133,7 +133,7 @@ test('finder can show closed opportunities without exposing archived or expired 
         ->assertSee($closed->title)
         ->assertSee('Peluang yang Sudah Ditutup')
         ->assertDontSee($open->title)
-        ->assertDontSee($expired->title)
+        ->assertSee($expired->title) // ditutup otomatis pada kunjungan pertama
         ->assertDontSee($archived->title);
 });
 

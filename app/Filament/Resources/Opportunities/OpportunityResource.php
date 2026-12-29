@@ -266,6 +266,7 @@ class OpportunityResource extends Resource
 
                                 Section::make('Tenggat')
                                     ->icon('heroicon-o-calendar-days')
+                                    ->description('Peluang ditutup otomatis sehari setelah tanggal ini. Bila tenggat diperpanjang, ubah juga statusnya menjadi Dibuka.')
                                     ->schema([
                                         DatePicker::make('deadline')
                                             ->hiddenLabel()
