@@ -1,9 +1,9 @@
-/* Beranda: susunan jurnal. Judul berhuruf serif, garis navy di bawah judul bagian, garis tipis di antara tulisan.
- * Skala serif: 32 tulisan utama, 26 judul bagian, 22 tulisan terbaru, 18 dan 20 daftar. */
-:is(.home-opening, .home-fields, .home-channels, .home-closing) { --home-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif; --home-rule: #cfd8e3; --home-muted: #526175; }
-#main-content :is(.home-opening, .home-fields, .home-channels, .home-closing) :is(h2, h3) { color: var(--color-brand-navy); font-family: var(--home-serif); font-weight: 600; letter-spacing: -.01em; overflow-wrap: anywhere; }
-#main-content .home-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 16px; margin-bottom: 24px; padding-bottom: 10px; border-bottom: 2px solid var(--color-brand-navy); font-size: clamp(24px, 2.1vw, 26px); line-height: 1.3; }
-#main-content .home-heading a { color: var(--color-brand-navy); font-family: var(--font-sans); font-size: 14px; font-weight: 700; letter-spacing: 0; line-height: 24px; }
+/* Beranda: susunan jurnal. Garis navy di bawah judul bagian, garis tipis di antara tulisan.
+ * Skala: 27 tulisan utama, 22 judul bagian, 16 dan 17 daftar. */
+:is(.home-opening, .home-fields, .home-channels, .home-closing) { --home-rule: #cfd8e3; --home-muted: #526175; }
+#main-content :is(.home-opening, .home-fields, .home-channels, .home-closing) :is(h2, h3) { color: var(--color-brand-navy); font-weight: 700; letter-spacing: -.005em; overflow-wrap: anywhere; }
+#main-content .home-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 16px; margin-bottom: 24px; padding-bottom: 10px; border-bottom: 2px solid var(--color-brand-navy); font-size: clamp(20px, 1.8vw, 22px); line-height: 1.3; }
+#main-content .home-heading a { color: var(--color-brand-navy); font-size: 14px; font-weight: 700; letter-spacing: 0; line-height: 24px; }
 .home-heading a:hover, .home-more:hover { text-decoration: underline; text-underline-offset: 4px; }
 .home-byline { margin-top: 8px; color: var(--home-muted); font-size: 14px; line-height: 1.5; }
 .home-byline strong { color: var(--color-brand-navy); font-weight: 700; }
@@ -16,15 +16,15 @@
 
 /* Pembuka */
 .home-strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 32px; padding-block: 10px; border-bottom: 1px solid var(--home-rule); color: var(--home-muted); font-size: 14px; line-height: 1.6; }
-#main-content .home-strip h1 { color: inherit; font-family: var(--font-sans); font-size: 14px; font-weight: 400; line-height: 1.6; letter-spacing: 0; }
+#main-content .home-strip h1 { color: inherit; font-size: 14px; font-weight: 400; line-height: 1.6; letter-spacing: 0; }
 .home-front { display: grid; gap: 36px; padding-block: 24px 36px; }
 .home-lead .home-photo { aspect-ratio: 3 / 2; }
-#main-content .home-lead h3 { margin-top: 20px; font-size: clamp(26px, 2.6vw, 32px); line-height: 1.2; letter-spacing: -.02em; text-wrap: balance; }
-.home-lead-text { margin-top: 12px; color: #334155; font-family: var(--home-serif); font-size: 18px; line-height: 1.6; }
+#main-content .home-lead h3 { margin-top: 20px; font-size: clamp(22px, 2.2vw, 27px); line-height: 1.2; letter-spacing: -.02em; text-wrap: balance; }
+.home-lead-text { margin-top: 12px; color: #334155; font-size: 17px; line-height: 1.6; }
 .home-lead .home-byline { margin-top: 12px; }
 .home-item { margin-bottom: 18px; padding-bottom: 18px; border-bottom: 1px solid var(--home-rule); }
 .home-item:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
-#main-content .home-item h3 { font-size: 20px; line-height: 1.32; }
+#main-content .home-item h3 { font-size: 17px; line-height: 1.32; }
 .home-item .home-byline { margin-top: 6px; }
 .home-item-text { display: none; margin-top: 8px; color: #334155; font-size: 16px; line-height: 1.6; }
 
@@ -38,14 +38,14 @@
 #main-content .home-tabs a:focus-visible { outline-offset: -3px; }
 .home-panel { display: grid; gap: 24px; }
 .home-panel[hidden] { display: none; }
-#main-content .home-panel h3 { font-size: 20px; line-height: 1.32; }
+#main-content .home-panel h3 { font-size: 17px; line-height: 1.32; }
 
 /* Riset, program, dan peluang */
 .home-channels { padding-block: 44px; }
 .home-channels-grid { display: grid; gap: 44px; }
 .home-row { margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--home-rule); }
 .home-row:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
-#main-content .home-row h3 { font-size: 18px; line-height: 1.35; }
+#main-content .home-row h3 { font-size: 16px; line-height: 1.35; }
 .home-row .home-byline { margin-top: 5px; }
 .home-deadline { margin-top: 2px; color: var(--color-brand-gold-deep); font-size: 14px; font-weight: 700; line-height: 1.5; }
 #main-content .home-row-cover a { display: grid; grid-template-columns: 72px minmax(0, 1fr); align-items: start; gap: 18px; }
@@ -57,7 +57,7 @@
 /* Penutup */
 .home-closing { padding-block: 48px; }
 .home-closing-grid { display: grid; gap: 36px; align-items: center; }
-#main-content .home-closing h2 { font-size: clamp(24px, 2.1vw, 26px); line-height: 1.3; max-width: 32ch; color: var(--color-brand-navy); text-wrap: balance; }
+#main-content .home-closing h2 { font-size: clamp(20px, 1.8vw, 22px); line-height: 1.3; max-width: 32ch; color: var(--color-brand-navy); text-wrap: balance; }
 .home-closing p { margin-top: 12px; max-width: 56ch; color: #475569; }
 .home-closing-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 .home-closing-actions a { display: inline-flex; min-height: 48px; align-items: center; border-radius: 8px; padding: 0 24px; font-size: 14px; font-weight: 700; }
@@ -67,7 +67,7 @@
 .home-closing-secondary:hover { background: #fff; }
 .home-closing dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; }
 .home-closing dl > div { padding-block: 16px; border-top: 1px solid #c3d0df; }
-#main-content .home-closing dd { color: var(--color-brand-gold-deep); font-family: var(--home-serif); font-size: 40px; font-weight: 400; line-height: 1; letter-spacing: -.02em; }
+#main-content .home-closing dd { color: var(--color-brand-gold-deep); font-size: 40px; font-weight: 400; line-height: 1; letter-spacing: -.02em; }
 #main-content .home-closing dt { margin-top: 6px; color: #475569; font-size: 14px; font-weight: 400; }
 
 @media (min-width: 640px) {

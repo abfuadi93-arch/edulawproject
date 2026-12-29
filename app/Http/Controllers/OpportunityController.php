@@ -113,7 +113,7 @@ class OpportunityController extends Controller
                 ->whereNotNull('deadline')
                 ->where('deadline_varies', false)
                 ->min('deadline'))
-                    ? Carbon::parse($nearestDeadline)->locale('id')->translatedFormat('d F')
+                    ? Carbon::parse($nearestDeadline)->locale('id')->translatedFormat('j F')
                     : null,
         ];
 

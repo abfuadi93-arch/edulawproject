@@ -12,7 +12,7 @@
     "src": "_lato-700-normal-D0hIvJyG.woff2"
   },
   "resources/css/app.css": {
-    "file": "assets/app-CSlW3rOW.css",
+    "file": "assets/app-D_k599pX.css",
     "name": "app",
     "names": [
       "app.css"
@@ -20,13 +20,14 @@
     "src": "resources/css/app.css",
     "isEntry": true,
     "assets": [
-      "assets/latin-normal-BZVtb5wv.woff2",
-      "assets/latin-italic-DNTjZKKh.woff2",
-      "assets/latin-ext-normal-DHlyzmUY.woff2"
+      "assets/latin-normal-Bt7XTwU7.woff2",
+      "assets/latin-italic-CHl92Kby.woff2",
+      "assets/latin-ext-normal-lDTdmkD6.woff2",
+      "assets/arrows-Be-MxaLb.woff2"
     ]
   },
   "resources/css/article.css": {
-    "file": "assets/article-C6jFKUhq.css",
+    "file": "assets/article-mUpnd8Lf.css",
     "name": "article",
     "names": [
       "article.css"
@@ -44,7 +45,7 @@
     "isEntry": true
   },
   "resources/css/home.css": {
-    "file": "assets/home-DUzwrzoU.css",
+    "file": "assets/home-Cx4tezfh.css",
     "name": "home",
     "names": [
       "home.css"
@@ -52,17 +53,21 @@
     "src": "resources/css/home.css",
     "isEntry": true
   },
-  "resources/fonts/source-serif/latin-ext-normal.woff2": {
-    "file": "assets/latin-ext-normal-DHlyzmUY.woff2",
-    "src": "resources/fonts/source-serif/latin-ext-normal.woff2"
+  "resources/fonts/plus-jakarta-sans/arrows.woff2": {
+    "file": "assets/arrows-Be-MxaLb.woff2",
+    "src": "resources/fonts/plus-jakarta-sans/arrows.woff2"
   },
-  "resources/fonts/source-serif/latin-italic.woff2": {
-    "file": "assets/latin-italic-DNTjZKKh.woff2",
-    "src": "resources/fonts/source-serif/latin-italic.woff2"
+  "resources/fonts/plus-jakarta-sans/latin-ext-normal.woff2": {
+    "file": "assets/latin-ext-normal-lDTdmkD6.woff2",
+    "src": "resources/fonts/plus-jakarta-sans/latin-ext-normal.woff2"
   },
-  "resources/fonts/source-serif/latin-normal.woff2": {
-    "file": "assets/latin-normal-BZVtb5wv.woff2",
-    "src": "resources/fonts/source-serif/latin-normal.woff2"
+  "resources/fonts/plus-jakarta-sans/latin-italic.woff2": {
+    "file": "assets/latin-italic-CHl92Kby.woff2",
+    "src": "resources/fonts/plus-jakarta-sans/latin-italic.woff2"
+  },
+  "resources/fonts/plus-jakarta-sans/latin-normal.woff2": {
+    "file": "assets/latin-normal-Bt7XTwU7.woff2",
+    "src": "resources/fonts/plus-jakarta-sans/latin-normal.woff2"
   },
   "resources/js/app.js": {
     "file": "assets/app-DdvgueRI.js",

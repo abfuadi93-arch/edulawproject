@@ -47,7 +47,7 @@
 @endphp
 
 <footer class="border-t border-white/10 bg-brand-navy text-white">
-    <div class="mx-auto grid max-w-7xl grid-cols-2 items-start gap-x-5 gap-y-7 px-5 py-8 sm:gap-8 sm:px-6 lg:grid-cols-[minmax(0,4fr)_repeat(4,minmax(0,3fr))] lg:gap-6 lg:px-8 lg:py-10">
+    <div class="mx-auto grid max-w-7xl grid-cols-[minmax(0,3fr)_minmax(0,2fr)] sm:grid-cols-2 items-start gap-x-5 gap-y-7 px-5 py-8 sm:gap-8 sm:px-6 lg:grid-cols-[minmax(0,20fr)_minmax(0,14fr)_minmax(0,14fr)_minmax(0,18fr)_minmax(0,12fr)] lg:gap-6 lg:px-8 lg:py-10">
         <div class="col-span-2 min-w-0 lg:col-span-1">
             <a href="{{ route('home') }}" class="inline-flex focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-amber" aria-label="{{ $siteName }} — Beranda">
                 @if ($footerLogo)

@@ -1,6 +1,6 @@
 /* Shared navigation on every public page, independent of page styles. */
 [data-site-header] {
-    font-family: var(--font-brand);
+    font-family: var(--font-sans);
     font-size: 14px;
     line-height: 1.5;
 }

@@ -21,6 +21,7 @@
     font-family: var(--font-sans);
     font-size: var(--site-text-body);
     line-height: var(--type-phi);
+    word-spacing: .06em; /* spasi bawaan Plus Jakarta Sans rapat */
 }
 
 #main-content :is(h1, h2, h3, h4, h5, h6) {
@@ -211,4 +212,9 @@ footer a:not(:hover), footer p {
         white-space: nowrap;
         letter-spacing: -0.02em;
     }
+}
+
+/* Alamat surel panjang: tidak menempel pada kolom media sosial. */
+footer a[href^="mailto:"] {
+    overflow-wrap: anywhere;
 }

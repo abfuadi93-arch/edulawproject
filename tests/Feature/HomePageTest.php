@@ -42,10 +42,9 @@ it('serves the brand fonts locally without a third-party stylesheet chain', func
         ->assertDontSee('fonts.googleapis.com', false)
         ->assertDontSee('fonts.gstatic.com', false)
         ->assertDontSee('fonts.bunny.net', false)
-        ->assertSee('font-family: "Lato"', false)
-        ->assertSee('/build/assets/lato-400-normal-', false)
-        ->assertSee('/build/assets/lato-700-normal-', false)
-        ->assertDontSee('/build/assets/lato-900-normal-', false);
+        ->assertSee('rel="preload" as="font"', false)
+        ->assertSee('/build/assets/latin-normal-', false)
+        ->assertDontSee('Lato', false);
 });
 
 it('does not load AdSense on the home page', function () {

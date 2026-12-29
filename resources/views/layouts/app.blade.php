@@ -121,7 +121,7 @@
     {{-- Edulaw favicon --}}
     <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64" href="{{ asset('favicon.ico') }}?v={{ filemtime(public_path('favicon.ico')) }}">
 
-    @fonts('lato')
+    <link rel="preload" as="font" type="font/woff2" href="{{ Vite::asset('resources/fonts/plus-jakarta-sans/latin-normal.woff2') }}" crossorigin>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     @stack('head')

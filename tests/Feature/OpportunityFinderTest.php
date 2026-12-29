@@ -202,7 +202,7 @@ test('finder statistics are calculated from public database records', function (
         ->assertOk()
         ->assertViewHas('statistics', fn (array $statistics): bool => $statistics['total'] === 2
             && $statistics['open'] === 1
-            && $statistics['nearest_deadline'] === today()->addDays(4)->locale('id')->translatedFormat('d F'));
+            && $statistics['nearest_deadline'] === today()->addDays(4)->locale('id')->translatedFormat('j F'));
 });
 
 test('program category includes legacy fellowship and volunteer records', function () {
