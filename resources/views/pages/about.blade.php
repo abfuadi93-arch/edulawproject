@@ -161,16 +161,17 @@
     $profileFor = fn (array $person) => $person['profile'] ?? $profileMap->get($lookupKey($person['name'] ?? null));
 
     $leaderDefinitions = [
-        ['name' => 'Abdul Basid Fuadi', 'role' => 'Founder'],
-        ['name' => 'Azmi Fathu Rohman', 'role' => 'Co-Founder'],
-        ['name' => 'Faraz Almira Arelia', 'role' => 'Co-Founder'],
-        ['name' => 'Umi Zakia Azzahro', 'role' => 'Co-Founder'],
+        ['name' => 'Abdul Basid Fuadi', 'call_name' => 'Fuadi', 'role' => 'Founder'],
+        ['name' => 'Azmi Fathu Rohman', 'call_name' => 'Azmi', 'role' => 'Co-Founder'],
+        ['name' => 'Faraz Almira Arelia', 'call_name' => 'Faraz', 'role' => 'Co-Founder'],
+        ['name' => 'Umi Zakia Azzahro', 'call_name' => 'Zakia', 'role' => 'Co-Founder'],
     ];
     $leaders = collect($leaderDefinitions)->map(function (array $definition) use ($profileMap, $lookupKey, $profilePerson): array {
         $profile = $profileMap->get($lookupKey($definition['name']));
         if ($profile) {
             return array_merge($profilePerson($profile, $definition['role']), [
                 'profile_role' => $definition['role'],
+                'call_name' => $definition['call_name'],
                 'organization_position' => $definition['role'],
             ]);
         }
@@ -180,6 +181,7 @@
             'position' => $definition['role'],
             'job_title' => null,
             'profile_role' => $definition['role'],
+            'call_name' => $definition['call_name'],
             'organization_position' => $definition['role'],
             'interest_text' => 'Membangun arah kelembagaan dan ekosistem pengetahuan hukum Edulaw Project.',
             'photo' => asset('images/logo/icon-bg.png'),

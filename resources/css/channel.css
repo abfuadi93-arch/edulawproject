@@ -179,6 +179,7 @@
 .j-points { display: grid; gap: 28px 40px; }
 #main-content .journal .j-points h3 { font-size: var(--t-title); line-height: var(--l-title); }
 .j-year { margin-bottom: 8px; font-style: normal; }
+.j-call-name { color: var(--color-brand-crimson); }
 .j-people { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
 #main-content .journal :is(.j-people, .about-team-grid, .about-leadership-list) :is(h3, h4) { font-size: var(--t-compact); line-height: var(--l-title); }
 #main-content .journal .j-group { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-bottom: 8px; border-bottom: 1px solid var(--channel-rule); font-size: var(--t-title); line-height: var(--l-title); }

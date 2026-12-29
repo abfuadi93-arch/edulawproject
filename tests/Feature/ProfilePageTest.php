@@ -470,5 +470,6 @@ test('about page collapses long team groups and never repeats a founder role', f
         ->getContent();
 
     $card = Str::betweenFirst($html, 'aria-label="Lihat profil Umi Zakia Azzahro"', '</article>');
-    expect(substr_count($card, 'Co-Founder'))->toBe(1);
+    expect(substr_count($card, 'Co-Founder'))->toBe(1)
+        ->and($card)->toContain('<h3>Umi <span class="j-call-name">Zakia</span> Azzahro</h3>');
 });
