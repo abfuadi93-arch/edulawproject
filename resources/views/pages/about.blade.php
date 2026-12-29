@@ -304,9 +304,9 @@
             <div class="min-w-0">
                 <x-shared.ruled-heading id="why-edulaw-heading">{{ $aboutWhy?->title ?? 'Mengapa Edulaw Hadir?' }}</x-shared.ruled-heading>
                 @forelse ($whyParagraphs as $paragraph)
-                    <p class="j-text">{{ $paragraph }}</p>
+                    <p class="j-text j-intro">{{ $paragraph }}</p>
                 @empty
-                    <p class="j-text">Edulaw hadir karena persoalan hukum kerap rumit dan sulit dipahami masyarakat. Kesenjangan literasi hukum dapat memperlebar ketidakadilan dan melemahkan partisipasi warga. Melalui pendidikan, riset berbasis bukti, dan kolaborasi lintas sektor, kami berupaya mempersempit kesenjangan itu agar pengetahuan hukum dapat digunakan untuk kepentingan publik.</p>
+                    <p class="j-text j-intro">Edulaw hadir karena persoalan hukum kerap rumit dan sulit dipahami masyarakat. Kesenjangan literasi hukum dapat memperlebar ketidakadilan dan melemahkan partisipasi warga. Melalui pendidikan, riset berbasis bukti, dan kolaborasi lintas sektor, kami berupaya mempersempit kesenjangan itu agar pengetahuan hukum dapat digunakan untuk kepentingan publik.</p>
                 @endforelse
                 <blockquote class="j-quote mt-6">“Pengetahuan hukum seharusnya menjadi milik semua, bukan hanya mereka yang berada di ruang kuasa.”</blockquote>
             </div>
