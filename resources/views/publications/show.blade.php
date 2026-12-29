@@ -137,7 +137,7 @@
                     <x-shared.ruled-heading>Ringkasan</x-shared.ruled-heading>
                     <div class="edulaw-readable j-body">
                         @if ($summaryIsHtml)
-                            {!! $summarySource !!}
+                            {!! \App\Support\SafeHtml::clean($summarySource) !!}
                         @else
                             @foreach ($summaryParagraphs as $paragraph)
                                 <p>{{ $paragraph }}</p>

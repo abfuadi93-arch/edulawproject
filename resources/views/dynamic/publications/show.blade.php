@@ -31,7 +31,7 @@
 
                 @if ($publication->description)
                     <div class="edulaw-readable prose prose-slate mt-6 max-w-none">
-                        {!! $publication->description !!}
+                        {!! \App\Support\SafeHtml::clean($publication->description) !!}
                     </div>
                 @endif
 

@@ -6,6 +6,7 @@ use App\Filament\Auth\Pages\Register;
 use App\Filament\Pages\EditMyProfile;
 use App\Http\Middleware\UseIndonesianLocale;
 use App\Support\EdulawSite;
+use Filament\Auth\MultiFactor\App\AppAuthentication;
 use Filament\FontProviders\LocalFontProvider;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
@@ -37,6 +38,7 @@ class AdminPanelProvider extends PanelProvider
             ->login()
             ->passwordReset()
             ->profile()
+            ->multiFactorAuthentication([AppAuthentication::make()->recoverable()->brandName('Edulaw Project')])
             ->registration(config('edulaw.admin_registration.enabled') ? Register::class : null)
             ->brandName('Edulaw Project')
             ->brandLogo(function (): HtmlString {

@@ -143,6 +143,7 @@ class EditorialResource extends Resource
                                                 ->directory('insights')
                                                 ->visibility('public')
                                                 ->imageEditor()
+                                                ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
                                                 ->maxSize(4096)
                                                 ->columnSpanFull(),
                                         ])

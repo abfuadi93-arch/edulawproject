@@ -19,8 +19,8 @@ test('admin registration creates inactive account pending approval', function ()
     Livewire::test(Register::class)
         ->set('data.name', 'Pending Admin')
         ->set('data.email', 'pending-admin@example.test')
-        ->set('data.password', 'secure-password')
-        ->set('data.passwordConfirmation', 'secure-password')
+        ->set('data.password', 'secure-password-2026')
+        ->set('data.passwordConfirmation', 'secure-password-2026')
         ->call('register')
         ->assertHasNoErrors();
 

@@ -23,6 +23,7 @@ class ArticleContent
             ];
         }
 
+        $html = SafeHtml::clean($html);
         $headings = [];
         $usedIds = [];
         $fallbackPosition = 0;

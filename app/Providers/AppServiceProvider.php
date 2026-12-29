@@ -47,6 +47,7 @@ use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Validation\Rules\Password;
 use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
 
@@ -78,6 +79,9 @@ class AppServiceProvider extends ServiceProvider
                 ViteAlpineComponent::make('edulaw-tinymce-editor', $tinyMceAsset),
             ]);
         }
+
+        // Berlaku saat password dibuat atau diganti; password lama tetap dapat dipakai masuk.
+        Password::defaults(fn (): Password => Password::min(12)->letters()->numbers());
 
         Gate::before(function (User $user): ?bool {
             return $user->hasRole('super_admin') ? true : null;

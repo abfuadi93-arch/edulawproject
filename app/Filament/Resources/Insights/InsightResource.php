@@ -186,6 +186,7 @@ class InsightResource extends Resource
                                     ->disk('public')
                                     ->directory('seo/og-images')
                                     ->visibility('public')
+                                    ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
                                     ->maxSize(4096)
                                     ->columnSpanFull(),
                             ])

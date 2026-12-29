@@ -17,6 +17,7 @@ use Filament\Forms\Components\Toggle;
 use Filament\Resources\Resource;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
+use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Columns\ViewColumn;
 use Filament\Tables\Filters\SelectFilter;
@@ -26,6 +27,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rules\Password;
 
 class UserResource extends Resource
 {
@@ -69,6 +71,8 @@ class UserResource extends Resource
                             ->dehydrateStateUsing(fn ($state) => filled($state) ? Hash::make($state) : null)
                             ->dehydrated(fn ($state) => filled($state))
                             ->required(fn (string $operation): bool => $operation === 'create')
+                            ->rule(Password::default())
+                            ->helperText('Minimal 12 karakter, memuat huruf dan angka.')
                             ->same('password_confirmation')
                             ->autocomplete('new-password'),
 
@@ -132,6 +136,12 @@ class UserResource extends Resource
                     ->extraHeaderAttributes(['class' => 'edulaw-user-account-header'])
                     ->extraCellAttributes(['class' => 'edulaw-user-account-cell']),
 
+                IconColumn::make('two_factor')
+                    ->label('2 Langkah')
+                    ->state(fn (User $record): bool => $record->hasTwoFactor())
+                    ->boolean()
+                    ->tooltip(fn (User $record): string => $record->hasTwoFactor() ? 'Verifikasi dua langkah aktif' : 'Verifikasi dua langkah belum aktif')
+                    ->visibleFrom('xl'),
                 TextColumn::make('roles.name')
                     ->label('Peran')
                     ->badge()
@@ -203,6 +213,15 @@ class UserResource extends Resource
                         ->visible(fn (User $record): bool => ! ($record->is_active && static::isLastActiveSuperAdmin($record)))
                         ->requiresConfirmation()
                         ->action(fn (User $record) => $record->update(['is_active' => ! $record->is_active])),
+                    Action::make('reset_two_factor')
+                        ->label('Matikan Verifikasi Dua Langkah')
+                        ->icon('heroicon-o-device-phone-mobile')
+                        ->color('warning')
+                        ->authorize('update')
+                        ->visible(fn (User $record): bool => $record->hasTwoFactor())
+                        ->requiresConfirmation()
+                        ->modalDescription('Gunakan bila pemilik akun kehilangan ponselnya. Setelah itu akun dapat masuk hanya dengan password sampai verifikasi dinyalakan lagi.')
+                        ->action(fn (User $record) => $record->resetTwoFactor()),
                     DeleteAction::make()
                         ->label('Hapus')
                         ->requiresConfirmation()

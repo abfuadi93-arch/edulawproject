@@ -26,7 +26,7 @@
                 <div class="min-w-0">
                     <x-shared.ruled-heading :url="$archiveUrl" link="Semua tulisan">Terbaru</x-shared.ruled-heading>
                     @foreach ($latest as $article)
-                        <x-insight.entry :article="$article" />
+                        <x-insight.entry :article="$article" photo :limit="130" />
                     @endforeach
                 </div>
             @endif
@@ -41,7 +41,7 @@
                 @foreach ($fields as $column)
                     <div class="editorial-field">
                         <h2><a href="{{ route('insights.index', ['bidang' => $column['field']->slug]) }}#insight-archive">{{ $column['field']->name }} <span aria-hidden="true">→</span></a></h2>
-                        <x-insight.entry :article="$column['article']" :text="false" />
+                        <x-insight.entry :article="$column['article']" photo="card" :text="false" />
                     </div>
                 @endforeach
             </div>
@@ -57,7 +57,7 @@
                     <div class="min-w-0">
                         <x-shared.ruled-heading note="Berganti setiap pekan">Dari arsip</x-shared.ruled-heading>
                         @foreach ($picks as $article)
-                            <x-insight.entry :article="$article" photo />
+                            <x-insight.entry :article="$article" photo :limit="170" />
                         @endforeach
                     </div>
                 @endif

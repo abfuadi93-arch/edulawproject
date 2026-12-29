@@ -19,6 +19,10 @@
     RewriteRule ^peluang/?$ https://edulawproject.id/opportunities [L,R=301,NE]
     RewriteRule ^insight/worklife-balance-di-era-hustle-culture-menakar-perlindungan-hukum-terhadap-hak-atas-kesehatan-mental/?$ https://edulawproject.id/insight/work-life-balance-di-era-hustle-culture-menakar-perlindungan-hukum-terhadap-hak-atas-kesehatan-mental [L,R=301,NE]
 
+    # Berkas unggahan tidak boleh berjalan sebagai program atau halaman.
+    RewriteRule ^(storage|images|build|fonts|js|css)/.*\.(php[0-9]?|phtml|phar|pl|py|cgi|sh)$ - [F,NC]
+    RewriteRule ^storage/.*\.(html?|xhtml|svgz?|js|xml)$ - [F,NC]
+
     # Redirect Trailing Slashes If Not A Folder...
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_URI} (.+)/$

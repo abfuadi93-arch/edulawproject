@@ -168,7 +168,7 @@
                     <x-shared.ruled-heading>Tentang program</x-shared.ruled-heading>
                     <div class="edulaw-readable j-body">
                         @if ($descriptionIsHtml)
-                            {!! $detailDescription !!}
+                            {!! \App\Support\SafeHtml::clean($detailDescription) !!}
                         @else
                             @foreach ($descriptionParagraphs as $paragraph)
                                 <p>{{ $paragraph }}</p>

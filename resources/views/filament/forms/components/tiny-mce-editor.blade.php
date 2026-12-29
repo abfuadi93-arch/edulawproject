@@ -10,7 +10,7 @@
 <x-dynamic-component :component="$getFieldWrapperView()" :field="$field">
     @if ($isDisabled())
         <div id="{{ $id }}" class="fi-prose max-w-none rounded-lg border border-gray-200 p-4 dark:border-white/10">
-            {!! $getState() !!}
+            {!! \App\Support\SafeHtml::clean($getState()) !!}
         </div>
     @else
         <x-filament::input.wrapper

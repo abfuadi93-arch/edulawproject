@@ -72,7 +72,7 @@
                     <x-shared.ruled-heading>Tentang peluang</x-shared.ruled-heading>
                     <div class="edulaw-readable j-body">
                         @if ($descriptionIsHtml)
-                            {!! $description !!}
+                            {!! \App\Support\SafeHtml::clean($description) !!}
                         @else
                             @foreach ($descriptionParagraphs as $paragraph)<p>{{ $paragraph }}</p>@endforeach
                         @endif
