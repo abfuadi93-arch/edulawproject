@@ -5,7 +5,7 @@
 
 @push('head')
     @php
-        $insightListSchemaItems = ($lead ? collect([$lead])->concat($latestInsights)->concat($fieldColumns->pluck('items')->flatten()) : collect($insights->items()))
+        $insightListSchemaItems = ($lead ? collect([$lead])->concat($latestInsights)->concat($fieldColumns->pluck('article'))->unique('id') : collect($insights->items()))
             ->filter(fn ($item): bool => \App\Support\PublicContentQuality::insight($item))
             ->map(fn ($item): array => [
                 'name' => $item->title,

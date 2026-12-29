@@ -66,8 +66,8 @@
 
         try {
             return $publication->published_at instanceof Carbon
-                ? $publication->published_at->locale('id')->translatedFormat('d F Y')
-                : Carbon::parse($publication->published_at)->locale('id')->translatedFormat('d F Y');
+                ? $publication->published_at->locale('id')->translatedFormat('j F Y')
+                : Carbon::parse($publication->published_at)->locale('id')->translatedFormat('j F Y');
         } catch (Throwable) {
             return (string) $publication->published_at;
         }
@@ -127,7 +127,7 @@
                     </a>
                     <div class="min-w-0">
                         <p class="j-kicker">{{ $publicationTypeName($featured) }}</p>
-                        <h3 id="featured-publication-heading"><a href="{{ route('publications.show', $featured->slug) }}">{{ $featured->title }}</a></h3>
+                        <h3 id="featured-publication-heading"><a href="{{ route('publications.show', $featured->slug) }}">{{ typo($featured->title) }}</a></h3>
                         <p class="j-text j-clamp">{{ $publicationExcerpt($featured) }}</p>
                         <p class="j-meta"><strong>{{ $publicationAuthors($featured) }}</strong> · <time datetime="{{ optional($featured->published_at)->toDateString() }}">{{ $publicationDate($featured) }}</time>@if ($featured->page_count) · {{ $featured->page_count }} halaman @endif</p>
                         <div class="j-actions">
@@ -174,7 +174,7 @@
                         </a>
                         <div class="min-w-0">
                             <p class="j-kicker">{{ $publicationTypeName($publication) }}</p>
-                            <h3><a href="{{ route('publications.show', $publication->slug) }}">{{ $publication->title }}</a></h3>
+                            <h3><a href="{{ route('publications.show', $publication->slug) }}">{{ typo($publication->title) }}</a></h3>
                             <p class="j-meta"><strong>{{ $publicationAuthors($publication) }}</strong> · <time datetime="{{ optional($publication->published_at)->toDateString() }}">{{ $publicationDate($publication) }}</time></p>
                         </div>
                     </article>

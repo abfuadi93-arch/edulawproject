@@ -101,7 +101,7 @@
 
     $coverImage = $insight->cover_image_url;
     $categoryName = $insight->display_type;
-    $publishedDate = $insight->published_at?->locale('id')?->translatedFormat('d F Y') ?? 'Belum dijadwalkan';
+    $publishedDate = $insight->published_at?->locale('id')?->translatedFormat('j F Y') ?? 'Belum dijadwalkan';
     $description = $insight->excerpt
         ?: (strip_tags($insight->content ?? ''))
         ?: 'Editorial Edulaw Project menyajikan analisis hukum yang relevan, jernih, dan mudah dipahami.';
@@ -116,7 +116,7 @@
         ? route('profiles.show', $primaryAuthor->slug)
         : null;
     $editorName = $insight->assignedEditor?->name ?: $insight->reviewer?->name;
-    $updatedDate = $insight->publicRevisionDate()?->locale('id')->translatedFormat('d F Y');
+    $updatedDate = $insight->publicRevisionDate()?->locale('id')->translatedFormat('j F Y');
     $publicAuthors = $insight->authors
         ->filter(fn ($author) => $author->is_active !== false && filled($author->name))
         ->sortBy(fn ($author) => $author->pivot?->author_order ?? 999)
@@ -167,7 +167,7 @@
 
                 <p class="article-dates"><time @if ($insight->published_at) datetime="{{ $insight->published_at->toDateString() }}" @endif>{{ $publishedDate }}</time> · <span>{{ $readingTime($insight) }}</span></p>
 
-                <h1>{{ $insight->title }}</h1>
+                <h1>{{ typo($insight->title) }}</h1>
 
                 @if ($publicAuthors->isNotEmpty())
                     <p class="article-byline" data-article-byline>
@@ -186,7 +186,7 @@
                 @endif
 
                 @if ($insight->excerpt)
-                    <p class="article-dek">{{ $insight->excerpt }}</p>
+                    <p class="article-dek">{{ typo($insight->excerpt) }}</p>
                 @endif
             </header>
 
@@ -197,7 +197,7 @@
                             :src="$coverImage"
                             :alt="$insight->title"
                             :widths="[480, 768, 960, 1280]"
-                            sizes="(min-width: 768px) 720px, 100vw"
+                            sizes="(min-width: 720px) 680px, 100vw"
                             loading="eager"
                             fetchpriority="high"
                             class="absolute inset-0 h-full w-full object-cover"
@@ -232,14 +232,14 @@
 
                 <div class="article-content edulaw-readable insight-article-body prose prose-slate max-w-none">
                     @if ($readAlso)
-                        {!! $articleParts[0] !!}
+                        {!! \App\Support\Typography::html($articleParts[0]) !!}
                         <aside class="article-also" aria-label="Baca juga" data-read-also>
                             <span>Baca juga</span>
-                            <a href="{{ route('insights.show', $readAlso->slug) }}">{{ $readAlso->title }}</a>
+                            <a href="{{ route('insights.show', $readAlso->slug) }}">{{ typo($readAlso->title) }}</a>
                         </aside>
-                        {!! $articleParts[1] !!}
+                        {!! \App\Support\Typography::html($articleParts[1]) !!}
                     @elseif ($preparedArticle['html'])
-                        {!! $preparedArticle['html'] !!}
+                        {!! \App\Support\Typography::html($preparedArticle['html']) !!}
                     @else
                         <p>{{ $description }}</p>
                     @endif

@@ -230,7 +230,7 @@
                         <article class="j-card">
                             <a href="{{ route('publications.show', $relatedPublication->slug) }}">
                                 <p class="j-kicker">{{ $relatedTypeName($relatedPublication) }}</p>
-                                <h3>{{ $relatedPublication->title }}</h3>
+                                <h3>{{ typo($relatedPublication->title) }}</h3>
                                 <p class="j-meta">{{ $relatedYear($relatedPublication) }}</p>
                             </a>
                         </article>

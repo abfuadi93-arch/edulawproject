@@ -8,7 +8,7 @@
                 <a href="{{ route('insights.show', $article->slug) }}">
                     <span class="editorial-rank" aria-hidden="true">{{ $loop->iteration }}</span>
                     <div class="min-w-0">
-                        <h3>{{ $article->title }}</h3>
+                        <h3>{{ typo($article->title) }}</h3>
                         <p class="editorial-byline">{{ $article->display_author }}</p>
                     </div>
                 </a>

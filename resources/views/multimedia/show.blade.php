@@ -23,7 +23,7 @@
     <x-shared.primary-hero
         :title="$video->title"
         kicker="Video"
-        :description="$video->published_at?->locale('id')->translatedFormat('d F Y')"
+        :description="$video->published_at?->locale('id')->translatedFormat('j F Y')"
         :breadcrumbs="[
             ['label' => 'Beranda', 'url' => route('home')],
             ['label' => 'Multimedia', 'url' => route('multimedia.index')],

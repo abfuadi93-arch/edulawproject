@@ -38,7 +38,7 @@
                             <div class="mt-4 flex flex-wrap gap-3 type-role-meta text-slate-500">
                                 <span>{{ $featuredOpportunity->display_type }}</span>
                                 <span>•</span>
-                                <span>{{ $featuredOpportunity->deadline?->locale('id')?->translatedFormat('d F Y') }}</span>
+                                <span>{{ $featuredOpportunity->deadline?->locale('id')?->translatedFormat('j F Y') }}</span>
                                 <span>•</span>
                                 <span>{{ $featuredOpportunity->format ?: '-' }}</span>
                             </div>
@@ -89,7 +89,7 @@
                                 </div>
                                 <h3 class="mt-3 text-xl font-bold text-brand-ink">{{ $opportunity->title }}</h3>
                                 <p class="mt-2 text-sm text-slate-600">{{ $opportunity->excerpt }}</p>
-                                <div class="mt-3 type-role-meta text-slate-500">Batas akhir: {{ $opportunity->deadline?->locale('id')?->translatedFormat('d F Y') }}</div>
+                                <div class="mt-3 type-role-meta text-slate-500">Batas akhir: {{ $opportunity->deadline?->locale('id')?->translatedFormat('j F Y') }}</div>
                                 <span class="mt-4 inline-flex text-sm font-bold text-brand-navy">Informasi Resmi ↗</span>
                             </div>
                         </a>

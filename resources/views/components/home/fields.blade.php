@@ -14,8 +14,8 @@
                 @foreach ($field['items'] as $insight)
                     <article>
                         <a href="{{ route('insights.show', $insight->slug) }}">
-                            <h3>{{ $insight->title }}</h3>
-                            <p class="home-byline">{{ $insight->display_author }}@if ($insight->published_at) · {{ $insight->published_at->locale('id')->translatedFormat('d F Y') }}@endif</p>
+                            <h3>{{ typo($insight->title) }}</h3>
+                            <p class="home-byline">{{ $insight->display_author }}@if ($insight->published_at) · {{ $insight->published_at->locale('id')->translatedFormat('j F Y') }}@endif</p>
                         </a>
                     </article>
                 @endforeach

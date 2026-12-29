@@ -44,7 +44,7 @@
                                 <article class="j-row j-row-text">
                                     <div class="min-w-0">
                                         <p class="j-kicker">{{ $result['type'] }}</p>
-                                        <h3><a href="{{ str_starts_with($result['url'], 'http') ? $result['url'] : url($result['url']) }}" @if (! empty($result['external'])) target="_blank" rel="noopener noreferrer" @endif>{{ $result['title'] }}@if (! empty($result['external'])) <span aria-hidden="true">↗</span><span class="sr-only">(membuka tab baru)</span>@endif</a></h3>
+                                        <h3><a href="{{ str_starts_with($result['url'], 'http') ? $result['url'] : url($result['url']) }}" @if (! empty($result['external'])) target="_blank" rel="noopener noreferrer" @endif>{{ typo($result['title']) }}@if (! empty($result['external'])) <span aria-hidden="true">↗</span><span class="sr-only">(membuka tab baru)</span>@endif</a></h3>
                                         <p class="j-text">{{ \Illuminate\Support\Str::limit(\Illuminate\Support\Str::squish(strip_tags((string) $result['excerpt'])), 220) }}</p>
                                         <p class="j-meta">{{ collect([$result['meta'], $result['date']])->filter()->unique()->join(' · ') }}</p>
                                     </div>

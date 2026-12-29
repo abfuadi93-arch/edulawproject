@@ -77,6 +77,10 @@
     line-height: var(--type-phi);
 }
 
+.nobr {
+    white-space: nowrap;
+}
+
 #main-content figcaption {
     font-style: italic;
     color: #475569;
@@ -157,7 +161,7 @@ footer a:not(:hover), footer p {
 #main-content :is(h2, h3, h4).type-role-feature {
     font-size: var(--site-text-display);
 }
-#main-content aside :is(h2, h3):not(.type-role-label):not(.type-role-compact):not(.type-role-card) {
+#main-content :where(aside) :where(h2, h3):where(:not(.type-role-label, .type-role-compact, .type-role-card)) {
     font-size: var(--site-text-card);
 }
 
@@ -168,10 +172,11 @@ footer a:not(:hover), footer p {
 
 
 /* Bold signals headings, actions and explicit emphasis; supporting copy stays regular. */
-#main-content :is(p, li, dd):not(.font-bold):not(.type-role-label):not(.section-kicker):not(.home-section-eyebrow):not(.home-card-kicker):not(.uppercase) {
-    font-weight: var(--type-weight-body);
+/* Tanpa bobot selektor, agar kelas yang sengaja menebalkan teks tetap berlaku. */
+:where(#main-content) :where(p, li, dd) {
+    font-weight: 400;
 }
-#main-content :is(strong, b, button, .btn, label, dt) {
+#main-content :is(strong, b, button, .btn, label) {
     font-weight: var(--type-weight-heading);
 }
 #main-content :is(.home-card-meta, .home-publication-meta, .type-role-meta, time, figcaption),

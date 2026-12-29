@@ -129,7 +129,7 @@ test('published insight index and detail pages render', function () {
         ->toContain('property="og:url" content="'.route('insights.show', $insight->slug).'"')
         ->toContain('name="twitter:card" content="summary_large_image"')
         ->and(substr_count($html, 'Bagikan Artikel'))->toBe(0)
-        ->and(substr_count((string) preg_replace('/<p id="article-citation">.*?<\/p>/s', '', $html), now()->locale('id')->translatedFormat('d F Y')))->toBe(2);
+        ->and(substr_count((string) preg_replace('/<p id="article-citation">.*?<\/p>/s', '', $html), now()->locale('id')->translatedFormat('j F Y')))->toBe(2);
 });
 
 test('insight detail normalizes body headings and renders a useful article outline', function () {
@@ -623,9 +623,15 @@ test('the front page groups older articles by legal field and brings back archiv
 
     $this->get(route('insights.index'))->assertOk()
         ->assertViewHas('latestInsights', fn ($items): bool => $items->count() === 4)
-        ->assertViewHas('fieldColumns', fn ($columns): bool => $columns->count() === 1 && $columns[0]['items']->pluck('id')->all() === [$inField->id])
+        ->assertViewHas('fieldColumns', fn ($columns): bool => $columns->count() === 1 && $columns[0]['article']->is($inField))
         ->assertViewHas('archivePicks', fn ($items): bool => $items->pluck('id')->all() === [$old->id])
         ->assertSee('Dari arsip');
+
+    // Bidang yang satu-satunya tulisannya sudah tampil di atas tetap muncul.
+    $second = LegalField::query()->updateOrCreate(['slug' => 'pemilu'], ['name' => 'Pemilu', 'is_active' => true]);
+    Insight::query()->where('slug', 'baru-1')->first()->legalFields()->attach($second);
+    $this->get(route('insights.index'))->assertOk()
+        ->assertViewHas('fieldColumns', fn ($columns): bool => $columns->pluck('article.slug')->sort()->values()->all() === ['baru-1', 'pidana-lama']);
 });
 
 test('the article page lists other writing by the same author without repeating related articles', function () {

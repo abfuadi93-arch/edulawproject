@@ -161,7 +161,7 @@
                         <article class="j-card">
                             <a href="{{ route('opportunities.show', $related->slug) }}">
                                 <p class="j-kicker">{{ $related->display_type }}</p>
-                                <h3>{{ $related->title }}</h3>
+                                <h3>{{ typo($related->title) }}</h3>
                                 <p class="j-due">{{ $related->deadline_display }}</p>
                             </a>
                         </article>

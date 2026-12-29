@@ -13,8 +13,8 @@
             @endif
             <span class="j-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7L8 5Z"/></svg></span>
         </div>
-        <h3>{{ $item->title }}</h3>
-        <p class="j-meta">{{ collect([$item->published_at?->locale('id')->translatedFormat('d F Y') ?: $item->display_type, $item->duration])->filter()->join(' · ') }}</p>
+        <h3>{{ typo($item->title) }}</h3>
+        <p class="j-meta">{{ collect([$item->published_at?->locale('id')->translatedFormat('j F Y') ?: $item->display_type, $item->duration])->filter()->join(' · ') }}</p>
         @if ($summary !== '')<p class="j-text j-clamp" data-media-summary>{{ $summary }}</p>@endif
     </a>
 </article>

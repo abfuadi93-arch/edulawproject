@@ -12,7 +12,7 @@
     "src": "_lato-700-normal-D0hIvJyG.woff2"
   },
   "resources/css/app.css": {
-    "file": "assets/app-DVb5XpjN.css",
+    "file": "assets/app-CSlW3rOW.css",
     "name": "app",
     "names": [
       "app.css"
@@ -26,7 +26,7 @@
     ]
   },
   "resources/css/article.css": {
-    "file": "assets/article-B7O3FAce.css",
+    "file": "assets/article-C6jFKUhq.css",
     "name": "article",
     "names": [
       "article.css"
@@ -44,7 +44,7 @@
     "isEntry": true
   },
   "resources/css/home.css": {
-    "file": "assets/home-ZWsE5Wnr.css",
+    "file": "assets/home-DUzwrzoU.css",
     "name": "home",
     "names": [
       "home.css"

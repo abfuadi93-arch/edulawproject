@@ -14,9 +14,9 @@
     </a>
     <div class="min-w-0">
         <p class="j-kicker">Video</p>
-        <h3 id="featured-video-title"><a href="{{ $item->public_url }}" @if ($newTab) target="_blank" rel="noopener noreferrer" @endif>{{ $item->title }}</a></h3>
+        <h3 id="featured-video-title"><a href="{{ $item->public_url }}" @if ($newTab) target="_blank" rel="noopener noreferrer" @endif>{{ typo($item->title) }}</a></h3>
         @if ($summary !== '')<p class="j-text j-clamp">{{ $summary }}</p>@endif
-        <p class="j-meta">{{ collect([$item->published_at?->locale('id')->translatedFormat('d F Y') ?: 'Kanal resmi Edulaw', $item->duration])->filter()->join(' · ') }}</p>
+        <p class="j-meta">{{ collect([$item->published_at?->locale('id')->translatedFormat('j F Y') ?: 'Kanal resmi Edulaw', $item->duration])->filter()->join(' · ') }}</p>
         <div class="j-actions">
             <a href="{{ $item->public_url }}" @if ($newTab) target="_blank" rel="noopener noreferrer" @endif class="channel-head-action channel-head-action-primary" aria-label="Tonton {{ $item->title }}{{ $newTab ? ' di YouTube (membuka tab baru)' : '' }}">Tonton Video</a>
         </div>

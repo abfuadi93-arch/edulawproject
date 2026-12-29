@@ -56,7 +56,7 @@
                     <div class="home-lead-body">
                         <p class="home-card-kicker">Tulisan Terbaru</p>
                         <h2 class="home-lead-title">{{ $lead->title }}</h2>
-                        <p class="home-lead-meta">{{ $lead->display_author }}@if ($lead->published_at) · {{ $lead->published_at->locale('id')->translatedFormat('d F Y') }}@endif{{ $lead->article_format ? ' · '.$lead->article_format->label() : '' }}{{ $lead->reading_time ? ' · '.$lead->reading_time.' menit baca' : '' }}</p>
+                        <p class="home-lead-meta">{{ $lead->display_author }}@if ($lead->published_at) · {{ $lead->published_at->locale('id')->translatedFormat('j F Y') }}@endif{{ $lead->article_format ? ' · '.$lead->article_format->label() : '' }}{{ $lead->reading_time ? ' · '.$lead->reading_time.' menit baca' : '' }}</p>
                     </div>
                 </a>
             </article>

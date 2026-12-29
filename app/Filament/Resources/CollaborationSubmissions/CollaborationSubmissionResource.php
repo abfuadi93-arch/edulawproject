@@ -221,7 +221,7 @@ class CollaborationSubmissionResource extends Resource
                 TextColumn::make('created_at')
                     ->label('Diterima')
                     ->date('d M Y')
-                    ->tooltip(fn (CollaborationSubmission $record): ?string => $record->created_at?->translatedFormat('d F Y, H:i'))
+                    ->tooltip(fn (CollaborationSubmission $record): ?string => $record->created_at?->translatedFormat('j F Y, H:i'))
                     ->sortable()
                     ->visibleFrom('md'),
 

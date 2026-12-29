@@ -18,7 +18,7 @@
                             @endif
                         </div>
                         <div class="min-w-0">
-                            <h3>{{ $publication->title }}</h3>
+                            <h3>{{ typo($publication->title) }}</h3>
                             <p class="home-byline">{{ collect([$authorNames, in_array($publicationDate, ['Belum diketahui', '-', null, ''], true) ? null : $publicationDate])->filter()->join(' · ') }}</p>
                         </div>
                     </a>
@@ -42,7 +42,7 @@
                             @endif
                             <span class="home-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7L8 5Z"/></svg></span>
                         </div>
-                        <h3>{{ $video->title }}</h3>
+                        <h3>{{ typo($video->title) }}</h3>
                         <p class="home-byline">Video</p>
                     </a>
                 </article>
@@ -59,7 +59,7 @@
                 <article class="home-row" data-home-program>
                     <a href="{{ route('programs.show', $program->slug) }}">
                         <h3>{{ $program->display_title }}</h3>
-                        <p class="home-byline">{{ collect([$statusLabel, $eventDate?->locale('id')->translatedFormat('d F Y')])->filter()->join(' · ') }}</p>
+                        <p class="home-byline">{{ collect([$statusLabel, $eventDate?->locale('id')->translatedFormat('j F Y')])->filter()->join(' · ') }}</p>
                     </a>
                 </article>
             @empty
@@ -73,7 +73,7 @@
             @forelse ($opportunities as $opportunity)
                 <article class="home-row" data-home-opportunity>
                     <a href="{{ route('opportunities.show', $opportunity->slug) }}">
-                        <h3>{{ $opportunity->title }}</h3>
+                        <h3>{{ typo($opportunity->title) }}</h3>
                         <p class="home-byline">{{ $opportunity->display_type }}{{ $opportunity->organizer ? ' · '.$opportunity->organizer : '' }}</p>
                         <p class="home-deadline">
                             @if ($opportunity->deadline_varies)

@@ -46,7 +46,7 @@
     $collaborationUrl = route('collaboration.index');
     $contactUrl = route('contact.index');
 
-    $dateLabel = fn ($item) => $item?->published_at?->locale('id')->translatedFormat('d F Y') ?: 'Kanal resmi Edulaw';
+    $dateLabel = fn ($item) => $item?->published_at?->locale('id')->translatedFormat('j F Y') ?: 'Kanal resmi Edulaw';
     $shortPlatform = fn ($item) => $item?->platform === 'youtube' ? 'youtube' : 'instagram';
 @endphp
 
@@ -99,7 +99,7 @@
                                         <x-responsive-image :src="$item->thumbnail_url" :alt="$item->title" loading="lazy" :widths="[320, 480, 640]" sizes="(min-width: 1024px) 300px, 50vw" />
                                     @endif
                                 </div>
-                                <h3>{{ $item->title }}</h3>
+                                <h3>{{ typo($item->title) }}</h3>
                                 <p class="j-meta">{{ $shortPlatform($item) === 'youtube' ? 'YouTube Shorts' : 'Instagram' }} · {{ $dateLabel($item) }}</p>
                             </a>
                         </article>
@@ -122,7 +122,7 @@
                                         <x-responsive-image :src="$item->thumbnail_url" :alt="$item->title" loading="lazy" :widths="[320, 480, 640]" sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" />
                                     @endif
                                 </div>
-                                <h3>{{ $item->title }}</h3>
+                                <h3>{{ typo($item->title) }}</h3>
                                 <p class="j-meta">{{ $dateLabel($item) }}@if ($item->photo_count) · {{ number_format($item->photo_count, 0, ',', '.') }} foto @endif</p>
                             </a>
                         </article>

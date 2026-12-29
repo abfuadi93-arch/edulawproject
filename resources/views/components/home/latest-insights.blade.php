@@ -35,7 +35,7 @@
                             <div class="p-5 sm:p-6">
                                 <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
                                     <p class="home-card-kicker">{{ $primaryItem->display_type }}</p>
-                                    @if ($primaryItem->published_at)<p class="type-role-meta font-normal text-slate-500">{{ $primaryItem->published_at->locale('id')->translatedFormat('d F Y') }}</p>@endif
+                                    @if ($primaryItem->published_at)<p class="type-role-meta font-normal text-slate-500">{{ $primaryItem->published_at->locale('id')->translatedFormat('j F Y') }}</p>@endif
                                 </div>
                                 <h3 class="mt-3  text-[22px] font-bold leading-[1.24] tracking-[-0.018em] text-brand-navy sm:text-2xl">{{ $primaryItem->title }}</h3>
                                 <div class="mt-4 flex flex-wrap items-center justify-between gap-x-5 gap-y-3">
@@ -65,7 +65,7 @@
                                             <p class="home-card-kicker ">{{ $item->display_type }}</p>
                                             <h3 class="mt-1.5  text-base font-bold leading-[1.4] text-brand-navy sm:text-base">{{ $item->title }}</h3>
                                             <div class="mt-2 flex flex-wrap gap-x-2 type-role-meta font-normal text-slate-500">
-                                                @if ($item->published_at)<span>{{ $item->published_at->locale('id')->translatedFormat('d F Y') }}</span>@endif
+                                                @if ($item->published_at)<span>{{ $item->published_at->locale('id')->translatedFormat('j F Y') }}</span>@endif
                                                 @if ($item->article_format)<span>· {{ $item->article_format->label() }}</span>@endif
                                                 @if ($item->reading_time)<span>· {{ $item->reading_time }} menit</span>@endif
                                             </div>

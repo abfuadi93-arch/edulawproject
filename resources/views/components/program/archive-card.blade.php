@@ -14,7 +14,7 @@
                 @endif
             </div>
             <h3>{{ $title }}</h3>
-            <p class="j-meta">{{ $program->event_date?->locale('id')->translatedFormat('d F Y') ?? ($program->display_category ?? 'Program') }}</p>
+            <p class="j-meta">{{ $program->event_date?->locale('id')->translatedFormat('j F Y') ?? ($program->display_category ?? 'Program') }}</p>
         </a>
     </article>
 @endif

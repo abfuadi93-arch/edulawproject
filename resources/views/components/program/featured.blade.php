@@ -19,7 +19,7 @@
             ), ENT_QUOTES | ENT_HTML5, 'UTF-8')))
             ->first(fn ($paragraph) => $paragraph !== '') ?? '';
         $category = $program->display_category ?? $program->categoryRelation?->name ?? 'Program';
-        $date = $program->event_date ? $program->event_date->locale('id')->translatedFormat('d F Y') : 'Tanggal menyusul';
+        $date = $program->event_date ? $program->event_date->locale('id')->translatedFormat('j F Y') : 'Tanggal menyusul';
         $format = $program->display_format ?? \Illuminate\Support\Str::headline((string) ($program->format ?? 'Fleksibel'));
         $level = $program->display_level ?? \Illuminate\Support\Str::headline((string) ($program->level ?? 'Umum'));
         $location = $program->location ?: 'Lokasi menyusul';

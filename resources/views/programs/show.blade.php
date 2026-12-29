@@ -261,7 +261,7 @@
                     @endforeach
                 </dl>
                 @if ($program->registration_opens_date)
-                    <p class="j-meta">Pendaftaran dibuka pada <time datetime="{{ $program->registration_opens_date->toIso8601String() }}"><strong>{{ $program->registration_opens_date->locale('id')->translatedFormat('d F Y, H:i') }} {{ $program->timezone_label }}</strong></time>.</p>
+                    <p class="j-meta">Pendaftaran dibuka pada <time datetime="{{ $program->registration_opens_date->toIso8601String() }}"><strong>{{ $program->registration_opens_date->locale('id')->translatedFormat('j F Y, H:i') }} {{ $program->timezone_label }}</strong></time>.</p>
                 @endif
                 <div class="j-stack mt-5">
                     @if ($primaryButtonUrl)

@@ -136,8 +136,8 @@
 
         try {
             return $date instanceof Carbon
-                ? $date->locale('id')->translatedFormat('d F Y')
-                : Carbon::parse($date)->locale('id')->translatedFormat('d F Y');
+                ? $date->locale('id')->translatedFormat('j F Y')
+                : Carbon::parse($date)->locale('id')->translatedFormat('j F Y');
         } catch (\Throwable $e) {
             return (string) $date;
         }
@@ -203,8 +203,8 @@
                                 </a>
                                 <div class="min-w-0">
                                     <p class="j-kicker">{{ $insight->display_type }}</p>
-                                    <h3><a href="{{ route('insights.show', $insight->slug) }}">{{ $insight->title }}</a></h3>
-                                    @if ($loop->first)<p class="j-text j-clamp">{{ $excerpt($insight->excerpt ?: $insight->content) }}</p>@endif
+                                    <h3><a href="{{ route('insights.show', $insight->slug) }}">{{ typo($insight->title) }}</a></h3>
+                                    @if ($loop->first)<p class="j-text j-clamp">{{ typo($excerpt($insight->excerpt ?: $insight->content)) }}</p>@endif
                                     <p class="j-meta">{{ collect([$publishedDate($insight->published_at), $insight->article_format?->label(), $insight->reading_time ? $insight->reading_time.' menit baca' : null])->filter()->join(' · ') }}</p>
                                 </div>
                             </article>
@@ -223,7 +223,7 @@
                             <article class="j-row j-row-text">
                                 <div class="min-w-0">
                                     <p class="j-kicker">{{ $publication->type?->name ?: 'Publikasi' }}</p>
-                                    <h3><a href="{{ route('publications.show', $publication->slug) }}">{{ $publication->title }}</a></h3>
+                                    <h3><a href="{{ route('publications.show', $publication->slug) }}">{{ typo($publication->title) }}</a></h3>
                                     <p class="j-meta">{{ $publishedDate($publication->published_at) }}{{ $publication->page_count ? ' · '.$publication->page_count.' halaman' : '' }}</p>
                                 </div>
                             </article>

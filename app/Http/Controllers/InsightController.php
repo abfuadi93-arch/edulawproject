@@ -27,10 +27,6 @@ class InsightController extends Controller
 
     private const LATEST_ARTICLES = 4;
 
-    private const FIELD_COLUMNS = 3;
-
-    private const FIELD_ARTICLES = 3;
-
     private const ARCHIVE_PICKS = 4;
 
     /** Tulisan yang lebih tua dari ini dapat muncul kembali di "Dari arsip". */
@@ -164,17 +160,14 @@ class InsightController extends Controller
         $shown = $latest->modelKeys();
         $shown[] = $lead->getKey();
 
+        // Semua bidang tampil dengan satu tulisan. Bila tulisannya hanya yang sudah ada di atas, tulisan itu dipakai lagi.
         $fields = collect();
-        foreach ($legalFields->sortByDesc('published_insights_count')->take(self::FIELD_COLUMNS) as $field) {
-            $items = $newest()
-                ->whereNotIn('id', $shown)
-                ->whereHas('legalFields', fn ($query) => $query->whereKey($field->getKey()))
-                ->limit(self::FIELD_ARTICLES)
-                ->get();
+        foreach ($legalFields as $field) {
+            $inField = fn () => $newest()->whereHas('legalFields', fn ($query) => $query->whereKey($field->getKey()));
 
-            if ($items->isNotEmpty()) {
-                $fields->push(['field' => $field, 'items' => $items]);
-                $shown = [...$shown, ...$items->modelKeys()];
+            if ($article = $inField()->whereNotIn('id', $shown)->first() ?? $inField()->first()) {
+                $fields->push(['field' => $field, 'article' => $article]);
+                $shown[] = $article->getKey();
             }
         }
 

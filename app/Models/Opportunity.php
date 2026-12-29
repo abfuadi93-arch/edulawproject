@@ -220,7 +220,7 @@ class Opportunity extends Model
             return 'Sesuai program studi';
         }
 
-        return $this->deadline?->locale('id')->translatedFormat('d F Y') ?? 'Tenggat fleksibel';
+        return $this->deadline?->locale('id')->translatedFormat('j F Y') ?? 'Tenggat fleksibel';
     }
 
     public function getDeadlineRelativeLabelAttribute(): string

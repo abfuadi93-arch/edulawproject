@@ -24,7 +24,7 @@
             <p class="j-kicker" data-program-labels><span>{{ $category }}</span> · <span>{{ $statusLabel }}</span></p>
             <h3><a href="{{ route('programs.show', $program->slug) }}">{{ $title }}</a></h3>
             <p class="j-text j-clamp">{{ $program->display_description ?? $program->short_description ?? '' }}</p>
-            <p class="j-due">{{ $program->event_date?->locale('id')->translatedFormat('d F Y') ?? 'Tanggal menyusul' }} <span>· {{ $format }} · {{ $level }}</span></p>
+            <p class="j-due">{{ $program->event_date?->locale('id')->translatedFormat('j F Y') ?? 'Tanggal menyusul' }} <span>· {{ $format }} · {{ $level }}</span></p>
         </div>
     </article>
 @endif

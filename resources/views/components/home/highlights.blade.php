@@ -16,7 +16,7 @@
                         <p class="home-card-kicker text-slate-400">Program Pilihan</p>
                         <h3 class="home-card-title ">{{ $program?->display_title ?? 'Program terbaru sedang disiapkan' }}</h3>
                         @if ($program)
-                            <p class="mt-2 type-role-meta font-normal text-slate-500">{{ $program->event_date?->locale('id')->translatedFormat('d F Y') ?? 'Jadwal segera diumumkan' }}{{ $program->display_format ? ' · '.$program->display_format : '' }}</p>
+                            <p class="mt-2 type-role-meta font-normal text-slate-500">{{ $program->event_date?->locale('id')->translatedFormat('j F Y') ?? 'Jadwal segera diumumkan' }}{{ $program->display_format ? ' · '.$program->display_format : '' }}</p>
                             <a href="{{ route('programs.show', $program->slug) }}" class="home-card-action mt-4">Lihat Detail →</a>
                         @endif
                     </div>

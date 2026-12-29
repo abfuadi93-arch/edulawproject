@@ -206,7 +206,7 @@ class Publication extends Model
             return trim((string) $this->publication_date_text);
         }
 
-        return $this->published_at?->locale('id')->translatedFormat('d F Y') ?: 'Belum diketahui';
+        return $this->published_at?->locale('id')->translatedFormat('j F Y') ?: 'Belum diketahui';
     }
 
     public function getPublicationYearAttribute(): ?string

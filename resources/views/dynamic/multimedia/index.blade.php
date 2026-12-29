@@ -43,7 +43,7 @@
                                 <span>•</span>
                                 <span>{{ $featured->display_platform }}</span>
                                 <span>•</span>
-                                <span>{{ $featured->published_at?->locale('id')?->translatedFormat('d F Y') }}</span>
+                                <span>{{ $featured->published_at?->locale('id')?->translatedFormat('j F Y') }}</span>
                             </div>
                             @if ($featured->media_url)
                                 <a href="{{ $featured->media_url }}" target="_blank" rel="noopener noreferrer" class="mt-6 inline-flex rounded-xl bg-brand-black px-4 py-2 text-sm font-bold text-white">Buka Konten</a>
@@ -84,7 +84,7 @@
                             <p class="text-xs font-bold uppercase tracking-[0.14em] text-brand-navy">{{ $item->display_type }}</p>
                             <h3 class="mt-2 text-lg font-bold text-brand-ink">{{ $item->title }}</h3>
                             <p class="mt-2 text-sm text-slate-600">{{ $item->description }}</p>
-                            <p class="mt-3 type-role-meta text-slate-500">{{ $item->published_at?->locale('id')?->translatedFormat('d F Y') }} • {{ $item->display_platform }}</p>
+                            <p class="mt-3 type-role-meta text-slate-500">{{ $item->published_at?->locale('id')?->translatedFormat('j F Y') }} • {{ $item->display_platform }}</p>
                             @if ($item->media_url)
                                 <a href="{{ $item->media_url }}" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex text-sm font-bold text-brand-navy">Buka Konten →</a>
                             @endif

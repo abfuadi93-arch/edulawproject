@@ -8,7 +8,7 @@
     <div class="section-shell">
         <div class="home-strip">
             <h1 id="home-slogan">{{ $slogan }}</h1>
-            <p>{{ now('Asia/Jakarta')->locale('id')->translatedFormat('l, d F Y') }}</p>
+            <p>{{ now('Asia/Jakarta')->locale('id')->translatedFormat('l, j F Y') }}</p>
         </div>
 
         @if ($lead)
@@ -23,9 +23,9 @@
                                     <x-responsive-image :src="$lead->cover_image_url" :alt="'Sampul '.$lead->title" :widths="[480, 640, 960, 1280]" sizes="(min-width: 1280px) 560px, (min-width: 1024px) 46vw, 100vw" width="960" height="640" fetchpriority="high" loading="eager" onerror="this.remove()" />
                                 @endif
                             </div>
-                            <h3>{{ $lead->title }}</h3>
-                            @if ($lead->excerpt)<p class="home-lead-text">{{ $lead->excerpt }}</p>@endif
-                            <p class="home-byline"><strong>{{ $lead->display_author }}</strong>@if ($lead->published_at) · {{ $lead->published_at->locale('id')->translatedFormat('d F Y') }}@endif{{ $lead->article_format ? ' · '.$lead->article_format->label() : '' }}{{ $lead->reading_time ? ' · '.$lead->reading_time.' menit baca' : '' }}</p>
+                            <h3>{{ typo($lead->title) }}</h3>
+                            @if ($lead->excerpt)<p class="home-lead-text">{{ typo($lead->excerpt) }}</p>@endif
+                            <p class="home-byline"><strong>{{ $lead->display_author }}</strong>@if ($lead->published_at) · {{ $lead->published_at->locale('id')->translatedFormat('j F Y') }}@endif{{ $lead->article_format ? ' · '.$lead->article_format->label() : '' }}{{ $lead->reading_time ? ' · '.$lead->reading_time.' menit baca' : '' }}</p>
                         </a>
                     </article>
                 </div>
@@ -35,9 +35,9 @@
                     @foreach ($latest as $insight)
                         <article class="home-item" data-home-insight>
                             <a href="{{ route('insights.show', $insight->slug) }}">
-                                <h3>{{ $insight->title }}</h3>
-                                <p class="home-byline"><strong>{{ $insight->display_author }}</strong>@if ($insight->published_at) · {{ $insight->published_at->locale('id')->translatedFormat('d F Y') }}@endif</p>
-                                @if ($insight->excerpt)<p class="home-item-text">{{ $insight->excerpt }}</p>@endif
+                                <h3>{{ typo($insight->title) }}</h3>
+                                <p class="home-byline"><strong>{{ $insight->display_author }}</strong>@if ($insight->published_at) · {{ $insight->published_at->locale('id')->translatedFormat('j F Y') }}@endif</p>
+                                @if ($insight->excerpt)<p class="home-item-text">{{ typo($insight->excerpt) }}</p>@endif
                             </a>
                         </article>
                     @endforeach

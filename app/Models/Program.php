@@ -470,7 +470,7 @@ class Program extends Model
             return null;
         }
 
-        $label = $date->locale('id')->translatedFormat('d F Y');
+        $label = $date->locale('id')->translatedFormat('j F Y');
 
         return filled($end ? $this->end_time : $this->event_time)
             ? $label.', '.$date->format('H:i').' '.$this->timezone_label

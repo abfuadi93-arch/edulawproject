@@ -50,7 +50,7 @@
                             </div>
                             <h3 class=" text-base font-bold leading-[1.35] text-brand-navy  sm:text-lg">{{ $program->display_title }}</h3>
                             <div class="home-card-meta flex flex-wrap gap-x-3 gap-y-1">
-                                @if ($eventDate)<span>{{ $eventDate->locale('id')->translatedFormat('d F Y') }}</span>@endif
+                                @if ($eventDate)<span>{{ $eventDate->locale('id')->translatedFormat('j F Y') }}</span>@endif
                                 @if ($eventDate && $format)<span>·</span>@endif
                                 @if ($format)<span>{{ $format }}</span>@endif
                             </div>

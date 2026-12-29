@@ -45,7 +45,7 @@ test('complete event details are consistent between public content and json ld',
         ->assertSee('19:00 America/New_York')->assertSee('23:00 America/New_York')
         ->assertSee('100 Main Street, New York, NY, 10001, US')
         ->assertSee('USD 30,00')->assertSee('Pendaftaran dibuka')
-        ->assertSee('01 Juni 2027, 12:00')->assertSee('Galeri Acara')
+        ->assertSee('1 Juni 2027, 12:00')->assertSee('Galeri Acara')
         ->assertSee('href="https://example.test/forum"', false)
         ->assertSee('href="https://example.test/siaran"', false)->getContent();
 

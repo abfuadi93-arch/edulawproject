@@ -1,6 +1,8 @@
 <?php
 
+use App\Support\Typography;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\HtmlString;
 use Illuminate\Support\Str;
 
 if (! function_exists('edulaw_file_url')) {
@@ -72,5 +74,13 @@ if (! function_exists('edulaw_file_exists')) {
         }
 
         return Storage::disk('public')->exists($path);
+    }
+}
+
+if (! function_exists('typo')) {
+    /** Judul atau ringkasan dengan tanda kutip lengkung dan nomor putusan yang tidak terpotong. */
+    function typo(?string $text): HtmlString
+    {
+        return Typography::text($text);
     }
 }
