@@ -13,7 +13,7 @@ class CreateProgram extends CreateRecordAndReturn
 
     public function getTitle(): string
     {
-        return 'Create Program';
+        return 'Buat Program';
     }
 
     public function getFormActionsAlignment(): string|Alignment

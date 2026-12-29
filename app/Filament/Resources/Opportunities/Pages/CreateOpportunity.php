@@ -12,7 +12,7 @@ class CreateOpportunity extends CreateRecordAndReturn
 
     public function getTitle(): string
     {
-        return 'Create Opportunity';
+        return 'Buat Peluang';
     }
 
     public function getSubheading(): ?string

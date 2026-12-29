@@ -4592,3 +4592,13 @@ html:not(.dark) .fi-tabs-item.fi-active .fi-tabs-item-label {
 .dark .fi-page:has(.edulaw-performance-hero) .fi-wi-stats-overview .fi-section-header {
     background: none !important;
 }
+
+/* Kotak isian pada latar putih selalu berbingkai. */
+html:not(.dark) :is(.fi-input-wrp, .fi-one-time-code-input) {
+    --tw-ring-color: var(--border-strong);
+    box-shadow: 0 0 0 1px var(--border-strong);
+}
+
+html:not(.dark) .fi-input-wrp:focus-within {
+    box-shadow: 0 0 0 2px #1f3c69;
+}
