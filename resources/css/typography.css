@@ -1,220 +1,99 @@
-/* Responsive editorial type scale, shared by all public pages.
- * Roles: hero → page → section → featured → card → body → metadata.
- * Text below headings uses 11 (uppercase labels only), 12, 14, 16 and 18px.
+/* Tipografi seluruh halaman publik. Setiap teks memakai salah satu peran di bawah; ukuran lain tidak dipakai.
+ *
+ *   halaman   judul halaman dan judul artikel     28–38   700
+ *   utama     judul tulisan atau butir utama      23–28   700
+ *   bagian    judul bagian                        20–22   700
+ *   judul     judul dalam daftar                  18      700
+ *   ringkas   judul di kolom sempit               16      700
+ *   baca      isi artikel dan ringkasan utama     16–17   400
+ *   isi       teks biasa                          16      400
+ *   kecil     penulis, tanggal, menu, tombol      14      400 atau 600
+ *   label     penanda berhuruf kapital            12      600
+ *   angka     statistik dan nomor urut            24–32   600
+ *
+ * Tiga ketebalan: 700 hanya untuk judul, 600 untuk penekanan dan kendali, 400 untuk teks.
  */
-#main-content {
-    --type-phi: 1.65;
-    --type-half-step: 1.3;
-    --type-quarter-step: 1.15;
-    --type-weight-body: 400;
-    --type-weight-heading: 700;
-    --site-text-body: 16px;
-    --site-text-small: 14px;
-    --site-text-label: 12px;
-    --site-text-card: clamp(18px, 1.5vw, 20px);
-    --site-text-subheading: clamp(20px, 1.8vw, 24px);
-    --site-text-section: clamp(24px, 2.3vw, 32px);
-    --site-text-display: clamp(22px, 2.2vw, 28px);
-    --site-text-feature: var(--site-text-display);
-    --site-text-callout: clamp(24px, 2.2vw, 30px);
-    --site-text-title: clamp(32px, 3.5vw, 44px);
-    font-family: var(--font-sans);
-    font-size: var(--site-text-body);
-    line-height: var(--type-phi);
-    word-spacing: .06em; /* spasi bawaan Plus Jakarta Sans rapat */
+:root {
+    --t-page: clamp(28px, 2.9vw, 38px);
+    --t-lead: clamp(23px, 2.2vw, 28px);
+    --t-section: clamp(20px, 1.75vw, 22px);
+    --t-title: 18px;
+    --t-compact: 16px;
+    --t-read: clamp(16px, .95rem + .15vw, 17px);
+    --t-body: 16px;
+    --t-small: 14px;
+    --t-label: 12px;
+    --t-figure: 24px;
+    --t-figure-lg: 32px;
+    --l-page: 1.16;
+    --l-lead: 1.22;
+    --l-section: 1.3;
+    --l-title: 1.4;
+    --l-read: 1.75;
+    --l-body: 1.65;
+    --l-small: 1.55;
+    --l-label: 1.4;
+    --l-figure: 1.1;
+    --w-title: 700;
+    --w-strong: 600;
+    --w-text: 400;
 }
 
+#main-content {
+    font-family: var(--font-sans);
+    font-size: var(--t-body);
+    font-weight: var(--w-text);
+    line-height: var(--l-body);
+    word-spacing: .05em; /* spasi bawaan Plus Jakarta Sans rapat */
+}
+
+/* Judul */
 #main-content :is(h1, h2, h3, h4, h5, h6) {
-    font-family: var(--font-display);
-    font-weight: var(--type-weight-heading, 700);
+    font-family: inherit;
+    font-weight: var(--w-title);
     text-wrap: pretty;
 }
+#main-content h1 { font-size: var(--t-page); line-height: var(--l-page); letter-spacing: -.022em; }
+#main-content h2 { font-size: var(--t-section); line-height: var(--l-section); letter-spacing: -.012em; }
+#main-content h3 { font-size: var(--t-title); line-height: var(--l-title); letter-spacing: -.006em; }
+#main-content :is(h4, h5, h6) { font-size: var(--t-compact); line-height: var(--l-title); letter-spacing: 0; }
 
-#main-content h1 {
-    font-size: var(--site-text-title);
-    line-height: var(--type-quarter-step);
-    letter-spacing: -.025em;
-}
+/* Peran yang dipakai komponen bersama */
+#main-content :is(h2, h3, h4).type-role-label { font-size: var(--t-label); font-weight: var(--w-strong); line-height: var(--l-label); letter-spacing: .08em; }
+#main-content :is(h2, h3, h4).type-role-compact { font-size: var(--t-compact); }
+#main-content :is(h2, h3, h4):is(.type-role-card, .type-role-subheading) { font-size: var(--t-title); line-height: var(--l-title); }
+#main-content :is(h2, h3, h4).type-role-feature { font-size: var(--t-lead); line-height: var(--l-lead); }
+#main-content :where(aside) :where(h2, h3):where(:not(.type-role-label, .type-role-compact, .type-role-card)) { font-size: var(--t-title); line-height: var(--l-title); }
+#main-content :is(.home-section-title, .section-title, .section-title-sm) { margin-top: 10px; font-size: var(--t-section); line-height: var(--l-section); }
 
-#main-content h2 {
-    font-size: var(--site-text-section);
-    line-height: var(--type-half-step);
-    letter-spacing: -.02em;
-}
+/* Teks. Tanpa bobot selektor, agar kelas yang sengaja menebalkan teks tetap berlaku. */
+:where(#main-content) :where(p, li, dd) { font-weight: var(--w-text); }
+#main-content :is(strong, b, button, .btn, label) { font-weight: var(--w-strong); }
+#main-content time { font-weight: var(--w-text); }
+#main-content :is(.edulaw-readable, .home-section-description, .section-description) { font-size: var(--t-body); line-height: var(--l-body); }
+#main-content .edulaw-readable :where(p, li) { line-height: inherit; }
+/* Sekitar 75 huruf per baris; artikel mengatur lebar kolomnya sendiri. */
+#main-content .edulaw-readable:not(.article-content) > :is(p, ul, ol, blockquote),
+#main-content :is(.home-section-description, .section-description, .section-description-wide) { max-width: 65ch; }
+#main-content .edulaw-readable :where(h2, h3, h4) { margin-block: 1.6em .6em; }
+#main-content :is(.article-content, .edulaw-readable) h2 { font-size: var(--t-section); }
+#main-content :is(.article-content, .edulaw-readable) h3 { font-size: var(--t-title); }
 
-#main-content h3 {
-    font-size: var(--site-text-card);
-    line-height: var(--type-half-step);
-    letter-spacing: -.01em;
-}
+#main-content :is(.home-card-kicker, .home-section-eyebrow, .section-kicker) { font-size: var(--t-label); font-weight: var(--w-strong); line-height: var(--l-label); letter-spacing: .08em; }
+#main-content p.uppercase { font-weight: var(--w-strong); }
+#main-content :is(.home-section-link, .home-card-action, .btn) { font-size: var(--t-small); font-weight: var(--w-strong); line-height: var(--l-small); }
+.type-role-meta, #main-content :is(.home-card-meta, .type-role-meta, .home-publication-meta, figcaption) { font-size: var(--t-small); font-weight: var(--w-text); line-height: var(--l-small); }
+#main-content :is(.home-card-meta, .home-publication-meta, .type-role-meta, figcaption) :is(span, a) { font-weight: var(--w-text); }
+#main-content .home-card-meta { margin-top: 10px; }
+#main-content figcaption { color: #475569; font-style: italic; }
+#main-content :is(.text-slate-400, .text-slate-500) { color: #526175; }
 
-#main-content h4 {
-    font-size: var(--site-text-card);
-    line-height: var(--type-half-step);
-}
+/* Nomor putusan tidak terpotong di akhir baris. */
+.nobr { white-space: nowrap; }
 
-#main-content .shared-cta-title {
-    font-size: var(--site-text-callout);
-    line-height: var(--type-half-step);
-    max-width: none;
-}
-
-#main-content :is(.edulaw-readable, .home-section-description, .section-description) {
-    font-size: var(--site-text-body);
-    font-weight: var(--type-weight-body, 400);
-    line-height: var(--type-phi);
-}
-
-#main-content :is(.home-card-kicker, .home-section-eyebrow, .section-kicker) {
-    font-size: var(--site-text-label);
-    font-weight: var(--type-weight-heading);
-    line-height: var(--type-phi);
-    letter-spacing: .08em;
-}
-
-#main-content :is(.home-card-meta, .type-role-meta, .home-publication-meta, figcaption) {
-    font-size: var(--site-text-small);
-    font-weight: var(--type-weight-body, 400);
-    line-height: var(--type-phi);
-}
-
-.nobr {
-    white-space: nowrap;
-}
-
-#main-content figcaption {
-    font-style: italic;
-    color: #475569;
-}
-
-#main-content :is(.home-section-link, .home-card-action, .btn) {
-    font-size: var(--site-text-small);
-    font-weight: var(--type-weight-heading);
-    line-height: var(--type-phi);
-}
-
-#main-content :is(.text-slate-400, .text-slate-500) {
-    color: #526175;
-}
-
-footer h2 {
-    font-size: 14px;
-    font-weight: var(--type-weight-heading, 700);
-}
-
-footer p {
-    font-size: 14px;
-    line-height: 1.7;
-}
-
-footer a {
-    font-size: 14px;
-    font-weight: var(--type-weight-heading, 700);
-}
-
-footer a:not(:hover), footer p {
-    color: #e2e8f0;
-}
-
-/* Keep paragraphs readable without constraining grids or full-width sections. */
-#main-content :is(.home-section-description, .section-description, .section-description-wide) {
-    max-width: 65ch;
-}
-#main-content .edulaw-readable :where(p, li) {
-    line-height: var(--type-phi);
-}
-/* About 75 characters per line; articles set their own column width. */
-#main-content .edulaw-readable:not(.article-content) > :is(p, ul, ol, blockquote) {
-    max-width: 65ch;
-}
-#main-content .edulaw-readable :where(h2, h3, h4) {
-    margin-block: 1.618em .618em;
-}
-#main-content :is(.home-section-title, .section-title, .section-title-sm) {
-    font-size: var(--site-text-section);
-    line-height: var(--type-half-step);
-    margin-top: .618rem;
-}
-#main-content .home-card-meta {
-    margin-top: .618rem;
-}
-
-/* Shared roles for index, detail, profile, information and reusable card views.
- * Heading tags retain their document semantics; these roles set visual emphasis.
- */
-#main-content :is(h2, h3, h4).type-role-label {
-    font-family: var(--font-sans);
-    font-size: var(--site-text-label);
-    font-weight: var(--type-weight-heading, 700);
-    line-height: var(--type-phi);
-    letter-spacing: .08em;
-}
-#main-content :is(h2, h3, h4).type-role-compact {
-    font-size: var(--site-text-body);
-}
-#main-content :is(h2, h3, h4).type-role-card {
-    font-size: var(--site-text-card);
-    line-height: 1.4;
-}
-#main-content :is(h2, h3, h4).type-role-subheading {
-    font-size: var(--site-text-subheading);
-}
-#main-content :is(h2, h3, h4).type-role-feature {
-    font-size: var(--site-text-display);
-}
-#main-content :where(aside) :where(h2, h3):where(:not(.type-role-label, .type-role-compact, .type-role-card)) {
-    font-size: var(--site-text-card);
-}
-
-#main-content :is(h5, h6) {
-    font-size: var(--site-text-body);
-    line-height: var(--type-half-step);
-}
-
-
-/* Bold signals headings, actions and explicit emphasis; supporting copy stays regular. */
-/* Tanpa bobot selektor, agar kelas yang sengaja menebalkan teks tetap berlaku. */
-:where(#main-content) :where(p, li, dd) {
-    font-weight: 400;
-}
-#main-content :is(strong, b, button, .btn, label) {
-    font-weight: var(--type-weight-heading);
-}
-#main-content :is(.home-card-meta, .home-publication-meta, .type-role-meta, time, figcaption),
-#main-content :is(.home-card-meta, .home-publication-meta, .type-role-meta, time, figcaption) :is(span, a) {
-    font-weight: var(--type-weight-body);
-}
-
-/* Metadata also appears in navigation, pagination and standalone error views. */
-.type-role-meta {
-    font-size: var(--site-text-small, 14px);
-    font-weight: 400;
-    line-height: 1.618034;
-}
-
-/* Section labels outside home use the same bold weight. */
-#main-content p.uppercase {
-    font-weight: var(--type-weight-heading);
-}
-
-/* Long-form content keeps its own reading hierarchy. */
-#main-content :is(.article-content, .edulaw-readable) h2 {
-    font-size: var(--site-text-display);
-}
-#main-content :is(.article-content, .edulaw-readable) h3 {
-    font-size: var(--site-text-subheading);
-}
-
-/* Consistent text/action proportions across shared collaboration banners. */
-@media (min-width: 1024px) {
-    #main-content .shared-cta-title {
-        font-size: clamp(18px, 1.8vw, 26px);
-        white-space: nowrap;
-        letter-spacing: -0.02em;
-    }
-}
-
+/* Kaki halaman */
+footer :is(h2, p, a) { font-size: var(--t-small); line-height: var(--l-small); }
+footer :is(h2, a) { font-weight: var(--w-strong); }
+footer a:not(:hover), footer p { color: #e2e8f0; }
 /* Alamat surel panjang: tidak menempel pada kolom media sosial. */
-footer a[href^="mailto:"] {
-    overflow-wrap: anywhere;
-}
+footer a[href^="mailto:"] { overflow-wrap: anywhere; }

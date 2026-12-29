@@ -24,9 +24,10 @@
     --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
     --font-display: var(--font-sans);
     --font-weight-medium: 400;
-    --font-weight-semibold: 700;
-    --font-weight-extrabold: 700;
-    --font-weight-black: 700;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 600;
+    --font-weight-extrabold: 600;
+    --font-weight-black: 600;
 
     --color-brand-navy: #1f3c69;
     --color-brand-ink: #1f3c69;
@@ -1101,7 +1102,7 @@ article[data-channel-feature-card] .channel-feature-actions {
 }
 @container (max-width: 560px) {
     #main-content .opportunity-landscape h2 {
-        font-size: var(--site-text-body);
+        font-size: var(--t-body);
     }
 }
 @media (max-width: 639px) {

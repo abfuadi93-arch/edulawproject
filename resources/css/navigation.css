@@ -1,7 +1,7 @@
 /* Shared navigation on every public page, independent of page styles. */
 [data-site-header] {
     font-family: var(--font-sans);
-    font-size: 14px;
+    font-size: var(--t-small);
     line-height: 1.5;
 }
 
@@ -19,7 +19,7 @@
 }
 
 [data-site-header] nav[aria-label="Navigasi utama"] a {
-    font-size: 14px;
+    font-size: var(--t-small);
 }
 
 [data-site-header] a[aria-label="Cari artikel, topik, atau publikasi"] {
@@ -28,12 +28,12 @@
 
 [data-site-header] nav + div > a:last-child {
     padding-inline: 16px;
-    font-size: 14px;
+    font-size: var(--t-small);
     box-shadow: none;
 }
 
 [data-site-header] nav a {
-    font-weight: 700;
+    font-weight: var(--w-strong);
     line-height: 1.5;
 }
 
