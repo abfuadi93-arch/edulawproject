@@ -3,7 +3,7 @@
 @php
     $icon = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
     $encodedUrl = rawurlencode($url);
-    $encodedTitle = rawurlencode($title);
+    $encodedTitle = rawurlencode(trim($title));
     $domain = parse_url($url, PHP_URL_HOST);
 @endphp
 
@@ -33,9 +33,15 @@
         </div>
     </details>
 
-    <a class="article-tools-google" href="https://www.google.com/preferences/favorites?q={{ $domain }}" target="_blank" rel="noopener noreferrer">
+    <button type="button" data-print aria-label="Cetak atau simpan PDF" hidden>
+        <svg {!! $icon !!}><path d="M7 9V4h10v5M7 17H4v-7h16v7h-3M7 14h10v6H7z"/></svg>
+        <span>Cetak / PDF</span>
+    </button>
+
+    <a class="article-tools-google" href="https://www.google.com/preferences/favorites?q={{ $domain }}" target="_blank" rel="noopener noreferrer" aria-label="Favoritkan di Google">
         <svg {!! $icon !!}><path d="m12 4 2.4 5 5.6.7-4.1 3.8 1.1 5.5-5-2.8L7 19l1.1-5.5L4 9.7 9.6 9z"/></svg>
-        Favoritkan di Google
+        <span class="article-tools-long">Favoritkan di Google</span>
+        <span class="article-tools-short" aria-hidden="true">Favorit Google</span>
     </a>
 </div>
 <p class="article-tools-note" role="status" data-listen-note hidden></p>

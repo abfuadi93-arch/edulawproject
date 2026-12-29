@@ -658,6 +658,6 @@ test('the article page lists other writing by the same author without repeating 
 
     $this->get(route('insights.show', 'karya-1'))->assertOk()
         ->assertSee('Tulisan lain Penulis Rutin')
-        ->assertSee('Peneliti hukum tata negara.')
+        ->assertDontSee('<p>Peneliti hukum tata negara.</p>', false)
         ->assertViewHas('authorInsights', fn ($items): bool => $items->pluck('slug')->all() === ['karya-6', 'karya-7', 'karya-8']);
 });

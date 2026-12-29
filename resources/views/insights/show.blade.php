@@ -421,21 +421,6 @@
                     </section>
                 @endif
 
-                <div class="article-share" role="group" aria-label="Bagikan atau cetak tulisan">
-                    <a href="https://wa.me/?text={{ rawurlencode($insight->title.' '.$shareUrl) }}" target="_blank" rel="noopener noreferrer">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.6a8 8 0 0 1-11.8 7L4 20l1.4-4.1A8 8 0 1 1 20 11.6Z"/></svg>
-                        WhatsApp
-                    </a>
-                    <button type="button" data-copy-link="{{ $shareUrl }}" hidden>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>
-                        <span role="status">Salin tautan</span>
-                    </button>
-                    <button type="button" data-print hidden>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V4h10v5M7 17H4v-7h16v7h-3M7 14h10v6H7z"/></svg>
-                        Cetak / PDF
-                    </button>
-                </div>
-
                 <section class="article-note" aria-labelledby="article-citation-heading">
                     <h2 id="article-citation-heading">Cara Mengutip</h2>
                     <p id="article-citation">{{ $citation }}</p>
@@ -448,10 +433,9 @@
                         @if ($publicAuthors->isNotEmpty())
                             <section class="article-writers" aria-label="Tentang penulis">
                                 @foreach ($publicAuthors as $author)
-                                    @php($bio = \Illuminate\Support\Str::limit(\Illuminate\Support\Str::squish(strip_tags((string) $author->bio)), 280, '…', true))
                                     <div class="article-writer">
                                         @if ($author->photo_url)
-                                            <x-responsive-image :src="$author->photo_url" :alt="'Foto profil '.$author->name" loading="lazy" :widths="[96, 160, 240]" sizes="80px" />
+                                            <x-responsive-image :src="$author->photo_url" :alt="'Foto profil '.$author->name" loading="lazy" :widths="[96, 160, 240, 320]" sizes="96px" />
                                         @else
                                             <span class="article-initials" aria-hidden="true">{{ \Illuminate\Support\Str::of($author->name)->explode(' ')->filter()->map(fn ($part) => mb_substr($part, 0, 1))->take(2)->implode('') }}</span>
                                         @endif
@@ -464,7 +448,6 @@
                                                 @endif
                                             </h2>
                                             <p class="article-writer-role">{{ collect([$author->position, $author->institution])->filter()->join(' · ') ?: 'Edulaw Project' }}</p>
-                                            @if ($bio !== '' && in_array($author->id, $publicProfileIds, true))<p>{{ $bio }}</p>@endif
                                         </div>
                                     </div>
                                 @endforeach
