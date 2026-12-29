@@ -10,6 +10,7 @@ use App\Filament\Resources\Editorial\EditorialResource;
 use App\Filament\Resources\Insights\InsightResource\Pages;
 use App\Models\Insight;
 use App\Services\InsightEditorialWorkflowService;
+use App\Support\WritingGuide;
 use BackedEnum;
 use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
@@ -30,6 +31,7 @@ use Filament\Resources\Resource;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Group;
 use Filament\Schemas\Components\Section;
+use Filament\Schemas\Components\View;
 use Filament\Schemas\Schema;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Columns\ViewColumn;
@@ -37,14 +39,13 @@ use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\HtmlString;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
 class InsightResource extends Resource
 {
     /** Panjang ringkasan yang masih nyaman dibaca di bawah judul, terutama di ponsel. */
-    public const EXCERPT_IDEAL = 200;
+    public const EXCERPT_IDEAL = WritingGuide::EXCERPT_IDEAL;
 
     protected static ?string $model = Insight::class;
 
@@ -85,6 +86,13 @@ class InsightResource extends Resource
                         ->content(fn (?Insight $record): string => $record?->editor_notes ?: 'Lihat catatan editor.'),
                 ])
                 ->columnSpanFull(),
+            Section::make('Panduan Penulis')
+                ->description('Panjang naskah, judul, ringkasan, subjudul, dan rujukan.')
+                ->icon('heroicon-o-book-open')
+                ->schema([View::make('filament.partials.writing-guide-items')])
+                ->collapsible()
+                ->collapsed()
+                ->columnSpanFull(),
             Placeholder::make('submission_checklist')
                 ->label('Kelengkapan Naskah')
                 ->content(fn ($get): string => static::formCompletenessSummary($get))
@@ -97,6 +105,8 @@ class InsightResource extends Resource
                             ->schema([
                                 Textarea::make('title')
                                     ->label('Judul Artikel')
+                                    ->helperText('Sebut pokok hukumnya dan jangan memakai huruf kapital semua. Contoh: Kapan Merger Wajib Dilaporkan ke KPPU?')
+                                    ->hint(WritingGuide::characterCounter('title', WritingGuide::TITLE_IDEAL))
                                     ->rows(3)
                                     ->required()
                                     ->maxLength(255)
@@ -140,6 +150,8 @@ class InsightResource extends Resource
                                 ])->columnSpanFull(),
                                 TinyMceEditor::make('content')
                                     ->label('Isi Artikel')
+                                    ->hint(WritingGuide::contentCounter())
+                                    ->helperText('Ringkas 500–600 kata, Analisis 800–1.500 kata. Beri subjudul dengan Heading 2, bukan teks tebal, dan tautkan 2–4 artikel Edulaw yang berkaitan.')
                                     ->placeholder('Tulis isi artikel di sini…')
                                     ->height(650)
                                     ->fileAttachmentsDisk('public')
@@ -168,7 +180,7 @@ class InsightResource extends Resource
                                     ->rows(3)
                                     ->maxLength(500)
                                     ->helperText('Satu atau dua kalimat, sebaiknya paling banyak '.self::EXCERPT_IDEAL.' karakter. Tampil besar di bawah judul artikel.')
-                                    ->hint(new HtmlString('<span x-data x-text="($wire.$get(\'data.excerpt\') ?? \'\').length + \' / '.self::EXCERPT_IDEAL.' karakter\'" x-bind:style="($wire.$get(\'data.excerpt\') ?? \'\').length > '.self::EXCERPT_IDEAL.' ? \'color:#b45309;font-weight:700\' : \'\'"></span>'))
+                                    ->hint(WritingGuide::characterCounter('excerpt', self::EXCERPT_IDEAL))
                                     ->columnSpanFull(),
                                 Textarea::make('disclosure')
                                     ->label('Pengungkapan Kepentingan')
@@ -176,10 +188,10 @@ class InsightResource extends Resource
                                     ->maxLength(600)
                                     ->helperText('Hubungan, jabatan, atau pendanaan penulis yang berkaitan dengan topik. Tampil di akhir artikel; kosongkan bila tidak ada.')
                                     ->columnSpanFull(),
-                                Select::make('tags')->label('Tag')->relationship('tags', 'name')->multiple()->searchable()->preload()->columnSpanFull(),
+                                Select::make('tags')->label('Tag')->helperText('3–6 tag. Pilih yang sudah ada lebih dulu.')->relationship('tags', 'name')->multiple()->searchable()->preload()->columnSpanFull(),
                                 TextInput::make('slug')->label('Slug')->disabled(fn (?Insight $record): bool => (bool) ($record?->published_at || $record?->status?->canonical() === InsightStatus::Published))->required()->unique(ignoreRecord: true)->maxLength(255)->columnSpanFull(),
-                                TextInput::make('seo_title')->label('SEO Title')->maxLength(300)->columnSpanFull(),
-                                Textarea::make('seo_description')->label('Deskripsi SEO')->rows(3)->maxLength(190)->helperText('Sebaiknya paling panjang 160 karakter.')->columnSpanFull(),
+                                TextInput::make('seo_title')->label('SEO Title')->maxLength(300)->helperText('Judul yang tampil di Google. Isi versi pendeknya bila judul artikel panjang.')->hint(WritingGuide::characterCounter('seo_title', WritingGuide::SEO_TITLE_IDEAL))->columnSpanFull(),
+                                Textarea::make('seo_description')->label('Deskripsi SEO')->rows(3)->maxLength(190)->helperText('Satu atau dua kalimat utuh yang menjelaskan isi artikel kepada pencari di Google.')->hint(WritingGuide::characterCounter('seo_description', WritingGuide::SEO_DESCRIPTION_IDEAL))->columnSpanFull(),
                                 FileUpload::make('og_image')
                                     ->label('OG Image')
                                     ->image()

@@ -4602,3 +4602,25 @@ html:not(.dark) :is(.fi-input-wrp, .fi-one-time-code-input) {
 html:not(.dark) .fi-input-wrp:focus-within {
     box-shadow: 0 0 0 2px #1f3c69;
 }
+
+/* Panduan Penulis: dasbor dan formulir artikel */
+.edulaw-writing-guide { padding: 0; }
+.edulaw-writing-guide summary { display: flex; align-items: center; gap: .75rem; padding: 1rem 1.25rem; cursor: pointer; list-style: none; }
+.edulaw-writing-guide summary::-webkit-details-marker { display: none; }
+.edulaw-writing-guide summary:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
+.edulaw-writing-guide summary strong { display: block; font-size: .9375rem; font-weight: 700; }
+.edulaw-writing-guide summary small { display: block; font-size: .8125rem; opacity: .75; }
+.edulaw-writing-guide-chevron { margin-left: auto; transition: transform .15s; }
+.edulaw-writing-guide[open] .edulaw-writing-guide-chevron { transform: rotate(180deg); }
+.edulaw-writing-guide > .edulaw-writing-guide-items, .edulaw-writing-guide-more { padding-inline: 1.25rem; }
+.edulaw-writing-guide-more { padding-block: .75rem 1.25rem; font-size: .8125rem; }
+.edulaw-writing-guide-more a { font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.edulaw-writing-guide-items > div { display: grid; gap: .25rem 1.5rem; padding-block: .875rem; border-top: 1px solid rgb(148 163 184 / .3); font-size: .875rem; line-height: 1.55; }
+.edulaw-writing-guide-items dt { font-weight: 700; }
+.edulaw-writing-guide-items dd { margin: 0; max-width: 75ch; }
+.edulaw-writing-guide-items dd strong { font-weight: 600; }
+.edulaw-writing-guide-items ul { margin: .25rem 0 0; padding-left: 1.1rem; list-style: disc; }
+@media (min-width: 768px) {
+    .edulaw-writing-guide-items > div { grid-template-columns: 11rem minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { .edulaw-writing-guide-chevron { transition: none; } }
