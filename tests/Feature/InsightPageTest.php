@@ -622,7 +622,7 @@ test('the front page groups older articles by legal field and brings back archiv
     $draft->update(['status' => 'draft']);
 
     $this->get(route('insights.index'))->assertOk()
-        ->assertViewHas('latestInsights', fn ($items): bool => $items->count() === 4)
+        ->assertViewHas('latestInsights', fn ($items): bool => $items->count() === 3)
         ->assertViewHas('fieldColumns', fn ($columns): bool => $columns->count() === 1 && $columns[0]['article']->is($inField))
         ->assertViewHas('archivePicks', fn ($items): bool => $items->pluck('id')->all() === [$old->id])
         ->assertSee('Dari arsip');
@@ -632,6 +632,19 @@ test('the front page groups older articles by legal field and brings back archiv
     Insight::query()->where('slug', 'baru-1')->first()->legalFields()->attach($second);
     $this->get(route('insights.index'))->assertOk()
         ->assertViewHas('fieldColumns', fn ($columns): bool => $columns->pluck('article.slug')->sort()->values()->all() === ['baru-1', 'pidana-lama']);
+});
+
+test('the latest articles show their whole summary below the title and photo', function () {
+    $summary = trim(str_repeat('Ringkasan utuh tulisan terbaru. ', 9));
+    foreach (['utama', 'terbaru'] as $minutes => $slug) {
+        Insight::query()->create([
+            'title' => 'Tulisan '.$slug, 'slug' => $slug, 'content' => '<p>Isi.</p>', 'excerpt' => $summary,
+            'status' => 'published', 'published_at' => now()->subMinutes($minutes + 1),
+        ]);
+    }
+
+    $this->get(route('insights.index'))->assertOk()
+        ->assertSeeInOrder(['Terbaru', 'entry-below', 'Tulisan terbaru', $summary], false);
 });
 
 test('the article page lists other writing by the same author without repeating related articles', function () {

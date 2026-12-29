@@ -37,6 +37,7 @@
 .entry-meta { display: flex; flex-wrap: wrap; gap: 0 12px; margin-top: 6px; color: var(--channel-muted); font-size: var(--t-small); line-height: var(--l-small); }
 .entry-meta strong { color: var(--color-brand-navy); font-weight: var(--w-strong); }
 .entry-text { max-width: 65ch; margin-top: 8px; color: #334155; font-size: var(--t-body); line-height: var(--l-body); }
+.entry-below > .entry-text { grid-column: 1 / -1; max-width: none; margin-top: 10px; }
 .entry-photo > .j-photo { display: none; }
 .entry-lead .j-photo { aspect-ratio: 4 / 3; margin-bottom: 20px; }
 #main-content .journal .entry-lead h3 { font-size: var(--t-lead); line-height: var(--l-lead); letter-spacing: -.016em; text-wrap: balance; }
@@ -276,7 +277,7 @@
     .entry-photo { display: grid; grid-template-columns: minmax(0, 1fr) 200px; align-items: start; gap: 28px; }
     .entry-photo > .j-photo { display: block; aspect-ratio: 4 / 3; }
     .editorial-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 28px; }
-    .editorial-opening .entry-photo { grid-template-columns: minmax(0, 1fr) 148px; gap: 20px; }
+    .editorial-opening .entry-photo { grid-template-columns: minmax(0, 1fr) 104px; gap: 0 20px; }
     .entry-card { display: flex; flex-direction: column-reverse; justify-content: flex-end; align-items: stretch; gap: 14px; }
     .entry-card > .j-photo { aspect-ratio: 3 / 2; }
     .editorial-field { grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; }
@@ -292,7 +293,8 @@
 @media (max-width: 639px) {
     :is(.editorial-opening, .editorial-fields, .editorial-second) .entry-photo { display: grid; grid-template-columns: minmax(0, 1fr) 96px; align-items: start; gap: 16px; }
     :is(.editorial-opening, .editorial-fields, .editorial-second) .entry-photo > .j-photo { display: block; aspect-ratio: 1; }
-    :is(.editorial-opening, .editorial-second) .entry:not(.entry-lead) .entry-text { display: none; }
+    .editorial-second .entry .entry-text { display: none; }
+    .editorial-opening .entry-photo { grid-template-columns: minmax(0, 1fr) 80px; gap: 0 16px; }
 }
 @media (min-width: 1024px) {
     .editorial-archive .editorial-filter { grid-template-columns: repeat(3, minmax(0, 1fr)) auto; }

@@ -25,7 +25,7 @@ class InsightController extends Controller
     /** Editorial Utama kembali ke tulisan terbaru setelah masa ini agar halaman tidak tampak basi. */
     private const FEATURED_DAYS = 30;
 
-    private const LATEST_ARTICLES = 4;
+    private const LATEST_ARTICLES = 3;
 
     private const ARCHIVE_PICKS = 3;
 

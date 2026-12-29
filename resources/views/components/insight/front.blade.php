@@ -26,7 +26,7 @@
                 <div class="min-w-0">
                     <x-shared.ruled-heading :url="$archiveUrl" link="Semua tulisan">Terbaru</x-shared.ruled-heading>
                     @foreach ($latest as $article)
-                        <x-insight.entry :article="$article" photo :limit="85" />
+                        <x-insight.entry :article="$article" photo text-below :limit="500" />
                     @endforeach
                 </div>
             @endif
