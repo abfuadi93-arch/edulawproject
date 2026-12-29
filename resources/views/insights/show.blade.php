@@ -99,6 +99,27 @@
         // Ucapan disimpan di sini agar tidak dibuang peramban sebelum selesai dibacakan.
         let voice = null, parts = [], position = 0, run = 0, playing = false, current = null, timer = 0, plain = false;
 
+        // iPhone membisukan pembacaan saat mode senyap, tetapi tidak membisukan pemutar media.
+        // Rekaman hening yang diputar berulang membuka jalur media itu selama artikel dibacakan.
+        const isIos = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        let silence = null;
+        const openMediaChannel = () => {
+            if (! isIos) return;
+            if (! silence) {
+                const samples = 8000;
+                const wav = new DataView(new ArrayBuffer(44 + samples));
+                const text = (offset, value) => [...value].forEach((char, index) => wav.setUint8(offset + index, char.charCodeAt(0)));
+                text(0, 'RIFF'); wav.setUint32(4, 36 + samples, true); text(8, 'WAVEfmt ');
+                wav.setUint32(16, 16, true); wav.setUint16(20, 1, true); wav.setUint16(22, 1, true);
+                wav.setUint32(24, 8000, true); wav.setUint32(28, 8000, true); wav.setUint16(32, 1, true); wav.setUint16(34, 8, true);
+                text(36, 'data'); wav.setUint32(40, samples, true);
+                for (let index = 0; index < samples; index++) wav.setUint8(44 + index, 128);
+                silence = new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' })));
+                silence.loop = true;
+            }
+            silence.play().catch(() => {});
+        };
+
         // Tombol hanya muncul bila perangkat punya suara bahasa Indonesia.
         const findVoice = () => {
             voice = speech.getVoices().find((item) => /^(id|in)([-_]|$)/i.test(item.lang)) ?? null;
@@ -120,6 +141,7 @@
         };
         const setPlaying = (value) => {
             playing = value;
+            if (! playing) silence?.pause();
             const text = playing ? 'Jeda' : (position ? 'Lanjutkan' : 'Dengarkan');
             label.textContent = text;
             button.setAttribute('aria-label', text);
@@ -168,6 +190,7 @@
             if (speech.speaking || speech.pending) speech.cancel();
             // iPhone: perlakukan sebagai pemutaran media, bukan bunyi notifikasi.
             try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch {}
+            openMediaChannel();
             if (matchMedia('(pointer: coarse)').matches) show(HINT);
             setPlaying(true);
             next(++run);
