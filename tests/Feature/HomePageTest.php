@@ -630,8 +630,8 @@ it('shows at most three active opportunities ordered by nearest deadline', funct
             $opportunities[0]->title,
             $opportunities[1]->title,
             $opportunities[2]->title,
+            $opportunities[3]->title,
         ])
-        ->assertDontSee($opportunities[3]->title)
         ->assertDontSee($opportunities[4]->title)
         ->assertDontSee($opportunities[5]->title)
         ->assertDontSee($expired->title)
@@ -641,13 +641,13 @@ it('shows at most three active opportunities ordered by nearest deadline', funct
         ->assertSee('href="'.route('opportunities.show', $opportunities[0]->slug).'"', false)
         ->assertSee('Batas akhir '.$opportunities[0]->deadline_display);
 
-    foreach ($opportunities->take(3) as $opportunity) {
+    foreach ($opportunities->take(4) as $opportunity) {
         $response->assertDontSee($opportunity->excerpt)
             ->assertSee('href="'.route('opportunities.show', $opportunity->slug).'"', false);
     }
 
-    expect($xpath->query('//*[@data-home-opportunity]')->length)->toBe(3)
-        ->and($xpath->query('//*[@data-home-opportunity]//a')->length)->toBe(3);
+    expect($xpath->query('//*[@data-home-opportunity]')->length)->toBe(4)
+        ->and($xpath->query('//*[@data-home-opportunity]//a')->length)->toBe(4);
 });
 
 it('excludes expired open opportunities and renders the opportunities empty state', function () {

@@ -73,6 +73,7 @@ class HomeController extends Controller
                 ->get();
         }
 
+        // Empat peluang agar kolomnya setinggi Riset dan Program.
         $latestOpportunities = Opportunity::query()
             ->active()
             ->withExternalLink()
@@ -80,7 +81,7 @@ class HomeController extends Controller
             ->orderBy('deadline')
             ->orderByDesc('featured')
             ->orderByDesc('id')
-            ->limit(3)
+            ->limit(4)
             ->get();
 
         $homepageFeaturedMultimedia = Multimedia::query()

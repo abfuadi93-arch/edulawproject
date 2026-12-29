@@ -16,7 +16,7 @@
     <div class="section-shell">
         <div class="home-section-header">
             <div class="home-section-copy">
-                <p class="home-section-eyebrow text-brand-brick">
+                <p class="home-section-eyebrow text-brand-crimson">
                     Open Submission
                 </p>
 

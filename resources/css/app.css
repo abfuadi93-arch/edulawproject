@@ -48,8 +48,7 @@
     --color-brand-coral: #f26f5e;
     --color-brand-coral-soft: #ffe3dd;
     /* Text-safe companions: coral and gold are too pale for small text. */
-    --color-brand-brick: #b23a2a;
-    --color-brand-gold-deep: #8a5a0f;
+    --color-brand-crimson: #9b1c1c; /* merah pekat untuk teks penanda; gold hanya untuk garis dan latar navy */
     --color-brand-gold-light: #f7d57e;
 
     --color-brand-teal: #147568;

@@ -277,7 +277,7 @@
                 @forelse ($whyParagraphs as $paragraph)
                     <p class="j-text">{{ $paragraph }}</p>
                 @empty
-                    <p class="j-text">Edulaw hadir karena persoalan hukum publik kerap kompleks dan sulit dipahami. Kesenjangan literasi hukum dapat memperlebar ketidakadilan serta melemahkan partisipasi masyarakat. Kami menjembatani kesenjangan tersebut melalui pendidikan, riset berbasis bukti, dan kolaborasi lintas sektor agar pengetahuan hukum berpihak pada kepentingan publik.</p>
+                    <p class="j-text">Edulaw hadir karena persoalan hukum kerap rumit dan sulit dipahami masyarakat. Kesenjangan literasi hukum dapat memperlebar ketidakadilan dan melemahkan partisipasi warga. Melalui pendidikan, riset berbasis bukti, dan kolaborasi lintas sektor, kami berupaya mempersempit kesenjangan itu agar pengetahuan hukum dapat digunakan untuk kepentingan publik.</p>
                 @endforelse
                 <blockquote class="j-quote mt-6">“Pengetahuan hukum seharusnya menjadi milik semua, bukan hanya mereka yang berada di ruang kuasa.”</blockquote>
             </div>
