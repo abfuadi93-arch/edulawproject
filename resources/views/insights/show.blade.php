@@ -93,7 +93,11 @@
         const speech = window.speechSynthesis;
         if (! button || ! body || ! speech) return;
         const label = button.querySelector('span');
-        let voice = null, parts = [], position = 0, run = 0, playing = false;
+        const note = document.querySelector('[data-listen-note]');
+        const HINT = 'Tidak terdengar? Matikan mode senyap dan naikkan volume media.';
+        const FAILED = 'Suara tidak dapat diputar di perangkat ini. Coba peramban lain, atau pasang suara bahasa Indonesia di pengaturan ponsel.';
+        // Ucapan disimpan di sini agar tidak dibuang peramban sebelum selesai dibacakan.
+        let voice = null, parts = [], position = 0, run = 0, playing = false, current = null, timer = 0, plain = false;
 
         // Tombol hanya muncul bila perangkat punya suara bahasa Indonesia.
         const findVoice = () => {
@@ -123,22 +127,48 @@
         };
         const next = (turn) => {
             if (turn !== run || ! playing) return;
-            if (position >= parts.length) { position = 0; mark(); setPlaying(false); return; }
+            if (position >= parts.length) { position = 0; mark(); show(''); setPlaying(false); return; }
             const { block, words } = parts[position];
-            const utterance = new SpeechSynthesisUtterance(words);
-            utterance.voice = voice;
-            utterance.lang = voice.lang;
-            utterance.onend = () => { if (turn === run) { position++; next(turn); } };
-            utterance.onerror = () => { if (turn === run) stop(); };
+            const utterance = current = new SpeechSynthesisUtterance(words);
+            let started = false;
+            if (! plain) utterance.voice = voice;
+            utterance.lang = voice.lang.replace('_', '-').replace(/^in\b/i, 'id');
+            const begin = () => { started = true; clearTimeout(timer); };
+            const fail = () => {
+                if (turn !== run || started) return;
+                clearTimeout(timer);
+                speech.cancel();
+                if (plain) { stop(); show(FAILED); return; }
+                // Sebagian ponsel menolak suara yang dipilih; ulangi dengan suara bawaannya.
+                plain = true;
+                run++;
+                setTimeout(() => next(run), 250);
+            };
+            utterance.onstart = utterance.onboundary = begin;
+            utterance.onend = () => {
+                if (turn !== run) return;
+                begin();
+                position++;
+                next(turn);
+            };
+            utterance.onerror = () => { if (turn === run) started ? stop() : fail(); };
             mark(block);
+            clearTimeout(timer);
+            timer = setTimeout(fail, 4000);
             speech.speak(utterance);
+            speech.resume?.();
         };
-        const stop = () => { run++; speech.cancel(); mark(); setPlaying(false); };
+        const show = (text) => { if (note) { note.textContent = text; note.hidden = ! text; } };
+        const stop = () => { run++; clearTimeout(timer); speech.cancel(); mark(); show(''); setPlaying(false); };
 
         button.addEventListener('click', () => {
             if (playing) return stop();
             if (! parts.length) parts = collect();
-            speech.cancel();
+            // Membatalkan antrean kosong membuat ucapan pertama hilang di sebagian ponsel.
+            if (speech.speaking || speech.pending) speech.cancel();
+            // iPhone: perlakukan sebagai pemutaran media, bukan bunyi notifikasi.
+            try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch {}
+            if (matchMedia('(pointer: coarse)').matches) show(HINT);
             setPlaying(true);
             next(++run);
         });
@@ -296,7 +326,7 @@
                     </div>
                 @endif
 
-                @if ($articleHeadings->isNotEmpty())
+                @if ($articleHeadings->count() > 1)
                     <details class="article-toc">
                         <summary id="article-toc-heading">Daftar Isi <span>{{ $articleHeadings->count() }} bagian</span></summary>
                         <nav aria-labelledby="article-toc-heading">

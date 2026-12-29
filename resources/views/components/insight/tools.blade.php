@@ -38,3 +38,4 @@
         Favoritkan di Google
     </a>
 </div>
+<p class="article-tools-note" role="status" data-listen-note hidden></p>

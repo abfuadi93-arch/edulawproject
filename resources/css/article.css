@@ -59,6 +59,8 @@
 .article-tools > .article-tools-google { margin-left: auto; padding-inline: 14px; border-radius: 22px; background: #edf3fa; }
 .article-tools > .article-tools-google:hover { background: #dde8f4; }
 @media (max-width: 639px) { .article-tools :is(summary, [data-listen]) > span { display: none; } .article-tools :is(summary, [data-listen]) { min-width: 44px; justify-content: center; padding-inline: 4px; } .article-tools { gap: 0; } .article-tools > .article-tools-google { gap: 5px; padding-inline: 9px 10px; } }
+.article-tools-note { margin-top: 8px; color: var(--article-muted); font-size: var(--t-small); line-height: var(--l-small); }
+.article-tools-note[hidden] { display: none; }
 #main-content .article-page [data-speaking] { background: #fdf4d9; box-shadow: 0 0 0 6px #fdf4d9; border-radius: 2px; }
 
 /* Isi tulisan */
@@ -159,7 +161,7 @@
 /* Cetak dan PDF: hanya tulisan, catatan kaki, dan cara mengutip */
 @media print {
     @page { margin: 20mm 18mm; }
-    body > a, [data-site-header], #main-content ~ footer, .article-progress, .article-crumbs, .article-tools, .article-share, .article-also, .article-toc, .article-writers, .article-about, .article-copy, .insight-footnote-backlink, #main-content .article-page ~ * { display: none !important; }
+    body > a, [data-site-header], #main-content ~ footer, .article-progress, .article-crumbs, .article-tools, .article-tools-note, .article-share, .article-also, .article-toc, .article-writers, .article-about, .article-copy, .insight-footnote-backlink, #main-content .article-page ~ * { display: none !important; }
     #main-content, #main-content .article-page, body { background: #fff !important; }
     .article-page { padding-block: 0; }
     .article-page .section-shell { max-width: none; padding-inline: 0; }

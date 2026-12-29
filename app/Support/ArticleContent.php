@@ -27,12 +27,13 @@ class ArticleContent
         $headings = [];
         $usedIds = [];
         $fallbackPosition = 0;
+        $levelsToRaise = self::levelsToRaise($html);
 
         $preparedHtml = preg_replace_callback(
             '/<h([1-4])([^>]*)>(.*?)<\/h\1\s*>/is',
-            function (array $matches) use (&$headings, &$usedIds, &$fallbackPosition): string {
+            function (array $matches) use (&$headings, &$usedIds, &$fallbackPosition, $levelsToRaise): string {
                 $originalLevel = (int) $matches[1];
-                $level = $originalLevel === 1 ? 2 : $originalLevel;
+                $level = max(2, $originalLevel - $levelsToRaise);
                 $attributes = $matches[2];
                 $innerHtml = $matches[3];
                 $title = trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags($innerHtml), ENT_QUOTES | ENT_HTML5, 'UTF-8')) ?? '');
@@ -77,6 +78,14 @@ class ArticleContent
             'html' => $preparedHtml ?? $html,
             'headings' => $headings,
         ];
+    }
+
+    /** Selisih tingkat subjudul tertinggi dengan h2, agar bagian utama selalu tampil sebagai h2. */
+    private static function levelsToRaise(string $html): int
+    {
+        preg_match_all('/<h([1-4])\b/i', $html, $matches);
+
+        return $matches[1] === [] ? 0 : max(0, (int) min($matches[1]) - 2);
     }
 
     /**
