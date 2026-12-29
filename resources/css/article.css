@@ -72,12 +72,22 @@
 #main-content .article-page .article-content a { color: var(--article-navy); font-weight: inherit; }
 #main-content .article-page .article-content blockquote { padding: 2px 0 2px 22px; border-left: 3px solid #e5b128; border-radius: 0; background: none; color: var(--article-navy); font-weight: 400; font-style: italic; }
 #main-content .article-page .article-content img { border-radius: 8px; box-shadow: none; }
-#main-content .article-page .article-content :is(table, figcaption, .edulaw-footnote-ref) { }
+
+/* Catatan kaki: angka tipis di naskah dan di daftar, daftar setingkat teks kecil */
+#main-content .article-page .article-content .edulaw-footnote-ref, #main-content .article-page .article-content .edulaw-footnote-ref a { font-weight: 400; font-style: normal; }
+#main-content .article-page .article-content .edulaw-footnote-ref { position: static; margin-inline: .12em 0; font-size: .72em; }
+#main-content .article-page .article-content .edulaw-footnote-ref a:hover { text-decoration: underline; }
+#main-content .article-page .insight-footnotes ol { margin-top: 12px; padding-left: 26px; }
+#main-content .article-page .insight-footnotes li { margin-top: 8px; padding-left: 4px; font-size: var(--t-small); line-height: 1.6; }
+#main-content .article-page .insight-footnotes li::marker { color: var(--article-muted); font-weight: 400; }
+.insight-footnotes li span a { color: var(--article-navy); text-decoration: underline; text-decoration-color: #b7c4d6; text-underline-offset: 3px; }
+.insight-footnotes li span a:hover { text-decoration-color: currentColor; }
+.insight-footnotes .insight-footnote-backlink { font-weight: 400; }
 
 #main-content .article-page .article-content blockquote p:last-child { margin-bottom: 0; }
 #main-content .article-page .article-content > :last-child { margin-bottom: 0; }
 
-#main-content .article-page :is(.article-content ol > li, .insight-footnotes li)::marker { color: var(--article-navy); }
+#main-content .article-page .article-content ol > li::marker { color: var(--article-navy); }
 
 /* Tautan ke tulisan sebidang di tengah artikel */
 .article-also { margin-block: 32px; padding: 16px 0; border-block: 1px solid var(--article-rule); }
@@ -140,7 +150,7 @@
 @media screen and (min-width: 1024px) {
     /* Tepi kiri naskah sejajar logo, tepi kanan kolom samping sejajar ujung navbar. */
     .article-main { --side: 232px; --side-gap: 40px; position: relative; max-width: none; margin-top: 22px; padding-right: calc(var(--side) + var(--side-gap)); }
-    .article-main > *, #main-content .article-page .article-content { max-width: 800px; }
+    .article-main > *, #main-content .article-page :is(.article-content, .insight-footnotes) { max-width: 800px; }
     .article-side { position: absolute; inset-block: 0; right: 0; width: var(--side); max-width: none; }
     .article-side-inner { position: sticky; top: 112px; max-height: calc(100vh - 136px); overflow-y: auto; }
     .article-side .article-writers { gap: 18px; margin-top: 0; padding-top: 16px; }
